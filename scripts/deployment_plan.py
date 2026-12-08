@@ -78,6 +78,9 @@ def title_for(surface: str, root: Path, path: Path) -> str:
     if surface not in PREFIXES:
         raise ValueError(f"No title prefix mapping for manifest surface {surface!r}")
     rel = path.relative_to(root).as_posix()
+    if surface == "MediaWiki" and rel == "Common.css":
+        # MediaWiki loads this global stylesheet by its exact page title.
+        return "MediaWiki:Common.css"
     local_title = unquote(strip_source_suffix(rel))
     return PREFIXES[surface] + local_title
 

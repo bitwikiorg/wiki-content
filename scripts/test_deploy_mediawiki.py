@@ -3,6 +3,7 @@
 from unittest import TestCase
 
 from deploy_mediawiki import same_wiki_text
+from deployment_plan import build_plan
 
 
 class WikiTextComparisonTests(TestCase):
@@ -24,3 +25,14 @@ class WikiTextComparisonTests(TestCase):
     def test_other_models_require_exact_text(self):
         self.assertTrue(same_wiki_text("{}\n", "{}\n", "json"))
         self.assertFalse(same_wiki_text("{}", "{}\n", "json"))
+
+class SiteInterfaceDeploymentTests(TestCase):
+    def test_known_interface_files_keep_their_runtime_titles_and_models(self):
+        indexed = {page["source_path"]: page for page in build_plan()["pages"]}
+        for source, title, model in (
+            ("MediaWiki/Common.css", "MediaWiki:Common.css", "css"),
+            ("MediaWiki/KnowledgeGraphOptions.js", "MediaWiki:KnowledgeGraphOptions", "javascript"),
+        ):
+            with self.subTest(source=source):
+                self.assertEqual(indexed[source]["title"], title)
+                self.assertEqual(indexed[source]["content_model"], model)

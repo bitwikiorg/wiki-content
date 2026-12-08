@@ -37,6 +37,31 @@ class StagingProjectionTests(unittest.TestCase):
             [("Property:Custom undeclared", False)],
         )
 
+    def test_queries_are_not_assertions_and_preserve_nested_dependencies(self):
+        parsed = parse_page(
+            "[[Related to::Current source]] "
+            "{{#ask: [[Related to::Subject]] [[Domain::Physics]] "
+            "|?Domain |default={{Missing result|{{{1|Text}}}}} }} "
+            "{{#show:Article|?Domain|default=[[Related to::Not an assertion]]}} "
+            "{{#compound_query: [[Related to::Other]] ; ?Domain }} "
+            "[[Related to::Following assertion]]",
+            {"Related to"},
+        )
+        self.assertEqual(parsed["templates"], ["Template:Missing result"])
+        self.assertEqual(parsed["properties"], ["Property:Domain", "Property:Related to"])
+        self.assertEqual(
+            [item["target"] for item in parsed["semantic"]],
+            ["Current source", "Following assertion"],
+        )
+
+    def test_unbalanced_query_does_not_hide_following_source(self):
+        parsed = parse_page(
+            "{{#ask: [[Related to::Ambiguous in invalid markup]]\n"
+            "[[Related to::Preserve during lint]]",
+            {"Related to"},
+        )
+        self.assertIn("Preserve during lint", [item["target"] for item in parsed["semantic"]])
+
     def test_multidomain_values_are_validated_individually(self):
         schema = {"entity_types": ["Concept"], "domains": ["Biology", "Computer science"], "epistemic_statuses": ["Established"]}
         correct = {"entity_type": "Concept", "domain": "Biology, Computer science", "status": "Established", "provenance": "Test"}

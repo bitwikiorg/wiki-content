@@ -157,6 +157,37 @@ def semantic_source(source: str) -> str:
     return LITERAL_BLOCK_RE.sub("", text)
 
 
+SMW_QUERY_START_RE = re.compile(r"(?<!\{)\{\{\s*#(?:ask|show|compound_query)\s*:", re.I)
+
+
+def exclude_smw_queries(text: str) -> str:
+    """Leave assertion extraction outside balanced SMW query invocations."""
+    chunks = []
+    cursor = search = 0
+    while match := SMW_QUERY_START_RE.search(text, search):
+        stack = [2]
+        pos = match.end()
+        while pos < len(text) and stack:
+            if text.startswith("{{{", pos):
+                stack.append(3)
+                pos += 3
+            elif text.startswith("{{", pos):
+                stack.append(2)
+                pos += 2
+            elif text.startswith("}" * stack[-1], pos):
+                pos += stack.pop()
+            else:
+                pos += 1
+        if stack:
+            # Leave malformed source unchanged rather than hiding assertions.
+            search = match.end()
+            continue
+        chunks.append(text[cursor:match.start()])
+        cursor = search = pos
+    chunks.append(text[cursor:])
+    return " ".join(chunks)
+
+
 def parse_page(source: str, relationship_names: set[str]) -> dict[str, Any]:
     text = semantic_source(source)
     identity = parse_knowledge_object(text)
@@ -182,14 +213,20 @@ def parse_page(source: str, relationship_names: set[str]) -> dict[str, Any]:
     modules = sorted({f"Module:{clean_target(name)}" for name in INVOKE_RE.findall(text)})
     semantic: list[dict[str, Any]] = []
     wikilinks: set[str] = set()
-    properties: set[str] = set()
+    # Both declarations and query constraints use property definitions.
+    # Only assertions outside queries belong in the semantic edge list.
+    properties = {
+        f"Property:{prop}"
+        for raw in WIKILINK_RE.findall(text)
+        for target, prop, _ in [classify_wikilink(raw.strip())]
+        if target and prop
+    }
 
-    for match in WIKILINK_RE.finditer(text):
+    for match in WIKILINK_RE.finditer(exclude_smw_queries(text)):
         target, prop, _label = classify_wikilink(match.group(1).strip())
         if not target:
             continue
         if prop:
-            properties.add(f"Property:{prop}")
             semantic.append(
                 {
                     "property": prop,

@@ -39,6 +39,14 @@ The last command is a **dry run**. Live writes require `--execute` and separatel
 - Treat deployments as **additive and non-destructive by default**. Explicitly review every rename, merge, redirect, overwrite or live deletion against current target revisions and incoming links.
 - On private staging, use the native local Math renderer and check MathML, raw tags, and rendering errors on existing source. The verified baseline was 115 formulas on `Semiconductor/Technical` and 15 on `Crystal dislocation/Technical`, with both source pages unchanged. Keep renderer settings local to the target.
 - After import inspect rendering, actual revision IDs, `Special:AllPages`, categories, wanted templates, redirects and transclusion host pages. For semantic edits inspect `Special:Browse`, `Special:Ask`, properties/concepts and rebuilds as applicable.
+- Verify persisted semantic values even for pages whose source and revision did not change. In a private restore, `Bit` and `Semiconductor fabrication` rendered but had five infobox fields come back empty in the semantic index. Once the Property definitions were refreshed, a scoped rebuild restored the expected values without an article edit. For the same diagnosed cases, run this from the private MediaWiki installation root after checking the affected revisions:
+
+  ```bash
+  php maintenance/run.php "$PWD/extensions/SemanticMediaWiki/maintenance/rebuildData.php" \
+    --skip-properties --force-update --page 'Bit|Semiconductor fabrication'
+  ```
+
+  Query Domain, Entity type, Epistemic status, and Provenance again and compare both values and revision IDs. Do not create a dummy edit to refresh unchanged source, or turn a failed scoped check into an unrestricted production rebuild.
 - Before retiring compatibility templates or redirects, verify their current callers, incoming links, rendered behavior, and live target state. Do not infer safe live deletions from missing repository files.
 - Record reviewed source SHA, deployment plan, credentials authority (not secrets), affected titles, operator, checkpoint evidence, pre/post revision IDs and a tested rollback/restore path.
 - Run source checks and compare target state again after the change. A green GitHub Action does not prove the target wiki changed.

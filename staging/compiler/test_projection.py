@@ -1,6 +1,8 @@
 """Regression checks for the static, source-preserving GitHub Pages projection."""
 import unittest
 from build import (
+    build_graph,
+    parse_page,
     expand_static_transclusions,
     extract_section,
     inline_markup,
@@ -11,6 +13,30 @@ from build import (
 
 
 class StagingProjectionTests(unittest.TestCase):
+    def test_runtime_template_dependencies_ignore_params_and_magic_words(self):
+        parsed = parse_page(
+            "{{DISPLAYTITLE:Example}} {{DEFAULTSORT:Example}} {{PAGENAME}} "
+            "{{Outer|{{{title|{{Fallback}}}}}}} {{#if:{{{known}}}|{{Inner}} }}",
+            set(),
+        )
+        self.assertEqual(parsed["templates"], ["Template:Fallback", "Template:Inner", "Template:Outer"])
+
+    def test_graph_distinguishes_builtin_properties_from_missing_sources(self):
+        title = "Property:Example"
+        parsed = parse_page(
+            "[[Has type::Text]] [[Imported from::foaf:name]] "
+            "[[Property description::Example]] [[Custom undeclared::X]]",
+            set(),
+        )
+        self.assertIn("Property:Has type", parsed["properties"])
+        graph = build_graph([
+            {"id": "example", "title": title, "namespace": "Property", "parsed": parsed}
+        ], set())
+        self.assertEqual(
+            [(edge["target_title"], edge["resolved"]) for edge in graph["edges"]],
+            [("Property:Custom undeclared", False)],
+        )
+
     def test_multidomain_values_are_validated_individually(self):
         schema = {"entity_types": ["Concept"], "domains": ["Biology", "Computer science"], "epistemic_statuses": ["Established"]}
         correct = {"entity_type": "Concept", "domain": "Biology, Computer science", "status": "Established", "provenance": "Test"}

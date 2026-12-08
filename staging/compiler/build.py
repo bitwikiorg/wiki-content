@@ -21,7 +21,12 @@ DEFAULT_OUT = ROOT / "build" / "staging"
 
 HEADING_RE = re.compile(r"^(=+)\s*(.*?)\s*\1\s*$", re.MULTILINE)
 WIKILINK_RE = re.compile(r"\[\[([^\[\]]+)\]\]")
-TEMPLATE_RE = re.compile(r"\{\{\s*([^{}|\n]+)(.*?)\}\}", re.DOTALL)
+# Match literal opening names without consuming nested invocations. An
+# opening triple brace is a parameter, not a template.
+TEMPLATE_RE = re.compile(r"(?<!\{)\{\{(?!\{)\s*([^{}|\n]+)")
+CORE_MAGIC_PREFIXES = {"displaytitle", "defaultsort"}
+CORE_MAGIC_VARIABLES = {"pagename"}
+SMW_PREDEFINED_PROPERTIES = {"Property:Has type", "Property:Imported from", "Property:Property description"}
 INVOKE_RE = re.compile(r"\{\{\s*#invoke\s*:\s*([^|}\n]+)", re.IGNORECASE)
 CATEGORY_RE = re.compile(r"\[\[Category:([^\]|]+)(?:\|[^\]]*)?\]\]", re.IGNORECASE)
 COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
@@ -167,8 +172,12 @@ def parse_page(source: str, relationship_names: set[str]) -> dict[str, Any]:
     templates: set[str] = set()
     for match in TEMPLATE_RE.finditer(text):
         name = match.group(1).strip()
-        if name and not name.startswith(("#", "!", ":")):
-            templates.add(name if ":" in name else f"Template:{name}")
+        prefix, colon, _arg = name.partition(":")
+        if not name or name.startswith(("#", "!", ":")):
+            continue
+        if (colon and prefix.strip().casefold() in CORE_MAGIC_PREFIXES) or name.casefold() in CORE_MAGIC_VARIABLES:
+            continue
+        templates.add(name if ":" in name else f"Template:{name}")
 
     modules = sorted({f"Module:{clean_target(name)}" for name in INVOKE_RE.findall(text)})
     semantic: list[dict[str, Any]] = []
@@ -598,7 +607,10 @@ def build_graph(pages: list[dict[str, Any]], relationships: set[str]) -> dict[st
         for module in parsed["modules"]:
             add(source_id, module, "Invokes", "runtime", module in known_titles)
         for prop in parsed["properties"]:
-            add(source_id, prop, "Uses property", "runtime", prop in known_titles)
+            # Built-in declarations still belong in parsed source metadata,
+            # but no repository Property page is required to install them.
+            if prop in known_titles or prop not in SMW_PREDEFINED_PROPERTIES:
+                add(source_id, prop, "Uses property", "runtime", prop in known_titles)
         for semantic in parsed["semantic"]:
             if semantic["property"] in relationships:
                 resolved = resolve_target(semantic["target"], known_titles)

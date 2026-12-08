@@ -253,7 +253,9 @@ def parse_page(source: str, relationship_names: set[str]) -> dict[str, Any]:
     }
 
 
-def inline_markup(text: str) -> str:
+def inline_markup(
+    text: str, relationships: frozenset[str] = frozenset(), known_titles: frozenset[str] = frozenset()
+) -> str:
     """Render a deliberately bounded subset of inline wikitext, escaping HTML."""
     escaped = html.escape(text, quote=False)
     escaped = re.sub(r"'''''(.*?)'''''", r"<strong><em>\1</em></strong>", escaped)
@@ -264,10 +266,13 @@ def inline_markup(text: str) -> str:
         target, prop, label = classify_wikilink(html.unescape(match.group(1)))
         if target.casefold().startswith("category:"):
             return ""
-        if prop:
-            return html.escape(label or target)
         # Links to a section must still locate the canonical page.
         title, _, fragment = target.lstrip(":").partition("#")
+        if prop:
+            # A labeled assertion using an agreed Page relationship can
+            # present the same verified internal anchor as wiki rendering.
+            if not label or prop not in relationships or title not in known_titles:
+                return html.escape(label or target)
         if not title:
             return html.escape(label or fragment)
         section = f' data-section="{html.escape(fragment, quote=True)}"' if fragment else ""
@@ -402,10 +407,16 @@ def expand_static_transclusions(
     return "".join(result)
 
 
-def render_preview(source: str, content_model: str) -> str:
+def render_preview(
+    source: str, content_model: str, relationships: frozenset[str] = frozenset(),
+    known_titles: frozenset[str] = frozenset()
+) -> str:
     """Build a readable static preview, not an execution of MediaWiki, SMW or Lua."""
     if content_model != "wikitext":
         return f'<pre class="source-code">{html.escape(source)}</pre>'
+
+    def render_inline(value: str) -> str:
+        return inline_markup(value, relationships, known_titles)
 
     text = strip_static_metadata(source)
     refs: list[str] = []
@@ -444,7 +455,7 @@ def render_preview(source: str, content_model: str) -> str:
         if paragraph:
             joined = " ".join(part.strip() for part in paragraph if part.strip())
             if joined:
-                output.append(f"<p>{inline_markup(joined)}</p>")
+                output.append(f"<p>{render_inline(joined)}</p>")
             paragraph = []
 
     def close_list() -> None:
@@ -475,7 +486,7 @@ def render_preview(source: str, content_model: str) -> str:
             close_list()
             heading_number += 1
             level = min(max(len(heading.group(1)) + 1, 2), 6)
-            output.append(f'<h{level} id="section-{heading_number}">{inline_markup(heading.group(2))}</h{level}>')
+            output.append(f'<h{level} id="section-{heading_number}">{render_inline(heading.group(2))}</h{level}>')
             continue
 
         if re.match(r"^\*+\s+", line):
@@ -483,13 +494,13 @@ def render_preview(source: str, content_model: str) -> str:
             if not in_list:
                 output.append("<ul>")
                 in_list = True
-            output.append(f"<li>{inline_markup(re.sub(r'^\*+\s+', '', line))}</li>")
+            output.append(f"<li>{render_inline(re.sub(r'^\*+\s+', '', line))}</li>")
             continue
 
         if line.startswith(("{|", "|-", "|}", "!", "|")):
             flush_paragraph()
             close_list()
-            output.append(f'<div class="wikitext-raw-line">{inline_markup(line)}</div>')
+            output.append(f'<div class="wikitext-raw-line">{render_inline(line)}</div>')
             continue
 
         if not line.strip():
@@ -508,7 +519,7 @@ def render_preview(source: str, content_model: str) -> str:
         )
     if refs:
         citations = '<ol class="references">' + "".join(
-            f'<li id="reference-{i}">{inline_markup(value)}</li>'
+            f'<li id="reference-{i}">{render_inline(value)}</li>'
             for i, value in enumerate(refs, 1)
         ) + "</ol>"
         if "@@REFERENCE_LIST@@" in markup:
@@ -591,10 +602,12 @@ def collect_pages(manifest: dict[str, Any], schema: dict[str, Any]) -> list[dict
 
     # Render authored reusable sections from repository source, not from a second truth store.
     source_by_title = {page["title"]: page["source"] for page in pages if page["content_model"] == "wikitext"}
+    known_titles = frozenset(page["title"] for page in pages)
+    link_properties = frozenset(relationships)
     for page in pages:
         if page["content_model"] == "wikitext":
             expanded = expand_static_transclusions(page["source"], page["title"], source_by_title)
-            page["preview_html"] = render_preview(expanded, "wikitext")
+            page["preview_html"] = render_preview(expanded, "wikitext", link_properties, known_titles)
 
     ids = [page["id"] for page in pages]
     titles = [page["title"] for page in pages]

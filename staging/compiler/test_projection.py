@@ -3,6 +3,7 @@ import unittest
 from build import (
     build_graph,
     parse_page,
+    stable_id,
     expand_static_transclusions,
     extract_section,
     inline_markup,
@@ -61,6 +62,21 @@ class StagingProjectionTests(unittest.TestCase):
             {"Related to"},
         )
         self.assertIn("Preserve during lint", [item["target"] for item in parsed["semantic"]])
+
+    def test_static_preview_uses_internal_anchors_for_labeled_page_relationships(self):
+        source = (
+            "[[Related to::Machine learning|Learning tools]] "
+            "[[Domain::Machine learning|Label stays text]] "
+            "[[Related to::Unknown title|Unresolved stays text]] "
+            "[[Related to::Machine learning]]"
+        )
+        rendered = render_preview(
+            source, "wikitext", frozenset({"Related to"}), frozenset({"Machine learning"})
+        )
+        self.assertIn(f'<a href="#/page/{stable_id("Machine learning")}">Learning tools</a>', rendered)
+        self.assertEqual(rendered.count("<a "), 1)
+        self.assertIn("Label stays text", rendered)
+        self.assertIn("Unresolved stays text", rendered)
 
     def test_multidomain_values_are_validated_individually(self):
         schema = {"entity_types": ["Concept"], "domains": ["Biology", "Computer science"], "epistemic_statuses": ["Established"]}

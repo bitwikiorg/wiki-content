@@ -25,11 +25,9 @@ In BITwiki, SMW is the primary page/property/relationship knowledge-graph layer.
 
 == Cargo in BITwiki ==
 
-The first V2 Cargo use is the `Knowledge_requests` table supporting `BITwiki:Requested knowledge`. Each request is an operational lifecycle record rather than a canonical knowledge object.
+BITwiki formerly used Cargo for its knowledge-request queue. Requests are operational records rather than canonical knowledge objects. The current request records are [https://github.com/bitwikiorg/wiki-content/blob/2c209634295caa8bceb3cbf344ea577ccc2fa0c0/ops/knowledge-requests.json maintained in the source repository], outside the MediaWiki publication set. They are not a public wiki page or a Cargo table in the current source.
 
-Cargo exposes Lua support through `mw.ext.cargo`. This allows a BITwiki Lua module to query records into structured Lua tables, normalize the results once, and project the same state into multiple interfaces such as wiki queues, coverage diagnostics, contribution quests, or BIThub-facing workflow cards.
-
-State remains owned by Cargo. Rendering modules should not acquire surprising write side effects merely because Lua can technically call Cargo declaration/storage functions.
+Cargo provides the `mw.ext.cargo` Lua interface. A module can [https://www.mediawiki.org/wiki/Extension:Cargo/Other_features#Lua_support query Cargo records] and render the resulting tables without changing the stored records.
 
 == References ==
 

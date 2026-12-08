@@ -13,6 +13,7 @@
 ```bash
 python scripts/validate_v2.py
 python scripts/test_editorial_architecture.py
+python -m unittest discover -s scripts -p test_deploy_mediawiki.py
 python scripts/audit_runtime_schema.py
 python scripts/audit_substrate.py
 python scripts/audit_workflow.py
@@ -27,7 +28,7 @@ The last command is a **dry run**. Live writes require `--execute` and separatel
 ## Dependency and checkpoint rules
 
 1. Verify installed runtime support: MediaWiki, Semantic MediaWiki, Scribunto and relevant parser extensions. Do not presume native `mw.smw` without a compatible SemanticScribunto deployment.
-2. Deploy schema/Property dependencies before consumers. For the compiler: `Module:BITwiki/Data/Schema` → `Module:BITwiki/Core` → `Module:BITwiki/Compiler` → `Module:Structure` → `Template:Knowledge object` → articles.
+2. Deploy and refresh schema and Property definitions before dependent pages. Confirm that `Property:Provenance` resolves as Text in Semantic MediaWiki before refreshing its consumers. A stale definition can appear as Page. For the compiler: `Module:BITwiki/Data/Schema` → `Module:BITwiki/Core` → `Module:BITwiki/Compiler` → `Module:Structure` → `Template:Knowledge object` → articles.
 3. Check nested module paths and Lua 5.1 compatibility. Validate a correct and an intentionally invalid `Template:Knowledge object` invocation in an isolated target before broad publication.
 4. `scripts/deployment_plan.py` retains support for explicitly configured runtime checkpoints. **No Cargo `Knowledge_requests` checkpoint or public research-queue producer/consumer remains in the current source plan.** Do not re-create that table or deploy the former queue solely because an old runbook described it.
 5. When adopting any new Cargo use case, explicitly declare its schema, create/recreate and verify the target table, and register a checkpoint when the producer/consumer dependency warrants one. Cargo remains an optional capability; it is not automatically BITwiki's operational source of truth.
@@ -36,6 +37,7 @@ The last command is a **dry run**. Live writes require `--execute` and separatel
 ## Publication, verification and recovery
 
 - Treat deployments as **additive and non-destructive by default**. Explicitly review every rename, merge, redirect, overwrite or live deletion against current target revisions and incoming links.
+- On private staging, use the native local Math renderer and check MathML, raw tags, and rendering errors on existing source. The verified baseline was 115 formulas on `Semiconductor/Technical` and 15 on `Crystal dislocation/Technical`, with both source pages unchanged. Keep renderer settings local to the target.
 - After import inspect rendering, actual revision IDs, `Special:AllPages`, categories, wanted templates, redirects and transclusion host pages. For semantic edits inspect `Special:Browse`, `Special:Ask`, properties/concepts and rebuilds as applicable.
 - Before retiring compatibility templates or redirects, verify their current callers, incoming links, rendered behavior, and live target state. Do not infer safe live deletions from missing repository files.
 - Record reviewed source SHA, deployment plan, credentials authority (not secrets), affected titles, operator, checkpoint evidence, pre/post revision IDs and a tested rollback/restore path.

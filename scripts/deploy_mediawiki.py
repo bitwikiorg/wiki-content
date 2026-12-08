@@ -196,6 +196,16 @@ def read_segment_states(
     return {page["title"]: client.page_state(page["title"]) for page in pages}
 
 
+def same_wiki_text(actual: str, source: str, model: str) -> bool:
+    if actual == source:
+        return True
+    if model not in {"wikitext", "Scribunto"}:
+        return False
+    # Match the verified MediaWiki TextContent::normalizeLineEndings behavior.
+    normalized = source.rstrip(" \t\n\r\v\0").replace("\r\n", "\n").replace("\r", "\n")
+    return actual == normalized
+
+
 def preflight_page_states(
     pages: list[dict], states: dict[str, dict], *, overwrite_existing: bool
 ) -> list[str]:
@@ -214,7 +224,7 @@ def preflight_page_states(
 
         if (
             state["exists"]
-            and state["content"] != source
+            and not same_wiki_text(state["content"], source, page["content_model"])
             and not overwrite_existing
         ):
             errors.append(
@@ -350,7 +360,7 @@ def main() -> int:
         source = (ROOT / page["source_path"]).read_text(encoding="utf-8")
         state = states[page["title"]]
 
-        if state["exists"] and state["content"] == source:
+        if state["exists"] and same_wiki_text(state["content"], source, page["content_model"]):
             print("UNCHANGED", page["title"])
             skipped += 1
             continue

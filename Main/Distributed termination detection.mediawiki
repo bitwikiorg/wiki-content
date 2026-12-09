@@ -1,0 +1,27 @@
+'''Distributed termination detection''' is the problem of deciding when a computation spread across several processes has finished. In a message-passing model, completion requires both that no process is active and that no computation message is in transit. A process can be locally idle and still receive work later. A [[Distributed system|distributed system]] therefore needs evidence about messages as well as local activity before it can announce completion.<ref name="mattern">Friedemann Mattern. [https://vs.inf.ethz.ch/publ/papers/mattern-dc-1987.pdf ''Algorithms for distributed termination detection'']. ''Distributed Computing'' 2, 161–175 (1987).</ref><ref name="snap">K. Mani Chandy and Leslie Lamport. [https://lamport.azurewebsites.net/pubs/chandy.pdf ''Distributed Snapshots: Determining Global States of Distributed Systems'']. ''ACM Transactions on Computer Systems'' 3(1), 63–75 (1985). DOI: 10.1145/214451.214456.</ref>
+
+== Quiescence and safety ==
+In a common model, an active process may send work messages or become passive. A passive process can reactivate if it receives a work message. Once every process is passive and all computation channels are empty, the condition persists if the environment cannot inject more work. This is a '''stable property''': after it becomes true it remains true for that computation. An [[Algorithm|algorithm]] is safe if it never declares termination before the property holds, and live if it eventually declares termination when the property holds under the algorithm's communication and progress assumptions.<ref name="mattern"/><ref name="snap"/>
+
+The declarations ''received'', ''idle'', and ''finished'' are different. Suppose process A sends a task to B and becomes passive, and B has not yet received the message. Polling both processes can report that both are idle although the computation still has work to do. Likewise, a receipt acknowledgement from B establishes that the message arrived, not that B and any processes activated downstream are finished.<ref name="mattern"/><ref name="ds">Edsger W. Dijkstra and Carel S. Scholten. [https://www.cs.utexas.edu/~EWD/transcriptions/EWD06xx/EWD684.html ''Termination detection for diffusing computations'']. EWD684, Dijkstra Archive, University of Texas at Austin.</ref>
+
+== Detection mechanisms ==
+=== Signalling back through a diffusing computation ===
+The Dijkstra–Scholten method considers work that starts at one initiating node and spreads through messages. Control signals return in the reverse direction. Each directional edge has a ''deficit'' corresponding to messages not yet balanced by returned signals. The first outstanding message that engages a node ties it to a parent; the outstanding parent links form an engagement tree. A node's last return to its parent must wait until it is passive and its descendants have discharged the outstanding work. The initiating environment can therefore treat the final completion signal as evidence that the computation has died out, not merely that an initial message was received.<ref name="ds"/>
+
+=== Taking a consistent snapshot ===
+A different approach is to record local process states and messages in channels as a consistent global state. The Chandy–Lamport snapshot algorithm uses marker messages on reliable first-in, first-out channels. A receiver distinguishes messages that belong to the recorded channel state from those sent later. The resulting cut need not represent states sampled at the same wall-clock time; its value is that process and channel records fit together. If that snapshot shows every process passive and all computation channels empty, it supplies evidence for the stable termination property.<ref name="snap"/>
+
+== Scope and limitations ==
+Termination detection is not the same as timeouts, deadlock detection, or judging whether a computation produced a correct result. A quiet network can conceal delayed messages, and a crashed process may never return its protocol signal. Loss, crashes, retries, or new external submissions require explicitly modeled rules before the same conclusions can be used. In a workflow, a completed computation's output and the proof that the workflow has stopped are separate records.<ref name="mattern"/><ref name="ds"/>
+
+== See also ==
+* [[Distributed system]]
+* [[Parallel computing]]
+* [[Grounding in communication]]
+
+== References ==
+<references />
+
+[[Category:Computer science]]
+[[Category:Systems science]]

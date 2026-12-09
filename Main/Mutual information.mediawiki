@@ -1,0 +1,35 @@
+'''Mutual information''' measures the statistical dependence between two random variables. In [[Information theory|information theory]], it is the amount by which observing one variable reduces uncertainty about the other, averaged over all observations. It is symmetric: the information a readout contains about a condition is numerically equal to the information the condition contains about the readout. The equality does not say which variable explains or causes the other.<ref name="mi">Yury Polyanskiy and Yihong Wu. [https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/ ''Information Theory'', chapter 2: Information measures: Mutual information]. MIT OpenCourseWare (2016).</ref><ref name="shannon">Claude E. Shannon. [https://doi.org/10.1002/j.1538-7305.1948.tb01338.x ''A Mathematical Theory of Communication'']. ''Bell System Technical Journal'' 27, 379–423 (1948).</ref>
+
+== Comparing dependence to independence ==
+For finite discrete variables, let p(x,y) be their joint probability and p(x)p(y) the probability that the same marginals would assign to the pair if the variables were independent. The base-2 definition is:<ref name="mi"/>
+<pre>
+I(X;Y) = Σ p(x,y) log₂[p(x,y)/(p(x)p(y))],
+</pre>
+where the sum is over pairs with positive joint probability. Pairs more common than the independence baseline contribute positively, and pairs less common contribute negatively. The total, a relative entropy of the joint distribution with respect to the product distribution, is always nonnegative. It is zero exactly when the distributions are equal, which is independence. With base-2 logarithms the unit is the bit; with natural logarithms the unit is the nat.<ref name="mi"/>
+
+Equivalently, I(X;Y) = H(X) − H(X | Y), where H(X) is the prior [[Entropy|entropy]] and H(X | Y) averages the remaining entropy over the values of Y. This is an average reduction, not a guarantee that each individual outcome is informative or reduces uncertainty by the same amount.<ref name="mi"/><ref name="shannon"/>
+
+== Example: measurement without a linear correlation ==
+Suppose X is equally likely to be −1, 0 or +1, and a device reports only Y = X². The report Y = 0 identifies X exactly; Y = 1 rules out zero but does not resolve the sign. Both variables are nonconstant, yet their Pearson [[Correlation|correlation]] is zero: the expected value of X is zero, and the expected value of XY = X³ is also zero. The two variables are nevertheless dependent because Y is determined by X.<ref name="mi"/>
+
+The report Y takes the values 0 and 1 with probabilities 1/3 and 2/3. Because there is no remaining uncertainty about Y given X, the mutual information is just the report's entropy:<ref name="mi"/>
+<pre>
+I(X;Y) = H(Y) = −(1/3)log₂(1/3) − (2/3)log₂(2/3)
+       ≈ 0.9183 bits.
+</pre>
+The same quantity is log₂(3) − 2/3 bits when computed from uncertainty about X. The subtraction of 2/3 is the one unknown sign bit in the cases where Y = 1, weighted by their probability.<ref name="mi"/>
+
+== Interpretation ==
+Mutual information belongs to a joint probability model: changing the distribution of inputs or noise may change it even when the instrument itself is unchanged. It detects dependencies that a linear correlation statistic can miss, but it does not identify causal direction, whether a message is true, or whether it answers a specific question. An information value calculated from observed frequencies is an estimate of the model quantity, not the value for every possible population.<ref name="mi"/><ref name="shannon"/>
+
+== See also ==
+* [[Data-processing inequality]]
+* [[Entropy]]
+* [[Information theory]]
+* [[Probability]]
+
+== References ==
+<references />
+
+[[Category:Mathematics]]
+[[Category:Computer science]]

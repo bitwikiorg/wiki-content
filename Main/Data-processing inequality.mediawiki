@@ -1,0 +1,32 @@
+The '''data-processing inequality''' says that processing an observation without additional information cannot increase its [[Mutual information|mutual information]] about a target. If X is the target, Y is the observation, and Z is produced from Y by a deterministic or randomized rule that has no additional dependence on X given Y, then I(X;Z) ≤ I(X;Y). The comparison is between two observations about the same target under the same joint probability model.<ref name="notes">Yury Polyanskiy and Yihong Wu. [https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/ ''Information Theory'', chapters 2–3: Mutual information and sufficient statistics]. MIT OpenCourseWare (2016).</ref><ref name="pw">Yury Polyanskiy and Yihong Wu. [https://dspace.mit.edu/entities/publication/47c8e0bc-4dff-436f-a2f4-e091e5095bf4 ''Strong Data-Processing Inequalities for Channels and Bayesian Networks'']. In ''Convexity and Concentration'', Springer, pp. 211–249 (2017).</ref>
+
+== Assumption and proof ==
+For finite discrete variables, the condition X → Y → Z means that the distribution of Z conditional on both X and Y equals its distribution conditional on Y alone, wherever the conditioning event has positive probability. It makes the conditional mutual information I(X;Z | Y) zero. Writing the chain rule for I(X;Y,Z) in two orders gives:<ref name="notes"/>
+<pre>
+I(X;Y,Z) = I(X;Y) + I(X;Z | Y) = I(X;Y)
+I(X;Y,Z) = I(X;Z) + I(X;Y | Z).
+</pre>
+Thus the difference I(X;Y) − I(X;Z) is the nonnegative quantity I(X;Y | Z). Equality holds exactly when X and Y are conditionally independent given Z. In that case, after seeing Z, observing Y supplies no additional information about X. This condition is specific to the target: a summary can retain everything relevant to one target while discarding information about another.<ref name="notes"/><ref name="pw"/>
+
+== Example: combining two alarm signals ==
+Consider an idealized system with two independent fault indicators A and B, each equally likely to be 0 or 1. Take the target X to be the full fault state (A,B). The original readout Y reports both indicators without error; the new readout Z reports only whether at least one is set. With base-2 logarithms, I(X;Y) = 2 bits because Y distinguishes all four equally likely states. The summary is 0 in one state and 1 in the other three, giving:<ref name="notes"/>
+<pre>
+I(X;Z) = H(Z) = −(1/4)log₂(1/4) − (3/4)log₂(3/4)
+       ≈ 0.8113 bits.
+</pre>
+The smaller value reflects a practical loss: when the combined alarm is on, it cannot distinguish which of the three alarm states occurred. But if the target is instead the narrower question “Is any fault present?”, its answer is already Z. For this new target, Y and Z provide exactly the same mutual information, about 0.8113 bits. The report can therefore discard diagnostic detail without losing anything relevant to that question.<ref name="notes"/>
+
+== Practical limits ==
+The inequality does not say an unprocessed record is always easier to use, or that a useful summary cannot improve a particular decision rule. It bounds mutual information, not convenience or the accuracy of a particular estimator. If a processor also takes a fresh measurement W that supplies target information, the assumption for processing Y alone can fail. A bound can instead be applied to the complete input (Y,W), provided the output depends on the target only through that complete input.<ref name="notes"/><ref name="pw"/>
+
+== See also ==
+* [[Mutual information]]
+* [[Entropy]]
+* [[Information theory]]
+* [[Inference]]
+
+== References ==
+<references />
+
+[[Category:Mathematics]]
+[[Category:Computer science]]

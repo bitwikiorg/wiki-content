@@ -29,3 +29,21 @@ The same underlying BITwiki state may be projected differently in BIThub/Discour
 - Update this README when the portal execution/interface model changes.
 
 See `BITwiki/Navigation.mediawiki`, `BITwiki/Programmable knowledge substrate.mediawiki`, `BITwiki/Ecosystem.mediawiki`, and `Template/README.md`.
+
+## Starter portal set
+
+The starter has seven editable portal templates and seven canonical examples. A stylesheet, nested component, or media file is a dependency, not an extra portal.
+
+| Type | Reusable template | Canonical example |
+| --- | --- | --- |
+| Main page | Template:Main page portal | Main Page |
+| Domain | Template:Domain dashboard | Portal:Materials science |
+| Community | Template:Community portal | Portal:Community |
+| Internals | Template:Internals portal | Portal:Internals (Book Matter) |
+| General Reference | Template:General Reference portal | Portal:General Reference |
+| Tools | Template:Tools portal | Portal:Tools |
+| Open Problems | Template:Open problems portal | Portal:Open problems |
+
+See [the deployment map](../ops/portal-seed.tsv) for all source paths and native wiki titles, in dependency order. Styles use MediaWiki's sanitized-css content model via TemplateStyles. Upload the included original schematic artwork under the mapped names; the figures are not measured results. Main Page uses a reusable navigation block while retaining the rest of its authored content. No global skin or namespace changes are part of this seed.
+
+Planned page links should retain their native red state. Shared authored collections such as the BITwiki glossary and research reference register are linked, not duplicated. Older experimental designs remain in history. This seed does not migrate articles or change the policy on public publication.

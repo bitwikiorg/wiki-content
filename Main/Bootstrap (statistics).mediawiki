@@ -1,0 +1,28 @@
+The '''bootstrap''' is a family of statistical methods that estimates sampling variability by repeating a calculation on data generated from an estimated model of how the original data arose. In the ordinary nonparametric bootstrap for independent and identically distributed observations, that model is the empirical distribution of the observed sample. A bootstrap sample is drawn with replacement from the observations, typically using the original sample size.<ref name="efron">Bradley Efron, [https://doi.org/10.1214/aos/1176344552 ''Bootstrap Methods: Another Look at the Jackknife''], ''Annals of Statistics'' 7, 1–26 (1979).</ref>
+
+== Estimating sampling variability ==
+For a [[Dataset|dataset]] of ''n'' observations, put probability 1/''n'' on each observed item. Draw ''n'' items independently from this empirical [[Probability distribution|distribution]] and compute the statistic of interest. Repeat the procedure to approximate the conditional distribution of the statistic given the data. Because draws are made with replacement, some observations may repeat and others may be absent in a particular resample.<ref name="efron" />
+
+The standard deviation of the bootstrap statistics estimates the standard error of the original statistic. The result estimates sampling variability under the resampling assumptions; it does not by itself measure instrument bias, selection bias, or total [[Uncertainty|measurement uncertainty]]. Another approach, the parametric bootstrap, generates new samples from a fitted probability model instead of drawing the original observations directly.<ref name="efron" />
+
+== Worked example: the mean of two values ==
+Suppose an illustrative sample contains 1 and 3, with sample mean 2. Drawing two items with replacement gives four equally probable ordered resamples: (1, 1), (1, 3), (3, 1), and (3, 3). Their means are 1, 2, 2, and 3. The exact bootstrap mean is 2. The variance of the bootstrap distribution is
+
+: [(1 − 2)² + (2 − 2)² + (2 − 2)² + (3 − 2)²]/4 = 0.50.
+
+The estimated standard error is √0.50 ≈ 0.707 in the original units. The divisor 4 averages over the four possibilities of this conditional distribution, rather than estimating its variance from a Monte Carlo subsample. Two observations are used to make enumeration transparent; they are not enough here to claim a reliable uncertainty interval for a real population.
+
+== Intervals and limitations ==
+Bootstrap intervals can be constructed in different ways. A percentile interval uses selected quantiles of the bootstrap statistic distribution. Other constructions adjust for properties such as bias and skewness; the choice affects coverage, and finite-sample coverage is not guaranteed. For dependent or clustered observations, resampling individual values independently generally fails to preserve their dependence. Resampling suitable blocks or clusters may be appropriate only when its assumptions match the sampling design.<ref name="efron" /><ref name="intervals">Bradley Efron, [https://doi.org/10.1080/01621459.1987.10478410 ''Better Bootstrap Confidence Intervals''], ''Journal of the American Statistical Association'' 82, 171–185 (1987).</ref>
+
+A [[Permutation test|permutation test]] usually rearranges assignments or labels without replacement under a specified null model. The ordinary bootstrap instead draws observations with replacement to estimate sampling variability. The two procedures do not supply interchangeable distributions.
+
+== See also ==
+* [[Measurement]]
+* [[Reproducibility]]
+
+== References ==
+<references />
+
+[[Category:Mathematics]]
+[[Category:Science]]

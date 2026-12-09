@@ -1,0 +1,32 @@
+'''Power spectral density''' ('''PSD''') describes how the mean square of a [[Signal|signal]] is distributed over frequency. For a voltage signal and a spectrum expressed in hertz, the density is in V²/Hz. Its integral over a frequency band is a mean-square voltage contribution, not a power in watts unless a suitable physical conversion is supplied.<ref name="welch">Peter D. Welch, [https://doi.org/10.1109/TAU.1967.1161901 ''The Use of Fast Fourier Transform for the Estimation of Power Spectra: A Method Based on Time Averaging over Short, Modified Periodograms''], ''IEEE Transactions on Audio and Electroacoustics'' 15, 70–73 (1967).</ref>
+
+== Spectrum of a process and estimate from a record ==
+For a zero-mean wide-sense stationary process with absolutely summable [[Autocorrelation|autocovariance]] ''C''[''k''], the '''Wiener–Khintchine relationship''' expresses the two-sided density per hertz as
+
+: ''S''(''f'') = (1/''f''<sub>s</sub>) ∑<sub>k</sub> ''C''[''k''] exp(−2πi''fk''/''f''<sub>s</sub>),
+
+where ''f''<sub>s</sub> is the sample rate and the sum is over integer lags. Integrating it over one sampled-frequency interval of width ''f''<sub>s</sub> yields ''C''[0], the variance. Centering matters: the nonzero mean of an uncentered process contributes a discrete line at zero frequency rather than a smooth density. Other ideal spectral lines also require a spectral measure or a distributional representation.<ref name="khintchine">A. Khintchine, [https://gdz.sub.uni-goettingen.de/download/pdf/PPN235181684_0109/LOG_0041.pdf ''Korrelationstheorie der stationären stochastischen Prozesse''], ''Mathematische Annalen'' 109, 604–615 (1934), [https://doi.org/10.1007/BF01449156 doi:10.1007/BF01449156].</ref><ref name="harris">Fredric J. Harris, [https://doi.org/10.1109/PROC.1978.10837 ''On the Use of Windows for Harmonic Analysis with the Discrete Fourier Transform''], ''Proceedings of the IEEE'' 66, 51–83 (1978).</ref>
+
+A finite record gives an estimate rather than the process PSD. In the rectangular-window periodogram, let ''X''[''j''] be the unscaled forward discrete Fourier transform of ''N'' real samples and let Δ''f'' = ''f''<sub>s</sub>/''N''. A two-sided density estimate in bin ''j'' is<ref name="welch" /><ref name="harris" />
+
+: ''P''<sub>2</sub>[''j''] = |''X''[''j'']|² / (''N'' ''f''<sub>s</sub>).
+
+Summing ''P''<sub>2</sub>[''j'']Δ''f'' over all bins gives the mean square of the input record, or the mean square of its centered values when the mean has been removed. For a one-sided estimate from a real signal, combine paired negative and positive frequency bins by doubling the interior positive bins. Leave the zero-frequency bin and, for even ''N'', the Nyquist bin at ''f''<sub>s</sub>/2 undoubled.
+
+== Worked example ==
+Take the four voltage samples <code>[2, 0, −2, 0]</code> at 8 Hz. The mean is zero, Δ''f'' is 2 Hz, and the only nonzero transform bins are at +2 and −2 Hz, each with magnitude 4 V using the unscaled transform. The two-sided bin densities are 16/(4 × 8) = 0.50 V²/Hz each. Combining the pair gives 1.00 V²/Hz in the one-sided +2 Hz bin. Multiplying by the bin width gives 2.00 V², exactly the record mean square (4 + 0 + 4 + 0)/4. This is a check of the normalization, not evidence of a continuous noise spectrum.
+
+== Comparing estimates ==
+Windowing changes how a frequency component spreads into neighboring bins; it also requires a normalization matched to the window for estimating density. Welch's method averages appropriately normalized periodograms from segments of the record, reducing variation in the estimate at the cost of shorter segments and coarser frequency resolution for a fixed record length. Overlapping segments need not be statistically independent.<ref name="welch" /><ref name="harris" />
+
+Report the sample rate, window and segment length, any detrending, and whether the output is one-sided or two-sided. A value in V²/Hz is a density, not the V² contribution of an individual bin. Spurious peaks can also come from aliasing in the [[Measurement|measurement]] or leakage from neighboring frequencies.<ref name="harris" />
+
+== See also ==
+* [[Signal/Technical|Technical treatment of signals]]
+* [[Digital signal processor]]
+
+== References ==
+<references />
+
+[[Category:Mathematics]]
+[[Category:Engineering]]

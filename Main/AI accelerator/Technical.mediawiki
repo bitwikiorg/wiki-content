@@ -1,0 +1,21 @@
+'''Reading depth:''' [[AI accelerator/Simple|Simple]] · [[AI accelerator/Technical|Technical]]
+
+<onlyinclude>An '''AI accelerator''' is hardware designed to run operations used in artificial intelligence workloads efficiently, especially tensor operations in machine learning. It can be a dedicated chip, part of a [[Graphics processing unit|GPU]], or a block inside a larger chip. It is an architectural role, not a kind of lithography.<ref name="tpu">[https://research.google/pubs/in-datacenter-performance-analysis-of-a-tensor-processing-unit/ Jouppi et al. (2017), In-Datacenter Performance Analysis of a Tensor Processing Unit].</ref><ref name="gpu">[https://www.nvidia.com/en-us/data-center/technologies/hopper-architecture/ NVIDIA, Hopper GPU Architecture].</ref></onlyinclude>
+
+== Compute, memory, and format ==
+A tensor unit performs blocks of arithmetic together; a systolic array is one design in which operands move between neighboring processing elements. On-chip buffers reduce repeated transfers, while external memory capacity and bandwidth limit workloads that cannot remain on chip. Lower-precision formats can reduce traffic or raise arithmetic throughput but may need wider accumulation or numeric safeguards; the appropriate format depends on the model.<ref name="tpu" /><ref name="gpu" />
+
+== Training versus inference ==
+Training includes forward evaluation, gradient computation and parameter updates. Inference evaluates a trained model and may favor tight tail-latency, power or cost constraints. The first TPU described by Jouppi et al. was a custom inference ASIC measured on production datacenter workloads. NVIDIA's Hopper documents tensor acceleration aimed at training and inference. Neither example establishes a universal throughput ranking.<ref name="tpu" /><ref name="gpu" />
+
+== Measured case: the first datacenter TPU ==
+Jouppi and colleagues studied a first-generation inference ASIC whose matrix unit contains 65,536 eight-bit multiply–accumulate cells and has a reported peak of 92 tera-operations per second. The chip also has 28 MiB of software-managed on-chip memory. The paper evaluates production inference workloads at defined response-time requirements and reports that some use the array poorly. Matrix dimensions, available data reuse and waiting for memory or other operators all separate peak arithmetic from delivered end-to-end speed. The contemporary platform comparisons in the paper do not compare modern products.<ref>[https://doi.org/10.1145/3140659.3080246 Jouppi et al., In-Datacenter Performance Analysis of a Tensor Processing Unit, ISCA 2017].</ref>
+
+== What the memory and package must supply ==
+An accelerator may stage operands through registers, near-array buffers, larger on-chip SRAM and external memory. Blocking improves reuse before external data must move again; a poorly shaped matrix or layout can defeat that reuse. [[High-bandwidth memory]] provides a wide memory interface near the compute die, but peak package bandwidth and arithmetic capacity are not interchangeable. Report capacity and sustained bandwidth separately, specify the boundary for bytes counted, and distinguish per-die performance from board- or system-level power. See [[Semiconductor packaging]] for the physical constraints linking the memory stacks and the accelerator.
+
+== A bandwidth sanity check ==
+A hypothetical kernel with an arithmetic intensity of 10 operations per byte of external memory traffic and 50 GB/s of sustained bandwidth is bounded by 500 billion operations per second, even if the arithmetic units could perform 1 trillion. This is an illustrative bandwidth bound, not a product benchmark. A useful evaluation states model, sequence or input size, batch size, precision, utilization, latency and whether transfers are included.
+
+== References ==
+<references />

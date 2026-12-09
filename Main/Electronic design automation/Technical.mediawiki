@@ -27,6 +27,9 @@ Checks are iterative rather than a final step. In particular, clean static timin
 * ''Design-rule checking'' tests layout geometry against supplied rules; ''layout-versus-schematic'' checks extracted connectivity against a reference netlist.
 * ''Manufacturing test'' and yield characterization occur beyond EDA implementation and cannot be inferred from clean design reports.
 
+== From layout data to the mask ==
+A process design kit describes manufacturing layers and process-dependent checking and extraction rules. For example, the public SKY130 PDK gives different rules for contacts into local wiring and for vias between metal layers. Passing a design-rule check tells designers that the submitted geometry meets the encoded rules used in that check. It does not show that the printed wafer matches that geometry. After layout, [[Computational lithography|mask-data correction]] can alter the image used by a scanner to counter expected distortions. [[Semiconductor metrology]] and [[Wafer testing|electrical tests]] then supply different kinds of physical evidence.<ref>[https://skywater-pdk.readthedocs.io/en/main/rules/periphery.html SkyWater, SKY130 periphery rules].</ref><ref>[https://www.asml.com/en/products/computational-lithography ASML, Computational lithography].</ref>
+
 == ASIC versus FPGA ==
 ASIC physical-design tools target technology-specific cells, routing layers, and ultimately manufacturing layout data. FPGA tools map to fixed configurable resources and generate configuration data. Neither workflow is identical to wafer fabrication. Tool interoperability, PDK licensing, IP availability, and verification coverage limit portability.
 

@@ -606,7 +606,11 @@ def collect_pages(manifest: dict[str, Any], schema: dict[str, Any]) -> list[dict
     link_properties = frozenset(relationships)
     for page in pages:
         if page["content_model"] == "wikitext":
-            expanded = expand_static_transclusions(page["source"], page["title"], source_by_title)
+            read_source = page["source"]
+            if page["title"] == "Main Page" and "{{Main page layout" in read_source:
+                # The static app does not execute native templates or special pages.
+                read_source = (ROOT / "staging/compiler/main-page-preview.wikitext").read_text(encoding="utf-8")
+            expanded = expand_static_transclusions(read_source, page["title"], source_by_title)
             page["preview_html"] = render_preview(expanded, "wikitext", link_properties, known_titles)
 
     ids = [page["id"] for page in pages]

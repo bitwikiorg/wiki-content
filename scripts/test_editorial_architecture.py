@@ -260,30 +260,33 @@ class SourceContractTests(unittest.TestCase):
         """The public entry point cannot depend on retired pages or internal queues."""
         page = (ROOT / "Main" / "Main Page.mediawiki").read_text(encoding="utf-8")
 
-        for title in ("BITwiki:Manifesto", "BITwiki:Four foundations", "BITwiki:Constitution"):
-            self.assertIn("[[" + title, page)
-        for retired in (
-            "BITwiki:Charter", "BITwiki:BITCORE Manifesto",
-            "BITwiki:V1 public corpus inventory", "BITwiki:V1 implementation audit",
-            "BITwiki:Requested knowledge", "BITwiki:Deployment prerequisites",
-            "BITwiki:Computational scope",
-        ):
-            self.assertNotIn("[[" + retired, page)
+        self.assertEqual(page.count("{{Main page layout"), 1)
+        layout = (ROOT / "Template/Main page layout.mediawiki").read_text(encoding="utf-8")
+        parts = ROOT / "Template/Main page layout"
+        summary = (ROOT / "staging/compiler/main-page-preview.wikitext").read_text(encoding="utf-8")
+        self.assertIn('<templatestyles src="Template:Main page layout/styles.css" />', layout)
+        self.assertTrue((parts / "styles.css").is_file())
+        for component in ("Card", "Diagram", "Footer", "Graphic", "Stats"):
+            self.assertTrue((parts / (component + ".mediawiki")).is_file())
+        for heading in ("Start Exploring", "Quick Access", "Learn More", "Latest",
+                        "What Makes BITwiki Different", "Featured Articles", "Ideas in Practice"):
+            self.assertIn(heading, layout)
+            self.assertIn(heading, summary)
+        self.assertIn("[[Causality/Simple|", layout)
+        self.assertIn("[[Causality/Technical|", layout)
+        self.assertNotIn("[[Causality|Core", layout)
 
-        # This navigation page does not inherit another article's semantic identity.
-        self.assertNotIn("{{Knowledge object", page)
-        self.assertNotIn("{{Reading depth", page)
-        self.assertNotIn("{{Source status", page)
-        self.assertIn("{{BITwiki header element}}", page)
-        banner = (ROOT / "Template" / "BITwiki header element.mediawiki").read_text(
-            encoding="utf-8"
-        )
-        self.assertIn("BITwiki: The Digital Codex", banner)
-        self.assertIn("Bridging the Gap Between Bits and Bytes", banner)
-        self.assertIn("== What Makes Us Different ==", page)
-        self.assertIn("== Start Exploring ==", page)
-        self.assertIn("https://github.com/bitwikiorg/wiki-content", page)
-        self.assertEqual(page.count("{{BITwiki header element}}"), 1)
+        # Check both views; neither may use an article identity or a retired route.
+        page += layout + summary + (parts / "Footer.mediawiki").read_text(encoding="utf-8")
+        for forbidden in (
+            "[[BITwiki:Charter", "[[BITwiki:BITCORE Manifesto", "[[BITwiki:V1 public corpus inventory",
+            "[[BITwiki:V1 implementation audit", "[[BITwiki:Requested knowledge",
+            "[[BITwiki:Deployment prerequisites", "[[BITwiki:Computational scope",
+            "{{Knowledge object", "{{Reading depth", "{{Source status",
+        ):
+            self.assertNotIn(forbidden, page)
+        for target in re.findall(r"\|target=([^|}]+)", layout):
+            page += "\n[[" + target + "]]"
 
         for segment in page.split("[[")[1:]:
             link = segment.split("]]", 1)[0]

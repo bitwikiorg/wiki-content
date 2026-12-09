@@ -74,6 +74,9 @@ def strip_source_suffix(name: str) -> str:
     raise ValueError(f"Unsupported deployable source suffix: {name}")
 
 
+HOMEPAGE_STYLESHEET = "Template/Main page layout/styles.css"
+
+
 def title_for(surface: str, root: Path, path: Path) -> str:
     if surface not in PREFIXES:
         raise ValueError(f"No title prefix mapping for manifest surface {surface!r}")
@@ -81,6 +84,8 @@ def title_for(surface: str, root: Path, path: Path) -> str:
     if surface == "MediaWiki" and rel == "Common.css":
         # MediaWiki loads this global stylesheet by its exact page title.
         return "MediaWiki:Common.css"
+    if surface == "Template" and "Template/" + rel == HOMEPAGE_STYLESHEET:
+        return "Template:" + rel
     local_title = unquote(strip_source_suffix(rel))
     return PREFIXES[surface] + local_title
 
@@ -90,6 +95,8 @@ def content_model_for(path: Path, spec: dict) -> str:
     if suffix == ".lua":
         return "Scribunto"
     if suffix == ".css":
+        if path.relative_to(ROOT).as_posix() == HOMEPAGE_STYLESHEET:
+            return "sanitized-css"
         return "css"
     if suffix == ".js":
         return "javascript"

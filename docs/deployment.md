@@ -56,3 +56,32 @@ The last command is a **dry run**. Live writes require `--execute` and separatel
 The former public `BITwiki:Requested knowledge`, `BITwiki:Computational scope` and `BITwiki:Deployment prerequisites` pages are no longer staged as deployable namespace source. Coverage records are retained in `ops/knowledge-requests.json`, **publicly visible in this GitHub repository but not published as wiki pages**. A truly private internal operations service requires a separately authorized migration and access controls.
 
 Removing files from this repository's deployable tree does **not** remove pages or Cargo tables already present on `bitwiki.org`. Any live retirement or privacy remediation needs a separate authorized maintenance action.
+
+## Rehearsal compatibility checks
+
+On an isolated, version-matched MediaWiki **after** importing the reviewed source and bundled assets, run:
+
+```bash
+python scripts/check_mediawiki.py --api http://127.0.0.1:8093/api.php
+python scripts/check_mediawiki_browser.py --index http://127.0.0.1:8093/index.php
+```
+
+These are read-only checks of the target. The first runs the repository's source
+contract, checks expected page titles and content models, and requests native
+renders for reader-facing wikitext. It flags unresolved redirects, missing
+transclusions, unsupported markup, and parser errors. It does not treat normal
+red links as errors or judge editorial quality. Repeat `--title` for selected
+pages; omit it for the full plan. The second uses Python Playwright and Chromium
+to check a representative desktop sample; it does not claim exhaustive browser
+coverage. On an isolated rehearsal a missing extension is still a failed
+capability, not a passing page.
+
+Template-namespace CSS must retain its literal `.css` suffix and use the
+`sanitized-css` model. `MediaWiki:Common.css` remains plain `css`. If staging
+already has styles at the wrong title/model, review the collisions; don't
+overwrite or delete anything automatically. File uploads are a separate import
+step from wikitext and should be verified against the media entries in
+`ops/portal-seed.tsv`. The older `ops/stage_portal_seed.py` is not a full-corpus
+installer and is not compatible with the current homepage seed. A successful
+render doesn't prove Semantic MediaWiki indexing; verify persisted properties
+and query results separately before import approval.

@@ -25,10 +25,10 @@ def evalmw(code):
  o=run(mw+['eval'],code.encode()).decode()
  return json.loads(next(l[len(marker):] for l in o.splitlines() if l.startswith(marker)))
 def state(titles):
- arr='['+','.join(js(x) for x in titles)+']'
+ names='$names=[]\n'+''.join('$names[]='+js(x)+'\n' for x in titles)
  return evalmw(r'$svc=MediaWiki\MediaWikiServices::getInstance()'+'\n'+
- '$out=[]\n'+
- 'foreach ('+arr+' as $n) { $t=Title::newFromText($n); $r=$svc->getRevisionLookup()->getRevisionByTitle($t); $c=$r ? ContentHandler::getContentText($r->getContent("main")) : ""; $f=$t->getNamespace()===NS_FILE ? $svc->getRepoGroup()->findFile($t) : false; $out[$n]=[$r ? $r->getId() : 0,base64_encode((string)$c),$f ? $f->getSha1() : null]; }\n'+
+ '$out=[]\n'+names+
+ 'foreach ($names as $n) { $t=Title::newFromText($n); $r=$svc->getRevisionLookup()->getRevisionByTitle($t); $c=$r ? ContentHandler::getContentText($r->getContent("main")) : ""; $f=$t->getNamespace()===NS_FILE ? $svc->getRepoGroup()->findFile($t) : false; $out[$n]=[$r ? $r->getId() : 0,base64_encode((string)$c),$f ? $f->getSha1() : null]; }\n'+
  'echo "BW_RESULT:".json_encode([$wgSitename,$wgServer,$out]).PHP_EOL\n')
 def data(v): return base64.b64decode(v[1]).decode()
 def digest(s): return hashlib.sha256(s).hexdigest()

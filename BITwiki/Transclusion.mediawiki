@@ -1,0 +1,241 @@
+= Transclusion =
+
+'''Transclusion is the inclusion of content from one wiki page within another without maintaining a separate copied body.''' It makes a source reusable across articles, templates and views. Its main value is consistency: a correction to the source can reach the pages that include it.
+
+Transclusion is '''not identical to knowledge organization, source verification, or semantic identity'''. It is a composition mechanism. A transcluded paragraph can still be misleading when used without context, and a transcluded semantic annotation may affect the page that includes it.
+
+See [[BITwiki:Book Matter]] for identifying what content is worth reusing and [[BITwiki:Page format]] for maintaining a coherent article around that content.
+
+== Why BITwiki uses transclusion ==
+
+BITwiki treats knowledge as '''coherent, sourced articles whose reusable portions may also participate in other legitimate contexts'''. Ordinary hyperlinks connect related subjects; transclusion is useful when a host needs to '''display the same maintained content''', and copying it would create divergent versions. This supports:
+
+* '''Canonical maintenance:''' correct one authoritative source and let consuming pages reflect the change.
+* '''Contextual composition:''' reuse an appropriate part of an account without forcing every reader through the entire original article.
+* '''Cross-disciplinary reading:''' let the same carefully qualified material contribute to distinct subjects when the meaning truly transfers.
+* '''Inspectable dependencies:''' make source-to-host relationships and downstream effects identifiable for review.
+* '''Machine-assisted consumption:''' provide a possible foundation for provenance-aware extraction; it does not itself implement an agent retrieval service.
+
+These benefits are conditional. Poor extraction obscures context; excessive extraction multiplies dependencies and editorial overhead. '''Transclusion is a tool for justified reuse, not a mandate to decompose every article.'''
+
+== How composition fits BITwiki's actual architecture ==
+
+<pre>
+canonical Main article / separately maintained source
+    │ content + citations + qualifications
+    ├── ordinary article text (no reuse needed)
+    └── selected reusable component (only when justified)
+               │
+         MediaWiki transclusion
+               │
+       host page + local framing
+               │
+       reader-facing rendered article
+
+separate integration boundary, if implemented and verified:
+source title + revision + part + context + provenance
+               → derived search, knowledge view or agent context
+</pre>
+
+The '''canonical Main article''' remains the intelligible public treatment of its subject. The '''reusable source''' owns its maintained wording and intrinsic qualifications; the '''host''' owns the explanation of why the passage belongs in its context. [[BITwiki:Book Matter]] identifies the role of a piece of content; [[BITwiki:Page format]] determines how the host reads as a whole; [[BITwiki:Editorial protocol]] governs extraction and review.
+
+In the existing repository, [[Template:Knowledge object]] and [[Template:Reading depth]] are working source-controlled examples of reusable '''interface behavior'''. A static test in <code>scripts/test_editorial_architecture.py</code> composes extracted Overview sections from ''System boundary'', ''Causality'' and ''Hypothesis'' into temporary virtual hosts and checks changes, cycles and annotation hazards. These fixtures are '''not deployed Book Matter pages'''. There is no verified general fragment registry, stable component-ID schema, agent retrieval endpoint or live selective-section installation as a result of that test.
+
+== Choose the smallest appropriate mechanism ==
+
+{| class="wikitable"
+! Editorial need !! Preferred approach !! Reason
+|-
+| One-off explanation for one subject || Keep the material inline || Avoid a dependency with no reuse benefit.
+|-
+| A related but distinct knowledge object || Link to the canonical article || A link preserves subject identity; shared wording is not needed.
+|-
+| Short summary of a larger subject || Write a contextual summary and link to the detailed account || Different contexts may require different emphasis; a verbatim excerpt can mislead.
+|-
+| Identical, self-contained content needed in multiple pages || Maintain one appropriate source and transclude it || Reduce divergent copies while preserving required qualification.
+|-
+| Repeated parameterized layout, navigation or metadata interface || Use a Template (possibly invoking Lua) || Separate presentation behavior from subject-specific prose.
+|-
+| A particular heading or section || Use a verified supported selector, or extract an explicit maintained source only if warranted || Headings and extension availability are not automatically stable contracts.
+|-
+| A derived BIThub, graph, search or agent view || Use a separately authenticated and tested read/extraction integration || Wikitext inclusion is not an external API or semantic transport.
+|}
+
+A source may be independently addressable because it has multiple legitimate readers, distinct evidence or review ownership, or a recurring retrieval need. It should '''not''' be split solely because its heading matches a Book Matter label, or because its title contains a slash.
+
+== Source, inclusion and displayed context ==
+
+Three responsibilities should remain distinguishable:
+
+{| class="wikitable"
+! Element !! Responsibility
+|-
+| '''Source page''' || Maintains the authoritative wording, attribution, and any qualifications intrinsic to the reused material.
+|-
+| '''Host page''' || Introduces the included material, explains why it belongs, and preserves the interpretation appropriate to the subject.
+|-
+| '''Transclusion mechanism''' || Expands the referenced source into the host's rendered page according to MediaWiki and installed extension behavior.
+|}
+
+<pre>
+source maintained in one place
+         ↓ inclusion
+host article + context + neighboring evidence
+         ↓
+reader-facing presentation
+</pre>
+
+Transclusion reduces copied prose; it does not automatically synchronize the reasoning, references, or separate reading-depth explanations in all surrounding articles.
+
+== Native MediaWiki inclusion ==
+
+MediaWiki's [https://www.mediawiki.org/wiki/Help:Transclusion standard transclusion mechanism] supports whole-page inclusion and special tags controlling which material appears. 
+
+=== Include a Main-namespace page ===
+
+<pre>
+{{:Example page}}
+</pre>
+
+The initial colon directs the inclusion to a Main-namespace page rather than a similarly named page in the Template namespace.
+
+=== Include a Template ===
+
+<pre>
+{{Example template}}
+</pre>
+
+A Template should normally own a reusable interface or structured rendering behavior. A page containing a substantial, subject-specific explanation is not automatically better suited to Template space.
+
+=== Control which content is included ===
+
+MediaWiki provides three native inclusion controls:
+
+* <code>&lt;noinclude&gt;...&lt;/noinclude&gt;</code> — content visible at the source but excluded from inclusion;
+* <code>&lt;includeonly&gt;...&lt;/includeonly&gt;</code> — content included in a host but not normally displayed on the source page;
+* <code>&lt;onlyinclude&gt;...&lt;/onlyinclude&gt;</code> — when present, limits the material emitted by the transclusion to marked regions.
+
+The tags have specific parser semantics and are not equivalent to arbitrary named-section retrieval. Test the resulting output and annotations on both the source and the host before depending on them for a consequential article.
+
+=== Slash titles and subpages ===
+
+A page with a slash in its title can be referenced explicitly:
+
+<pre>
+{{:Example subject/Definition}}
+</pre>
+
+However, '''slash titles are not proof that Main-namespace subpage features are enabled'''. [https://www.mediawiki.org/wiki/Help:Subpages MediaWiki normally disables true subpage behavior in Main] unless <code>$wgNamespacesWithSubpages</code> enables it. Relative links, subpage navigation and moving a page with its subpages depend on that configuration. Explicit page titles can still be used as references.
+
+BITwiki's source corpus contains both reading-depth slash titles and a small number of other slash-titled content pages; their existence does not independently verify the target installation's namespace configuration.
+
+== Selective section inclusion ==
+
+A named or heading-based section is not included through universal core syntax such as <code><nowiki>{{:Page#Heading}}</nowiki></code>. If the [https://www.mediawiki.org/wiki/Extension:Labeled_Section_Transclusion '''Labeled Section Transclusion''' extension] is installed, it supplies operations including:
+
+<pre>
+{{#lsth:Example page|Section heading}}
+</pre>
+
+The operation depends on that extension being enabled and compatible with the deployed MediaWiki installation. Its availability is '''not established merely because BITwiki documentation mentions it'''. See [[BITwiki:MediaWiki substrate]] for the public architecture; deployment checks belong in the repository runbook.
+
+When selective section inclusion is unavailable or too fragile, leave the material in its source article, use core inclusion controls where appropriate, or create an explicit reusable page if the maintenance value justifies one. Do not assume that every heading is a machine-stable identifier.
+
+== Deciding what to extract ==
+
+A section should normally remain inline unless an independent source provides material value:
+
+* a second substantive article needs the same wording or evidence;
+* the section has a distinct review cycle, authorship or source collection;
+* stable retrieval of that portion is necessary for a real workflow;
+* separating it avoids repeated copies drifting apart;
+* the component remains understandable without its old surrounding paragraphs.
+
+Before extraction, check whether contextual definitions, counterarguments, limits, and citations would otherwise be detached. A strongly context-dependent passage may be safer to keep inline or to rewrite as a self-contained reusable account.
+
+A good fragment should have an identifiable purpose, a stable source address, meaningful boundaries and documented dependencies. '''Modularity should reduce maintenance, not multiply it.'''
+
+== Editorial and deployment contract ==
+
+For any consequential new transclusion, use the workflow in [[BITwiki:Editorial protocol]] and the executable editing guide at [[Help:Transclusion]]:
+
+# '''Locate:''' identify the existing canonical article, its revision, the actual repeated material and the host's need.
+# '''Choose:''' prefer inline writing or a link unless the same maintained content is genuinely required.
+# '''Bound:''' make the extracted unit intelligible, keeping evidence, citation, scope and uncertainty with its claims.
+# '''Compose:''' select core page/template inclusion, inclusion tags, or a verified extension; do not assume <code>#Heading</code> is a core selector.
+# '''Inspect:''' preview the source and each host, links, headings, references and any semantic assertions, with particular attention to source-vs-host identity.
+# '''Audit:''' evaluate dependency/cycle risks, rendering limits, author attribution and whether a source update changes host meaning.
+# '''Verify:''' for production claims, test the target MediaWiki/SMW runtime as well as source-level CI; record remaining unknowns rather than calling them deployed features.
+
+The initial composition should identify which author or editorial surface maintains the reusable source and which pages depend on it. Subsequent changes to widely reused content need downstream review, not simply a successful source edit.
+
+== Preserving epistemic meaning ==
+
+=== Evidence and uncertainty travel with the claim ===
+
+A claim does not become Established because it appears in an article whose general subject is well supported. Qualification of a hypothesis, preliminary finding, disputed definition or historical interpretation must remain visible when that claim is reused.
+
+=== Context changes interpretation ===
+
+A definition may be valid in one field and contested in another. A quotation may be accurate yet misleading after the source's assumptions are omitted. The host article must state the context required for its readers, even when the source wording is shared.
+
+=== Contradiction is not a rendering error ===
+
+When included statements conflict with each other or the host's own analysis, investigate the difference and make it intelligible. Do not conceal it by selectively including one position or by automatically substituting a different epistemic label.
+
+=== Source attribution remains traceable ===
+
+A reference to one canonical source reduces duplication, but readers still need a way to identify where the material originated and where its evidence may be checked. Revision history supports traceability; it does not replace a scholarly source citation.
+
+See [[BITwiki:Provenance]] and [[BITwiki:Claim validation]].
+
+== Semantic annotations can change their subject ==
+
+[https://www.semantic-mediawiki.org/wiki/Help:Embedded_format Semantic MediaWiki documents how embedded content can carry semantic annotations]. A property assignment included from a reusable page or template can be recorded against the '''host''' where it is expanded, depending on the mechanism and annotation form. A Page relation that correctly describes the source fragment may therefore become a false statement about the entire host.
+
+Before reusing semantic markup, decide whether each statement describes:
+
+* the source article or reusable component;
+* the host article;
+* a separately identified claim or subobject;
+* the relation between source and host.
+
+When an annotation must remain attached only to the source, do not rely on ordinary inclusion to preserve its subject automatically. Test the selected syntax and Semantic MediaWiki behavior, and choose explicit annotation boundaries or a separate supported subobject model as appropriate.
+
+'''Neither source reuse nor a graph relation is proof of the cited claim.'''
+
+== Dependency and performance hygiene ==
+
+A transclusion introduces a dependency: editing its source can alter every rendered host that includes it.
+
+* Inspect important inclusion sites before changing widely reused material.
+* Avoid cycles, ambiguous multi-level chains and needless layers of nested templates.
+* Prefer readable source locations and descriptive stable titles over numbered “final” or revision-named fragment pages.
+* Keep headings, links, semantic annotations and citations intelligible after expansion.
+* Consider MediaWiki's template expansion depth, node and post-expansion size limits when composing many parts.
+* Test rendering, edit links and performance rather than assuming a successful source-code check guarantees them.
+
+MediaWiki transclusions normally follow current source content; they are not fixed to a particular historical revision by ordinary syntax. If a reproducible version is essential, cite the specific old revision or preserve an explicit reviewed snapshot through an appropriate separate mechanism.
+
+== How BITwiki uses transclusion today ==
+
+The source-controlled <code>Template:Knowledge object</code> and <code>Template:Reading depth</code> illustrate two distinct forms of reusable interface behavior: semantic identity presentation and reading-level navigation. They do not themselves demonstrate a generalized Book Matter fragment registry.
+
+BITwiki's additional semantic composition goals—selective component retrieval, review-aware reuse, stable fragment identity, and bounded agent-context assembly—remain design objectives where a verified implementation and clear content contract are still needed. '''Transclusion alone is not an external API, a retrieval index, a provenance graph, or a guarantee that an extracted claim keeps its semantic subject.'''
+
+Before calling this operational in a production installation, verify <code>Special:Version</code> for relevant extensions, namespace/subpage configuration, core and optional syntax, source/host rendering, SMW annotation storage, dependency propagation and post-edit performance. See [[BITwiki:MediaWiki substrate]] and [[Help:Transclusion]].
+
+A reusable page should be promoted only after actual use cases justify the dependency and the resulting subject/host semantics are tested.
+
+== Further reading ==
+
+* [https://www.mediawiki.org/wiki/Help:Transclusion MediaWiki — Transclusion] — core inclusion syntax.
+* [https://www.mediawiki.org/wiki/Help:Templates MediaWiki — Templates] — inclusion tags and template behavior.
+* [https://www.mediawiki.org/wiki/Help:Subpages MediaWiki — Subpages] — namespace configuration and slash titles.
+* [https://www.mediawiki.org/wiki/Extension:Labeled_Section_Transclusion MediaWiki — Labeled Section Transclusion] — extension-specific section selection.
+* [https://www.mediawiki.org/wiki/Manual:Template_limits MediaWiki — Template limits] — expansion and parser constraints.
+* [https://www.semantic-mediawiki.org/wiki/Help:Embedded_format Semantic MediaWiki — Embedded format] — annotation behavior when pages are embedded.
+
+See [[BITwiki:Book Matter]], [[BITwiki:Page format]], [[BITwiki:Editorial protocol]], [[Help:Transclusion]], [[BITwiki:Semantic properties]], [[BITwiki:MediaWiki substrate]], and [[BITwiki:Epistemics]].
+
+[[Category:BITwiki architecture]]

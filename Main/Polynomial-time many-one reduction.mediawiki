@@ -1,0 +1,31 @@
+A '''polynomial-time many-one reduction''', also called a '''Karp reduction''', maps each input in polynomial time to one instance of the target decision problem, preserving both yes and no answers. It is used in [[Computational complexity|computational complexity]] to transfer algorithms and to prove hardness.<ref name="karp">Richard M. Karp, [https://www2.seas.gwu.edu/~simhaweb/champalg/tsp/papers/KarpOriginal.pdf ''Reducibility Among Combinatorial Problems''], in ''Complexity of Computer Computations'' (1972), pp. 85–103, [https://doi.org/10.1007/978-1-4684-2001-2_9 doi:10.1007/978-1-4684-2001-2_9].</ref>
+
+== Definition and direction ==
+Write ''A'' and ''B'' for the sets of yes-instances of two decision problems. A polynomial-time many-one reduction from ''A'' to ''B'' is a function ''f'' defined for every input, computable by a deterministic [[Algorithm|algorithm]] in time polynomial in the encoded length of ''x'', such that
+
+: ''x'' ∈ ''A'' if and only if ''f''(''x'') ∈ ''B''.
+
+If a polynomial-time decision algorithm for ''B'' is available, a polynomial-time algorithm for ''A'' can first compute ''f''(''x'') and then call the algorithm for ''B'' on what it encodes. The output can have at most polynomial length in the usual model, since writing the output is part of computing ''f''.<ref name="karp" /><ref name="cook">Stephen A. Cook, [https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf ''The P Versus NP Problem''], Clay Mathematics Institute, sections 1–2.</ref>
+
+This implication is directional. An efficient solver for ''A'' need not give one for ''B''. To use a known hard problem to show that a new problem is at least as hard, reduce the known hard problem '''to''' the new problem, not the reverse.<ref name="karp" />
+
+== Worked example: independent set to clique ==
+In a simple undirected graph, an independent set has no edges between its members; a clique has an edge between every pair of distinct members. Given an explicit adjacency matrix for a graph ''G'' and a number ''k'', form the complement graph: flip the entries for pairs of distinct vertices and keep the diagonal at zero. Pass ''k'' through unchanged. A set of ''k'' vertices is independent in ''G'' exactly when it is a clique in the complement. Constructing the complement takes O(''n''²) operations for ''n'' vertices, polynomial in the length of this explicit encoding. The graph-complement correspondence also shows up in Karp's reductions between clique, node cover, and related problems.<ref name="karp" />
+
+For example, take vertices ''a'', ''b'', and ''c'', with only the edge ''ab''. In the original graph, {''a'', ''c''} is independent. In the complement, it becomes a two-vertex clique because the complement contains ''ac''. For ''k'' = 3, the original graph has no independent set of size 3 and the complement has no clique of size 3. Thus the same transformation preserves both yes and no answers.
+
+== Hardness, completeness, and scope ==
+A decision problem is NP-hard under these reductions if every problem in NP can be reduced to it. If it is also in NP, it is NP-complete. Polynomial-time many-one reductions compose, which lets one use an already established NP-hard problem as the starting point of a hardness proof. Such a proof is not a claim that the target problem has no polynomial-time algorithm; that conclusion would additionally require P ≠ NP.<ref name="karp" /><ref name="cook" />
+
+Other reductions allow different access to the target problem. A polynomial-time Turing reduction, for example, can make multiple queries whose choice depends on earlier answers. A many-one reduction instead computes one target instance whose yes/no answer is the original answer; the two notions should not be used interchangeably.<ref>Stephen A. Cook, [https://www.cs.toronto.edu/~sacook/homepage/1971.pdf ''The Complexity of Theorem-Proving Procedures''], ''Proceedings of the Third Annual ACM Symposium on Theory of Computing'' (1971), pp. 151–158, [https://doi.org/10.1145/800157.805047 doi:10.1145/800157.805047].</ref>
+
+== See also ==
+* [[Computational complexity/Technical|Technical treatment of computational complexity]]
+* [[Turing machine]]
+* [[Connectivity (graph theory)|Graph connectivity]]
+
+== References ==
+<references />
+
+[[Category:Computer science]]
+[[Category:Mathematics]]

@@ -1,0 +1,40 @@
+{{Knowledge object
+ |title=Cache coherence
+ |entity_type=Concept
+ |domain=Computer science, Engineering
+ |status=Established
+ |provenance=Papamarcos and Patel (1984); Nagarajan, Sorin, Hill and Wood (2020); gem5 Ruby documentation
+}}
+
+= Cache coherence =
+
+'''Cache coherence''' is the property that keeps reads and writes to a shared memory location consistent when several hardware caches hold copies of it. Coherence requires observers to agree on the order of writes to the same location and constrains reads to return the value allowed by that order. It does not require all caches to contain identical data at every instant; an old copy can be marked unusable, and a newer copy can reside in a cache before it reaches main memory.<ref name="primer">Vijay Nagarajan, Daniel J. Sorin, Mark D. Hill, and David A. Wood (2020). [https://pages.cs.wisc.edu/~markhill/papers/primer2020_2nd_edition.pdf ''A Primer on Memory Consistency and Cache Coherence''], second edition, chapters 2 and 6–8.</ref>
+
+== Why a protocol is needed ==
+
+Consider two processor cores that have both cached a line containing a counter. If the first core could change the counter while the second silently kept using an old copy, the caches would disagree about that location. A typical write-invalidation protocol gives the writer exclusive permission for the line and invalidates other cached copies. If the second core later reads it again, the system obtains the current data from the owning cache or another valid level in the hierarchy. Main memory need not be updated first on a write-back system.<ref name="primer" />
+
+== Protocols and interconnects ==
+
+The '''MESI''' protocol describes four stable states: '''Modified''' (one cache holds a changed copy), '''Exclusive''' (a sole clean copy), '''Shared''' (a clean copy that other caches may also hold), and '''Invalid''' (the cache cannot use the entry). A core with an exclusive clean copy can usually make it modified without first requesting ownership from other caches. A write to a shared copy requires a permission change. The Illinois protocol described by Papamarcos and Patel is an early example of this approach.<ref name="illinois">Mark S. Papamarcos and Janak H. Patel (1984). [https://doi.org/10.1145/800015.808204 “A low-overhead coherence solution for multiprocessors with private cache memories.”] ''Proceedings of the 11th Annual International Symposium on Computer Architecture'', pp. 348–354.</ref><ref name="primer" />
+
+A '''snooping''' design lets participating caches observe shared coherence requests. A '''directory''' design records information about which caches may hold a line and uses it to direct requests. The second approach can avoid notifying every cache about every transaction, but needs tracking storage and additional control logic. The gem5 simulator's two-level MESI model is a documented example of directory-based coherence, not a description of every MESI implementation.<ref name="primer" /><ref name="gem5">gem5 project. [https://www.gem5.org/documentation/general_docs/ruby/MESI_Two_Level/ “MESI two level.”] Ruby memory-system documentation.</ref>
+
+== Performance and limits ==
+
+Coherence normally moves ownership at the granularity of a cache line. Threads that repeatedly write to different variables within one line can therefore interfere with one another even though neither reads the other's variable. This is called '''false sharing'''. It increases coherence traffic rather than causing incorrect values.<ref>Intel. [https://www.intel.com/content/www/us/en/docs/vtune-profiler/cookbook/2025-4/false-sharing.html “False Sharing.”] ''Intel VTune Profiler Performance Analysis Cookbook''.</ref>
+
+Cache coherence concerns accesses to a single location. A '''memory consistency model''' governs what software may observe across memory operations, including operations at different addresses. A coherent machine can still permit ordering that programs must handle with synchronization; coherence alone does not make a group of ordinary writes atomic or imply sequential consistency.<ref name="primer" />
+
+== Related concepts ==
+* [[Cache memory]]
+* [[Computer architecture]]
+* [[Computer memory]]
+
+== References ==
+<references />
+
+[[Category:Computer science]]
+[[Category:Engineering]]
+[[Related to::Cache memory]]
+

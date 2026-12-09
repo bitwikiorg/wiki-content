@@ -1,0 +1,25 @@
+'''Propagation of uncertainty''' is the calculation of how uncertain input quantities affect the uncertainty of a quantity derived from them. In [[Measurement|measurement]], it is used when the quantity of interest is inferred from more directly observed quantities, calibration corrections, or other terms in a measurement model. The propagation depends both on how strongly the output responds to each input and on how the inputs vary together.<ref name="gum">Joint Committee for Guides in Metrology (2008). [https://www.bipm.org/en/doi/10.59161/jcgm100-2008e ''Evaluation of measurement data: Guide to the expression of uncertainty in measurement'']. JCGM 100:2008, sections 4–5.</ref>
+
+== First-order propagation ==
+Suppose the output is defined by a function ''Y'' = ''f''(''X''₁, …, ''X''ₙ). Let ''c''ᵢ be the partial derivative of ''f'' with respect to the ''i''th input, evaluated at the input estimates. To first order, the combined variance of the output is
+:''u''<sub>c</sub><sup>2</sup>(''y'') ≈ ∑<sub>i</sub> ∑<sub>j</sub> ''c''<sub>i</sub> ''c''<sub>j</sub> cov(''X''<sub>i</sub>, ''X''<sub>j</sub>).
+Here the diagonal terms are the input variances, and the other terms are covariances. The combined standard uncertainty is the square root of this variance, in units of the output. If input covariances are zero, the variance reduces to the sum of the squared products of each sensitivity coefficient and its corresponding input standard uncertainty, ∑(cᵢuᵢ)². This approximation is based on linearizing the measurement model near the input estimates.<ref name="nist">National Institute of Standards and Technology. [https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-law-propagation-uncertainty ''NIST Technical Note 1297: Appendix A. Law of Propagation of Uncertainty''], equations A-1 and A-2.</ref>
+
+For example, consider the difference ''D'' = ''X'' − ''Y'' between two lengths. If their standard uncertainties are 0.20 mm and 0.30 mm and their covariance is zero, the standard uncertainty of the difference is approximately 0.36 mm. A positive covariance reduces the uncertainty of the difference, since its covariance term is −2 cov(''X'', ''Y''). The same covariance would increase the uncertainty of a sum. Shared calibration contributions can therefore change the result even when the individual standard uncertainties are unchanged.<ref name="nist" />
+
+== Propagation of distributions ==
+When linearization is inadequate, an alternative is to specify a joint probability distribution for the input quantities and propagate it through the model. A Monte Carlo implementation draws input vectors from that joint distribution, evaluates the model for each vector, and summarizes the resulting output distribution. In contrast to a single first-order variance estimate, this procedure can estimate output quantiles and represent asymmetric coverage intervals. The sample must adequately resolve the reported summaries; the result still depends on the input distributions, their dependence, and the adequacy of the model.<ref name="mc">Joint Committee for Guides in Metrology (2008). [https://www.bipm.org/en/doi/10.59161/jcgm101-2008 ''Evaluation of measurement data: Supplement 1 to the Guide to the expression of uncertainty in measurement — Propagation of distributions using a Monte Carlo method'']. JCGM 101:2008.</ref>
+
+== Scope and reporting ==
+An uncertainty calculation only propagates sources included in the model. Potentially important inputs include calibration corrections and changes in instruments or conditions. Standard uncertainty is not itself a coverage interval: a report that gives an interval should specify how it was constructed. [[Sensitivity analysis]] assesses how inputs affect an output; propagation also requires a quantitative description of how uncertain those inputs are.<ref name="gum" /><ref name="mc" />
+
+== See also ==
+* [[Uncertainty]]
+* [[Accuracy and precision]]
+* [[Scientific model]]
+
+== References ==
+<references />
+
+[[Category:Science]]
+[[Category:Mathematics]]

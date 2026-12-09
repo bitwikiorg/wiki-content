@@ -1,0 +1,40 @@
+{{Knowledge object
+ |title=Virtual memory
+ |entity_type=Concept
+ |domain=Computer science, Engineering
+ |status=Established
+ |provenance=Linux kernel page-table documentation; RISC-V privileged architecture; Kilburn and colleagues (1962)
+}}
+
+= Virtual memory =
+
+'''Virtual memory''' separates the addresses a program uses from the physical locations that hold its data. The processor and [[Operating system|operating system]] use this separation to give processes distinct address spaces, enforce access permissions, share selected regions, and bring data into physical memory when needed. Virtual memory is not synonymous with swapping: a machine can use address translation and protection even if it has no swap space.<ref name="linuxconcepts">Linux kernel documentation. [https://www.kernel.org/doc/html/latest/admin-guide/mm/concepts.html “Concepts overview.”] Memory management documentation.</ref><ref name="linuxpt">Linux kernel documentation. [https://www.kernel.org/doc/html/latest/mm/page_tables.html “Page Tables.”] Memory management documentation.</ref>
+
+== Address translation ==
+
+In a paged system a virtual address identifies a page and a byte offset within it. A page table maps the virtual page to a physical page frame and records attributes such as read, write, and execute permissions. A memory-management unit uses that mapping to form the physical address while preserving the offset. Different processes can use the same virtual address for different frames, or deliberately map one physical frame at different virtual addresses.<ref name="linuxpt" /><ref name="riscv">RISC-V International. [https://docs.riscv.org/reference/isa/v20250508/_attachments/riscv-privileged.pdf ''The RISC-V Instruction Set Manual, Volume II: Privileged Architecture''], supervisor-level address translation and Sv39.</ref>
+
+For example, with 4 KiB pages, virtual address <code>0x00401234</code> has virtual page number <code>0x401</code> and offset <code>0x234</code>. If the page table maps it to physical frame number <code>0xA20</code>, the frame starts at <code>0x00A20000</code> and the resulting physical address is <code>0x00A20234</code>. The mapping, not the virtual page number, determines which frame gets accessed.<ref name="riscv" />
+
+== Cached translations and faults ==
+
+A '''translation lookaside buffer''' (TLB) caches recent address translations so that routine accesses need not consult the page table repeatedly. A TLB miss means the translation is not cached; it does not necessarily mean that the page is absent. A page-table walk or a software lookup can recover a valid mapping. Because translation entries are cached, an operating system changing a mapping must follow its architecture's rules for invalidating or synchronizing cached translations.<ref name="linuxpt" /><ref name="riscv" />
+
+A '''page fault''' can occur when a mapping is absent or the attempted access violates its permissions. How the system responds depends on the reason. A valid demand-paged file access may cause the operating system to load or map data; the first write to a copy-on-write page may create a private copy; an unauthorized access may instead cause a signal or other process error. Neither a TLB miss nor every page fault implies a disk transfer.<ref name="linuxpt" /><ref name="linuxconcepts" />
+
+== Trade-offs and history ==
+
+Multilevel page tables allow unmapped ranges to consume less page-table storage. Larger pages can cover more memory with each cached translation, but are a coarser unit of allocation and protection. These trade-offs depend on the architecture and the workload.<ref name="linuxpt" /><ref name="riscv" /> An early implementation was the Atlas computer's one-level store, described in 1962, which made fast core memory and slower drum storage appear as one addressed store to programs.<ref>Tom Kilburn, D. B. G. Edwards, M. J. Lanigan, and F. H. Sumner (1962). [https://www.chilton-computing.org.uk/acl/pdfs/atlas-1-level.pdf “One-Level Storage System.”] ''IRE Transactions on Electronic Computers'', EC-11(2), pp. 223–235. DOI: 10.1109/TEC.1962.5219356.</ref>
+
+== Related concepts ==
+* [[Computer architecture]]
+* [[Computer memory]]
+* [[Operating system]]
+
+== References ==
+<references />
+
+[[Category:Computer science]]
+[[Category:Engineering]]
+[[Related to::Operating system]]
+

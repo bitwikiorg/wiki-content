@@ -1,0 +1,30 @@
+A '''random walk on a graph''' is a sequence of vertices in which each step follows a probability rule based on the current vertex. For the simple random walk on a finite undirected graph, the next vertex is chosen uniformly among the current vertex's neighbors. More general walks can weight the choices differently or allow the walker to stay put. This article uses undirected graphs and a row-vector convention for probability distributions.<ref name="doyle">Peter G. Doyle and J. Laurie Snell, [https://arxiv.org/abs/math/0001057 ''Random Walks and Electric Networks''], Mathematical Association of America (1984); reissued at arXiv:math/0001057.</ref>
+
+== Transition and stationary probabilities ==
+Suppose there are no self-loops. For nonnegative symmetric edge weights ''w''<sub>ij</sub>, let ''d''<sub>i</sub> be the sum of the weights incident on ''i'', and assume that every weighted degree ''d''<sub>i</sub> is positive. An edge of weight zero does not provide a possible step. Write ''P''<sub>ij</sub> = ''w''<sub>ij</sub>/''d''<sub>i</sub> for the probability of going from ''i'' to ''j''. Every row of ''P'' sums to 1. If ''p''<sub>t</sub> is a row vector describing the [[Probability distribution|probability distribution]] at step ''t'', then ''p''<sub>t+1</sub> = ''p''<sub>t</sub>''P''. For the unweighted simple walk, set each edge weight to 1.<ref name="doyle" />
+
+A distribution π is stationary if π''P'' = π. For the walk above, one stationary distribution is π<sub>i</sub> = ''d''<sub>i</sub>/∑<sub>j</sub> ''d''<sub>j</sub>. This works because π<sub>i</sub>''P''<sub>ij</sub> = ''w''<sub>ij</sub>/∑<sub>k</sub> ''d''<sub>k</sub> = π<sub>j</sub>''P''<sub>ji</sub>; the flow in one direction balances the reverse flow. If the positive-weight graph is connected, this distribution is unique. Existence of a stationary distribution does not by itself guarantee convergence to it from every start.<ref name="doyle" />
+
+== Worked example: a three-leaf star ==
+Take an unweighted star with center ''o'' and leaves ''a'', ''b'', and ''c''. In that order, starting at the center gives these distributions:
+
+<pre>
+Step 0: (1, 0,   0,   0)
+Step 1: (0, 1/3, 1/3, 1/3)
+Step 2: (1, 0,   0,   0)
+</pre>
+
+Every leaf leads back to the center, so the distributions alternate. The degree-based stationary distribution is (1/2, 1/6, 1/6, 1/6); it is unchanged by a step even though the center-start distribution never approaches it. The graph is bipartite, and this walk has period two. A ''lazy'' walk instead stays put with probability 1/2 and otherwise takes one ordinary step. Its matrix is (''I'' + ''P'')/2. It keeps the same stationary distribution and eliminates period-two alternation. On the finite connected graph, its step distributions converge to the stationary distribution.<ref name="doyle" />
+
+== Relation to graph structure ==
+The transition matrix is ''P'' = ''D''<sup>−1</sup>''A'', with adjacency matrix ''A'' and diagonal degree matrix ''D''. Consequently ''I'' − ''P'' is the random-walk normalization of the [[Graph Laplacian|graph Laplacian]]. A graph-derived walk describes the declared transition rule; it does not establish that observed movement follows that rule. Quantities such as the expected time to visit a vertex depend on the graph and starting vertex. For the unweighted simple walk on a finite connected undirected graph, Chandra and colleagues related the expected round trip between two vertices to the effective electrical resistance between them when each edge is treated as a unit resistor.<ref name="resistance">Ashok K. Chandra, Prabhakar Raghavan, Walter L. Ruzzo, Roman Smolensky and Prasoon Tiwari, [https://homes.cs.washington.edu/~ruzzo/papers/resist.pdf ''The Electrical Resistance of a Graph Captures Its Commute and Cover Times''], ''Computational Complexity'' 6, 312–340 (1996/97).</ref>
+
+== See also ==
+* [[Connectivity (graph theory)]]
+* [[Probability]]
+
+== References ==
+<references />
+
+[[Category:Mathematics]]
+[[Category:Computer science]]

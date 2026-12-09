@@ -1,0 +1,21 @@
+'''Reading depth:''' [[Computational lithography/Simple|Simple]] · [[Computational lithography/Technical|Technical]]
+
+<onlyinclude>'''Computational lithography''' uses models of a fabrication process to choose mask patterns and exposure conditions that print a desired shape more reliably. Its input is the target layout; its result is a pattern and process correction, not a manufactured wafer.<ref name="comp">[https://www.asml.com/en/products/computational-lithography ASML, Computational lithography].</ref><ref name="opc">[https://www.asml.com/en/technology/lithography-principles/pushing-k1-further ASML, Pushing k₁ further].</ref></onlyinclude>
+
+== Forward prediction and inverse design ==
+A forward model predicts aerial intensity and a developed resist contour for a proposed mask and exposure condition. Calibration fits parameters to measured test patterns. Validation uses different geometries or locations to check that the fitted model predicts more than its calibration set. If downstream etch bias is modeled, say whether the target is the resist contour or the final etched contour.<ref name="comp" />
+
+== Correction families ==
+'''Optical proximity correction''' adjusts the mask to counter predictable pattern-dependent imaging errors. '''Inverse lithography technology''' expresses mask synthesis as an inverse design problem: search candidate mask geometries to reduce disagreement between the predicted print and the target. '''Source–mask optimization''' varies illumination together with the mask rather than holding the light source shape fixed. These are related practices, not competing chip architectures.<ref name="opc" /><ref name="ilt">[https://hub.hku.hk/handle/10722/155551 Shen, Wong and Lam (2009), Level-set-based inverse lithography for photomask synthesis].</ref>
+
+== An optimization problem with competing objectives ==
+Let M represent a mask, S its illumination and P(M,S;f,d) the predicted resist contour at focus f and dose d. A designer can minimize a weighted mismatch between P and the target contour across several (f,d) conditions, subject to rules for writing and inspecting the mask. Reducing the mismatch in one corner can worsen it elsewhere. Assigning weights to several feature classes changes which trade-off the solver accepts. Numerical convergence answers whether the optimizer settled, not whether the model described wafer behavior. Shen, Wong and Lam demonstrated level-set mask synthesis in computational examples: the moving contour represents the mask boundary, so optimization can change shapes rather than only displace a fixed collection of edges.<ref>[https://www.eee.hku.hk/optima/pub/journal/0912_OE.pdf Shen, Wong and Lam (2009), Level-set-based inverse lithography for photomask synthesis, Optics Express 17, 23690–23701].</ref>
+
+== From simulated illumination to a scanner ==
+IBM researchers reported a 2009 experiment for 22 nm logic development in which they designed a pixelated source that could be fabricated, then made and installed it in an exposure tool. This tests a link between mathematical optimization and realizable illumination. The report also identifies mask fabrication, inspection and repair, model accuracy, and full-chip design as separate integration problems. A successful clip or exposure setting therefore does not prove full-chip manufacturability.<ref>[https://research.ibm.com/publications/experimental-result-and-simulation-analysis-for-the-use-of-pixelated-illumination-from-source-mask-optimization-for-22nm-logic-lithography-process IBM Research, Experimental result and simulation analysis for pixelated illumination from source-mask optimization (2009)].</ref>
+
+== What counts as a good solution ==
+A nominal-focus match can fail under dose and focus variation. Judge edge-placement errors, manufacturable mask geometry, and viable dose–focus range together, then verify against printed structures. A model-based correction cannot eliminate random resist failures or compensate for every unmodeled fab change. The choice of objective and test patterns is part of the reported result.<ref name="comp" /><ref name="ilt" />
+
+== References ==
+<references />

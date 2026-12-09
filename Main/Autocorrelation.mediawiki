@@ -1,0 +1,29 @@
+'''Autocorrelation''' measures the relationship between values of the same [[Signal|signal]] separated by a time offset, called a ''lag''. It can describe persistence, alternation, or repeated structure in a sequence. A plot of autocorrelation against lag helps distinguish temporal structure from variation that has little linear dependence across time.<ref name="nist">National Institute of Standards and Technology, [https://itl.nist.gov/div898/handbook/eda/section3/eda35c.htm “Autocorrelation”], ''NIST/SEMATECH e-Handbook of Statistical Methods'', section 1.3.5.12.</ref>
+
+== Population conventions ==
+For a real discrete-time process ''X''[''n''] that is wide-sense stationary, the mean μ and variance do not depend on ''n'', and the covariance of two samples depends only on their lag ''k''. An uncentered convention defines ''R''[''k''] = E{''X''[''n''] ''X''[''n'' + ''k'']}. The autocovariance is ''C''[''k''] = ''R''[''k''] − μ². A normalized, centered autocorrelation is ρ[''k''] = ''C''[''k'']/''C''[0] when the variance ''C''[0] is positive. In this convention ρ[0] = 1, and normalized correlations are dimensionless. By contrast, both ''R'' and ''C'' carry the square of the signal's units. Some sources call ''R'' autocorrelation; others use the term for ρ. Reporting the centering and normalization prevents ambiguity.<ref name="bartlett">M. S. Bartlett, [https://academic.oup.com/jrsssb/article/8/1/27/7026498 ''On the Theoretical Specification and Sampling Properties of Autocorrelated Time-Series''], ''Supplement to the Journal of the Royal Statistical Society'' 8, 27–41 (1946), doi:10.2307/2983611.</ref><ref name="nist" />
+
+An integer lag of ''k'' corresponds to ''k'' samples, or ''k''/''f''<sub>s</sub> seconds for a regular sampling rate ''f''<sub>s</sub>. Naively interpreting sample lags as elapsed time is not justified for irregular measurements.
+
+== Finite-record convention ==
+For a real record ''x''[0], …, ''x''[''N'' − 1], let ''y''[''n''] = ''x''[''n''] − x̄, where x̄ is the mean of the record. One sample estimate for nonnegative ''k'' < ''N'' is<ref name="nist" />
+
+: ''r''[''k''] = (∑<sub>n=0</sub><sup>N−1−k</sup> ''y''[''n''] ''y''[''n'' + ''k'']) / (∑<sub>n=0</sub><sup>N−1</sup> ''y''[''n'']²).
+
+Both sums are formed from the same centered record, but only ''N'' − ''k'' pairs contribute to the numerator. The ratio is undefined for a constant record. Estimating autocovariance with an overlap-count divisor ''N'' − ''k'' rather than a fixed ''N'' changes the resulting lag estimates and does not generally remove the effect of estimating the mean.<ref name="bartlett" /><ref name="nist" />
+
+== Worked example ==
+For the equally spaced, illustrative record <code>[3, 1, 3, 1]</code>, the mean is 2 and the centered sequence is <code>[1, −1, 1, −1]</code>. Its sum of squares is 4. At lag 1 the three products sum to −3, giving ''r''[1] = −0.75. At lag 2 the two products sum to 2, giving ''r''[2] = 0.50. The signs reflect alternation, while the finite-record ratio also reflects the decreasing number of overlapping pairs. Four samples do not establish continuing periodicity.
+
+== Interpretation ==
+A near-zero autocorrelation at selected lags does not establish independence. Trend, seasonality, or instrument drift can also create large estimated correlations, so center or detrend with a documented rationale and interpret the result in light of the [[Measurement|measurement]] and sampling model. Under suitable stationarity and summability conditions, the [[Power spectral density|power spectral density]] of a centered process gives the frequency-domain representation of its autocovariance.<ref name="bartlett" /><ref name="nist" />
+
+== See also ==
+* [[Correlation]]
+* [[Signal/Technical|Technical treatment of signals]]
+
+== References ==
+<references />
+
+[[Category:Mathematics]]
+[[Category:Engineering]]

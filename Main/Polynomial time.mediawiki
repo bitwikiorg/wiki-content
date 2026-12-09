@@ -1,0 +1,24 @@
+'''Polynomial time''' describes a running-time bound for an [[Algorithm|algorithm]]: for inputs with length ''n'', the maximum number of computation steps grows no faster than a fixed power of ''n'', up to a constant factor, once ''n'' is large enough. The same exponent must work for every input length. Polynomial time is a central distinction in [[Computational complexity|computational complexity]]; it describes how work grows, not how many seconds a particular run takes.<ref name="cook">Stephen A. Cook, [https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf ''The P Versus NP Problem''], Clay Mathematics Institute, sections 1–2.</ref>
+
+== Input size and the time bound ==
+Let ''T''(''n'') be the worst-case step count among inputs encoded in ''n'' symbols over a fixed finite alphabet. A polynomial bound means that there are constants ''C'' > 0, ''k'' ≥ 0 and ''n''₀ such that ''T''(''n'') ≤ ''Cn''<sup>''k''</sup> for ''n'' ≥ ''n''₀. The expression is also written ''T''(''n'') = O(''n''<sup>''k''</sup>). These constants can depend on the algorithm or the computation model, but not on the input.<ref name="cook" />
+
+The input encoding matters. An integer ''N'' has ⌊log₂ ''N''⌋ + 1 bits in binary when ''N'' ≥ 1. Counting from 1 to ''N'' makes ''N'' loop iterations; switching to binary input does not reduce that count. With ''N'' = 2<sup>''n''−1</sup>, the binary input has ''n'' bits and the loop has 2<sup>''n''−1</sup> iterations. A bound polynomial in a numeric value, rather than in its encoded length, is not enough to establish polynomial time. This distinction underlies the term '''pseudo-polynomial time'''.<ref>Michael R. Garey and David S. Johnson, [https://doi.org/10.1145/322077.322090 ''“Strong” NP-Completeness Results: Motivation, Examples, and Implications''], ''Journal of the ACM'' 25(3), 499–508 (1978).</ref>
+
+== Worked example: duplicate fixed-width records ==
+For a list of ''m'' records of a fixed width, consider the decision question: does the list contain two identical records? Compare each unordered pair, stopping with “yes” at the first match and returning “no” when all pairs differ. A complete scan performs ''m''(''m''−1)/2 record comparisons. For the list <code>[7, 3, 9, 3]</code>, the duplicate is at positions 2 and 4; at most six comparisons are needed. With a fixed number of bits per record, each comparison takes a bounded number of steps and the encoded input length is proportional to ''m''. The pairwise method therefore has a polynomial worst-case time bound, whether or not the scan stops early for a particular list.
+
+== Relation to P and NP ==
+'''P''' is the class of decision problems for which a deterministic algorithm decides every input within polynomial time. A deterministic [[Turing machine]] is one standard model for the definition. '''NP''' is the class of decision problems for which every yes-instance has a certificate of polynomially bounded length, verifiable by a deterministic algorithm in polynomial time; a no-instance has no accepting certificate. P is contained in NP, since a verifier can ignore the certificate and solve the problem itself.<ref name="cook" />
+
+A polynomial bound alone does not guarantee a useful implementation. A large fixed exponent or constant can make a polynomial-time algorithm slow at practical input sizes. Similarly, showing that one algorithm takes exponential time does not prove that every algorithm for that problem must do so.<ref name="cook" />
+
+== See also ==
+* [[Computational complexity/Technical|Technical treatment of computational complexity]]
+* [[Computability]]
+
+== References ==
+<references />
+
+[[Category:Computer science]]
+[[Category:Mathematics]]

@@ -1,0 +1,28 @@
+''Reader localizations:'' [[Abstract data type/Simple|Simple]] · '''Technical'''
+
+= Abstract data type — Technical =
+
+== Values and observable contract ==
+
+An '''abstract data type''' defines a space of abstract values and a contract for its operations. The contract specifies the permitted calls, their results, and any observable state changes. Method signatures alone cannot distinguish a stack from a queue when both expose methods to add and remove items. The behavioral specification says which item is returned and what happens in the empty case.<ref name="mit-adt">MIT 6.031, ''Software Construction'', [https://web.mit.edu/6.031/www/fa21/classes/10-abstract-data-types/ Abstract Data Types], sections on specifications and representation independence.</ref>
+
+== Stack example ==
+
+Model a stack as a finite sequence written from bottom to top. In one possible contract:
+
+* <code>newStack()</code> creates an empty sequence.
+* <code>push(x)</code> appends <code>x</code> at the top.
+* <code>pop()</code> on a nonempty stack removes and returns the final element. On an empty stack it returns a distinct absence result and leaves the stack empty.
+* <code>isEmpty()</code> reports whether there are any items and leaves the sequence unchanged.
+
+Pushing A then B onto an empty stack and then popping three times returns B, A, and absence. An API that raises an exception on empty instead has a different contract for that call.
+
+== Representation and cost ==
+
+A concrete array representation can use a backing array <math>A</math> and a count <math>n</math>. The '''representation invariant''' requires an allocated array and an integer count between zero and the array length, with each position in the prefix of length <math>n</math> holding an element. The '''abstraction function''' maps a valid pair <math>(A,n)</math> to that prefix in index order, with the highest occupied index at the top. The implementation must preserve the invariant and make operations agree with the abstract contract.<ref>MIT 6.031, ''Software Construction'', [https://web.mit.edu/6.031/www/fa21/classes/11-abstraction-functions-rep-invariants/ Abstraction Functions &amp; Rep Invariants].</ref>
+
+A linked representation can implement the same stack contract. With a geometrically growing array that copies the prefix when full, a particular push can take linear time in the number of items even though push takes constant amortized time over a sequence of pushes from an empty stack, assuming constant-time element moves. If the specification explicitly promises a time bound, an implementation must meet it in addition to returning the right values. Last-in, first-out behavior alone gives no time bound.<ref name="mit-adt" />
+
+== References ==
+
+<references />

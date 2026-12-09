@@ -1,0 +1,70 @@
+{{Source status|status=Wave 7 compiled article|note=Machine-learning data-leakage concept grounded in predictive-modeling methodology.}}
+{{Knowledge object
+ |title=Data leakage (machine learning)
+ |entity_type=Concept
+ |domain=Computer science, Science
+ |status=Established
+ |provenance=V2 public corpus; Wave 7 compiled context
+}}
+{{Reading depth|base=Data leakage (machine learning)|current=Core}}
+
+= Data leakage (machine learning) =
+
+== Overview ==
+In machine learning, '''data leakage''' occurs when information that would not be legitimately available under the intended prediction or evaluation conditions improperly influences training, preprocessing, validation, model selection, or performance estimation.
+
+Leakage can make a system appear more accurate than it will be in real use.
+
+== Target leakage ==
+Target leakage occurs when features contain information derived from or only known after the target outcome.
+
+A model may then appear highly predictive while depending on information unavailable at prediction time.
+
+== Train–test leakage ==
+Leakage can occur when test information influences training through:
+
+* duplicate or near-duplicate records;
+* preprocessing fit before splitting;
+* feature selection using all labels;
+* shared individuals or groups across splits;
+* temporal overlap;
+* target-derived metadata;
+* contamination of training data with test examples.
+
+== Pipeline leakage ==
+Any learned preprocessing step belongs inside the training pipeline.
+
+For example, normalization statistics, imputation values, feature-selection criteria, or dimensionality-reduction components should normally be estimated using training data only.
+
+== Security meaning ==
+This article concerns predictive-model evaluation.
+
+It is distinct from data leakage in computer security, where the issue is unauthorized disclosure or exfiltration.
+
+== Benchmark contamination ==
+[[Benchmark contamination]] is an evaluation-specific leakage problem in which benchmark information influences training or tuning.
+
+It is important but narrower than machine-learning data leakage as a whole.
+
+== Related concepts ==
+[[Training set]], [[Validation set]], [[Test set]], [[Benchmark contamination]], [[Provenance]], [[Validation]], and [[Generalization (machine learning)]] define the relevant evaluation boundary.
+
+== A concrete preprocessing failure ==
+Suppose all examples are standardized using the mean and variance of the entire dataset before it is divided into training and test groups. Although no test label is used, the distribution of the future test inputs has already influenced the fitted preprocessing transformation, and the evaluation is no longer strictly independent. A defensible pipeline first defines the evaluation split, then fits preprocessing, feature selection and estimators only on the training portion of each fold.
+
+== Information available at prediction time ==
+Leakage must be assessed relative to the actual deployment question. A hospital record created after an outcome cannot legitimately predict that outcome at an earlier time; a patient identifier might link training and test records even when their rows are distinct. [[Related to::Test set|Test-set independence]] is therefore about subjects, time and data provenance as well as row IDs.
+
+== Detection and limits ==
+Audits can look for duplicate records, entity overlap, target-derived fields, implausibly high performance and leakage through feature selection. Absence of exact duplicate strings does not prove clean separation. Cross-validation pipelines can reduce procedural leakage, but they cannot repair an invalid study design or unknown source-data lineage.
+
+== References ==
+* [https://doi.org/10.1145/2382577.2382579 Kaufman, Rosset, Perlich & Stitelman (2012), “Leakage in Data Mining: Formulation, Detection, and Avoidance”, ''ACM TKDD'' 6(4).]
+* [https://scikit-learn.org/stable/common_pitfalls.html scikit-learn documentation — Common Pitfalls and Recommended Practices, §Data leakage.]
+
+* Kaufman, Rosset, Perlich & Stitelman, “Leakage in Data Mining: Formulation, Detection, and Avoidance”, ''ACM TKDD'' 6(4) (2012).
+* Kaufman, Rosset & Perlich, KDD 2011 precursor on leakage in data mining.
+* standard machine-learning evaluation methodology.
+
+[[Category:Computer science]]
+[[Category:Science]]

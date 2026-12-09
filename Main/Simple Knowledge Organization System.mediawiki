@@ -1,0 +1,46 @@
+'''Simple Knowledge Organization System''' ('''SKOS''') is a World Wide Web Consortium Recommendation for representing controlled vocabularies on the Web. It uses the [[Resource Description Framework]] (RDF) to identify concepts separately from their labels, describe their organization, and connect concepts in different schemes. It can represent thesauri, taxonomies, classification schemes and subject headings for tasks such as cataloguing, searching and browsing.<ref name="ref">Alistair Miles and Sean Bechhofer, eds. [https://www.w3.org/TR/skos-reference/ ''SKOS Simple Knowledge Organization System Reference'']. W3C Recommendation, 18 August 2009.</ref><ref name="primer">Antoine Isaac and Ed Summers, eds. [https://www.w3.org/TR/skos-primer/ ''SKOS Simple Knowledge Organization System Primer'']. W3C Working Group Note, 18 August 2009.</ref>
+
+== Concepts, labels and schemes ==
+A <code>skos:Concept</code> identifies an idea or item of classification. A <code>skos:ConceptScheme</code> identifies a vocabulary in which concepts are organized, and <code>skos:inScheme</code> can link a concept to its scheme. A concept can belong to more than one scheme. The top-concept relation identifies an entry point for browsing; it does not enumerate the entire vocabulary. A collection groups concepts or other collections, optionally in a declared order, rather than adding another concept to the hierarchy.<ref name="ref"/>
+
+A preferred label (<code>skos:prefLabel</code>) is the normal display label. A resource can have at most one preferred label per language tag. Alternative labels can record synonyms or abbreviations; hidden labels can support lookup for spellings a catalogue does not normally display. A notation records an identifying code, rather than serving as another name for the concept. A catalogue can revise a display term without changing the concept identifier or reclassifying records already linked to it.<ref name="ref"/><ref name="primer"/>
+
+== Relationships and mappings ==
+<code>skos:broader</code> and its inverse <code>skos:narrower</code> describe hierarchical relationships. By convention these properties record immediate links. If A has broader concept B and B has broader concept C, the model supports a <code>skos:broaderTransitive</code> link from A to C but does not entail a direct <code>skos:broader</code> link from A to C. A browser can therefore display direct parents while search also uses inferred ancestors. <code>skos:related</code> is symmetric but not transitive and describes an associative link, not a hierarchical one.<ref name="ref"/>
+
+Mappings connect concepts across schemes. <code>skos:exactMatch</code> records a strong matching judgment and is transitive; <code>skos:closeMatch</code> is not transitive. Even an exact match is not <code>owl:sameAs</code>: it does not assert the two identifiers denote the same resource. When vocabularies organize similar subject matter at different levels of granularity, <code>skos:broadMatch</code> and <code>skos:narrowMatch</code> can preserve that difference.<ref name="ref"/><ref name="primer"/>
+
+== Example ==
+In this illustrative vocabulary, a catalogue can find the more specific concept under ''Periodicals'' without treating its alternative label as a separate topic. The example uses the Turtle RDF syntax.<ref name="primer"/>
+
+<pre>
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix ex: <https://example.org/terms/> .
+
+ex:publication-scheme a skos:ConceptScheme ;
+    skos:hasTopConcept ex:periodicals .
+
+ex:periodicals a skos:Concept ;
+    skos:inScheme ex:publication-scheme ;
+    skos:prefLabel "Periodicals"@en .
+
+ex:trade-journals a skos:Concept ;
+    skos:inScheme ex:publication-scheme ;
+    skos:prefLabel "Trade journals"@en ;
+    skos:altLabel "Trade periodicals"@en ;
+    skos:broader ex:periodicals .
+</pre>
+
+== Scope and limitations ==
+A SKOS hierarchy describes how a vocabulary is arranged without committing to the formal subclass semantics of the [[Web Ontology Language]]. A broader relation in a thesaurus should not automatically be converted to a logical subclass axiom. SKOS can be used alongside a formal [[Ontology|ontology]] or a [[Knowledge graph|knowledge graph]], but it does not establish whether a category boundary or mapping is editorially justified.<ref name="ref"/><ref name="primer"/>
+
+== See also ==
+* [[Resource Description Framework]]
+* [[Knowledge graph]]
+* [[Web Ontology Language]]
+
+== References ==
+<references />
+
+[[Category:Computer science]]
+[[Category:Technology]]

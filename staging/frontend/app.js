@@ -130,7 +130,7 @@ async function initialize() {
     state.meta = meta;
     renderNamespaces();
     renderSidebarPortals();
-    statusBar.innerHTML = `<strong>Repository snapshot</strong> · ${meta.page_count} source objects · ${meta.ontology_object_count} knowledge objects · <code>${esc(String(meta.source_sha).slice(0, 12))}</code>`;
+    statusBar.innerHTML = `<strong>Repository snapshot</strong> · ${meta.page_count} source objects · ${meta.ontology_object_count} knowledge objects`;
     await route();
   } catch (error) {
     statusBar.textContent = 'Unable to load content index.';

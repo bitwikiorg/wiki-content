@@ -14,7 +14,19 @@ under conventional sign definitions.
 == Dynamics ==
 Feedback changes system dynamics, not just static gain.
 
-Stability depends on loop gain, poles, zeros, delays, nonlinearities, saturation, and disturbances.
+Stability depends on the dynamics of the closed loop. A disturbance can reveal instability, but the stability of a linear model does not depend on how large the disturbance is. Real controllers can leave that linear regime, for example when an actuator saturates.
+
+== A one-sample delay can change stability ==
+Consider a discrete-time accumulator, with error x at sample n, dimensionless corrective gain k > 0, and a measurement d samples old. In this idealized model the correction is subtracted from the current error:
+<pre>
+x[n+1] = x[n] − k x[n−d]
+</pre>
+* '''Current measurement (d = 0):''' The multiplier is 1 − k. The error tends to zero for 0 < k < 2.
+* '''One-sample delay (d = 1):''' The characteristic polynomial is r² − r + k. Both roots lie strictly inside the unit circle for 0 < k < 1. For 0 < k ≤ 1/4 the roots are real and have magnitude less than one; for k > 1/4 they are conjugates with magnitude √k. At k = 1 the model can sustain an oscillation without decay.
+
+At the same gain, k = 1.2, the undelayed errors from x[0] = 1 start 1, −0.2, 0.04, −0.008. With one-sample delay and x[−1] = x[0] = 1, they start 1, −0.2, −1.4, −1.16, 0.52, and the oscillation ultimately grows. These thresholds apply to this accumulator, not to thermostats or negative feedback systems in general.
+
+Nyquist's amplifier analysis addressed the broader question of whether a small disturbance dies away in a closed loop. In the standard continuous-time convention above, a pure delay adds phase lag without changing the open-loop gain magnitude. A gain measurement alone therefore cannot establish that the closed loop is stable.
 
 == Cybernetic scope ==
 Cybernetics generalized feedback beyond engineering to biological, cognitive, and social systems.
@@ -23,5 +35,5 @@ That broader analogy is useful only when a real causal loop is identified.
 
 == References ==
 * Wiener.
-* MIT Feedback Systems.
-* standard control theory.
+* [https://doi.org/10.1002/j.1538-7305.1932.tb02344.x Harry Nyquist, ''Regeneration Theory'', Bell System Technical Journal 11(1), 126–147 (1932).]
+* [https://www.cds.caltech.edu/~murray/FBS/Frequency_Domain_Analysis.html Åström and Murray, ''Feedback Systems'': frequency-domain analysis, the Nyquist criterion and delay margins.]

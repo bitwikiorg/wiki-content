@@ -291,6 +291,8 @@ class SourceContractTests(unittest.TestCase):
         for segment in page.split("[[")[1:]:
             link = segment.split("]]", 1)[0]
             target = link.split("|", 1)[0].split("#", 1)[0].strip()
+            # A leading colon links to a category without categorizing the page.
+            target = target.removeprefix(":").strip()
             if target.startswith("Special:"):
                 continue
             namespace, sep, local = target.partition(":")

@@ -52,7 +52,11 @@ For approximately linear models, standard uncertainties can be propagated using 
 
 For nonlinear or non-Gaussian cases, Monte Carlo propagation can represent output distributions more faithfully.
 
-Correlations among inputs must be included.
+For first-order propagation, let <math>c_i=\partial f/\partial X_i</math> at the input estimates. Then
+:<math>u^2(Y)\approx\sum_i c_i^2u^2(X_i)+2\sum_{i<j}c_ic_j\,\operatorname{Cov}(X_i,X_j).</math>
+The covariance terms account for dependence among inputs. Their contribution can increase or decrease the uncertainty, depending on the signs of the sensitivities and covariances.<ref>[https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-law-propagation-uncertainty NIST Technical Note 1297, Appendix A: Law of Propagation of Uncertainty], equation A-3.</ref>
+
+For example, suppose two temperature readings share one additive calibration correction with standard uncertainty 0.20 °C and have independent random errors of standard uncertainty 0.10 °C each. Assume the correction is independent of the random errors and acts equally on both readings. The mean has standard uncertainty <math>\sqrt{0.20^2+0.10^2/2}=0.212</math> °C. Treating the readings as independent would give 0.158 °C and understate uncertainty: averaging does not remove an offset shared by both readings. In the difference, the common offset cancels under the stated assumptions, leaving standard uncertainty <math>\sqrt{2}\times0.10=0.141</math> °C. Calibration drift or unequal sensitivities can prevent that cancellation.
 
 == Repeatability / reproducibility conditions ==
 The VIM defines sets of conditions under which precision is assessed.

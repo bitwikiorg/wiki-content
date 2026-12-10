@@ -765,6 +765,12 @@ def build(out_dir: Path) -> dict[str, Any]:
 
     for name in ("index.html", "styles.css", "app.js"):
         shutil.copy2(FRONTEND_ROOT / name, site / name)
+    # Publish only the reviewed standalone Ophanim study, not arbitrary repository HTML.
+    ophanim_source = ROOT / "assets" / "ophanim"
+    ophanim_site = site / "ophanim"
+    ophanim_site.mkdir()
+    for name in ("ophanim-8.html", "BITwiki Ophanim recursive geometry.svg"):
+        shutil.copy2(ophanim_source / name, ophanim_site / name)
     common_css = ROOT / "MediaWiki" / "Common.css"
     if common_css.exists():
         shutil.copy2(common_css, site / "mediawiki-common.css")

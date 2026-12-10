@@ -1,4 +1,4 @@
-'''Mutual information''' measures the statistical dependence between two random variables. In [[Information theory|information theory]], it is the amount by which observing one variable reduces uncertainty about the other, averaged over all observations. It is symmetric: the information a readout contains about a condition is numerically equal to the information the condition contains about the readout. The equality does not say which variable explains or causes the other.<ref name="mi">Yury Polyanskiy and Yihong Wu. [https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/ ''Information Theory'', chapter 2: Information measures: Mutual information]. MIT OpenCourseWare (2016).</ref><ref name="shannon">Claude E. Shannon. [https://doi.org/10.1002/j.1538-7305.1948.tb01338.x ''A Mathematical Theory of Communication'']. ''Bell System Technical Journal'' 27, 379–423 (1948).</ref>
+'''Mutual information''' measures the statistical dependence between two random variables. In [[Information theory|information theory]], it is the amount by which observing one variable reduces uncertainty about the other, averaged over all observations. It is symmetric: the information a readout contains about a condition is numerically equal to the information the condition contains about the readout. The equality does not say which variable explains or causes the other.<ref name="mi">Yury Polyanskiy and Yihong Wu. [https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/resources/mit6_441s16_chapter_2/ ''Information Theory'', chapter 2: Information measures: Mutual information]. MIT OpenCourseWare (2016).</ref><ref name="shannon">Claude E. Shannon. [https://doi.org/10.1002/j.1538-7305.1948.tb01338.x ''A Mathematical Theory of Communication'']. ''Bell System Technical Journal'' 27, 379–423 (1948).</ref>
 
 == Comparing dependence to independence ==
 For finite discrete variables, let p(x,y) be their joint probability and p(x)p(y) the probability that the same marginals would assign to the pair if the variables were independent. The base-2 definition is:<ref name="mi"/>
@@ -18,6 +18,16 @@ I(X;Y) = H(Y) = −(1/3)log₂(1/3) − (2/3)log₂(2/3)
        ≈ 0.9183 bits.
 </pre>
 The same quantity is log₂(3) − 2/3 bits when computed from uncertainty about X. The subtraction of 2/3 is the one unknown sign bit in the cases where Y = 1, weighted by their probability.<ref name="mi"/>
+
+== When two observations matter together ==
+A screening rule that checks one variable at a time can miss information available from a combination. Suppose A and B are independent fair bits, and the target T is 1 when they differ and 0 when they match. Knowing A alone leaves both target values equally likely, as does knowing B alone. Knowing both determines T. So I(T;A) = I(T;B) = 0, but I(T;(A,B)) = 1 bit. Even though every pair among A, B and T is independent, the three are not jointly independent. The exclusive-OR example illustrates '''synergy''': the pair supplies information that neither observation supplies alone.<ref name="pid">Paul L. Williams and Randall D. Beer. [https://arxiv.org/abs/1004.2515 ''Nonnegative Decomposition of Multivariate Information''], section II (2010 preprint).</ref>
+
+The mutual-information chain rule separates what the first observation tells us from what the second adds:
+<pre>
+I(T;(A,B)) = I(T;A) + I(T;B | A)
+I(T;B | A) = H(T | A) − H(T | A,B)
+</pre>
+The conditional term is one bit in this example. For a contrasting case, let T be a fair bit and both readouts be exact copies of T. Each readout supplies one bit on its own, but together they still supply just one bit: after seeing A, B adds nothing. This is '''redundancy'''. Conditional mutual information measures the increment after an observation is known; it should not in general be read as a separate measure of synergy.<ref name="mi"/><ref name="pid"/>
 
 == Interpretation ==
 Mutual information belongs to a joint probability model: changing the distribution of inputs or noise may change it even when the instrument itself is unchanged. It detects dependencies that a linear correlation statistic can miss, but it does not identify causal direction, whether a message is true, or whether it answers a specific question. An information value calculated from observed frequencies is an estimate of the model quantity, not the value for every possible population.<ref name="mi"/><ref name="shannon"/>

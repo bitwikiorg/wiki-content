@@ -36,6 +36,6 @@ SMW import pages define mappings to external vocabularies. Imported labels are n
 
 File extensions here reflect repository/source shape for readability; deployment must preserve the actual MediaWiki title and content model.
 
-Repository source cannot by itself prove the target installation has the required extension/version/configuration. Reconcile against `Special:Version`, `Special:NamespaceInfo`, captured siteinfo, and `BITwiki/Deployment prerequisites.mediawiki` before deployment.
+Repository source cannot by itself prove the target installation has the required extension/version/configuration. Reconcile against `Special:Version`, `Special:NamespaceInfo`, captured siteinfo, and `docs/deployment.md` before deployment.
 
-See `BITwiki/MediaWiki substrate.mediawiki`, `BITwiki/Programmable knowledge substrate.mediawiki`, `BITwiki/Interoperability.mediawiki`, and `BITwiki/Deployment prerequisites.mediawiki`.
+See `BITwiki/MediaWiki substrate.mediawiki`, `BITwiki/Programmable knowledge substrate.mediawiki`, `BITwiki/Interoperability.mediawiki`, and `docs/deployment.md`.

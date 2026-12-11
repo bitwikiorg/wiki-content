@@ -4,24 +4,24 @@ Source for MediaWiki `Module:*` pages executed by Scribunto/Lua.
 
 ## V2 role
 
-Lua is BITwiki's deterministic **compiler / domain type-system / bounded-inference / transformation / projection / diagnostics layer** inside MediaWiki.
+Lua supports normalization, validation, computation, projection and diagnostics inside MediaWiki. The current metadata compiler normalizes supplied values and returns diagnostics; a general inference mechanism remains proposed.
 
 ```text
 wikitext / Template inputs
           +
 SMW semantic state
           +
-Cargo operational state
+Cargo structured records, where verified
           ↓
 Module:BITwiki/*
-normalize → type-check → resolve → bounded derive → project → diagnose
+normalize → check supplied metadata → diagnose / render
           ↓
 structured view model / rendered output / maintenance signal
 ```
 
 - Wikitext/templates remain authoring and public invocation syntax.
 - Semantic MediaWiki remains the durable page/property/relationship graph.
-- Cargo remains repeated structured operational state.
+- Cargo provides general-purpose relational data where a target and consumer have been verified.
 - Lua computes deterministically over permitted wiki state; it does not own an independent database.
 - MediaWiki remains the parser, revision, permission, cache, API, and execution substrate.
 - BIThub/Discourse remains the interactive conversation/workflow plane and connects through explicit authenticated APIs/plugins/services/agents rather than Scribunto network access.
@@ -46,19 +46,18 @@ Template:Knowledge object               wikitext-facing consumer
 
 ## Compiler contract
 
-Internal module APIs should prefer structured results over presentation-only strings, conceptually:
+The current knowledge-object compiler returns these four fields:
 
 ```lua
 {
   ok = true,
   schema_version = "...",
   record = normalized_state,
-  diagnostics = {...},
-  derived = {...}
+  diagnostics = {...}
 }
 ```
 
-Presentation adapters can then choose MediaWiki rendering, a graph payload, maintenance output, or a BIThub-facing integration projection without creating multiple semantic models.
+The wrapper renders the declared metadata and diagnostics. A derived field, general graph payload or BIThub projection is not part of the current return contract.
 
 ## State and inference boundaries
 
@@ -73,7 +72,7 @@ Safe Lua work includes normalization, explicit type contracts, deterministic inv
 
 ## Structured-data access
 
-Cargo exposes native Scribunto access through `mw.ext.cargo`; modules may query and normalize Cargo state while Cargo remains its owner.
+Cargo offers `mw.ext.cargo` where the target provides the compatible interface. The current compiler does not query it; any consumer needs separate verification and explicit data ownership.
 
 Native structured SMW access through `mw.smw` is **not assumed** from SMW + Scribunto alone. It requires an explicitly deployed compatible SemanticScribunto capability. Until that is verified, higher-level module design must not depend on `mw.smw` as though it were part of the captured runtime.
 
@@ -92,11 +91,11 @@ Those responsibilities belong to explicit MediaWiki/Discourse extensions, backen
 
 ## V2 policy
 
-- Use Lua for non-trivial reusable normalization, validation, bounded inference, computation, semantic presentation, or diagnostics.
+- Use Lua for non-trivial reusable normalization, validation, computation, semantic presentation or diagnostics. Evaluate any future inference rule separately.
 - Prefer interface-neutral normalized state when several consumers need the same semantics.
 - Keep simple declarative presentation/semantic emission in templates when wikitext remains clearer.
 - Do not turn parse-time rendering into surprising writes merely because an extension exposes storage functions.
-- Keep graph semantics in Property/SMW state and operational records in Cargo.
+- Keep graph semantics in Property/SMW and use Cargo for appropriate table-shaped data; storage alone does not grant write authority.
 - Do not introduce obsolete numeric-confidence logic; use the current epistemic-status model.
 - A module should have real consumers or remove demonstrated duplication rather than exist as architectural ornament.
 
@@ -108,4 +107,4 @@ MediaWiki's canonical runtime title for `Structure.lua` is `Module:Structure`; n
 
 When module responsibilities, dependency order, schema contracts, or state-access assumptions change, update this README, the affected nested README, and `BITwiki/Lua architecture.mediawiki` together.
 
-See `BITwiki/Programmable knowledge substrate.mediawiki`, `BITwiki/Lua architecture.mediawiki`, `BITwiki/MediaWiki substrate.mediawiki`, and `BITwiki/Deployment prerequisites.mediawiki`.
+See `BITwiki/Programmable knowledge substrate.mediawiki`, `BITwiki/Lua architecture.mediawiki`, `BITwiki/MediaWiki substrate.mediawiki`, and `docs/deployment.md`.

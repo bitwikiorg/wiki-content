@@ -4,7 +4,7 @@
 
 MediaWiki is BITwiki V2's platform for canonical pages and programmable knowledge. The captured installation records what was observed at the time. The current repository shows what V2 defines and which source pages and modules use it. Neither establishes what a particular target currently runs. On that target, [[Special:NamespaceInfo]], [[Special:Version]] and site information from the MediaWiki API establish configuration; rendering, queries and workflow behavior require separate checks.
 
-The architecture combines authored wikitext, Semantic MediaWiki graph state, and Scribunto/Lua computation. An approved Cargo consumer can supply operational records when its table and behavior are verified. These layers support page, graph, and diagnostic views as well as machine-facing projections; any BIThub integration is verified separately. See [[BITwiki:Programmable knowledge substrate]].
+The architecture combines authored wikitext, Semantic MediaWiki graph state, and Scribunto/Lua computation. Cargo can support general-purpose structured records and relational queries; each claimed consumer and table needs target verification. These layers support page, graph, and diagnostic views as well as machine-facing projections; any BIThub integration is verified separately. See [[BITwiki:Programmable knowledge substrate]].
 
 == Current source/runtime mapping ==
 
@@ -48,7 +48,7 @@ The captured installation exposed MediaWiki namespaces and extension surfaces fo
 |-
 | Module
 | <code>Module/</code>
-| Scribunto/Lua compiler, validation, transformation, bounded inference and semantic presentation logic
+| Scribunto/Lua validation, transformation and presentation; bounded inference is prospective
 | Source controlled as Lua
 |-
 | <code>smw/schema</code>
@@ -91,7 +91,7 @@ Use the smallest native primitive whose semantics match the job.
 | Template
 | Copy-pasted wikitext
 |-
-| Non-trivial reusable normalization, type checking, bounded inference, computation or semantic presentation
+| Non-trivial reusable normalization, type checking, computation or semantic presentation
 | Scribunto/Lua Module
 | Deep nests of ParserFunctions or duplicated template logic
 |-
@@ -132,18 +132,18 @@ This division is a default, not a prohibition against combination. A template ma
 
 == Programmable substrate and interaction plane ==
 
-The V2 execution model is shown below. Cargo state is conditional on a verified consumer, and the cross-service bridge is a separate integration, not part of the parser:
+The execution boundaries are shown below, not a claim that each path runs on the target. Cargo requires a verified consumer; the cross-service bridge is separate from the parser:
 
 <pre>
 authored wikitext / templates
           +
 SMW graph state
           +
-Cargo operational state
+Cargo structured records, where verified
           ↓
 MediaWiki parser + Scribunto/Lua
           ↓
-normalize → type-check → bounded rule derivation → project → diagnose
+normalize → check supplied metadata → diagnose / render
           ↓
 MediaWiki views / graph data / maintenance / machine-facing projections
           ↕
@@ -167,7 +167,7 @@ Current source may retain compatibility templates where existing callers or rend
 
 See <code>Template/README.md</code>.
 
-== Lua: compiler/type-system/inference-and-projection layer ==
+== Lua: compiler, validation and presentation ==
 
 V2 began with one bounded module: <code>Module:Structure</code>, initially performing runtime validation of explicit identity supplied to <code>Template:Knowledge object</code>. That proof is now matured into the first <code>Module:BITwiki/*</code> compiler family.
 
@@ -193,7 +193,7 @@ The runtime schema is deliberately not the whole ontology. It contains only gove
 
 Future Lua should mature from demonstrated needs: Cargo/SMW query normalization, relationship panels, inverse displays, contextual navigation, entity cards, Book Matter composition, comparisons, epistemic/provenance diagnostics, knowledge health, coverage quests, dependency views, graph projections and explicit bounded rules.
 
-Lua derivation does not automatically create a new canonical assertion. Stored assertion, derived display, derived diagnostic and proposed persistent assertion are distinct states.
+The current knowledge-object compiler does not infer relationships or return derived facts. Any future bounded inference must be separately justified; a computed display or diagnostic is not a new stored assertion.
 
 See [[BITwiki:Lua architecture]].
 
@@ -226,11 +226,11 @@ A short category source file is therefore not automatically a stub. The relevant
 
 Administrative categories remain intentionally concise.
 
-== Cargo: bounded operational state ==
+== Cargo: general-purpose structured records ==
 
-Cargo is a candidate for suitable repeated structured records where the target supports it, not a reason to publish internal work queues. The formerly source-controlled <code>Knowledge_requests</code> queue and its public template have been retired from the deployable corpus; its records are preserved outside MediaWiki source. No active Cargo-backed public research queue is claimed.
+Cargo supports relational records and queries for suitable observations, datasets, inventories and workflow records where verified. That capability does not authorize publishing internal work queues. The formerly source-controlled <code>Knowledge_requests</code> queue and its public template have been retired from the deployable corpus; its records are preserved outside MediaWiki source. No active Cargo-backed public research queue is claimed.
 
-This is deliberately not page-identity duplication. Request records are project-operational objects with repeated fields and mutable workflow state; canonical knowledge remains modeled through pages, SMW properties, relationships, and provenance.
+The retired queue is one historical use, not the limit of Cargo. Choose table ownership, keys and relationships deliberately; do not duplicate canonical identity or graph assertions as a side effect of building a table.
 
 A hypothetical research workflow illustrates why implementation should follow a genuine use case rather than an extension checklist:
 

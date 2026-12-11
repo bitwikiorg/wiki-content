@@ -1,16 +1,14 @@
-{{Source status|status=source-grounded architecture|note=Reconciles the V2 repository with the MediaWiki namespaces and extension surfaces captured from the live BITwiki installation, and defines the programmable substrate boundary with BIThub/Discourse.}}
+{{Source status|status=source-grounded architecture|note=Distinguishes the captured installation, current V2 source, and target-runtime evidence, and defines the programmable substrate boundary with BIThub/Discourse.}}
 
 = MediaWiki substrate =
 
-BITwiki V2 is implemented on MediaWiki. The repository must therefore model the wiki that actually exists rather than allowing convenient filesystem folders to become an invented architecture.
+MediaWiki is BITwiki V2's platform for canonical pages and programmable knowledge. The captured installation records what was observed at the time. The current repository shows what V2 defines and which source pages and modules use it. Neither establishes what a particular target currently runs. On that target, [[Special:NamespaceInfo]], [[Special:Version]] and site information from the MediaWiki API establish configuration; rendering, queries and workflow behavior require separate checks.
 
-The authoritative current runtime signals are [[Special:NamespaceInfo]], [[Special:Version]], the live MediaWiki API, and explicit live verification. Repository structure is a source-control projection of those surfaces; a historical snapshot is provenance, not current runtime authority.
-
-MediaWiki is also BITwiki's programmable knowledge execution substrate. Authored wikitext, Semantic MediaWiki graph state, Cargo operational state, and Scribunto/Lua computation compose into page, graph, diagnostic, machine-facing, and BIThub-consumable projections. See [[BITwiki:Programmable knowledge substrate]].
+The architecture combines authored wikitext, Semantic MediaWiki graph state, and Scribunto/Lua computation. An approved Cargo consumer can supply operational records when its table and behavior are verified. These layers support page, graph, and diagnostic views as well as machine-facing projections; any BIThub integration is verified separately. See [[BITwiki:Programmable knowledge substrate]].
 
 == Current source/runtime mapping ==
 
-The captured installation exposes the standard MediaWiki namespaces together with extension namespaces used by Semantic MediaWiki and Scribunto.
+The captured installation exposed MediaWiki namespaces and extension surfaces for Semantic MediaWiki and Scribunto. The table describes how <code>manifest.json</code> maps V2 source to runtime titles and content models; it is not a fresh inventory of any target.
 
 {| class="wikitable"
 ! Runtime surface
@@ -56,12 +54,12 @@ The captured installation exposes the standard MediaWiki namespaces together wit
 | <code>smw/schema</code>
 | <code>SMWSchema/</code>
 | Semantic MediaWiki schema/profile content model
-| Current live schema pages recovered; colon in namespace-local titles is filename-encoded
+| Schema pages recovered from the captured installation; colon in namespace-local titles is filename-encoded
 |-
 | MediaWiki
 | <code>MediaWiki/</code>
 | Runtime-affecting interface/configuration pages
-| Current public pages recovered; changes require deployment care
+| Public interface/configuration pages recovered from the captured installation; changes require deployment care
 |-
 | Help
 | <code>Help/</code>
@@ -130,11 +128,11 @@ Use the smallest native primitive whose semantics match the job.
 | Scribunto as HTTP client/daemon
 |}
 
-This division is a default, not a prohibition against combination. A template may emit semantic properties; a Lua module may support a template; a category may contain an SMW query; a Concept may feed another query; BIThub may render a canonical BITwiki entity through an integration layer. Composition is valuable when each layer retains a clear job.
+This division is a default, not a prohibition against combination. A template may emit semantic properties; a Lua module may support a template; a category may contain an SMW query; a Concept may feed another query; BIThub may render a canonical BITwiki entity through a separately verified integration. Composition is valuable when each layer retains a clear job.
 
 == Programmable substrate and interaction plane ==
 
-The V2 execution model is:
+The V2 execution model is shown below. Cargo state is conditional on a verified consumer, and the cross-service bridge is a separate integration, not part of the parser:
 
 <pre>
 authored wikitext / templates
@@ -173,7 +171,7 @@ See <code>Template/README.md</code>.
 
 V2 began with one bounded module: <code>Module:Structure</code>, initially performing runtime validation of explicit identity supplied to <code>Template:Knowledge object</code>. That proof is now matured into the first <code>Module:BITwiki/*</code> compiler family.
 
-Current chain:
+Current source chain:
 
 <pre>
 bitwiki-runtime-schema.json
@@ -203,7 +201,7 @@ See [[BITwiki:Lua architecture]].
 
 SMW is a substrate, not an infobox decoration.
 
-Current V2 use should progressively exercise four distinct layers:
+Distinguish four kinds of SMW use. The V2 source includes property annotations in <code>Template:Knowledge object</code>, an <code>#ask</code> consumer in <code>Template:Knowledge domain category</code>, and the Concept below. The integrity surfaces still need target checks.
 
 # '''Assertions''' — stable properties emitted by knowledge objects and deliberate relationship annotations.
 # '''Queries''' — <code>#ask</code> views that derive navigation from those assertions.
@@ -216,7 +214,7 @@ Native structured Lua access through <code>mw.smw</code> is supplied by Semantic
 
 == Categories as composed navigation objects ==
 
-A substantive Domain category is not required to duplicate a large block of wikitext in every source file. <code>Template:Knowledge domain category</code> provides shared structure and a live SMW query while each Category page supplies domain-specific scope and boundary text.
+A substantive Domain category is not required to duplicate a large block of wikitext in every source file. <code>Template:Knowledge domain category</code> provides shared structure and a source-defined SMW query while each Category page supplies domain-specific scope and boundary text. Check the rendered query results on the target before treating them as current.
 
 A short category source file is therefore not automatically a stub. The relevant test is the rendered and semantic function:
 
@@ -230,7 +228,7 @@ Administrative categories remain intentionally concise.
 
 == Cargo: bounded operational state ==
 
-Cargo is an available extension for suitable repeated structured records, not a reason to publish internal work queues. The formerly source-controlled <code>Knowledge_requests</code> queue and its public template have been retired from the deployable corpus; its records are preserved outside MediaWiki source. No active Cargo-backed public research queue is claimed.
+Cargo is a candidate for suitable repeated structured records where the target supports it, not a reason to publish internal work queues. The formerly source-controlled <code>Knowledge_requests</code> queue and its public template have been retired from the deployable corpus; its records are preserved outside MediaWiki source. No active Cargo-backed public research queue is claimed.
 
 This is deliberately not page-identity duplication. Request records are project-operational objects with repeated fields and mutable workflow state; canonical knowledge remains modeled through pages, SMW properties, relationships, and provenance.
 
@@ -253,7 +251,7 @@ If a future approved Cargo consumer is built, its database table must be separat
 
 == Subobjects and additional exploration remain evidence-gated ==
 
-SMW subobjects, additional Concepts, Network and faceted/drilldown surfaces remain available capabilities, but architecture quality is not measured by turning every extension on everywhere.
+SMW subobjects, additional Concepts, Network and faceted/drilldown surfaces are evidence-gated options, not claims of deployed use. Architecture quality is not measured by turning every extension on everywhere.
 
 Subobjects should appear when a fact needs its own attributes, provenance or qualification. Additional Concepts should appear when repeated query logic has more than one useful consumer. Network/faceted surfaces should appear when they improve an actual exploration workflow. Until those cases exist, a count of zero is an honest result rather than an implementation failure.
 
@@ -276,10 +274,9 @@ python scripts/audit_substrate.py
 python scripts/audit_workflow.py
 </pre>
 
-The audits report/check:
+These are repository checks. In particular, <code>scripts/audit_substrate.py</code> reads the manifest and scans source; it does not query a target, compare live template revisions, or execute parser functions. Together the checks cover:
 
-* configured namespaces and source-control mappings;
-* current live templates missing from deployable <code>Template/</code>;
+* manifest mappings, title projections, mapped directories and source-controlled templates;
 * <code>#ask</code>, <code>#concept</code>, <code>#invoke</code>, <code>#subobject</code> and Cargo primitive counts;
 * semantic property assertion counts;
 * transclusion markup use;
@@ -288,13 +285,13 @@ The audits report/check:
 * operational record integrity and non-publication boundary;
 * request lifecycle integrity and active-request/canonical-page conflicts.
 
-The goal is to make architectural claims falsifiable. A page saying “BITwiki uses Lua” is weak evidence; source-controlled modules plus real <code>#invoke</code> consumers and schema invariants are stronger evidence. Likewise, “Cargo is installed” does not demonstrate any current Cargo-backed workflow; one must have an independently justified schema, consumer and verified runtime behavior.
+Source-controlled modules, a template that calls them through <code>#invoke</code>, and schema checks establish a source-level implementation. They do not show that a target has imported the same revisions or that its parser and indexes produce the intended results.
 
 Generated audit JSON is commit-specific evidence. CI uploads it as an artifact; it is intentionally not committed back to <code>main</code>.
 
 == Deployment order ==
 
-When the substrate is imported into MediaWiki, dependencies should be satisfied before consumers:
+When the substrate is imported into MediaWiki, dependencies should be satisfied before consumers. The sequence shows the dependency principle, not a record of deployment:
 
 <pre>
 MediaWiki / SMW schema prerequisites
@@ -305,14 +302,14 @@ MediaWiki / SMW schema prerequisites
 → Module:Structure and later view modules
 → foundational Templates
 → compatibility Templates
-→ create/recreate required Cargo tables
+→ required Cargo tables, only for approved consumers
 → Concepts
 → Categories / navigation views
 → knowledge objects and operational consumers
 → semantic/Cargo/Lua verification
 </pre>
 
-Exact deployment remains additive and non-destructive. Cross-service BIThub/Discourse integrations have separate authentication, provenance and deployment requirements and should not be inferred from importing this corpus. Maintainer procedures live in the repository runbook, not a public wiki page.
+Deployment is additive and non-destructive by default. Importing this corpus does not deploy a BIThub/Discourse integration; its authentication and behavior must be verified separately. For procedures and post-import checks, see [https://github.com/bitwikiorg/wiki-content/blob/main/docs/deployment.md the repository deployment runbook].
 
 == Sources and evidence ==
 

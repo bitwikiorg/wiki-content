@@ -41,7 +41,7 @@ canonical durable knowledge state
 Lua / queries / navigation project that state into views
 ```
 
-Lua does not own the page's truth. The current metadata path normalizes and checks supplied values and emits diagnostics or presentation through the wrapper. General inference is prospective. Semantic assertions remain in pages/SMW; suitable structured records can use Cargo where verified. Simple and Technical are reader presentations of one canonical subject; legacy Core wording is not a third level.
+Lua does not own the page's truth. The current metadata path normalizes and checks supplied values and emits diagnostics or presentation through the wrapper. General inference is prospective. Semantic assertions remain in pages/SMW; suitable structured records can use Cargo where verified. Simple and Technical are reader presentations of one canonical subject. The shared selector accepts legacy Core arguments without displaying them; use the unsuffixed canonical title when the preferred presentation is unavailable. English is the canonical authored language.
 
 ## Self-modeling substrate
 

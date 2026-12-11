@@ -1,19 +1,20 @@
-<includeonly><div class="hatnote" style="margin-bottom:0.75em;">'''Reading depth:''' {{#ifeq:{{{current|}}}|Simple|'''Simple'''|[[{{{base}}}/Simple|Simple]]}} · {{#ifeq:{{{current|}}}|Core|'''Core'''|[[{{{base}}}|Core]]}} · {{#ifeq:{{{current|}}}|Technical|'''Technical'''|[[{{{base}}}/Technical|Technical]]}}</div></includeonly>
+<includeonly>{{#if:{{{base|}}}|<div class="hatnote" role="navigation" aria-label="Article navigation">
+{{#ifexist:{{{base}}}/Simple|<span style="display:inline-block; margin-right:0.6em;">{{#ifeq:{{FULLPAGENAME}}|{{FULLPAGENAME:{{{base}}}/Simple}}|<strong aria-current="page">Simple</strong>|[[{{{base}}}/Simple|Simple]]}}</span>}}
+{{#ifexist:{{{base}}}/Technical|<span style="display:inline-block; margin-right:0.6em;">{{#ifeq:{{FULLPAGENAME}}|{{FULLPAGENAME:{{{base}}}/Technical}}|<strong aria-current="page">Technical</strong>|[[{{{base}}}/Technical|Technical]]}}</span>}}
+{{#ifeq:{{FULLPAGENAME}}|{{FULLPAGENAME:{{{base}}}}}||{{#ifexist:{{{base}}}|<span style="display:inline-block;">[[{{{base}}}|Canonical article]]</span>}}}}
+</div>}}</includeonly>
 <noinclude>
 = Reading depth =
 
-Navigation between the three reader-depth surfaces of one concept.
+Offers the available '''Simple''' and '''Technical''' presentations of the subject named by <code>base</code>. The link to the unsuffixed '''Canonical article''' is a subject route and fallback, not a third reading level. Missing presentations are not linked, and a page never gets a fallback link to itself.
 
 <pre>
 {{Reading depth
  |base=Algorithm
- |current=Core
 }}
 </pre>
 
-Allowed <code>current</code> values are <code>Simple</code>, <code>Core</code>, and <code>Technical</code>.
-
-This template is presentation/navigation only. It does not emit a semantic property and does not create three ontological identities.
+Existing <code>current=Simple</code>, <code>current=Technical</code> and <code>current=Core</code> calls still work; the template uses the displayed page title, not the legacy argument, to mark the current presentation. Use <code>base</code> for new calls. The template emits no semantic properties and does not change article identity. Its bounded page-existence checks require ParserFunctions; test native rendering and cache behavior on the target after import.
 
 See [[BITwiki:Readable depth and localization]].
 

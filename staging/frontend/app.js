@@ -408,16 +408,18 @@ function renderPortalRead(page, portal) {
 function renderDepthLinks(page) {
   if (page.namespace !== 'Main') return '';
   const base = page.title.replace(/\/(?:Simple|Technical)$/, '');
-  const variants = [
-    ['Simple', `${base}/Simple`],
-    ['Core', base],
-    ['Technical', `${base}/Technical`],
-  ];
-  const available = variants.map(([label, title]) => ({ label, title, page: findPageByTitle(title) })).filter(item => item.page);
-  if (available.length < 2) return '';
-  return `<nav class="reading-depth" aria-label="Reading depth">
-    <span>Read as</span>
-    ${available.map(item => `<a href="${pageHref(item.page)}" class="${item.title === page.title ? 'current' : ''}">${item.label}</a>`).join('')}
+  const available = ['Simple', 'Technical'].map(label => ({
+    label,
+    page: findPageByTitle(`${base}/${label}`),
+  })).filter(item => item.page);
+  const canonical = base === page.title ? null : findPageByTitle(base);
+  if (!available.length && !canonical) return '';
+  return `<nav class="reading-depth" aria-label="Article navigation">
+    ${available.length ? '<span>Read as</span>' : ''}
+    ${available.map(item => item.page.title === page.title
+      ? `<a href="${pageHref(item.page)}" class="current" aria-current="page">${item.label}</a>`
+      : `<a href="${pageHref(item.page)}">${item.label}</a>`).join('')}
+    ${canonical ? `<a href="${pageHref(canonical)}">Canonical article</a>` : ''}
   </nav>`;
 }
 

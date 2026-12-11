@@ -1,250 +1,112 @@
-{{Source status|status=source-grounded architecture|note=Defines the V2 execution model that matures the existing MediaWiki, Scribunto, Semantic MediaWiki, Cargo, Book Matter, relationship, and BIThub/Discourse surfaces without treating speculative capabilities as deployed.}}
+{{Source status|status=source-grounded architecture|note=Defines the system-level architecture; supporting specifications distinguish repository contracts from target-runtime behavior.}}
 
 = Programmable knowledge substrate =
 
-BITwiki is not only a collection of documents. It is a programmable knowledge substrate in which authored knowledge, structured state, deterministic computation, and multiple user/agent interfaces remain distinct but composable.
-
-The central execution model is:
-
-<pre>
-authored wikitext / templates
-          +
-Semantic MediaWiki graph state
-          +
-Cargo operational state
-          ↓
-MediaWiki parser + Scribunto/Lua
-          ↓
-normalize → type-check → derive bounded rules → project → diagnose
-          ↓
-page / navigation / comparison / graph / maintenance / machine-facing views
-          ↕
-BIThub / Discourse integration layer
-          ↕
-humans + agents + workflows
-</pre>
-
-'''Lua is BITwiki's deterministic compiler/type-system/inference-and-projection layer.''' MediaWiki remains the execution substrate and page/revision system. Wikitext remains the primary authoring syntax. Semantic MediaWiki and Cargo remain structured state layers. BIThub/Discourse remains the interactive collaboration and workflow surface.
-
-== Compiler is an architectural role ==
-
-The word ''compiler'' does not mean Scribunto replaces MediaWiki's wikitext parser. MediaWiki parses wikitext and invokes modules. Lua then receives bounded inputs and wiki-resident structured data and performs deterministic transformations over them.
-
-The useful compiler analogy is a sequence of passes:
-
-# '''Normalize''' — canonicalize arguments, identifiers, lists, dates, units, labels, and other representations without changing their asserted meaning.
-# '''Type-check''' — validate entity types, Domains, epistemic states, relationship shapes, required fields, and other governed contracts.
-# '''Resolve''' — obtain relevant wiki-resident state through supported MediaWiki, Cargo, or Semantic MediaWiki interfaces.
-# '''Derive''' — apply explicit bounded rules whose semantics are documented and safe for the relevant relation/data type.
-# '''Project''' — choose and compose a view: relationship panel, breadcrumb, entity card, comparison, adjacency list, graph payload, maintenance panel, learning view, contribution quest, or other interface.
-# '''Diagnose''' — expose malformed state, missing required knowledge, contradictions represented in structured state, dependency problems, stale mappings, or other actionable signals.
-
-These passes may be implemented by multiple composable modules. The architecture is more important than any particular `Module:` title.
-
-== Source of truth by layer ==
-
-{| class="wikitable"
-! Layer !! Owns !! Does not own
-|-
-| Authored pages / Book Matter || explanation, definitions, arguments, context, evidence-bearing prose, canonical reusable matter || implicit global inference
-|-
-| Semantic MediaWiki || durable typed page properties and graph relationships || arbitrary UI policy
-|-
-| Cargo || repeated structured operational records and queryable workflow state || canonical knowledge graph identity
-|-
-| Lua / Scribunto || deterministic normalization, validation, bounded inference, transformation, view models, rendering logic, diagnostics || autonomous state, external networking, hidden truth judgments
-|-
-| Templates || stable wikitext-facing invocation and declarative composition surfaces || deep duplicated procedural logic
-|-
-| MediaWiki || parsing, revisions, transclusion, namespaces, permissions, cache/execution environment, APIs || BITwiki-specific semantic policy by itself
-|-
-| BIThub / Discourse || conversation, coordination, active inference, contribution workflow, human/agent interaction || canonical durable knowledge merely because it appeared in a discussion
-|-
-| External agents / BITCORE workflows || research, synthesis, natural-language reasoning, external tools/APIs, proposed edits and structured findings || silent authority over canonical wiki state
-|}
-
-This separation prevents a view from becoming the database, a conversation from becoming canon, or a deterministic parser-time function from pretending to be an autonomous agent.
-
-== BIThub / Discourse as the interaction plane ==
-
-Many users and agents should not need to understand MediaWiki internals to interact with BITwiki's knowledge substrate.
-
-BIThub provides the conversational and workflow-facing surface around the durable wiki. A request may begin as a discussion, research task, question, comparison, proposed relationship, missing-knowledge signal, or contribution workflow. Stable results can then enter the MediaWiki layer through explicit integration and review paths.
-
-<pre>
-human / agent
-     ↓
-BIThub topic, workflow, command, assistant or interface
-     ↓
-authenticated integration bridge
-     ↓
-MediaWiki API / page-template contracts / query surfaces
-     ↓
-SMW + Cargo + canonical page state
-     ↓
-Lua compiler/projection layer
-     ↓
-contextual view or diagnostic
-     ↓
-MediaWiki and/or BIThub presentation
-</pre>
-
-The '''integration bridge is not Scribunto'''. Lua executes inside MediaWiki's sandbox and should not be treated as the HTTP client, daemon, event consumer, queue worker, or secret-bearing transport between Discourse and MediaWiki. Transport belongs to explicit server-side integrations, plugins, APIs, workflows, or agents with appropriate authentication.
-
-Lua's role is to make wiki state coherent and reusable once the request reaches the knowledge substrate, and to produce deterministic outputs that MediaWiki pages or BIThub integrations can consume.
-
-== One state, many interfaces ==
-
-A durable semantic assertion should normally be stored once and projected differently by context.
-
-Example:
-
-<pre>
-Bitcoin Core → Implements → Bitcoin protocol
-</pre>
-
-Possible projections include:
-
-* on the Bitcoin Core page: '''Implements → Bitcoin protocol''';
-* on the Bitcoin protocol page: '''Implemented by ← Bitcoin Core''';
-* in a graph: a directional edge;
-* in BIThub: a compact entity/relationship card attached to a discussion;
-* for an agent: a structured adjacency object;
-* in maintenance: a validation warning if the relation violates a documented contract.
-
-The inverse display does not require storing a second assertion. Presentation derivation is different from asserting a new fact.
-
-== Inference policy ==
-
-Lua may perform inference only when the rule is explicit, deterministic, bounded, and semantically justified.
-
-Safe examples include:
-
-* deriving an inverse '''display label''' from a stored directional edge;
-* normalizing equivalent date/unit/string representations;
-* identifying that a required field is absent;
-* calculating structural completeness from explicitly defined criteria;
-* identifying a dependency path for navigation or blast-radius inspection;
-* generating a contribution task from an explicit missing-coverage condition.
-
-Unsafe universal assumptions include:
-
-* treating generic causality as transitive;
-* manufacturing epistemic standing from page shape or source prestige;
-* turning co-occurrence into a semantic relationship;
-* silently persisting inferred facts as if they were authored assertions;
-* resolving natural-language contradiction without an evidence-bearing external process.
-
-Persistent derived assertions require an explicit provenance and governance policy. By default, Lua derivations are projections/diagnostics, not hidden writes to canonical state.
-
-== Self-assembling pages ==
-
-A rendered page can be understood as a composition rather than a monolithic document:
-
-<pre>
-canonical authored Book Matter
-+ semantic identity
-+ graph neighborhood
-+ epistemic/provenance state
-+ operational context where appropriate
-+ deterministic Lua view rules
-= rendered knowledge interface
-</pre>
-
-This supports context-sensitive infoboxes, related-page navigation, recursive taxonomy views, procedural comparisons, knowledge-health panels, graph projections, research tasks, learning paths, and other interfaces without duplicating the underlying knowledge.
-
-The parent knowledge object must remain coherent and auditable. Dynamic composition must not make canonical authorship, provenance, or dependencies opaque.
-
-== Agent-readable and interface-neutral knowledge ==
-
-A Lua projection should not assume that its only consumer is the desktop article skin.
-
-Where useful, the same normalized intermediate representation should support:
-
-* human-readable MediaWiki rendering;
-* compact BIThub/Discourse cards or embeds;
-* API-oriented structured payloads generated by an integration layer;
-* agent context assembly;
-* graph visualization;
-* maintenance/audit views;
-* learning and contribution interfaces.
-
-The preferred architecture is therefore:
-
-<pre>
-wiki state
-   ↓
-normalized view model
-   ├── MediaWiki rendering
-   ├── BIThub rendering
-   ├── graph projection
-   └── agent/machine projection
-</pre>
-
-Do not maintain separate semantic truth for each interface.
-
-== Dogfooding the stack ==
-
-BITwiki should be able to describe the systems that make BITwiki possible.
-
-A material technology used by the platform should normally have two distinct forms when both are useful:
-
-# a canonical Main-namespace knowledge object explaining what the technology is;
-# a BITwiki project/architecture page explaining how BITwiki uses it, its runtime role, dependencies, constraints, and deployment consequences.
-
-This applies progressively to languages, runtimes, applications, extensions, modules, scripts, databases, services, agents, protocols, APIs, daemons, kernels, and other consequential components.
-
-The rule is not to manufacture pages for every transitive dependency. A component becomes first-class when understanding it materially improves operation, architecture, governance, contribution, debugging, provenance, or interoperability.
-
-== Current implementation ==
-
-The first deployed V2 Lua consumer remains `Template:Knowledge object` through `Module:Structure`. The implementation now treats `Module:Structure` as a public validation wrapper and delegates deterministic normalization/type checking to the `Module:BITwiki/*` compiler family.
-
-The compiler-facing controlled vocabulary is source-controlled in `bitwiki-runtime-schema.json` and projected into `Module:BITwiki/Data/Schema` for `mw.loadData()` consumption. This is intended to prevent each module from inventing a private schema.
-
-Cargo is already available to Lua through `mw.ext.cargo`. Native SMW objects through `mw.smw` require the SemanticScribunto capability and must not be assumed until the deployed extension/runtime combination supports it. Parser-function bridging can be used only where the trade-off is explicit.
-
-== Security and execution boundary ==
-
-Scribunto is intentionally sandboxed and resource-bounded. The compiler layer must therefore remain parse-time deterministic computation over permitted wiki state.
-
-It is not the place for:
-
-* filesystem access;
-* arbitrary network requests;
-* long-running/background computation;
-* secret management;
-* autonomous scheduling;
-* persistent private memory;
-* unrestricted process execution;
-* LLM inference.
-
-Those responsibilities belong to MediaWiki/Discourse extensions, APIs, backend services, BIThub workflows, BITCORE agents, or other explicitly governed infrastructure.
-
-== Design test ==
-
-Before adding Lua, ask:
-
-# Is the logic reusable and non-trivial?
-# Does it transform or validate existing state rather than invent a second source of truth?
-# Is the rule deterministic and safe at parse time?
-# Does more than one interface or consumer benefit from a normalized representation?
-# Can the behavior be tested independently of presentation?
-# Would keeping the logic in wikitext create duplication, parser-function complexity, or semantic drift?
-
-If not, a template, query, property, authored page, or external workflow may be the better primitive.
-
-== References ==
-
-* [https://www.mediawiki.org/wiki/Extension:Scribunto MediaWiki — Scribunto]
-* [https://www.mediawiki.org/wiki/Extension:Scribunto/Lua_reference_manual MediaWiki — Lua reference manual]
-* [https://www.mediawiki.org/wiki/Extension:Cargo/Other_features#Lua_support MediaWiki — Cargo Lua support]
-* [[BITwiki:Lua architecture]]
-* [[BITwiki:MediaWiki substrate]]
-* [[BITwiki:Book Matter]]
-* [[BITwiki:Relationships]]
-* [[BITwiki:Interoperability]]
-* [[BITwiki:Ecosystem]]
+== Summary ==
+BITwiki's '''programmable knowledge substrate''' is an architecture in which knowledge can be read as an article, queried as relationships or records, transformed by explicit rules, and reused through different interfaces. BITwiki adopts it so that a human investigating a subject and a software agent comparing records can work from the same maintained knowledge without being limited to the same presentation. A material's definition and citations can stay in its article, its relationships can support discovery, and measurements under different conditions can be compared in a table or exported for further analysis. The resulting graph, table, or export is a view of knowledge, not a new authority for it.
+
+The architecture has six complementary foundations: knowledge representation, semantic knowledge, structured data, query and computation, visualization, and interoperability. They describe functions BITwiki must be able to compose, not six software packages or six steps every article must pass through. Their composition supports acquiring, exploring, transforming, and reusing knowledge.
+
+== The six foundations ==
+MediaWiki supplies the page and revision system, parser, permissions, and interfaces on which these foundations build. A single technology may serve several functions. Semantic MediaWiki represents relationships and queries them; Cargo stores tabular records and can present or export them. Conversely, a single function can be served by several tools: queries, parser functions, Lua, and separately governed services can all perform computation, under different constraints.
+
+{{#mermaid:graph TD;
+  R["Knowledge representation"] --> S["Semantic knowledge"];
+  R --> D["Structured data"];
+  S --> Q["Query and computation"];
+  D --> Q;
+  R --> V["Visualization"];
+  Q --> V;
+  S --> I["Interoperability"];
+  Q --> I;
+  V --> U["Acquisition, exploration, transformation and reuse"];
+  I --> U;
+}}
+''Architecture map. Authored material can be read or visualized directly; its assertions and records also support queries and exchange. The arrows show useful compositions, not a mandatory execution order.''
+
+=== Knowledge representation ===
+Keep the account a reader needs to evaluate the knowledge: definitions, explanations, methods, citations, qualifications, and mathematical expressions. Wikitext provides authored content; templates make recurring structures consistent; [[BITwiki:Book Matter|Book Matter]] distinguishes material that serves different purposes in an article. Use [[BITwiki:Transclusion|transclusion]] for shared content that should be maintained once, while keeping its source and context recognizable where it appears. A rendered equation can explain a relationship without asserting that the wiki has executed it or that every variable has a corresponding data field.
+
+Put information into structured representations when it needs to be selected, combined, compared, or exchanged as data. Keep explanations and caveats accessible to readers. A numeric value in a table does not replace the prose that explains the method or when the value applies.
+
+=== Semantic knowledge ===
+Give concepts, entities, and relationships explicit meaning that people and software can inspect. Semantic MediaWiki (SMW) supports typed properties, page-to-page relations, stored query concepts, and semantic schemas. A page can describe a subject, a property can express a particular relation, and a concept can select objects satisfying a condition. These are different responsibilities: a page is not the subject itself, a category is not necessarily a formal class, and a query result does not establish a fact about every object it lists.
+
+Use a relationship only when the claim warrants its meaning and direction. In the repository, [[Scribunto]] has a <code>Depends on</code> assertion pointing to [[MediaWiki]], and the property is declared as type <code>Page</code>. A view starting at MediaWiki can label that edge “depended on by” without storing a second assertion or declaring dependency transitive. A text value naming a page does not by itself supply that same machine-readable reference. See [[BITwiki:Ontology|Ontology]], [[BITwiki:Semantic properties|Semantic properties]], and [[BITwiki:Relationships|Relationships]].
+
+=== Structured data ===
+Represent repeatable records with named fields, types, and a declared meaning for each row. Cargo provides general-purpose relational storage and querying for measurements, historical records, datasets, inventories, or appropriate operational records. A relation such as “this specimen is made of this material” and a table of successive measurements for that specimen are complementary representations, not interchangeable stores.
+
+Use a record key and explicit links when a table must refer to an article or another table. Define the grain of the data before joining or aggregating it: one row per observation is not one row per specimen, source, or experimental run. If two stores carry the same information, make clear which record governs it and which is a projection. SMW also supports structured facts and Cargo can represent relationships between records; the choice depends on meaning, access, and the questions the data must answer, not an exclusive technology split.
+
+=== Query and computation ===
+Select the right operation for the question. SMW inline queries can retrieve entities and properties; Semantic Compound Queries can display multiple SMW query results together without implying a relational join across stores. Cargo queries can filter, join, and aggregate tabular records. Parser functions and Scribunto/Lua can validate inputs, normalize values, compute derived quantities, and prepare views. SemanticScribunto offers a structured SMW interface for Lua where its target-runtime contract is verified; Lua access to Cargo is likewise conditional on the available integration. When a computation needs both stores, use an explicit identifier mapping and defined treatment of missing or unmatched records rather than assuming an implicit join.
+
+The repository illustrates one path: <code>Template:Knowledge object</code> invokes <code>Module:Structure</code> for validation and display. The validation entry point delegates normalization and vocabulary checks to <code>Module:BITwiki/Compiler</code>; the wrapper handles Domain and status rendering. That path does not establish general inference, an automatic cross-store query service, or factual verification. [[BITwiki:Lua architecture|Lua architecture]] specifies the implementation contract, including how the controlled vocabulary in <code>bitwiki-runtime-schema.json</code> is projected for the compiler. That vocabulary is a software contract, not the whole ontology.
+
+=== Visualization ===
+Choose a view for the question a reader is asking. KnowledgeGraph can expose selected SMW relationships as a semantic graph; Network can show links between wiki pages. A link graph shows navigation structure, not that its edges are validated semantic assertions. Mermaid can express an authored process or conceptual model, while Semantic Result Formats can present the results of SMW inline queries as suitable tables, charts, or other views. Relational query results can also be tabulated or charted through Cargo's output formats or another explicit projection. Overlap is useful when the tools make different questions easier to answer.
+
+An interactive view should retain a route back to the article or records, and state which relations, records, filters, and limits it uses. A graph can reveal a path worth investigating without establishing what the path means. A chart can compare observations without establishing a causal explanation. Keep essential explanations available without the interactive view.
+
+=== Interoperability ===
+Exchange enough meaning for another system to use the knowledge correctly. MediaWiki APIs provide page and revision access; extension query APIs and exports can expose other supported representations. RDF expresses graphs using identifiers, predicates, and values; SPARQL queries an RDF dataset. An RDF export is a basis for interoperability, not itself a SPARQL endpoint. A service exposing exported RDF would need an explicit dataset boundary, stable identifiers, refresh behavior, and controls over what is shared. The architecture does not select a specific store or imply that one is deployed.
+
+Carry the identity of the source record, its version, relevant qualifiers, and the provenance needed to interpret it. An external identifier or interwiki link does not establish equivalence. A format that cannot carry a qualification must link to it or disclose the loss rather than imply a faithful round trip. See [[BITwiki:Interoperability|Interoperability]] for mapping and exchange rules.
+
+== How knowledge moves through the substrate ==
+Representing knowledge, deriving outputs, and testing new interpretations can happen repeatedly and in different orders. A reader may start at a graph, follow a connection to an article, locate a relevant dataset, and then raise a question about a measurement. Review can narrow a claim, reject it, or integrate it with evidence. A correction upstream should prompt checks of affected views and exports; it does not make every downstream claim wrong or guarantee that every cached result refreshed.
+
+{{#mermaid:graph TD;
+  A["Acquire evidence or identify a gap"] --> B["Represent a claim, record or proposal"];
+  B --> C["Review evidence, scope and provenance"];
+  C -- revise or gather evidence --> A;
+  C -- authorized integration --> K["Canonical article, assertion or record"];
+  K --> D["Query, compute or project"];
+  K --> E["Read and cite directly"];
+  D --> F["Explore, exchange and reuse"];
+  E --> F;
+  F -- new questions or corrections --> A;
+  K -- correction --> G["Check affected views and exports"];
+  G --> D;
+}}
+''Readers and agents can enter the cycle anywhere. Read and computation paths do not bypass the review and authorization boundary for new canonical assertions.''
+
+== Compositions across disciplines ==
+These examples describe implementations the architecture can support; they do not claim that the example records, views, or integrations already run.
+
+=== Materials science: comparing conductivity ===
+A materials article explains thermal conductivity and cites the measurement method. Semantic properties connect the material to its class and to the measurement technique where those relations are warranted. Relational tables hold specimen and observation records; each observation carries its own key, specimen key, temperature, direction, measurement, units, and source. A query joins the records and selects comparable observations. A bounded transformation can convert units; it cannot make measurements in different directions or under incompatible conditions comparable. A plot shows conductivity against temperature with specimen and direction distinguishable, while the exchange view includes record identifiers and conditions so a consumer can reconstruct the comparison.
+
+{{#mermaid:graph TD;
+  A["Materials article and cited method"] --> S["Semantic links to material and method"];
+  A --> R["Specimen and observation records"];
+  S -- select relevant subjects --> Q["Select comparable measurements"];
+  R -- join on specimen key --> Q;
+  Q --> N["Normalize units, retain conditions"];
+  N --> P["Plot by temperature and direction"];
+  N --> X["Export keyed records with provenance"];
+  P --> A;
+}}
+''The comparison depends on linked subjects, keyed records, and a documented computation. The plot links back to the method and does not replace the observations.''
+
+=== History of science: tracing a revised measurement ===
+An article explains how a published measurement changed between editions. Book Matter carries the argument and citations to the exact passages. Semantic relations can connect the works or versions when the documentary record supports those relations. Relational rows preserve what each edition reports, including the date, unit, and source locator. A query can produce a version timeline, and an export can retain the distinction between an original statement and a revised one. If two later summaries copy the first edition, a timeline may show the statement circulating; it does not count those summaries as independent measurements. If the later edition changes the method rather than correcting an error, the comparison must preserve that distinction. See [[BITwiki:Provenance|Provenance]].
+
+== Architectural boundaries ==
+* '''Canonical knowledge is traceable.''' Authored explanations belong to revisioned pages and Book Matter; semantic assertions and relational records have defined owners. A graph, cache, infobox, BIThub card, or agent-facing response should not maintain its own competing version of the facts. Preserve valid support, identify dependencies, and make transformations attributable to the source revision or dataset.
+* '''Assertions and derived outputs are different.''' Limit automated derivation to explicit, deterministic, bounded rules where the data and relation justify them. An inverse display label, normalized unit, or validation diagnostic is not a newly supported assertion. Co-occurrence is not a relationship; two causal links do not give a general license to conclude a third. Publishing a persistent derived assertion requires evidence, provenance, review, and an authorized write path.
+* '''Validation has a defined scope.''' Check types, vocabularies, identifiers, input bounds, and the behavior of projections. A structurally valid record can still be wrong. Evidence, interpretation, and editorial authority are handled through [[BITwiki:Claim validation|Claim validation]], [[BITwiki:Epistemic audit|Epistemic audit]], and [[BITwiki:Editorial protocol|Editorial protocol]]. A repository check does not verify that an extension, query format, index, or API behaves on a target installation.
+* '''Read paths are not write paths.''' Keep parse-time computations resource-bounded and free of incidental writes or external network activity. Scribunto does not own external transport, credentials, background work, or publishing authority. MediaWiki and approved services enforce access boundaries; public graphs, queries, and exports must not reveal restricted records or metadata by indirection.
+* '''Interfaces project knowledge and can propose changes.''' MediaWiki is the durable knowledge layer. BIThub supports discussion and coordination; BITCORE and other authorized workflows or agents can retrieve, investigate, compute, and propose. Authenticated APIs or services carry permitted exchanges. A discussion, model answer, or tool result does not become canonical simply because an integration can transfer it.
+
+In practice, choose the smallest combination that preserves meaning and answers the question. Use a template for a stable authoring interface, a property for a relationship, a table for repeated measurements, a query for selection, and a bounded transformation where it adds information the query cannot express. Prefer an interface-neutral representation when multiple consumers need the same result. Document which capabilities the source implements, what an example demonstrates, and what still needs target verification. Neither a snapshot nor a temporary limitation defines the architecture. Where a component warrants both a general explanation and a BITwiki-specific specification, keep their jobs distinct: [[Scribunto]] explains the technology, while [[BITwiki:Lua architecture|Lua architecture]] explains what BITwiki expects of it.
+
+== Technical references ==
+* BITwiki specifications: [[BITwiki:MediaWiki substrate|MediaWiki substrate]] (runtime and deployment boundaries); [[BITwiki:Lua architecture|Lua architecture]] (compiler contract); [[BITwiki:Book Matter|Book Matter]], [[BITwiki:Templates and categories|Templates and categories]], and [[BITwiki:Transclusion|Transclusion]] (composition); [[BITwiki:Semantic properties|Semantic properties]] and [[BITwiki:Relationships|Relationships]] (graph meaning); [[BITwiki:Interoperability|Interoperability]] (exchange); [[BITwiki:Ecosystem|Ecosystem]] (system responsibilities).
+* Query and data: [https://github.com/SemanticMediaWiki/SemanticMediaWiki/blob/master/docs/architecture/writing.resultprinter.md SMW inline query result architecture], [https://www.mediawiki.org/wiki/Extension:Cargo/Querying_data Cargo queries], [https://www.mediawiki.org/wiki/Extension:Semantic_Compound_Queries Semantic Compound Queries], [https://www.mediawiki.org/wiki/Extension:Scribunto/Lua_reference_manual Scribunto Lua reference], [https://github.com/SemanticMediaWiki/SemanticScribunto/blob/master/docs/mw.smw.ask.md SemanticScribunto query interface].
+* Views: [https://www.mediawiki.org/wiki/Extension:KnowledgeGraph KnowledgeGraph], [https://www.mediawiki.org/wiki/Extension:Network Network], [https://github.com/SemanticMediaWiki/Mermaid/blob/master/docs/USAGE.md Mermaid parser-function usage], and [https://www.mediawiki.org/wiki/Extension:Semantic_Result_Formats Semantic Result Formats].
+* Exchange: [https://www.mediawiki.org/wiki/API:Main_page MediaWiki Action API], [https://www.semantic-mediawiki.org/wiki/Help:RDF_export SMW RDF export], [https://www.w3.org/TR/rdf11-concepts/ W3C RDF 1.1 Concepts], and [https://www.w3.org/TR/sparql11-query/ W3C SPARQL 1.1 Query Language].
 
 [[Category:BITwiki architecture]]
 [[Category:BITwiki meta]]

@@ -153,6 +153,58 @@ class SourceContractTests(unittest.TestCase):
             self.assertIn("Updated canonical explanation.", result)
         # These are isolated staging-only pilot hosts, not production Main pages.
 
+    def test_measurement_traceability_is_reused_in_technical_metrology(self):
+        """Expand the actual canonical paragraph in its actual article consumer."""
+        def main(title):
+            return (ROOT / "Main" / (title + ".mediawiki")).read_text(encoding="utf-8")
+
+        source = main("Measurement")
+        consumer = "Semiconductor metrology/Technical"
+        host = main(consumer)
+        section = staging.extract_section(source, "Traceability is a property of a result")
+        self.assertIsNotNone(section)
+        selected = re.findall(r"<onlyinclude>(.*?)</onlyinclude>", source, re.S)
+        self.assertEqual(len(selected), 1)
+        paragraph = selected[0]
+        self.assertIn(paragraph, section)
+        self.assertIn("A traceable result can still be too uncertain", section)
+        self.assertIn("The measurand, procedure, reference chain and conditions", paragraph)
+        self.assertNotRegex(paragraph, r"\[\[[^\]\n]+::|\[\[Category:|\{\{")
+        parsed_host = staging.parse_page(host, set())
+        self.assertIn("Measurement", parsed_host["transclusions"])
+        self.assertNotIn("Measurement", staging.parse_page(main("Semiconductor metrology"), set())["transclusions"])
+
+        def render(value):
+            return staging.expand_static_transclusions(host, consumer, {"Measurement": value})
+
+        expanded = render(source)
+        self.assertEqual(expanded.count(paragraph), 1)
+        self.assertIn("For a reported pitch or linewidth", expanded)
+        self.assertNotIn("balance may be calibrated", expanded)
+        self.assertNotIn("Preview cannot resolve transclusion", expanded)
+        self.assertEqual(len(re.findall(r"<references\s*/>", expanded, re.I)), 1)
+        for name in ("trace-vim", "trace-nist"):
+            tag = f'<ref name="{name}">'
+            self.assertEqual(expanded.count(tag), 1)
+            self.assertLess(expanded.index(tag), expanded.index("<references"))
+        original_parse = staging.parse_page(host, set())
+        expanded_parse = staging.parse_page(expanded, set())
+        for field in ("identity", "semantic", "categories"):
+            self.assertEqual(original_parse[field], expanded_parse[field])
+
+        # A canonical wording change enters the consumer without a second copy.
+        edited = source.replace("reference chain and conditions", "revised chain and conditions", 1)
+        self.assertNotEqual(source, edited)
+        self.assertIn("revised chain and conditions", render(edited))
+        # The consumer's own included introduction does not pass on the paragraph.
+        extracted = staging.expand_static_transclusions(
+            "{{:Semiconductor metrology/Technical}}",
+            "Probe",
+            {consumer: host, "Measurement": source},
+        )
+        self.assertNotIn(paragraph, extracted)
+        self.assertIn("quantitative characterization of wafer materials", extracted)
+
     def test_composition_cycles_are_reported_not_infinitely_expanded(self):
         lookup = {"Pilot/A": "{{:Pilot/B}}", "Pilot/B": "{{:Pilot/A}}"}
         result = staging.expand_static_transclusions("{{:Pilot/A}}", "Pilot/Host", lookup)
@@ -291,6 +343,8 @@ class SourceContractTests(unittest.TestCase):
         for segment in page.split("[[")[1:]:
             link = segment.split("]]", 1)[0]
             target = link.split("|", 1)[0].split("#", 1)[0].strip()
+            # A leading colon links to a category without categorizing the page.
+            target = target.removeprefix(":").strip()
             if target.startswith("Special:"):
                 continue
             namespace, sep, local = target.partition(":")

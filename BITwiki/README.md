@@ -23,14 +23,14 @@ General knowledge about a technology belongs in Main space. For example, `Main/L
 
 ## Programmable substrate
 
-The current architecture is:
+This overview shows the main execution boundaries, not a deployed integration inventory. The [six-foundation specification](Programmable%20knowledge%20substrate.mediawiki) owns the architecture; the current Lua metadata path does not implement inference.
 
 ```text
-wikitext / Templates + SMW graph + Cargo operational state
+wikitext / Templates + SMW graph + Cargo structured records, where verified
                          ↓
                 MediaWiki + Scribunto/Lua
                          ↓
- normalize → type-check → resolve → bounded derive → project → diagnose
+ normalize → check supplied metadata → diagnose / render
                          ↓
         wiki / graph / diagnostic / machine-facing views
                          ↕
@@ -49,7 +49,7 @@ Key standards:
 - `Page format.mediawiki` — subject clarity, evidence and editorial scope without disciplinary admission gates;
 - `Editorial protocol.mediawiki` — source-grounded research and accountable editing.
 
-The non-deployable deployment runbook is in `docs/deployment.md`. The operational request records are in `ops/knowledge-requests.json`; both are in a **public GitHub repository**, not a private service, and neither is a public wiki article.
+The non-deployable deployment runbook is in `docs/deployment.md`. The operational request records are in `ops/knowledge-requests.json`; neither file is a public wiki article. Both are in a **public GitHub repository**, not a private service.
 
 ## Authority boundary
 

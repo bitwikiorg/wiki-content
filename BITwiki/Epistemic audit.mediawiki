@@ -1,133 +1,72 @@
 = Epistemic audit =
 
-'''An epistemic audit examines whether a knowledge account is accurate, appropriately sourced, clearly qualified, and open to independent scrutiny.''' It looks for mismatches between what an article claims and what its evidence, methods, provenance, and actual implementation justify.
+'''An epistemic audit''' examines whether BITwiki's knowledge record matches its evidence, whether its representations preserve meaning, and whether its methods reliably detect and correct errors. [[BITwiki:Claim validation|Claim validation]] assesses support for a particular assertion. Epistemic auditing also asks how an error entered the record, where it traveled, why it escaped review, and whether the repair reached the places that matter.
 
-The purpose is '''correction and learning''', not punishment or the production of favorable quality scores. A technically valid page can still contain unsupported assertions; a disputed subject can be represented rigorously without pretending that its uncertainty has disappeared.
+An audit is part of the informational ecosystem's capacity to examine and repair itself. An immune system is a useful analogy: it must detect a problem, localize it, limit damage, and learn to respond better next time. It can also misidentify what is harmless or overlook what matters. The analogy describes why a knowledge system needs these capacities; it specifies neither a fixed workflow nor an automated system. The five functions below complement one another. A failed verification can send an auditor back to diagnosis, and obvious errors need not wait for a complete account of their origin before being corrected.
 
-== Scope of an audit ==
+== Detection ==
 
-An audit may examine one claim, a whole article, a connected group of pages, a reusable template, or the processes that generate and revise knowledge.
+Look for discrepancies between assertions, sources, methods, and what readers or agents actually receive. A genuine citation may not support the attached sentence; a formerly valid statement may be stale; an omitted limitation may turn a qualified conclusion into an unconditional one. The audit can examine an individual assertion, a group of pages, or the tools and processes that shape them.
 
-{| class="wikitable"
-! Dimension !! Questions
-|-
-| '''Claim precision''' || Does the wording state the proposition, scope and degree of certainty accurately?
-|-
-| '''Citation correspondence''' || Does the cited source exist, and does its relevant passage actually support the attached assertion?
-|-
-| '''Evidence and method''' || Are the observations, formal arguments, tests or records appropriate? Are assumptions and limitations disclosed?
-|-
-| '''Independence and disagreement''' || Do multiple citations represent independent findings? Are important contradictory results or alternative explanations addressed?
-|-
-| '''Uncertainty''' || Are missing evidence, error, model sensitivity, ambiguity and boundary conditions expressed where consequential?
-|-
-| '''Provenance''' || Can consequential origin, attribution, transmission, quotation and transformation claims be traced?
-|-
-| '''Representation''' || Do article titles, semantic relations, status labels and summaries communicate the intended meaning without introducing false claims?
-|-
-| '''Currency''' || Have revisions, retractions, corrected studies, software changes or material new findings made any statement stale?
-|}
+* '''Targeted audits''' prioritize high-consequence claims, heavily reused material, disputed interpretations, rapidly changing evidence, and uncertain lineage.
+* '''Sampled audits''' can find ordinary defects missed by reviewing only prominent or flagged pages. Record how the sample was drawn and what it excludes; a small or convenience sample cannot certify the corpus.
+* '''Longitudinal audits''' compare versions to detect lost citations, silently strengthened claims, changed definitions, or corrected sources that earlier views still quote.
+* '''Tooling audits''' inspect templates, data mappings, validation rules, generators, and workflows. A successful structural check does not establish the accuracy of the data or what a running system currently serves.
 
-These dimensions apply differently to empirical research, history, mathematical arguments, philosophy and software. An audit should evaluate each subject through appropriate disciplinary standards, not a single universal score.
+== Diagnosis ==
 
-== Selecting material for review ==
+Distinguish the visible symptom from its source. The same incorrect value in three places may come from one transcription, a shared template default, or a conversion applied by an agent or import job. Trace the affected assertion to its evidence and then through the actual transformations. Inspect the relevant versions, what the generator received, and what the validator tested. When possible, reproduce the discrepancy with a case that separates competing explanations. An identical value in two views is a clue, not proof they share a cause.
 
-=== Targeted examination ===
+A dependency exists when a claim or representation relies materially on the affected source, value, rule, or transformation. A navigation link alone is not such a dependency. A graph edge copied from an assertion depends on it; a neighboring page that merely links to the article may not. A conclusion backed by independent evidence can survive a correction, even if the rationale or scope needs to change. See [[BITwiki:Provenance|Provenance]] for reconstructing the chain.
 
-Prioritize claims with severe consequences if wrong, high reader exposure, extensive transclusion, controversial interpretations, recent substantial rewriting, uncertain provenance, or rapidly changing evidence.
+== Correction ==
 
-=== Sampling ===
+Repair the claim, its source record, or the mechanism that produced the error, as the evidence warrants. Narrowing an overbroad conclusion, restoring attribution, correcting a unit, and repairing a misleading template default are different remedies. Fix a known defect promptly through the applicable [[BITwiki:Editorial protocol|editorial workflow]]; if its origin remains uncertain, record that rather than invent a root cause. A recurring error calls for a test of the shared mechanism, not just repeated cleanup of its outputs.
 
-Review a documented selection of articles or statements across domains, including material that appears ordinary. Sampling can reveal recurring defects missed by concentrating only on prominent or contested pages. Its coverage and selection method should be disclosed; a small sample cannot certify an entire corpus.
+Preserve the earlier version, the reason for changing it, and any support that remains valid. A historical version may accurately show what was originally recorded even when its claim should no longer be served as current. Correcting one statement need not withdraw the article around it.
 
-=== Longitudinal examination ===
+== Propagation and verification ==
 
-Compare successive versions to identify silently strengthened claims, lost citations, shifted terminology, source corrections, altered boundary conditions, or historical interpretations rewritten without explanation.
+Find the materially affected presentations. A correction may need to reach article prose at both Simple and Technical depth, transcluded material, semantic assertions, query results, graph views, and exports. Some of these reuse one source; others store a separate value or reproduce a conclusion manually. Check what each surface actually reads and how it refreshes. For a semantic assertion, test the underlying relation and the view that presents it. For an export, distinguish the current release from an intentionally preserved historical snapshot.
 
-=== System and tooling examination ===
+'''Source corrected''' means that the amended record was inspected. '''Runtime verified''' means that readers or agents were observed receiving the corrected result on a named surface and version. A build test, source diff, or queued job does not establish the second. Correct and verify reachable surfaces without waiting for every dependent copy, but leave any known consequential stale or inaccessible surface open. Record what was checked, how it was checked, which surfaces are excluded or inaccessible, and what must be observed before closing the remaining finding. An audit can be complete within a stated scope without certifying the rest of the system.
 
-Inspect whether content templates, semantic properties, validators, automated generation and publication procedures introduce systematic errors. A passing validator may establish formatting or schema consistency while leaving factual validity, meaning and live deployment untested.
+=== Example: one conversion, three representations ===
 
-== Review procedure ==
+Suppose a source reports a sample conductivity of 0.12 S/cm, but a conversion rule stores 0.12 S/m instead of 12 S/m. The Technical article quotes the stored value, a Simple summary transcludes it, and a graph plots observations using the same record. A separate measurement may still support the narrower claim that the sample conducts electricity under the stated test conditions; it does not validate the converted number.
 
-# '''Identify the audit target.''' Record the exact claim, page section, artifact or system behavior and the version inspected.
-# '''Reconstruct the support chain.''' Locate cited documents, observations, datasets, code or arguments and confirm their relevance.
-# '''Test the inference.''' Compare the strength and scope of the claim with what the method can actually establish.
-# '''Look for alternatives.''' Examine contradictions, confounding, disagreement, independent checks and known failures.
-# '''Inspect representation.''' Check whether metadata, labels, relations, summaries, quotations and derivative pages preserve the intended meaning.
-# '''Classify the finding.''' Distinguish a factual error, missing evidence, overgeneralization, ambiguity, stale source, structural mismatch, or unverifiable implementation claim.
-# '''Propose a proportionate correction.''' Strengthen a citation, narrow the claim, revise terminology, add a limitation, repair a relation, or flag an unresolved question.
-# '''Verify the result.''' Re-examine the affected content and dependencies after correction; record what was checked and what remains unknown.
+Correct the stored value and the conversion rule, and add a test with known inputs in both units. Verify the rendered article and transcluded summary. If a fresh query still supplies the graph with the old value, the graph remains stale even though the text is fixed. If the current export cannot be inspected, record it as unverified rather than assuming it matches the source. A versioned historical export may remain available as history if its status is clear. The report can say “record and rendered text verified; graph stale; current export unverified” without delaying the confirmed repair or overstating closure. This is an illustrative case, not a description of an incident or deployed BITwiki machinery.
 
-An audit need not require every step for every routine edit. The depth of scrutiny should match the consequences of error and the nature of the claim.
+{{#mermaid:stateDiagram-v2
+  state "Error located" as Found
+  state "Source corrected" as SourceCorrected
+  state "Some dependent views still open" as OpenViews
+  state "Declared scope verified" as Verified
+  [*] --> Found
+  Found --> SourceCorrected : record or transformation repaired
+  SourceCorrected --> OpenViews : stale or inaccessible view remains
+  SourceCorrected --> Verified : all material views in scope checked
+  OpenViews --> Verified : outstanding views checked and repaired if needed
+  Verified --> Found : new evidence or recurrence
+}}
+''Reading the diagram:'' These are states of confidence in the repair in the conductivity example, not enforced workflow states. Correcting the source leaves the finding open for a known stale graph or inaccessible export. Verification applies only to the declared scope and can be reopened. See [[BITwiki:Interoperability#Interoperability tests|exchange checks]] when the affected view belongs to another system.
 
-== Claim and source failures ==
+== Meta-auditing ==
 
-Common defects include:
+Test the audit itself. A tool that finds missing citations may never check whether the citations support their claims; an agent that samples only flagged articles will miss unflagged errors. Several reviewers can share a blind spot if they use the same rule, source, or generated summary. Record method and selection limits, and compare results against independently checked cases, including ordinary pages and legitimate exceptions.
 
-* '''Misattribution:''' a real source is cited for a claim it never made.
-* '''Citation laundering:''' many citations reproduce one unsupported statement.
-* '''Selective reporting:''' contrary results or important limitations are omitted.
-* '''Causal overreach:''' association is presented as causation without adequate identification.
-* '''False precision:''' unjustified probabilities, categorical labels or certainty are presented as results.
-* '''Unexamined translation:''' a paraphrase or domain adaptation changes the meaning of the original.
-* '''Inadequate update:''' a retraction, corrected dataset or software version invalidates a formerly accurate statement.
-* '''Validation theater:''' checkboxes or automated checks are completed without examining the underlying proposition.
+Use known positive and negative cases to test for misses and false alarms. For instance, a validator that accepts only the right unit symbol may miss the conversion error above; a stronger check tests the numeric result while leaving valid values intact. Re-audit a sample after repairs and ask whether the same defect recurred. Coverage, correction time, and recurrence can guide attention, but a high pass rate can reward an easy test rather than a reliable record. [[BITwiki:Ecosystem|Ecosystem]] describes why feedback can amplify errors as well as corrections.
 
-The existence of a problem does not automatically mean the surrounding article should be removed. A precise correction often preserves valuable material while improving reliability.
+== Comparative mechanisms ==
 
-== Semantic and implementation audits ==
+These systems illustrate different kinds of audit evidence. They do not prescribe BITwiki policy or show that a BITwiki feature is deployed.
 
-A knowledge graph can reproduce errors at scale. In addition to prose, examine whether its represented assertions are meaningful:
+* '''Flags and queues.''' [https://wiki.archlinux.org/title/Template:Accuracy ArchWiki's accuracy flag] exposes a suspected problem and its reason; it does not decide the dispute. [https://sandbox.wikipathways.org/help.html WikiPathways' quality-assurance guidance] describes checks including valid database identifiers for pathway nodes. An identifier check finds a representation defect, not whether every depicted relationship is correct.
+* '''Constraints with limits.''' [https://www.wikidata.org/wiki/Help:Property_constraints_portal Wikidata's property constraints] guide review and allow exceptions. [https://geneontology.org/docs/taxon-constraints/ Gene Ontology taxon constraints] detect annotations inconsistent with the documented taxonomic scope of a term. [https://www.w3.org/TR/shacl/ W3C SHACL] reports conformance of an RDF data graph against declared shapes. A violation may expose a bad assertion or an ill-fitting rule; conformance establishes neither factual truth nor completeness.
+* '''Versioning and reassessment.''' [https://clinicalgenome.org/site/assets/files/2164/clingen_standard_gene-disease_validity_recuration_procedures_v1.pdf ClinGen's recuration procedure] treats prior classifications as revisable when later evidence warrants another review. [https://www.uniprot.org/help/entry_history UniProt's entry history] makes versions of a record available for comparison. [https://www.crossref.org/documentation/crossmark/version-control-corrections-and-retractions Crossref's Crossmark guidance] treats significant updates as separately documented corrections or retractions. These mechanisms make changes traceable; they do not show that every downstream copy has incorporated them.
+* '''Deferred propagation.''' [https://www.mediawiki.org/wiki/Transclusion MediaWiki transclusion] lets one source appear in many pages. Its [https://www.mediawiki.org/wiki/Manual:Job_queue/For_developers job-queue documentation] describes reparsing and cache work after a template edit. A saved edit and a refreshed reader view are separate observations. See [[BITwiki:Programmable knowledge substrate|Programmable knowledge substrate]] for BITwiki's distinction between authored state, structured records, and rendered views.
 
-* Does a property express the intended relationship and connect the correct entities?
-* Is the underlying relation supported, rather than inferred from mere co-occurrence?
-* Are categories and navigation structures being mistaken for the ontology itself?
-* Do transclusions preserve attribution, scope and context?
-* Do redirects and renamed pages point to the same actual concept?
-* Is an operational claim about templates, Lua, queries or Cargo supported by source inspection and, when necessary, observed runtime behavior?
-
-Static source validation, local tests, and live runtime verification establish different things. An audit should state which was performed rather than saying simply that a feature is “verified.”
-
-== Findings and corrective action ==
-
-A useful audit record identifies:
-
-{| class="wikitable"
-! Element !! Meaning
-|-
-| '''Target''' || Exact page, claim, section, property, revision or implementation behavior
-|-
-| '''Finding''' || The demonstrable mismatch or unsupported inference
-|-
-| '''Evidence''' || Source passage, reproducible test, contradiction or other basis for the finding
-|-
-| '''Impact''' || Why the issue changes understanding, reliability, navigation or implementation
-|-
-| '''Disposition''' || Correct, qualify, merge, retain for further investigation, or withdraw
-|-
-| '''Verification''' || What was checked after the change, and what remains unresolved
-|}
-
-For example, suppose an article says that a protocol is “deployed” because its source file exists. If no running installation has been inspected, the audit finding is not that the protocol is absent; it is that '''deployment has not been established by the cited evidence'''. The correction should accurately describe the available source and reserve deployment claims for observed behavior.
-
-This example is illustrative, not a statement about the deployment state of a particular BITwiki component.
-
-== Audit outcomes and their limits ==
-
-An audit may result in a correction, a more precise uncertainty statement, an added source, a clearer conceptual boundary, a request for tests, or a documented unresolved disagreement. Findings should distinguish what was confirmed from what was inferred or could not be checked.
-
-A successful audit is not proof that no other error exists. Sample coverage, reviewer expertise, available evidence, access to runtime systems and changes since inspection all limit its conclusions. Nor should a lack of reported errors automatically raise every claim to the same [[BITwiki:Epistemic status|epistemic status]].
-
-Useful measures can track audit coverage, time to correction, or recurrence of a particular defect, but none is a substitute for substantive claim-level evaluation. Audit the auditing methods when they begin to reward superficial compliance.
-
-== Further reading ==
-
-* [https://www.ncbi.nlm.nih.gov/books/NBK547535/ National Academies — Reproducibility and Replicability in Science] — reproducibility, research validity, and independent checking.
-* [https://www.w3.org/TR/prov-o/ W3C — PROV-O] — formal models for tracking information origin and transformation.
-* [https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current Cochrane Handbook for Systematic Reviews of Interventions] — assessing research methods, bias and conflicting findings.
-
-See [[BITwiki:Claim validation]], [[BITwiki:Evidence]], [[BITwiki:Sources]], [[BITwiki:Provenance]], [[BITwiki:Uncertainty]] and [[BITwiki:Editorial protocol]].
+See also [[BITwiki:Epistemic status|Epistemic status]], [[BITwiki:Evidence|Evidence]], [[BITwiki:Sources|Sources]], and [[BITwiki:Uncertainty|Uncertainty]].
 
 [[Category:Epistemics]]
 [[Category:BITwiki architecture]]

@@ -24,11 +24,11 @@ authored wikitext / Templates
             +
 Semantic MediaWiki graph state
             +
-Cargo operational state
+Cargo structured records, where verified
             ↓
 MediaWiki parser + Scribunto/Lua
             ↓
-normalize → type-check → resolve → bounded derive → project → diagnose
+normalize → check supplied metadata → diagnose / render
             ↓
 page · navigation · graph · comparison · maintenance · machine-facing views
             ↕
@@ -45,9 +45,9 @@ The layers intentionally keep different authority:
 |---|---|
 | Main-space pages / Book Matter | canonical durable knowledge and authored explanation |
 | Semantic MediaWiki | durable typed properties and semantic relationships |
-| Cargo | repeated structured operational/workflow records |
+| Cargo | structured relational records and queries for observations, datasets, inventories or workflows, where verified |
 | Templates | declarative authoring, transclusion, semantic emission, and stable public invocation |
-| Scribunto/Lua | deterministic compiler/type-system/bounded-inference/projection/diagnostics layer |
+| Scribunto/Lua | metadata normalization, validation and diagnostics; reusable transformations and rendering |
 | MediaWiki | parsing, revisions, namespaces, permissions, caching, APIs, and execution environment |
 | BIThub/Discourse | conversation, coordination, active inference, contribution workflow, and user/agent interaction |
 | BITCORE/agents | external research, synthesis, orchestration, tools, and proposed structured changes |
@@ -78,7 +78,7 @@ Template:Knowledge object
 
 `bitwiki-runtime-schema.json` owns compiler-facing controlled vocabularies and deterministic relationship-display metadata. `scripts/validate_v2.py` consumes that authority directly. Scribunto cannot read arbitrary repository JSON, so `Module:BITwiki/Data/Schema` is the necessary runtime projection; `scripts/audit_runtime_schema.py` detects drift between them.
 
-Compiler derivation is deliberately bounded:
+The current metadata compiler does not infer relationships or return derived facts. The following boundary applies to proposed bounded inference and to present-day rendering:
 
 ```text
 stored assertion
@@ -137,11 +137,11 @@ Use the smallest native layer whose semantics match the job.
 | canonical independent knowledge | page / knowledge object |
 | authored reusable matter | transclusion / Book Matter |
 | declarative rendering or semantic emission | Template |
-| reusable normalization, validation, bounded inference, computation, semantic presentation | Scribunto `Module:` |
+| reusable normalization, validation, computation, semantic presentation | Scribunto `Module:` |
 | durable graph assertion | SMW `Property:` |
 | reusable computed semantic set | SMW `Concept:` |
 | qualified/nested semantic fact | SMW subobject when justified |
-| repeated operational records | Cargo |
+| repeatable relational records with explicit keys and query needs | Cargo |
 | browse hierarchy | Category |
 | subject orientation | Portal / contents / outline / list / glossary |
 | cross-service BIThub interaction | authenticated API/plugin/service/agent integration |

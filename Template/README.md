@@ -21,10 +21,10 @@ Templates do not own an independent ontology. They expose contracts over canonic
 | Template | Role |
 |---|---|
 | `Knowledge object` | common semantic identity; invokes `Module:Structure`, which delegates normalization/type checking to `Module:BITwiki/Compiler` |
-| `Knowledge request` | repeated operational request record; renders a row and stores it in Cargo `Knowledge_requests` |
 | `Knowledge domain category` | shared composition/query surface for substantive Domain categories |
 | `Domain portal` | Domain navigation and SMW query surface |
 | `Topic portal` | focused navigation surface |
+| `BITwiki portal` and `BITwiki portal/Panel` | project reading paths, standards library, and sibling portal handoffs; scoped TemplateStyles |
 | `Source status` | editorial/source-lineage notice |
 
 ### Knowledge-object compiler path
@@ -43,7 +43,7 @@ normalized record + diagnostics
 
 `Module:Structure` is a public compatibility/runtime wrapper, not the entire type system. Compiler-facing vocabulary is owned by `bitwiki-runtime-schema.json` and projected into Scribunto through `Module:BITwiki/Data/Schema`.
 
-`Knowledge request` is deliberately an operational template, not a second knowledge-object schema. Cargo is appropriate because many request records share a stable lifecycle and need queryable status; Semantic MediaWiki remains the graph layer for canonical knowledge assertions.
+The former `Template:Knowledge request` and its Cargo queue are retired from deployable source. A future, authorized Cargo template can model public or operational table-shaped records where ownership, schema and target behavior are verified.
 
 ## Compatibility templates
 
@@ -67,10 +67,10 @@ Their presence here preserves compatibility/runtime behavior; it **does not make
 ## Design rules
 
 - Keep simple declarative composition in wikitext.
-- Move repeated non-trivial normalization, validation, bounded inference, or semantic presentation into `Module:BITwiki/*`.
-- Let SMW own durable semantic assertions and Cargo own explicit repeated operational records.
+- Move repeated non-trivial normalization, validation or semantic presentation into reusable modules. Proposed inference is not part of the current compiler.
+- Use SMW for durable semantic assertions and Cargo for appropriate general-purpose relational records.
 - Do not add parse-time write side effects merely because an extension makes them technically possible.
 - Do not manufacture templates only for visual symmetry; a template needs a stable shared contract or multiple real consumers.
 - When a template changes a public contract or module dependency, update this README and the corresponding `BITwiki:*` standard.
 
-See `BITwiki/Programmable knowledge substrate.mediawiki`, `BITwiki/Lua architecture.mediawiki`, `BITwiki/MediaWiki substrate.mediawiki`, `BITwiki/Templates and categories.mediawiki`, `BITwiki/Transclusion.mediawiki`, and `BITwiki/Requested knowledge.mediawiki`.
+See `BITwiki/Programmable knowledge substrate.mediawiki`, `BITwiki/Lua architecture.mediawiki`, `BITwiki/MediaWiki substrate.mediawiki`, `BITwiki/Templates and categories.mediawiki`, `BITwiki/Transclusion.mediawiki`, and `docs/deployment.md`.

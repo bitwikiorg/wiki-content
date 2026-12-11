@@ -1,128 +1,208 @@
 = Semantic properties =
 
-'''Semantic properties are named attributes and relationships that express information about BITwiki knowledge objects in a form suitable for querying and reuse.''' Each property has a purpose, a declared data type and a meaning that should remain stable across its uses.
+'''A semantic property gives an assertion a stable, queryable meaning.''' [[Semiconductor etching]] supplies two disciplinary values, Engineering and Electronics, because a reader searching either field should be able to find the method. Treating those values as one text label would make both filters unreliable. By contrast, a pH result belongs to a particular measurement, with a method and conditions. Storing it as an unqualified number on the article about pH would make a precise-looking query answer the wrong question.
 
-In Semantic MediaWiki, a property may hold a value such as text or a link to another page. The existence of a property definition is not evidence that its values are accurate, populated across the corpus, or verified in a running installation.
+BITwiki uses properties where a stable distinction is worth retrieving, comparing or computing with. Properties complement prose, citations and structured records; they do not replace them. A valid data type tells a tool how a value can be interpreted, not whether the assertion is true.
 
-== Core descriptive properties ==
+== Property, value and assertion ==
 
-Seven source-controlled properties describe identity, disciplinary context, evidentiary standing and documentation state.
+A '''property''' defines a kind of statement; a '''predicate''' is the name that plays that role in a particular assertion. The '''subject''' is what the statement describes and the '''value''' is what it assigns. An '''attribute''' describes a subject with a value such as a label, identifier or quantity. A '''relationship''' refers to another entity. In both cases the '''assertion''' is the complete claim: which subject, which property, which value, and under what material conditions. The definition of a property, its use in a page, and a particular stored or exported occurrence are distinct.
+
+A page can describe a general kind, a particular entity, a release or many observations. Determine whether the intended subject is the article, the entity it describes or a record inside it. A title is a route to a representation, not a universal identifier; a page reference and a quoted label are not interchangeable. See [[BITwiki:Entity types|Entity types]] for subject identity and [[BITwiki:Relationships|Relationships]] for the direction and inference of entity-to-entity edges.
+
+== Decide what to represent ==
+
+# '''Start with a use.''' Name the question a reader or tool should be able to answer and a result it should exclude. If the distinction is not stable or depends heavily on interpretation, keep the explanation in prose. A supported, useful claim still need not be property-shaped.
+# '''Identify the subject and scope.''' Decide which entity, version, claim or observation the value describes. Compare neighboring definitions, not just property names. Prefer an existing property if its meaning really fits; where a crucial distinction is missing, keep it explicit in prose or an existing suitable record rather than overloading a field.
+# '''Choose a value contract.''' Define the type, units or identifier scheme, the number and identity of values allowed in a stated scope, admissible values and how absence will be interpreted. If multiple values belong to different events, dates or versions, preserve those boundaries.
+# '''Preserve the warrant.''' Attach or cite the evidence at the level where it applies. Keep material qualifiers and uncertainty with the value. Record the source revision or record identifier and any normalization, calculation or inference; treat imported claims as attributable, not automatically accepted.
+# '''Test the intended consumer.''' Check the outgoing annotation or record, a positive query, a near miss, an empty or multivalued case and what an export preserves. If a representation would return a misleading answer without its qualifier, do not emit it as an unconditional statement. Do not invent a property to get around a failed check.
+# '''Correct at the source.''' Distinguish a wrong value from a wrong subject, stale revision, lossy transformation or faulty query. Retain original evidence and correction history. Recheck affected filters, joins, charts, exports and computed results; mark material dependencies that cannot be verified. A correction does not automatically invalidate independent support.
+
+{{#mermaid:graph TD;
+  A["Name the question and a false match"] --> B["Resolve the subject and scope"];
+  B --> C{"Is the assertion stable and useful to retrieve?"};
+  C -- no --> P["Explain in prose with sources"];
+  C -- yes --> D["Compare definitions and choose a value contract"];
+  D --> E{"Do several fields identify one observation or event?"};
+  E -- yes --> R["Keep the fields together in a record"];
+  E -- no --> F["Use a fitting attribute or directed relationship"];
+  R --> T["Test the query, qualifiers and export"];
+  F --> T;
+  T -- loses meaning --> B;
+}}
+''Choose the representation by the question it must answer, not by how many fields can fit in an infobox.''
 
 {| class="wikitable"
-! Property !! Declared SMW type !! Meaning
+! Representation !! Use it for !! Boundary
 |-
-| [[Property:Entity type|Entity type]] || Text || Primary kind of knowledge object; one of the twelve controlled values in the knowledge-object validator
+| Prose and references || Explanations, qualifications, competing interpretations or a one-off fact without recurring retrieval needs || An article-wide label cannot take the place of specific evidence.
 |-
-| [[Property:Domain|Domain]] || Text || Subject or disciplinary context, distinct from type, namespace and category
+| Semantic attribute or relationship || Stable descriptors used for discovery, or supported assertions connecting identified entities || A value repeated in different contexts is not necessarily a set of interchangeable assertions.
 |-
-| [[Property:Epistemic status|Epistemic status]] || Text || Evidentiary standing, using Hypothetical, Emerging, Supported, Well-supported, Established or Disputed
+| Structured record || A measurement, statement, episode or version whose fields must remain associated || Do not scatter its fields over the parent article and then reconstruct them by arbitrary joins.
 |-
-| [[Property:Confidence rationale|Confidence rationale]] || Text || Explanation of the support, limitations and circumstances that would change an assessment
+| Dataset || Many comparable observations, raw inputs or a complete versioned release intended for analysis and reuse || Keep the data dictionary, units, coverage, provenance and a stable version reference. A discovery index is not the dataset.
 |-
-| [[Property:Review status|Review status]] || Text || What editorial or verification activity has occurred, independently of factual standing
-|-
-| [[Property:Lifecycle status|Lifecycle status]] || Text || Whether an artifact is active, superseded, deprecated or archived
-|-
-| [[Property:Provenance|Provenance]] || Text || Origin or material transformation context for the knowledge object
+| Computed representation || A query result, normalized view, chart, metric or inference derived from stated inputs || Channel, version, rule, population and missing-data handling matter. Do not promote an output into a second canonical assertion simply because it is convenient to display.
 |}
 
-These are '''different dimensions'''. For example, an archived publication can describe established scientific knowledge, while its review state can remain unverified. Neither lifecycle nor review status should be inserted into the epistemic-status property.
+== Values, context and evidence ==
 
-The six epistemic standing values are controlled in the repository schema. Review and lifecycle status pages describe example values, but those fields are '''not''' given equivalent compiler-enforced enumerations in the current source.
+'''Choose the data type for the operations it must support.''' A date should preserve its precision, not turn a known year into an invented day. An identifier is an opaque value in an authority's scheme, even if it consists only of digits; do not treat it as a number or equate two matching strings from different authorities. A quantitative value needs a quantity kind, number, compatible unit and relevant uncertainty. Keep the original value and unit when converting; numeric comparability also depends on what was measured and how. A controlled vocabulary stabilizes meaning across editors and queries. Where a term changes, review its definition and mappings rather than silently reusing the previous field with a different meaning.
 
-== Core relationship properties ==
-
-Eight primary properties link knowledge objects. Each is declared with Semantic MediaWiki type '''Page'''.
+'''Specify cardinality at the level where it holds.''' One optional primary label per page is not the claim that a subject can belong to only one kind. Several independent disciplinary values can coexist without implying an order. Separate observations must preserve their own value, time and method; independent lists on the parent page permit combinations that were never observed. State whether duplicates are meaningful, whether order is significant, and which scope makes a value unique. A structured record or subobject can keep co-occurring fields together; a qualifier narrows one assertion, rather than redefining the whole property.
 
 {| class="wikitable"
-! Property !! Meaning
+! Value state !! Modeling decision
 |-
-| [[Property:Related to|Related to]] || Relevant but semantically weak association
+| Missing || No assertion is recorded. Do not infer that a value is absent in the world, that the field was checked, or that the answer is false.
 |-
-| [[Property:Implements|Implements]] || Concrete realization of a concept, method, protocol or design
+| Unknown || The question applies but available evidence does not supply the value. Where the current property has no approved representation for this state, keep it in prose or an appropriate record instead of storing <code>Unknown</code> in a numeric or controlled field.
 |-
-| [[Property:Part of|Part of]] || Constituent within a larger whole
+| Disputed || There are materially conflicting values or interpretations. Preserve their attribution and scope; do not average them into a consensus or replace the value itself with an epistemic-status label.
 |-
-| [[Property:Depends on|Depends on]] || Material directional dependency
+| Inapplicable || The property does not meaningfully apply to this subject or context. Do not count it as an incomplete measurement or assign a zero.
 |-
-| [[Property:Supports|Supports]] || Evidentiary or argumentative support for another claim or object
-|-
-| [[Property:Contradicts|Contradicts]] || Material conflict between claims, results or interpretations
-|-
-| [[Property:Refines|Refines]] || Continuity with an earlier model or account, plus substantive qualification or improvement
-|-
-| [[Property:Derived from|Derived from]] || Material derivation or lineage from another knowledge object
+| Explicitly negative || Evidence warrants a defined negative proposition in a stated scope. “None recorded during this inspection” is not “none exists”; neither follows from a blank field. Numerical zero is a value, not a synonym for unknown or inapplicable.
 |}
 
-Property type '''Page''' allows a value to refer to a wiki page; it does not by itself verify that the target exists, that the asserted edge is meaningful, or that inferences across several edges are valid. See [[BITwiki:Relationships]].
+'''Record how the value was obtained.''' An assertion is what BITwiki records; “measured,” “calculated,” “inferred” and “externally sourced” describe how the value was obtained or transmitted and can overlap. A measured value needs the observation and method. A calculated result needs inputs, formula and assumptions. An inferred value needs premises, rule and scope. A sourced value needs a resolvable record, version and attribution. A calculated value copied from a paper is both calculated and externally sourced; copying it does not independently reproduce it. Keep epistemic standing and review state separate from all of these.
 
-== Existing imported vocabulary entries ==
+{{#mermaid:graph TD;
+  S["Subject or observation"] --> A["Assertion under a property contract"];
+  A --> V["Typed value or identified target"];
+  A --> C["Time, method and material qualifications"];
+  A --> E["Evidence and source version"];
+  A --> O["Origin: measured, calculated, inferred or sourced"];
+  C --> Q["Query the scoped assertion"];
+  V --> Q;
+  E --> Q;
+  O --> Q;
+}}
+''A claim about a value is more than its number or label. This diagram describes a modeling option, not new BITwiki fields.''
 
-The source corpus also includes four imported-vocabulary property files: <code>foaf:homepage</code>, <code>foaf:knows</code>, <code>foaf:name</code> and <code>owl:differentFrom</code>. They are distinguished from the fifteen primary BITwiki properties above.
+== Current inventory and source behavior ==
 
-Imported descriptions and mappings should not be treated as proof that external ontology alignment, query federation, property constraints or inference has been implemented. Imported terms must be interpreted according to their documented meaning and any relevant local usage.
+The fifteen primary BITwiki entries comprise seven Text properties and eight Page properties. A <code>Property:</code> page declares the local Semantic MediaWiki (SMW) type and provides a semantic contract; it does not assert a value, enforce every constraint or verify a live store.
 
-== How a property is recorded ==
+{| class="wikitable"
+! Primary Text property !! Meaning and current boundary
+|-
+| [[Property:Entity type|Entity type]] || Optional primary kind of the subject. The source template emits one supplied value, not a comma-separated list of kinds. Twelve terms form the reviewed baseline; unfamiliar terms are flagged for review.
+|-
+| [[Property:Domain|Domain]] || Disciplinary context, not entity type, navigation category or namespace. The template parses comma-separated input into separate annotations for each distinct nonempty label. Fifteen labels form the compiler's reviewed baseline, not a publication gate.
+|-
+| [[Property:Epistemic status|Epistemic status]] || Evidentiary standing where a concise label is defensible. The six controlled terms are Hypothetical, Emerging, Supported, Well-supported, Established and Disputed. The template's optional page-level summary does not assign a standing to each claim; see [[BITwiki:Epistemic status|Epistemic status]].
+|-
+| [[Property:Confidence rationale|Confidence rationale]] || An explanation of the support, limitations, counterevidence and conditions that would change an assessment. Not a universal confidence score.
+|-
+| [[Property:Review status|Review status]] || State of a particular editorial or verification process. Review completion does not make the claims true.
+|-
+| [[Property:Lifecycle status|Lifecycle status]] || State of an artifact or knowledge object, such as active or superseded. Age or archival status does not determine evidentiary standing.
+|-
+| [[Property:Provenance|Provenance]] || Concise origin or material transformation note. Text supplements the source trail; it is not a foreign key, revision history, citation substitute or guarantee of authenticity.
+|}
 
-For example, wikitext on a page describing a particular implementation could include:
+{| class="wikitable"
+! Primary Page property !! Direction and meaning
+|-
+| [[Property:Related to|Related to]] || Subject → a documented, useful association, not a more specific unproven claim.
+|-
+| [[Property:Implements|Implements]] || Realization → method, design, protocol or specification it materially realizes.
+|-
+| [[Property:Part of|Part of]] || Constituent → its whole in the stated sense.
+|-
+| [[Property:Depends on|Depends on]] || Subject → something it materially relies on in the stated context.
+|-
+| [[Property:Supports|Supports]] || Evidence or argument → the scoped claim or subject it bears positively on.
+|-
+| [[Property:Contradicts|Contradicts]] || Result, claim or argument → the scoped proposition with which it materially conflicts.
+|-
+| [[Property:Refines|Refines]] || Later or more specific account → an earlier account with meaningful continuity.
+|-
+| [[Property:Derived from|Derived from]] || Output or claim → a source from which it materially descends.
+|}
 
-<pre>
-<nowiki>[[Entity type::Implementation]]
-[[Domain::Computer science]]
-[[Implements::Example protocol]]</nowiki>
-</pre>
+A Page value names another wiki page; this is not proof that the target exists or is the right entity. The runtime schema and its Lua projection hold the primary type, domain and status vocabularies and eight relationship entries. Every relationship sets <code>derive_inverse_assertion</code> to <code>false</code>. A reverse display label does not create another fact.
 
-The first two examples assign Text values; the third asserts a Page relationship. These are illustrative annotations, not confirmation that the example page or target exists.
+[[Template:Knowledge object]] can emit four supplied fields: entity type, domain, epistemic status and provenance. <code>Module:Structure</code> invokes <code>Module:BITwiki/Compiler</code> for metadata checks. Omitted fields do not emit corresponding values or generate missing-field errors. A nonempty unregistered type or domain triggers vocabulary review and is not silently replaced. A nonempty invalid epistemic status produces an error and is not emitted as an epistemic status. Confidence rationale, review status and lifecycle status are not emitted by this template; its controlled status checks do not apply to them. None of these checks establishes claim validity, verifies source lineage, or validates all annotations in the graph.
 
-A dedicated <code>Property:</code> page describes the field and declares its data type through <code><nowiki>[[Has type::Text]]</nowiki></code> or <code><nowiki>[[Has type::Page]]</nowiki></code> as appropriate. Querying depends on correctly published annotations, the semantic store and the running wiki's configuration.
+=== Four recovered imported entries ===
 
-== Controlled identity and validation boundaries ==
+These files declare <code>Imported from</code> mappings and descriptions. The corresponding <code>MediaWiki:Smw import</code> definition pages supply the listed local type mappings. They are distinct from the fifteen primary properties; the inventory does not prove that the mappings resolve or have consumers in a running installation.
 
-The source-controlled <code>bitwiki-runtime-schema.json</code> lists twelve entity types, fifteen domain labels, six epistemic statuses and eight relationship metadata entries. Its Lua projection is <code>Module:BITwiki/Data/Schema</code>.
+{| class="wikitable"
+! Imported entry !! Source mapping type !! Meaning and limit
+|-
+| [[Property:Foaf:homepage|foaf:homepage]] || URL || A homepage of the subject, not any external link or necessarily the sole authoritative identity.
+|-
+| [[Property:Foaf:knows|foaf:knows]] || Page || One person knows another in the FOAF sense, not a mere citation, shared membership or automatic reverse assertion.
+|-
+| [[Property:Foaf:name|foaf:name]] || Text || A name for a thing or agent, not a unique or collision-free identifier.
+|-
+| [[Property:Owl:differentFrom|owl:differentFrom]] || Page || In OWL, an explicit assertion that two individuals denote different entities, not just that their names or records differ. The repository's OWL import header points to the specification URL; verify actual exported identifiers against the canonical OWL namespace before relying on equivalence.
+|}
 
-<code>Template:Knowledge object</code> can emit four optional fields when explicitly supplied: entity type, domain, epistemic status and provenance. <code>Module:Structure</code> delegates to <code>Module:BITwiki/Compiler</code>. Unregistered entity types or domains produce maintenance review signals rather than publication-blocking errors; an explicitly invalid epistemic-status value remains an error and is not emitted as a semantic standing.
+See the [https://xmlns.com/foaf/spec/ FOAF term definitions] and [https://www.w3.org/TR/owl2-syntax/ OWL 2 specification]. Imported descriptions and local datatype mappings alone authorize neither identity inference nor federation.
 
-This checker '''does not''' certify the correctness of provenance, evaluate the truth of an epistemic label, test relation domain/range, or validate every other property in the namespace.
+== From authored assertion to computation ==
 
-=== Domain values require a distinct check ===
+'''Templates''' can offer a reusable authoring interface and emit consistent annotations. '''Scribunto/Lua''' can check inputs, normalize values, compute results or prepare views within its contract. '''SMW''' can represent descriptive values and relationships, and query semantic annotations, including grouped fields in subobjects where suitable. '''Cargo''' can store and query general-purpose typed tabular records, including datasets and article-derived data, with joins and aggregation. These are complementary capabilities, not an exclusive split between semantic and operational work. Choose the source of authority per use case; if the same values appear in multiple stores, define who maintains them, how projections are regenerated, and how discrepancies are detected. Do not assume every query interface or Lua integration is configured on a target wiki.
 
-The compiler parses comma-separated domain labels separately. <code>Module:Structure</code> now generates a separate <code>Domain</code> Text-property annotation for each unique supplied label, rather than concatenating the labels inside one assertion. A static regression test checks the generated annotation strings and the runtime module's deduplication.
+{{#mermaid:graph TD;
+  A["Canonical assertion with evidence"] --> T["Authoring template or structured input"];
+  T --> V["Editorial review and available validation"];
+  V -- annotation --> S["SMW semantic representation"];
+  V -- tabular projection if defined --> C["Cargo table or versioned dataset"];
+  S --> Q["Typed selection and graph queries"];
+  C --> Q;
+  Q --> X["Calculation, visualization or export"];
+  X --> Y["Distinguish derived output from source"];
+  Y -- correction needed --> A;
+}}
+''Lifecycle options, not a prescribed workflow. Validate the representation and the evidence separately; verify live storage and query behavior separately from source inspection.''
 
-This is a '''source-level correction'''. Whether the target installation stores and queries the values as intended must still be confirmed by running MediaWiki/SMW parser and query tests.
+Use property values to filter or group, Page edges to traverse, and record identifiers to join fields without mixing observations. The same data can support discovery, computed comparisons, graph views and exports, provided the selection and transformations remain visible. For example, the repository's inspection projection retains a comma-separated <code>domain</code> text field for Semiconductor etching, while the MediaWiki template's Lua path emits separate annotations. An export consumer must follow that export's contract rather than assume it has the shape of the SMW store. A chart over known values excludes unresolved ones only under a stated rule; an export that drops scope or replaces a Page identifier with a display label may change the assertion. See [[BITwiki:Programmable knowledge substrate|Programmable knowledge substrate]] and [[BITwiki:Interoperability|Interoperability]].
 
-== Inverse labels are not stored inverse facts ==
+== Worked decisions from the repository ==
 
-The runtime schema records an inverse '''display label''' for each of the eight relationships, for example <code>Implements</code> / <code>Implemented by</code>. All entries explicitly set <code>derive_inverse_assertion</code> to <code>false</code>.
+{| class="wikitable"
+! Evidence in the source !! Good decision and what goes wrong otherwise
+|-
+| [[Semiconductor etching]] supplies Method, Engineering and Electronics in its knowledge-object template. || Filter by Method and the independent Electronics value. A single text token “Engineering, Electronics” would not satisfy either exact domain filter. Its provenance field names sources, not the origin of each experimental observation.
+|-
+| [[Silicon]] supplies domains but omits entity type; [[Momentum]] explicitly supplies Concept and Established. || An untyped subject still belongs in domain-based discovery. A standing filter may return Momentum, but must not assign that assessment to every equation or experimental claim linked from it. Neither archived nor reviewed is a substitute for Established.
+|-
+| [[Measurement]] explains why “pH 7.0” is incomplete without context. || If comparing results, model each observation with sample, value, temperature, method, calibration and justified uncertainty as appropriate. Two flat lists of pH and temperature could falsely pair a reading from one sample with the temperature of another. This is a modeling example, not an implemented measurement schema.
+|-
+| [[Momentum]] gives the vector formula and SI unit. || In a hypothetical calculation, 2 kg moving at +150 cm/s along a stated axis has momentum +3 kg·m/s on that axis. Convert velocity first and retain the signed direction, original input and calculation. A computed value is not another independent measurement, and a speed with no direction is insufficient to recover a momentum vector.
+|-
+| [[Physarum polycephalum]] gives NCBI Taxonomy ID 5791 and discusses the name ''Badhamia polycephala''. The [[BITwiki:Scholarly journal register|scholarly journal register]] distinguishes serial identifiers, feeds and publication records. || Keep authority and identified subject with the literal. A taxon ID does not identify the article, an experimental culture or another authority's record. An ISSN identifies a serial in its defined scope, not a feed or the kind of every item it carries. A name match is not an identity mapping.
+|-
+| [[BITwiki:Provenance|Provenance]] distinguishes a historically reported 20% pump result from a correction to 16%. || Preserve the original wording as historical provenance, identify the corrected value with its baseline and conditions, and recheck dependent claims and comparisons. A query for current support should not count both percentages as independent results. This illustrates correction, not a stored pump measurement property.
+|}
 
-These labels do not create a second semantic edge. Nor does the current identity compiler implement automatic relationship inference or inverse graph generation. Presentation, querying and persistence must be distinguished. See [[BITwiki:Relationships]].
+== Extending the architecture ==
 
-== When to introduce a property ==
+{| class="wikitable"
+! External mechanism !! What it offers without committing BITwiki to it
+|-
+| [https://github.com/SemanticMediaWiki/SemanticMediaWiki/blob/master/docs/config.md SMW property typing], [https://doc.semantic-mediawiki.org/md_content_extensions_SemanticMediaWiki_docs_releasenotes_RELEASE-NOTES-1_89.html SMW subobjects] and [https://www.mediawiki.org/wiki/Extension:Cargo/Storing_data Cargo table definitions] || A typed SMW property can support a common query contract; a subobject can keep facts about one observation together. A Cargo row can hold corresponding tabular fields for joins and aggregation. Neither supplies good record identifiers or source policy by itself.
+|-
+| [https://www.w3.org/TR/rdf11-concepts/ RDF], [https://www.w3.org/TR/rdf-schema/ RDFS] and [https://www.w3.org/TR/owl2-primer/ OWL 2] || RDF distinguishes resource references and literals. RDFS subproperties can entail broader triples and domain/range can entail endpoint types, rather than act as input rejection. OWL supports stronger cardinality and identity semantics; an open-world model can treat two names as one individual instead of flagging a duplicate as a form validator would.
+|-
+| [https://www.w3.org/TR/shacl/ SHACL] || Test a stated graph snapshot against conditions such as data type, value count or allowed terms. Conformance is relative to scope and shapes, not proof that the world matches the data.
+|-
+| [https://www.wikidata.org/wiki/Help:Statements Wikidata statements] and [https://www.wikidata.org/wiki/Help:Data_type data types] || Qualifiers, references and scoped value states show why “no value” and “unknown value” should not be treated alike. A change in rank, attribution or statement scope cannot safely be flattened into a different unqualified value.
+|-
+| [https://www.qudt.org/doc/2026/01/DOC_SCHEMA-QUDT.html QUDT] and [https://www.ebi.ac.uk/chebi/about/ ChEBI] || QUDT separates quantity kind, numeric value and unit; ChEBI provides discipline-specific identifiers for chemical entities. Adopt mappings only if the consumer preserves the intended kind, identity and scope, not just a similar-looking label.
+|}
 
-A new property is warranted when it has:
+Propose a specialized property, hierarchy, external identifier mapping or structured record only after demonstrating a repeated need and comparing simpler alternatives. Define the intended subjects, value types and units, cardinality, identity and null semantics, qualifying fields, provenance and any permissible inference. Show legitimate cases and near misses, test import and export for loss, identify authoritative sources and correction responsibilities, and plan migration without erasing old claims. A property hierarchy is warranted only if every admitted narrow assertion genuinely implies the broader one under the same scope.
 
-# A specific question or query that existing data cannot answer adequately.
-# A stable, explainable meaning with multiple legitimate examples.
-# An appropriate data type and clear handling of empty or multiple values.
-# A defensible direction for relations and an explicit policy on inferences, if applicable.
-# A plan to avoid duplication with existing properties or MediaWiki-native metadata.
-# Reconciliation of existing pages, templates and stored values where meanings would change.
-# Tests of emitted annotations, query results and relevant failure cases.
+The current representation does not require one ontology, numeric convention or validation engine for every field. Choose where additional structure improves trustworthy reuse, and verify it at the source, emitted representation and target query before claiming it works.
 
-Adding a property because an interface could display it is insufficient. Prefer source-backed information, meaningful relationships and small well-tested schemas over elaborate but semantically empty catalogs.
-
-== Source, runtime and interpretation ==
-
-Source-controlled property declarations and Lua tables document the repository's present implementation model. They do not, by themselves, establish what a deployed MediaWiki instance contains or which queries are operational.
-
-For important semantic claims, review the exact property's definition, the page where it is asserted, the underlying supporting evidence and the behavior of the intended query. Static consistency checks and live data checks answer different questions.
-
-== Further reading ==
-
-* [https://www.semantic-mediawiki.org/wiki/Help:Property_page Semantic MediaWiki — Property pages] — property declaration and interpretation.
-* [https://www.semantic-mediawiki.org/wiki/Help:Changing_property_types Semantic MediaWiki — Changing property types] — consequences of changing stored property types.
-* [https://www.w3.org/TR/skos-reference/ W3C — SKOS Reference] — relationships in controlled concept vocabularies.
-* [https://www.w3.org/TR/prov-o/ W3C — PROV-O] — provenance and derivation representations.
-
-See [[BITwiki:Ontology]], [[BITwiki:Entity types]], [[BITwiki:Relationships]], [[BITwiki:Epistemics]] and [[BITwiki:MediaWiki substrate]].
+See [[BITwiki:Ontology]], [[BITwiki:Epistemics]], [[BITwiki:Sources]], [[BITwiki:Epistemic audit]], [[BITwiki:Lua architecture]] and [[BITwiki:MediaWiki substrate]].
 
 [[Category:BITwiki architecture]]

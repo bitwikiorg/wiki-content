@@ -9,7 +9,7 @@ This module family is the deterministic compiler/type/projection layer between a
 ```text
 wikitext / Template arguments
           +
-SMW / Cargo / MediaWiki-readable state
+SMW / Cargo / MediaWiki-readable state, where verified for a consumer
           ↓
 Module:BITwiki/Core
           ↓
@@ -17,7 +17,7 @@ normalization utilities / diagnostic primitives
           ↓
 Module:BITwiki/Compiler and future focused modules
           ↓
-normalized record + diagnostics + bounded derived state
+normalized record + diagnostics
           ↓
 public wrapper / Template / page / integration projection
 ```
@@ -36,8 +36,8 @@ The runtime should grow as **small composable modules with demonstrated consumer
 
 - **Wikitext/Templates** own public authoring/invocation.
 - **SMW** owns durable semantic properties and relationships.
-- **Cargo** owns explicitly modeled repeated operational records.
-- **Lua** transforms, validates, derives bounded rules, selects projections, and diagnoses state.
+- **Cargo** can hold general-purpose relational records with explicit ownership and verified consumers.
+- **Lua** normalizes and validates supplied metadata in the current compiler. The wrapper renders values and diagnostics. General inference and additional projections are prospective.
 - **MediaWiki** owns parser/revision/cache/API/runtime semantics.
 - **BIThub/Discourse** provides interaction/workflow interfaces through authenticated integration infrastructure.
 
@@ -68,7 +68,7 @@ stored assertion
 ≠ proposed persistent assertion
 ```
 
-Inference rules must be explicit, deterministic, bounded, and justified for the relationship/data type. Do not silently persist parser-time derivations.
+The compiler returns `ok`, `schema_version`, `record` and `diagnostics`, not a derived-fact field. Any future inference rules must be explicit, deterministic, bounded and justified for the relationship or data type. Do not silently persist parser-time derivations.
 
 ## Runtime schema
 
@@ -78,7 +78,7 @@ Inference rules must be explicit, deterministic, bounded, and justified for the 
 
 ## Structured-state access
 
-Cargo can be queried natively from Lua with `mw.ext.cargo`. Native structured SMW access via `mw.smw` requires SemanticScribunto and is not assumed until the deployed runtime explicitly provides a compatible version.
+A compatible target can expose Cargo query access through `mw.ext.cargo`; the current metadata compiler does not use it. Native structured SMW access via `mw.smw` requires SemanticScribunto and is not assumed until the deployed runtime explicitly provides a compatible version.
 
 Higher-level modules should eventually hide state-access mechanics behind focused adapters instead of leaking query implementation details into every renderer.
 

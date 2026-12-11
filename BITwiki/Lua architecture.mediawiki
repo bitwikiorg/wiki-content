@@ -4,7 +4,7 @@
 
 BITwiki uses Lua through MediaWiki's Scribunto extension as the wiki's deterministic semantic transformation runtime.
 
-Lua is not merely a convenience for replacing complicated templates. Its architectural role is to provide a reusable compiler/type-system/inference-and-projection layer over authored wikitext and wiki-resident structured state.
+Lua is not merely a convenience for replacing complicated templates. Its architectural role is to provide a reusable compiler layer over authored wikitext and wiki-resident structured state. The current source implements normalization, vocabulary checks, diagnostics, and infobox rendering; bounded inference and broader projections are design directions, not features of the current compiler.
 
 See [[BITwiki:Programmable knowledge substrate]] for the system-level model.
 
@@ -18,41 +18,43 @@ wikitext / templates
 BITwiki Lua modules
        ↕
 MediaWiki runtime libraries
-Cargo via mw.ext.cargo
-SMW via supported integration surface
+Cargo via mw.ext.cargo, if verified on the target
+SMW via a supported interface, if verified on the target
        ↓
-normalized view model + diagnostics
+normalized record + diagnostics (implemented in source)
        ↓
-HTML / wikitext / page views / machine-facing projections
+wikitext / infobox output (implemented in source)
+       ↓
+broader views and machine-facing projections (proposed)
 </pre>
 
-BIThub/Discourse sits outside this sandbox as an interaction and workflow layer. It may initiate MediaWiki reads/writes through an authenticated bridge and consume Lua-produced views, but Lua itself is not the transport between the two systems.
+BIThub/Discourse sits outside this sandbox as an interaction and workflow layer. An integration could use an authenticated bridge for MediaWiki reads and authorized writes and consume Lua-produced views. The source shown here does not establish that bridge, and Lua itself is not the transport.
 
 == Module family ==
 
-V2 reserves `Module:BITwiki/*` for the coherent BITwiki runtime family.
+V2 reserves <code>Module:BITwiki/*</code> for the coherent BITwiki runtime family.
 
 Current foundation:
 
 {| class="wikitable"
 ! Module !! Responsibility
 |-
-| `Module:BITwiki/Core` || shared deterministic normalization and diagnostic utilities
+| <code>Module:BITwiki/Core</code> || shared deterministic normalization and diagnostic utilities
 |-
-| `Module:BITwiki/Data/Schema` || immutable `mw.loadData()` projection of compiler-facing controlled vocabularies
+| <code>Module:BITwiki/Data/Schema</code> || immutable <code>mw.loadData()</code> projection of compiler-facing controlled vocabularies
 |-
-| `Module:BITwiki/Compiler` || normalization/type checking of knowledge-object inputs and structured diagnostics
+| <code>Module:BITwiki/Compiler</code> || normalization/type checking of knowledge-object inputs and structured diagnostics
 |-
-| `Module:Structure` || public compatibility wrapper currently invoked by `Template:Knowledge object`
+| <code>Module:Structure</code> || public wrapper called by <code>Template:Knowledge object</code>; delegates validation and handles Domain and status rendering
 |}
 
 Likely module families should emerge from demonstrated consumers rather than from an architecture checklist. Natural candidates include semantic query normalization, relationships, navigation, entity view models, Book Matter composition, epistemic/provenance diagnostics, comparisons, knowledge health, graph projections, and explicit rule evaluation.
 
 == Naming rule ==
 
-Use `Module:BITwiki/*` for BITwiki-owned reusable runtime logic. Avoid a flat namespace of unrelated generic names once the module family grows.
+Use <code>Module:BITwiki/*</code> for BITwiki-owned reusable runtime logic. Avoid a flat namespace of unrelated generic names once the module family grows.
 
-Data-only tables belong under `Module:BITwiki/Data/*` and should normally be loaded with `mw.loadData()`. Executable code should use `require()` to compose modules.
+Data-only tables belong under <code>Module:BITwiki/Data/*</code> and should normally be loaded with <code>mw.loadData()</code>. Executable code should use <code>require()</code> to compose modules.
 
 A module must not exist solely to make the architecture look complete. It should have a real consumer, provide a stable shared primitive, or be required to remove duplicated logic from existing consumers.
 
@@ -72,7 +74,7 @@ Module:BITwiki/Data/Schema
 
 The Lua data module is a runtime artifact required because Scribunto cannot read arbitrary repository files. Repository validation should fail when the JSON authority and Lua projection drift.
 
-This architecture replaces the earlier pattern in which `Module:Structure` privately embedded its own copy of entity types, Domains, and epistemic states.
+This architecture replaces the earlier pattern in which <code>Module:Structure</code> privately embedded its own copy of entity types, Domains, and epistemic states.
 
 The schema is not the entire ontology. It contains only vocabulary or deterministic metadata that compiler/runtime behavior actually needs.
 
@@ -80,63 +82,49 @@ The schema is not the entire ontology. It contains only vocabulary or determinis
 
 === Cargo ===
 
-Cargo exposes native Lua support through `mw.ext.cargo`. Query results can therefore be normalized into reusable Lua objects before rendering.
+Where an approved use case and the target's installed Cargo version support <code>mw.ext.cargo</code>, Lua can normalize query results for multiple views. The compiler and wrapper below do not use that interface. Cargo owns its operational records; Lua should not duplicate them internally.
 
-This is preferred when the same Cargo state must feed multiple interfaces, for example:
-
-<pre>
-Knowledge_requests
-       ↓
-Lua normalization
-       ├── wiki queue
-       ├── coverage diagnostic
-       ├── contribution quest
-       └── BIThub workflow/card projection
-</pre>
-
-Cargo remains the state owner. Lua should not duplicate Cargo records internally.
-
-Lua-side `declare`/`store` functions exist, but persistence from a rendering module should be exceptional. Parse-time rendering should not acquire surprising write side effects.
+Cargo's Lua-side <code>declare</code> and <code>store</code> interfaces do not grant permission to write. Keep parse-time rendering free of incidental writes and persistence in explicit, authorized workflows.
 
 === Semantic MediaWiki ===
 
 Semantic MediaWiki remains BITwiki's canonical graph/property layer.
 
-Native Lua access through `mw.smw` is supplied by SemanticScribunto, not by core Scribunto. BITwiki must verify deployed extension compatibility before modules depend on that interface.
+Native Lua access through <code>mw.smw</code> is supplied by SemanticScribunto, not by core Scribunto. BITwiki must verify deployed extension compatibility before modules depend on that interface.
 
 Until native structured SMW access is deliberately deployed, modules may use bounded parser-function bridging only where necessary and documented. Returned formatted wikitext is less useful than a structured result object, so this should not become a permanent abstraction leak.
 
-A future `Module:BITwiki/Semantic` should hide the query mechanism from higher-level view modules once a stable runtime contract exists.
+A future <code>Module:BITwiki/Semantic</code> should hide the query mechanism from higher-level view modules once a stable runtime contract exists.
 
 == Compiler contract ==
 
-A BITwiki compiler function should prefer structured return values internally rather than directly concatenating presentation strings.
+The current source caller is <code>Template:Knowledge object</code>. It invokes three entry points in <code>Module:Structure</code>:
 
-Conceptual shape:
+* <code>validateKnowledgeObject</code> calls <code>Compiler.compileKnowledgeObject(frame.args)</code> and renders its errors and vocabulary-review flags.
+* <code>renderDomains</code> is a wrapper function, not a compiler call. It splits supplied Domains, removes duplicates, and emits separate semantic annotations.
+* <code>renderStatus</code> is also a wrapper function. It checks the supplied value against the Lua schema and emits an annotation only for a recognized status.
+
+<code>compileKnowledgeObject</code> returns a structured result rather than display text. Its implemented fields are:
 
 <pre>
 {
   ok = true/false,
   schema_version = "...",
   record = normalized_state,
-  diagnostics = {...},
-  derived = {...}
+  diagnostics = {...}
 }
 </pre>
 
-Presentation adapters can then decide whether the output becomes an error banner, infobox row, relationship panel, BIThub card, JSON-like machine projection, or maintenance table.
-
-This separates semantic transformation from display.
+<code>derived</code> is a proposed extension, not a current return field. The source wrapper renders validation errors and review categories; relationship panels, BIThub cards and machine-readable exports are possible consumers, not verified outputs of this contract.
 
 == Type system ==
 
 The Lua type-system role is domain-specific rather than a replacement for Lua's own dynamic type system.
 
-BITwiki types include contracts such as:
+Omitting metadata is valid. An unregistered supplied entity type or Domain generates a review warning without making <code>ok</code> false. An invalid nonempty epistemic status generates an error, and the wrapper does not emit that value as a semantic status. Passing these checks says nothing about factual truth or evidentiary support.
 
-* supported entity-type values;
-* controlled Domains where currently governed;
-* epistemic-status vocabulary;
+Possible extensions to the type contract include:
+
 * relationship names/directions;
 * required fields by object/view type;
 * accepted representations of dates, units, identifiers, and other values;
@@ -147,7 +135,7 @@ A type error should become an explicit diagnostic rather than being silently nor
 
 == Inference rules ==
 
-Rules must distinguish:
+The current compiler does not infer new relationships. Any future bounded inference must distinguish:
 
 <pre>
 stored assertion
@@ -156,7 +144,7 @@ stored assertion
 ≠ proposed persistent assertion
 </pre>
 
-For example, an `Implements` edge may safely produce the inverse display phrase `Implemented by` without storing a second inverse edge. This is presentation inference.
+For example, an <code>Implements</code> edge may safely produce the inverse display phrase <code>Implemented by</code> without storing a second inverse edge. This is presentation inference.
 
 A rule that creates a new canonical relationship requires a stronger contract: provenance, scope, semantic justification, review behavior, and a persistence mechanism outside incidental rendering.
 
@@ -166,9 +154,9 @@ Inference metadata should eventually be represented in explicit data/rule dictio
 
 Lua is appropriate for presentation when display depends on structured semantics rather than only static layout.
 
-Examples include:
+Possible uses beyond the current infobox and diagnostics include:
 
-* context-sensitive infobox/entity cards;
+* context-sensitive entity cards;
 * relationship panels and inverse display;
 * breadcrumbs derived from explicit navigation/relationship state;
 * adjacency lists;
@@ -181,7 +169,7 @@ Examples include:
 * contribution quests generated from explicit gaps;
 * agent-readable summaries of structured page state.
 
-Use `mw.html` where structured HTML construction is clearer/safer than concatenated markup. Keep ordinary declarative wikitext in templates when Lua adds no semantic value.
+Use <code>mw.html</code> where structured HTML construction is clearer/safer than concatenated markup. Keep ordinary declarative wikitext in templates when Lua adds no semantic value.
 
 == BIThub / Discourse consumption ==
 
@@ -189,7 +177,7 @@ Lua modules should produce interface-neutral normalized state when a result has 
 
 A BIThub integration should be able to ask the MediaWiki side for the same underlying entity/relationship/health information used by a wiki page, rather than maintaining a second semantic model inside Discourse.
 
-Possible interaction pattern:
+Proposed interaction pattern (not verified in the target runtime):
 
 <pre>
 BIThub user/agent asks about entity
@@ -214,16 +202,16 @@ BITwiki modules must assume:
 * no general outbound HTTP client;
 * bounded CPU/memory execution;
 * parser/cache semantics;
-* output returned to MediaWiki rather than ordinary terminal-style `print()` rendering;
-* module composition through wiki-resident `require()` and data loading through `mw.loadData()`.
+* output returned to MediaWiki rather than ordinary terminal-style <code>print()</code> rendering;
+* module composition through wiki-resident <code>require()</code> and data loading through <code>mw.loadData()</code>.
 
-Debugging should use Scribunto-supported facilities such as `mw.log`, preview, sandbox/test pages, and parser-limit inspection.
+Debugging should use Scribunto-supported facilities such as <code>mw.log</code>, preview, sandbox/test pages, and parser-limit inspection.
 
 == Performance ==
 
 Prefer:
 
-* `mw.loadData()` for shared immutable tables;
+* <code>mw.loadData()</code> for shared immutable tables;
 * one normalized query feeding several rendering decisions;
 * shallow module composition;
 * bounded result sets;
@@ -242,7 +230,7 @@ Avoid:
 
 Module dependencies must deploy before their consumers.
 
-Current order:
+Source dependency order:
 
 <pre>
 Module:BITwiki/Data/Schema

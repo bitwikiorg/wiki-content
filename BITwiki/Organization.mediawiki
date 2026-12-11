@@ -2,46 +2,48 @@
 
 = BITwiki organization =
 
-BITwiki is organized so knowledge can be authored coherently, decomposed where reuse is useful, stored semantically, computed deterministically, traversed through explicit relationships, entered through multiple interfaces, and audited through sources/provenance/revision history.
+BITwiki organizes a subject once and gives readers and agents several ways to find and use it. This map shows how fields, portals, categories, articles, subpages and parts of articles fit together. Start at the maintained [[Portal:Domains|Domains directory]] to browse; use [[BITwiki:Navigation|Navigation]] to choose a route for a particular task.
 
 == The architecture in one view ==
 
-<pre>
-                         KNOWLEDGE OBJECT
-                               │
-       ┌───────────────────────┼────────────────────────┐
-       │                       │                        │
-    IDENTITY                CONTENT                 EPISTEMICS
-       │                       │                        │
- Entity type               Book Matter              Evidence
- Domain(s)                 Overview                 Sources
- Relationships             Theory / model           Provenance
- Scope                     Mechanism                Standing
-                            Methods                  Uncertainty
-                            Applications             Review
-                            References               Lifecycle
-       │                       │                        │
-       └───────────────────────┼────────────────────────┘
-                               │
-                      STRUCTURED WIKI STATE
-                     SMW graph · Cargo records
-                               │
-                    SCRIBUNTO / LUA COMPILER
-       normalize · type-check · bounded derive · project · diagnose
-                               │
-                         NAVIGATION / VIEWS
-       Portal · Category · Outline · List · Index · Query · Graph
-                               │
-                       INTERACTION SURFACES
-                 MediaWiki UI · BIThub / Discourse
-                               │
-                         READER DEPTH
-                  Simple · Core · Technical
-</pre>
+{{#mermaid:graph TD;
+  D["Declared subject fields"] -- orient readers through --> P["Domain or focused portals"];
+  P -- curated links --> A["Canonical subject article"];
+  A -- explicit browse membership --> C["Categories"];
+  C -- find members --> A;
+  A -- identify and qualify --> S["Domain, type, evidence and relationships"];
+  A -- reader presentations --> T["Simple and Technical subpages"];
+  A -- organizes --> B["Book Matter within the account"];
+  T -- carries --> B;
+  B -- reuse when justified --> R["Links or maintained transclusion"];
+}}
+''The arrows have different meanings. A portal directs a reader, a category gathers pages, and a semantic annotation makes an explicit assertion. None is a universal parent of the others.''
 
-No branch in this diagram is the whole system. See [[BITwiki:Programmable knowledge substrate]] and [[BITwiki:Lua architecture]].
+{| class="wikitable"
+! Part !! What it owns !! What it does not decide
+|-
+| Domain || A declared disciplinary context on a knowledge object. Several can apply to the same subject. || Its entity type, category membership or place in a portal.
+|-
+| Portal || Authored orientation into a field or a coherent topic. The Domains directory owns the portal inventory. || Which subjects exist, or that everything it links belongs to one formal class.
+|-
+| Category || A browseable collection of pages based on membership. Scope notes can explain why pages belong together. || A property's value or the meaning of a relationship. A query displayed on a category page is distinct from ordinary membership.
+|-
+| Canonical article || The maintained subject identity at its unsuffixed title, with its own scope, citations and supported semantic assertions where supplied. || That every separate model, dataset or method discussed in it is the same entity.
+|-
+| Subpage or slash title || A title that can address a reading presentation or a separately maintained component. MediaWiki subpage features depend on namespace configuration. || Whether that content is a distinct knowledge object, a layer of ontology or a reusable fragment.
+|-
+| Book Matter || The intellectual job of material such as a definition, method, result or reference. It normally lives in the account where it makes sense. || That every section must become a page, or that a transcluded passage automatically carries its source context into the host.
+|}
 
-One subject can be examined through several interconnected knowledge objects when a distinct model, claim or disciplinary treatment has independent scope and evidence. The subject itself, each article's principal identity, the perspective adopted within an account, and a navigational graph view are different things. The graph connects recorded objects and justified relations; a view over those connections is not a separate source of authority. See [[BITwiki:Ontology]] and [[BITwiki:Navigation]].
+The architectural map is not an execution pipeline. See [[BITwiki:Programmable knowledge substrate]] for representation, querying and exchange, and [[BITwiki:Lua architecture]] for the compiler's actual scope.
+
+== Follow a real subject through the map ==
+
+* '''Browse before choosing an account.''' The [[Portal:Domains|Domains directory]] links to [[Portal:Physics|Physics]], which offers curated subject cards and a route to [[:Category:Physics|the Physics category]]. The category sets scope, names [[Momentum]] as an exemplar, and is a way to browse members. Momentum declares Physics as a Domain and explains a physical quantity. Neither the portal path nor the category supplies that assertion.
+* '''Follow one subject across routes and depths.''' [[Semiconductor]] declares Physics, Electronics and Engineering and explicitly joins [[:Category:Physics|Physics]], [[:Category:Electronics|Electronics]] and [[:Category:Engineering|Engineering]] in the source. It keeps one identity and transcludes its [[Semiconductor/Simple|Simple presentation]]. [[Semiconductor/Technical|Technical]] adds specialist models and evidence. Its [[Semiconductor/Technical#Reproducible case study: abrupt silicon p–n junction|junction case study]] is Book Matter within an existing account: it can be linked directly, without creating another semiconductor article or assuming it is a separately maintained fragment.
+* '''Cross a field boundary without redrawing the ontology.''' [[Portal:Bioinformatics|Bioinformatics]] is a focused portal listed in the directory. It leads to [[Sequence alignment]] for methods of comparing sequences and to data-oriented articles. That route is useful across life science and computing without establishing inheritance between fields or types.
+
+These examples describe the checked-in pages and annotations. The target's parser, membership and semantic query results still require runtime verification.
 
 == MediaWiki primitives ==
 
@@ -64,10 +66,10 @@ Semantic MediaWiki attribute or relationship with explicitly documented meaning.
 A stored semantic query/computed collection when that capability provides value. It is not synonymous with V2 entity type <code>Concept</code>.
 
 === Module ===
-Scribunto/Lua reusable executable logic. In V2, <code>Module:BITwiki/*</code> is the deterministic compiler/type-system/bounded-inference/projection layer over authored and structured wiki state.
+Scribunto/Lua reusable executable logic. The current <code>Module:BITwiki/*</code> metadata path normalizes values and returns diagnostics; its wrapper handles specified rendering. General inference and broader projections are separately reviewed possibilities.
 
 === Cargo table ===
-Repeated structured operational state when a table-shaped lifecycle is clearer than page-level semantic identity. Cargo does not replace SMW as the canonical graph.
+General-purpose relational tables and queries for repeated records, such as observations, inventories, datasets or workflow entries. Use verified consumers and defined ownership. Cargo does not replace SMW as the semantic graph.
 
 === Redirect ===
 Title continuity and migration mechanism. Redirects should represent deliberate equivalence/continuity decisions, not hide unresolved source differences.
@@ -82,7 +84,7 @@ wikitext / Templates + SMW + Cargo
               ↓
       MediaWiki + Scribunto/Lua
               ↓
-normalize → type-check → resolve → bounded derive → project → diagnose
+normalize → check supplied metadata → diagnose / render
               ↓
 MediaWiki views / graph / diagnostics / machine-facing models
               ↕
@@ -127,25 +129,7 @@ Compiler-facing controlled vocabulary and deterministic relationship-display met
 
 == Domains ==
 
-Domain answers: '''what field/body of knowledge does this belong to?'''
-
-Current controlled Domains:
-
-* Systems science
-* Science
-* Biology
-* Computer science
-* Mathematics
-* Philosophy
-* Technology
-* Electronics
-* Energy
-* Engineering
-* Chemistry
-* Physics
-* Medicine
-
-These thirteen working Domains are not a claim that all knowledge fits into thirteen exclusive branches. A page may span Domains. Expansion should come from recurring corpus/coverage need; see [[BITwiki:Navigation and coverage research]] and [[BITwiki:Editorial protocol]].
+Domain answers: '''What field or body of knowledge is relevant to this subject?''' Source-controlled Domain values are listed in the compiler vocabulary; [[Portal:Domains|the maintained Domains directory]] lists reader-facing portals and focused topics. These inventories serve different purposes and need not match. Articles may span fields, and recording or browsing a field does not impose an exclusive taxonomy. See [[BITwiki:Semantic properties|Semantic properties]] for the Domain field and [[BITwiki:Navigation]] for how to use the directory.
 
 == Book Matter ==
 
@@ -163,7 +147,7 @@ Lua may validate or diagnose explicit epistemic structure but must not manufactu
 
 == Navigation ==
 
-Navigation is a plural set of views over the knowledge substrate.
+Navigation provides several views over the same knowledge. Start with the [[Portal:Domains|maintained Domains directory]] for a field or [[BITwiki:Navigation#Choose your route|the goal-based guide]] for a task.
 
 === Domain portals ===
 Broad reader-facing entry points tied to accepted Domains, with semantic queries plus curated orientation.
@@ -209,17 +193,7 @@ These pages explain the general technology/project while BITwiki-namespace pages
 
 == Reader depth / localization ==
 
-Progressive disclosure has an explicit editorial model:
-
-<pre>
-Simple orientation
-→ Core understanding
-→ Technical depth
-
-Frontier questions / emerging evidence occur within Core or Technical.
-</pre>
-
-This is primarily depth/readability localization within one canonical knowledge graph. Language translation is a separate dimension. See [[BITwiki:Readable depth and localization]].
+The approved levels are '''Simple''' for low-prerequisite orientation and '''Technical''' for formal or specialist treatment. Both describe the same canonical subject; its unsuffixed title remains the identity anchor and can be a fallback. Legacy Core source is compatibility, not a third required level. Frontier research is subject matter, not a level. Language translation is a separate dimension. See [[BITwiki:Readable depth and localization]].
 
 == Contribution and administration ==
 
@@ -271,7 +245,7 @@ Missing knowledge should not be represented by generic empty shells. Track work 
 |-
 | repeated declarative rendering/interface pattern || Template
 |-
-| non-trivial reusable normalization/type/inference/projection || Scribunto/Lua Module
+| reusable normalization, validation, computation or projection || Scribunto/Lua Module; general inference is prospective
 |-
 | typed semantic fact/relation || Property / SMW assertion
 |-

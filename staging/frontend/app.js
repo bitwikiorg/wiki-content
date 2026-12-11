@@ -408,16 +408,18 @@ function renderPortalRead(page, portal) {
 function renderDepthLinks(page) {
   if (page.namespace !== 'Main') return '';
   const base = page.title.replace(/\/(?:Simple|Technical)$/, '');
-  const variants = [
-    ['Simple', `${base}/Simple`],
-    ['Core', base],
-    ['Technical', `${base}/Technical`],
-  ];
-  const available = variants.map(([label, title]) => ({ label, title, page: findPageByTitle(title) })).filter(item => item.page);
-  if (available.length < 2) return '';
-  return `<nav class="reading-depth" aria-label="Reading depth">
-    <span>Read as</span>
-    ${available.map(item => `<a href="${pageHref(item.page)}" class="${item.title === page.title ? 'current' : ''}">${item.label}</a>`).join('')}
+  const available = ['Simple', 'Technical'].map(label => ({
+    label,
+    page: findPageByTitle(`${base}/${label}`),
+  })).filter(item => item.page);
+  const canonical = base === page.title ? null : findPageByTitle(base);
+  if (!available.length && !canonical) return '';
+  return `<nav class="reading-depth" aria-label="Article navigation">
+    ${available.length ? '<span>Read as</span>' : ''}
+    ${available.map(item => item.page.title === page.title
+      ? `<a href="${pageHref(item.page)}" class="current" aria-current="page">${item.label}</a>`
+      : `<a href="${pageHref(item.page)}">${item.label}</a>`).join('')}
+    ${canonical ? `<a href="${pageHref(canonical)}">Canonical article</a>` : ''}
   </nav>`;
 }
 
@@ -446,6 +448,7 @@ function renderCategoryRead(page) {
 }
 
 function renderRead(page) {
+  if (page.title === 'Portal:BITwiki') return `<article class="project-portal-preview">${page.preview_html}</article>`;
   const portal = page.namespace === 'Portal' ? parsePortalTemplate(page.source) : null;
   if (portal) return renderPortalRead(page, portal);
   if (page.namespace === 'Category') return renderCategoryRead(page);
@@ -715,7 +718,7 @@ function rewriteArticleLinks(container) {
   });
 }
 
-async function renderPage(id, activeView = 'read', graphLayer = 'all') {
+async function renderPage(id, activeView = 'read', graphLayer = 'all', section = '') {
   const index = state.pageById.get(id);
   if (!index) {
     app.innerHTML = '<div class="empty">Staged page not found.</div>';
@@ -732,12 +735,16 @@ async function renderPage(id, activeView = 'read', graphLayer = 'all') {
   if (view === 'promote') body = renderPromote(page);
 
   const isMainPage = page.title === 'Main Page';
+  const isProjectPortal = page.title === 'Portal:BITwiki';
+  const templateSource = isProjectPortal && /^[0-9a-f]{40}$/i.test(state.meta.source_sha || '')
+    ? repoFileUrl(page.source_path).replace('/blob/main/', `/blob/${state.meta.source_sha}/`)
+    : repoFileUrl(page.source_path);
   app.innerHTML = `
-    <article class="${isMainPage ? 'main-page-shell' : ''}">
+    <article class="${isMainPage ? 'main-page-shell' : isProjectPortal ? 'project-portal-shell' : ''}">
       ${isMainPage && view === 'read' ? '' : `<h1 class="page-title">${esc(page.title)}</h1>`}
       <div class="page-meta-line">
-        <span>${isMainPage ? 'BITwiki Main Page' : `From BITwiki staging · ${esc(page.source_path)}`}</span>
-        <span class="page-meta-actions"><a href="${repoFileUrl(page.source_path)}" target="_blank" rel="noreferrer">Git source ↗</a> · <a href="${liveWikiUrl(page.title)}" target="_blank" rel="noreferrer">Live BITwiki ↗</a></span>
+        <span>${isMainPage ? 'BITwiki Main Page' : `${isProjectPortal ? 'Repository preview' : 'From BITwiki staging'} · ${esc(page.source_path)}`}</span>
+        <span class="page-meta-actions"><a href="${templateSource}" target="_blank" rel="noreferrer">Git source ↗</a>${isProjectPortal ? '' : ` · <a href="${liveWikiUrl(page.title)}" target="_blank" rel="noreferrer">Live BITwiki ↗</a>`}</span>
       </div>
       ${renderDepthLinks(page)}
       ${pageTabs(page, view)}
@@ -754,6 +761,25 @@ async function renderPage(id, activeView = 'read', graphLayer = 'all') {
   app.querySelectorAll('[data-scroll-to]').forEach(button => {
     button.addEventListener('click', () => app.querySelector(`#${button.dataset.scrollTo}`)?.scrollIntoView({ behavior: 'smooth' }));
   });
+  app.querySelectorAll('[data-bwp-jump]').forEach(anchor => {
+    anchor.addEventListener('click', event => {
+      event.preventDefault();
+      const target = document.getElementById(anchor.dataset.bwpJump);
+      if (!target) return;
+      target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
+      target.scrollIntoView();
+    });
+  });
+  if (section && view === 'read') {
+    const match = page.parsed.headings.findIndex(heading => heading.title === section);
+    const heading = match >= 0 ? document.getElementById(`section-${match + 1}`) : null;
+    if (heading) requestAnimationFrame(() => {
+      heading.setAttribute('tabindex', '-1');
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView();
+    });
+  }
   wireGraphNodeClicks();
 }
 
@@ -910,7 +936,7 @@ async function route() {
     }
     const page = findPageByTitle(title);
     if (page) {
-      await renderPage(page.id, params.get('view') || 'read', params.get('layer') || 'all');
+      await renderPage(page.id, params.get('view') || 'read', params.get('layer') || 'all', params.get('section') || '');
       return;
     }
     app.innerHTML = `<div class="empty"><strong>${esc(title)}</strong><br>This MediaWiki title is referenced but not present in the staged repository projection.</div>`;

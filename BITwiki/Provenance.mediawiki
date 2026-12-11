@@ -1,117 +1,63 @@
 = Provenance =
 
-'''Provenance is the traceable history of information: where it originated, how it was transmitted, what changed, and which people, systems, and activities contributed to its present form.''' It helps a reader understand the meaning and reliability of a claim without mistaking the origin of a statement for proof that the statement is true.
+'''Provenance''' concerns how an object, record, idea, or claim came to be what it is now. Its actual history includes events that may never have been recorded. A provenance account is a reconstruction of that history from surviving records, observations, and testimony. It can be incomplete or wrong. Tracing a claim is one application: it shows not just where the wording appeared, but what the claim inherited and what was changed along the way.
 
-An analogy is to the '''etymology''' and '''phylogeny''' of knowledge: formulations have origins, descendants, revisions and sometimes branches that diverge. This is a metaphor for intellectual lineage, not a biological theory of knowledge. Accurate provenance can preserve both common ancestry and genuine disagreement.
+In BITwiki, readers and agents use provenance to reconstruct how records and claims reached their current form. This guide follows a corrected result through several versions and explains what to record so later work can trace its sources and transformations.
 
-== What provenance establishes ==
+== What has a history? ==
 
-Provenance can answer different questions:
+Provenance can follow several overlapping aspects of the same thing. These are questions to ask, not formal classes or required fields.
 
-* '''Origin:''' Who or what first produced the observation, text, dataset, model or assertion?
-* '''Context:''' When, where and under which conditions was it created?
-* '''Transmission:''' Through which records, publications, repositories, editors or systems did it reach this article?
-* '''Transformation:''' Was it quoted, translated, summarized, recomputed, reinterpreted, combined or corrected?
-* '''Attribution:''' Which author, instrument, institution or agent performed the relevant work?
-* '''Checking history:''' Which independent inspections, tests or reviews are documented, and what exactly did they check?
+* '''Material and artifact lineage''' follows an object, specimen, manuscript, or file through creation, custody, copying, or alteration. A museum can hold a work without owning it. [https://www.getty.edu/publications/categories-description-works-art/categories/object-architecture-group/23/ Getty's ownership-history guidance] distinguishes possession from ownership and describes how known transfers and uncertain intervals are reconstructed from records.
+* '''Informational lineage''' follows content through transcription, quotation, translation, summarization, and revision. A clean scan can preserve old wording; a translation of the same passage can preserve its argument while changing a consequential term. A record's physical or digital identity need not coincide with the identity of the claim it carries.
+* '''Intellectual lineage''' concerns the origins and development of an idea, method, or interpretation. People can adapt an inherited argument, combine several traditions, or arrive independently at similar ideas. The earliest surviving account gives a dated point of attestation; it does not establish the first origin.
+* '''Computational provenance''' follows inputs, code or model versions, parameters, and transformations to an output. In database research, [https://www.pure.ed.ac.uk/ws/files/16509989/Why_and_Where_A_Characterization_of_Data_Provenance.pdf Buneman, Khanna, and Tan] distinguish where an output value was drawn from and why it appears in the query result. That is a distinction about query and data lineage, not a general test of intellectual influence or evidentiary support.
 
-Knowing a source's history improves accountability, but it does not by itself establish evidentiary support. An authentic record may contain an inaccurate conclusion; a faithfully copied assertion may be mistaken. See [[BITwiki:Sources]] and [[BITwiki:Evidence]].
+An authenticated source can still make a false claim; checking that bytes match a reference copy shows integrity with respect to that copy, not that the copy was accurate. A version history can date the entry of a sentence into an article without showing where the assertion originated. [[BITwiki:Sources|Sources]] and [[BITwiki:Evidence|Evidence]] address the credibility and evidentiary role of the material. [[BITwiki:Ontology|Ontology]] explains why a subject, its model, and its record should not be conflated.
 
-== Origins and transmission ==
+== How lineages change and combine ==
 
-An original experimental observation, personal testimony, technical specification or archival document can acquire new meaning as it travels through summaries, citations and interpretations.
+The metaphors of '''etymology''' and '''phylogeny''' capture something useful: earlier forms can leave traces, branch, and help explain later ones. But intellectual and informational histories do not have to be trees. A synthesis can draw on several branches, a copied paragraph can be inserted into an otherwise independent work, and two authors can arrive at a similar result by different routes. The resemblances in the surviving material are clues to history, not proof of a particular route.
 
-<pre>
-observation or original work
-       → research report
-       → review or discussion
-       → synthesis or adaptation
-       → public knowledge article
-</pre>
+Transmission is not always faithful copying. A person reading a demonstration may reconstruct the explanation in terms they already understand; a summary may delete a qualification; an adapted method can inherit assumptions that are no longer appropriate. [https://oecs.mit.edu/pub/mfsrxxgb/release/1/ Claidière and Sperber's account of cultural attraction] shows how similar versions can recur because transformations repeatedly converge, even when the material is not copied exactly. That is one explanation of cultural stability, not a universal biological model for ideas. Similarity may also arise from common descent or independent invention. A citation documents a named reference; alone it does not establish who first developed the idea, which intermediate version was used, or whether the citation supplied the conclusion.
 
-Each step may add useful interpretation or introduce omissions. A source chain should allow the consequential parts of a claim to be traced back through the relevant intermediaries. Several publications descending from one unsupported statement do not constitute independent confirmations.
+Mark which links are documented, which are inferred, and which are missing or contested. An archive inventory can be mistaken; later accounts can repeat a plausible but unverified attribution. For a consequential link, preserve the basis for the provenance assertion itself. [https://www.w3.org/TR/prov-dm/ W3C PROV-DM] distinguishes entities, activities, and agents and uses bundles to describe the provenance of provenance. [https://www.w3.org/TR/prov-o/ PROV-O] provides a vocabulary for representing relations such as derivation, revision, attribution, and generation. These are comparative tools for making a reconstruction inspectable, not a guarantee that its links are true.
 
-A source may be '''primary''' for one question and '''secondary''' for another. The provenance record should reflect the specific relationship, not impose an absolute hierarchy.
+== Worked case: a pump-efficiency claim ==
 
-== Transformations and derivation ==
+Suppose a lab reports that test pump B uses '''20% less electricity per liter than reference pump A''' at the same steady flow and pressure rise. A translation preserves the comparison and the test conditions. A later AI summary, derived from the translation, says only that the pump “uses 20% less electricity.” A second lab uses newly collected measurements to compare the same pump models at comparable flow and pressure and reports a '''12% reduction per liter'''. A review brings the branches together.
 
-When material is transformed, identify which parts derive directly from the source and which are newly inferred.
+{{#mermaid:classDiagram
+  class FirstReport
+  class Translation
+  class AISummary
+  class SecondReport
+  class Review
+  FirstReport --> Translation : translated into
+  Translation --> AISummary : summarized into
+  AISummary --> Review : used in synthesis
+  SecondReport --> Review : separately collected observations
+}}
+''Reading the diagram:'' Arrows follow transmission toward the review, not the direction of a stored [[Property:Derived from|Derived from]] assertion. The first lab's report reaches the review through a translation and a summary; the second lab contributes new observations. The two branches can still share a measurement assumption.
 
-{| class="wikitable"
-! Transformation !! What should remain clear
-|-
-| '''Quotation''' || Exact wording, its author, and the context that prevents misleading extraction
-|-
-| '''Paraphrase''' || The original claim and whether its scope or certainty changed
-|-
-| '''Translation''' || The original language, significant interpretive choices and ambiguities
-|-
-| '''Synthesis''' || Major contributing sources and the reasoning joining them
-|-
-| '''Computation''' || Inputs, code or method, versions, parameters and consequential assumptions
-|-
-| '''Adaptation''' || What changed when an idea was applied to a different discipline, system or population
-|-
-| '''Correction or revision''' || The earlier formulation, evidence motivating the change and the present interpretation
-|}
+The report, translation, and AI summary trace back to one set of observations. This shared ancestry means they are not three confirmations. The second lab adds observations, but both labs could still share a systematic error, for example an assumption about how to count auxiliary electricity. Rerunning the first lab's calculation with its original inputs would test computation, not replicate the measurement. The [https://www.nationalacademies.org/read/25303/chapter/3 National Academies' report] distinguishes those checks. The combined findings could support lower electricity use per liter under the compared conditions, not one universal percentage or a claim about intermittent operation.
 
-A transformation may yield a valuable new claim. It should not be presented as an exact quotation, a direct observation or an independently replicated finding when it is none of these.
+If the first lab corrects a meter-calibration error and revises its estimate to '''16%''', the 20% wording remains part of the historical record but is no longer the lab's current estimate. Recheck the review, the unqualified summary, and any tables or derived claims that relied on the older figure. The correction does not by itself invalidate the second lab's measurements. Check whether they share the calibration problem before treating them as unaffected. Nothing about publishing a correction establishes that every copy was updated. [https://www.crossref.org/documentation/principles-practices/best-practices/versioning Crossref's versioning guidance] illustrates how to link significant corrections to the records they affect. [[BITwiki:Claim validation|Claim validation]] assesses the revised support; [[BITwiki:Epistemic audit|Epistemic audit]] addresses verification of consequential downstream corrections.
 
-== Knowledge lineages branch ==
+== Representing provenance in BITwiki ==
 
-Revisions need not form a single sequence. Two authors may independently interpret the same record, or one source may inspire competing models. Branching is informative when it records actual differences in evidence, meaning or assumptions.
+For a consequential claim, record enough that another reader can identify the input, trace the material changes, and tell where the trail stops. The useful details depend on the transformation:
 
-An abandoned or falsified explanation may remain important for the history of a discipline or as a case study in error. Its historical value must be distinguished from the validity of its conclusions.
+* A '''quotation, translation, or paraphrase''' should identify the relevant version and passage and preserve consequential differences in meaning, scope, or certainty.
+* A '''synthesis''' should distinguish the findings inherited from its sources from the new interpretation and show which branches contributed to it.
+* A '''calculation or generated account''' should distinguish input data or retrieved passages, the relevant method or model and version when known, the output, and what a person or tool actually checked. Naming an agent does not explain what it did or whether its result was verified.
+* A '''correction''' should make the earlier formulation and the reason for the change traceable. Historical versions can remain useful without being presented as current support.
 
-Preserving earlier formulations can prevent later readers from mistakenly attributing new meanings to original authors. It also permits questions about what changed, why, and which objections remain unresolved.
+Record access and verification separately. If a restricted source cannot be disclosed, describe the limitation and the scope of any documented review only as far as privacy and permissions allow. An authorized reviewer may be able to inspect a protected record; that does not mean a public reader can reproduce the check. If nobody reviewing the claim could inspect the material, do not imply otherwise. An unexplained gap is not proof of fabrication, but it can limit what the record warrants.
 
-== Provenance models and machine-readable traces ==
+The repository's optional [[Property:Provenance|Provenance text property]] can hold a concise origin or transformation note. It does not reconstruct a full chain, check cited content, or implement W3C PROV. Links to exact passages, versions, revision discussions, or method records can do more than a page-wide label where the detail matters. A routine statement need not become an archive of its own; record the lineage needed to understand, challenge, or responsibly reuse it.
 
-The [https://www.w3.org/TR/prov-o/ W3C PROV-O recommendation] offers a general representation of provenance in terms of '''entities''', '''activities''', and '''agents''', with relations for generation, attribution, derivation and revision. For example, a derived account can be related to the record from which it was composed and to the activity that transformed it.
-
-This model illustrates how machine-readable provenance can preserve distinctions that prose citations sometimes conceal. Mentioning a provenance standard does '''not''' mean that BITwiki has implemented every term, relation or query mechanism defined by that standard.
-
-BITwiki's [[Property:Provenance]] is a text property for source or transformation provenance on a knowledge object. Such a field can provide useful orientation, but a short value cannot automatically reconstruct a complete origin chain, validate a source, or certify how an article was produced.
-
-== Human and artificial contributions ==
-
-AI-assisted work makes attribution and transformation especially important. Retrieved text, tool results, machine-generated synthesis, human interpretation and later verification can be different stages of the same account.
-
-Where the distinction matters, readers should be able to tell whether a statement is:
-
-* reported directly by an identified source;
-* inferred or synthesized from one or more sources;
-* a hypothesis or interpretation proposed by a person or agent;
-* supported by a particular observed test or independent review.
-
-A model's assertion about its own confidence is not independent evidence of the claim. Neither is a citation sufficient unless the cited material has been checked. See [[BITwiki:Claim validation]].
-
-== Incomplete, contested, or sensitive provenance ==
-
-Some original records are lost, anonymous, redacted or impossible to authenticate. The appropriate response is to identify the gap rather than invent attribution. Provenance can be useful even when incomplete, provided that verified links and inferred links are not conflated.
-
-Preservation must also respect applicable privacy and safety limits. A public knowledge account may describe the existence and significance of a protected record without publishing personal data, confidential sources or unrestricted operational details. Traceability does not require indiscriminate disclosure.
-
-== Practical documentation ==
-
-For a consequential claim, provenance is strongest when a reader can reconstruct:
-
-# The original work or earliest reliable identifiable source.
-# The specific part of that work relevant to the assertion.
-# Significant intermediate summaries, translations or adaptations.
-# The transformations made in arriving at the present statement.
-# Corrections, contradictory interpretations or independent checks.
-# Any unknown links in the chain and their importance for confidence.
-
-The level of detail should be proportionate to the claim and its consequences. A routine definitional statement need not become a miniature research archive; a contested scientific finding or historically sensitive attribution may warrant extensive lineage.
-
-== Further reading ==
-
-* [https://www.w3.org/TR/prov-o/ W3C — PROV-O: The PROV Ontology] — entities, activities, agents, derivation and attribution.
-* [https://plato.stanford.edu/entries/testimony-episprob/ Stanford Encyclopedia of Philosophy — Epistemological Problems of Testimony] — knowledge dependent on information supplied by others.
-* [https://www.ncbi.nlm.nih.gov/books/NBK547535/ National Academies — Reproducibility and Replicability in Science] — documentation that supports checks and independent scrutiny.
-
-See [[BITwiki:Epistemics]], [[BITwiki:Sources]], [[BITwiki:Evidence]], [[BITwiki:Claim validation]] and [[BITwiki:Knowledge lifecycle]].
+See also [[BITwiki:Epistemics|Epistemics]] for integrating findings, and [[BITwiki:Interoperability|Interoperability]] for preserving meaning as records move between systems.
 
 [[Category:Provenance]]
 [[Category:Epistemics]]

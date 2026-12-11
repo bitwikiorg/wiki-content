@@ -13,7 +13,7 @@ These scripts are **executable governance over repository source**: they make ar
 | `audit_substrate.py` | MediaWiki/SMW/Lua/Cargo substrate usage and source/runtime mappings |
 | `deployment_plan.py` | complete recursive deployable-page inventory, MediaWiki titles/content models, dependency ordering, and manual runtime checkpoints derived from `manifest.json` |
 | `deploy_mediawiki.py` | non-destructive-by-default MediaWiki API importer over the validated deployment plan |
-| `audit_workflow.py` | Cargo `Knowledge_requests` schema/storage/query and request lifecycle invariants |
+| `audit_workflow.py` | repository request records and source-side lifecycle invariants |
 | `audit_mainspace.py` | Main-namespace role inventory without equating file length with quality |
 | `audit_staging_readiness.py` | Per-page, source-SHA-anchored staging checks K01–K18 with explicit editorial and live-runtime unknowns; emits untracked CI artifact |
 | `inventory_corpus.py` | current semantic/content corpus evidence; **not** the deployment manifest |
@@ -55,33 +55,11 @@ python scripts/deploy_mediawiki.py
 
 The second command is a dry run. Live writes require `--execute` plus `BITWIKI_BOT_USER` and `BITWIKI_BOT_PASSWORD`. Existing differing pages are refused unless `--overwrite-existing` is also supplied. Existing content-model mismatches are always refused instead of being silently converted. New pages use `createonly`; updates use the queried base revision to detect races. This prevents a repository import from silently becoming destructive or overwriting an intervening edit.
 
-### Cargo checkpoint
+### Optional Cargo checkpoints
 
-`Template:Knowledge request` declares/stores the `Knowledge_requests` Cargo table, but saving the template does not itself complete table creation/recreation. The deployment plan therefore places an explicit checkpoint before `BITwiki:Requested knowledge`:
+The prior `Template:Knowledge request`, `Knowledge_requests` Cargo table workflow and `BITwiki:Requested knowledge` page are retired from deployable source. The current plan has no checkpoint for that queue. `audit_workflow.py` checks repository-maintained request records in `ops/knowledge-requests.json`, not Cargo runtime behavior.
 
-```text
-Template:Knowledge request
-        ↓
-CHECKPOINT cargo:Knowledge_requests
-create/recreate + verify Cargo table
-        ↓
-BITwiki:Requested knowledge
-```
-
-A full execution without acknowledgement stops at that boundary. A safe two-stage run is:
-
-```bash
-# Stage 1: deploy through the Knowledge request template.
-python scripts/deploy_mediawiki.py --execute --max-priority 402
-
-# Then create/recreate and verify Knowledge_requests in MediaWiki/Cargo.
-
-# Stage 2: resume only after that runtime step is actually complete.
-python scripts/deploy_mediawiki.py --execute \
-  --ack-checkpoint cargo:Knowledge_requests
-```
-
-The acknowledgement is deliberately explicit; the repository cannot prove a remote Cargo table was created merely because its template source exists.
+For a future approved Cargo consumer, table creation or recreation and query verification on the intended target are separate from saving templates. Follow the reviewed deployment plan and [deployment runbook](../docs/deployment.md); do not reuse the former queue's checkpoint or commands.
 
 `inventory_corpus.py` remains a semantic/content evidence tool. Its counts must not be used as a deployment manifest; runtime surfaces such as Module, MediaWiki and SMW schema are governed by the deployment plan instead.
 
@@ -127,7 +105,7 @@ The completed V2 architecture evaluation identified additional tests which shoul
 - graph/query regression against reviewed sample knowledge objects;
 - review/lifecycle and research-object schema validation after their semantics are accepted.
 
-These remain distinct from the current source-level validators and from live MediaWiki/Cargo/Lua verification. A passing CI check is not confirmation of deployment or editorial correctness. See <code>BITwiki/Deployment prerequisites.mediawiki</code> and <code>scripts/audit_staging_readiness.py</code>.
+These remain distinct from the current source-level validators and from live MediaWiki/Cargo/Lua verification. A passing CI check is not confirmation of deployment or editorial correctness. See <code>docs/deployment.md</code> and <code>scripts/audit_staging_readiness.py</code>.
 
 ## Design rules
 
@@ -139,4 +117,4 @@ These remain distinct from the current source-level validators and from live Med
 - Do not let automation rewrite canonical content merely to make its own report green.
 - When an architecture invariant becomes machine-checkable, add/update the validator and describe the contract in the nearest README plus relevant `BITwiki:*` standard.
 
-See `README.md`, `BITwiki/Programmable knowledge substrate.mediawiki`, `BITwiki/Deployment prerequisites.mediawiki`, and `.github/workflows/`.
+See `README.md`, `BITwiki/Programmable knowledge substrate.mediawiki`, `docs/deployment.md`, and `.github/workflows/`.

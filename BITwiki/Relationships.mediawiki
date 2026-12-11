@@ -1,146 +1,172 @@
 = Relationships =
 
-'''A semantic relationship is a specific assertion connecting one knowledge object to another.''' In BITwiki, relationships are used to distinguish implementation from dependency, part–whole composition from derivation, and evidence-based support from mere association.
+'''A semantic relationship is a named assertion connecting identified subjects.''' In BITwiki, [[Semantic MediaWiki]] depends on [[MediaWiki]]; it is not merely mentioned alongside it. By contrast, [[Momentum]] is related to [[Energy]], but neither quantity is a kind of the other. Preserving these differences lets readers and agents choose paths appropriate to a task: following a software dependency, finding evidence for a claim, or tracing how a dataset was produced.
 
-A link is valuable only when its meaning can be explained. Two pages occurring in the same category, paragraph or research area does not by itself establish a strong semantic relationship.
+An edge can make a claim easier to find, query and exchange. It does not make the claim true. Know what the edge says before recording it, what evidence supports it before relying on it, and what a traversal does before treating its result as a deduction.
 
-== The eight defined relationships ==
+== What a connection says ==
 
-BITwiki currently defines eight primary page-to-page relationship properties. In each example, the arrow points from the '''source page''' making the assertion to the '''target page'''.
-
-{| class="wikitable"
-! Property !! Direction and meaning !! Illustrative assertion
-|-
-| [[Property:Related to|Related to]] || Material association without claiming a more specific relation || Subject A → Related to → Subject B
-|-
-| [[Property:Implements|Implements]] || A concrete realization implements a concept, method, specification or protocol || Client software → Implements → Communication protocol
-|-
-| [[Property:Part of|Part of]] || A component, phase or constituent belongs within a larger whole || Sensor module → Part of → Instrument
-|-
-| [[Property:Depends on|Depends on]] || The source materially relies on the target for operation, construction or interpretation || Application → Depends on → Software library
-|-
-| [[Property:Supports|Supports]] || A source object supplies a relevant evidentiary or argumentative basis for another claim || Dataset → Supports → Research finding
-|-
-| [[Property:Contradicts|Contradicts]] || The source materially conflicts with a target claim, prediction or interpretation || Result A → Contradicts → Hypothesis B
-|-
-| [[Property:Refines|Refines]] || A later or more specific account improves, narrows or qualifies another while retaining continuity || Revised model → Refines → Earlier model
-|-
-| [[Property:Derived from|Derived from]] || A claim, artifact or representation materially descends from another || New dataset → Derived from → Original dataset
-|}
-
-These examples illustrate how the properties should be used; they are not claims that any named edge is already present in BITwiki's stored graph.
-
-== Stronger claims require stronger justification ==
-
-=== Related to ===
-
-Use this for a meaningful association when the precise relationship is unknown or not yet represented. It should not become an indiscriminate substitute for understanding how two things connect.
-
-=== Implements and Depends on ===
-
-'''Implements''' describes a realization of a design or method; '''Depends on''' describes a material reliance. An application might depend on a library without implementing the library's API specification, and might implement a protocol without depending on one particular vendor implementation. Do not confuse these claims.
-
-=== Part of ===
-
-Part–whole relationships require context: physical components, temporal phases, logical constituents and institutional membership may have different rules. Do not assume every kind of parthood is interchangeable or universally transitive.
-
-=== Supports and Contradicts ===
-
-These are epistemic relations, not automatic truth operators. A supporting article can be weak, methodologically flawed or disputed. A contradiction may concern a restricted claim, measurement or interpretation rather than a whole article.
-
-Record the actual reason for support or conflict through references and prose. See [[BITwiki:Evidence]] and [[BITwiki:Claim validation]].
-
-=== Refines and Derived from ===
-
-'''Refines''' expresses conceptual development while retaining recognizable continuity. '''Derived from''' expresses origin or material lineage; it does not guarantee improvement or correctness.
-
-For example, a revised model may refine an older theory, while a translated text is derived from its source without thereby being theoretically superior. See [[BITwiki:Provenance]].
-
-== Direction, inverse display and persistence ==
-
-An assertion has direction. The stored statement
-
-<pre>
-<nowiki>[[Implements::Example protocol]]</nowiki>
-</pre>
-
-on the page describing a software implementation denotes an outgoing relation to ''Example protocol''. A reader might want to see the reverse description, ''Implemented by'', on the protocol's page. But that reverse label is not the same as a separately stored inverse assertion.
-
-The repository's <code>bitwiki-runtime-schema.json</code> includes the following '''inverse display labels''':
+An edge has a '''subject''', a '''predicate''' naming the connection, and a '''target'''. Identify the underlying subjects as well as the pages that represent them. A publication, the evidence it reports, and the claim it evaluates are different subjects even when one article discusses all three. A relation may apply to a particular release, claim or observation rather than to the entire subject of either page. [[BITwiki:Entity types|Entity types]] helps establish those boundaries.
 
 {| class="wikitable"
-! Stored relation !! Inverse label for presentation
+! Connection !! What readers and tools may take from it
 |-
-| Related to || Related to
+| Ordinary hyperlink || A route to another page. It can lead to a definition, comparison or source without asserting a named semantic relation.
 |-
-| Implements || Implemented by
+| Association || A documented connection useful for discovery. A stored <code>Related to</code> edge asserts an association, not the stronger predicate a reader might guess. A shared category or co-mention alone does not justify even this edge.
 |-
-| Part of || Has part
+| Explicit semantic assertion || An author has represented a specific relation at the source. An annotation and its surrounding evidence or qualification must be read together.
 |-
-| Depends on || Dependency of
-|-
-| Supports || Supported by
-|-
-| Contradicts || Contradicted by
-|-
-| Refines || Refined by
-|-
-| Derived from || Source of
+| Inferred relationship || A conclusion drawn from premises under a stated rule and scope. Retain the rule and premises, and distinguish the result from a source assertion. An unexplained path in a graph is not an inference.
 |}
 
-For every entry, the schema sets <code>derive_inverse_assertion</code> to <code>false</code>. These definitions are '''metadata for potential presentation or controlled processing'''; they do not establish that inverse-link rendering or automatic inverse writes have been implemented.
+== Choose and maintain an edge ==
 
-A displayed reverse label, a graph query result, and an additional persisted semantic assertion are three different things. No extra relationship should be written solely because an inverse phrase exists.
+# '''Resolve both endpoints.''' Name the subjects in a complete sentence. Check aliases, versions and granularity. If the paragraph is about an experiment but the only target is a whole technology article, ask whether a page-to-page assertion would overstate the connection.
+# '''Name the connection before choosing the predicate.''' Ask whether it concerns composition, operation, evidence, origin or another meaning. Compare plausible predicates against their definitions. Would the same evidence establish a competing predicate? If not, do not encode the stronger one. Select the most specific supported expression, not the most specific term available.
+# '''Test direction and scope.''' Read the sentence from source to target, then reverse it. Is the reversed sentence false, a distinct claim, or just a different wording of the same claim? State conditions, versions, time, method, relevant exclusions and uncertainty wherever they change the meaning. Check that the evidence warrants the words actually used.
+# '''Keep independent claims separate.''' The same software can implement a specification and depend on a library. It can even implement and materially depend on the same standard in a given operational context, but each claim needs its own justification. Do not add a second predicate merely to restate the first.
+# '''Do not force a predicate.''' Use <code>Related to</code> only when the association itself is useful and explainable, and no supported, more precise predicate fits. If the relationship is clear but not represented by the vocabulary, preserve it in prose and propose a term only if a real query needs it. If the connection itself is uncertain, qualify it in prose or leave the edge out. Do not invent property names or use a broad edge to conceal missing evidence.
+# '''Repair mistakes at the source.''' Identify the error: wrong endpoint, reversed arrow, incorrect predicate, lost qualification, or unjustified inference. Record the reason when changing a consequential edge. Check affected inverse views, queries and exports if present, and reassess derived results separately. An independent source or path can still support a result after the original edge is removed.
 
-== Semantics before inference ==
+{{#mermaid:graph TD;
+  A["Identify both subjects and their scope"] --> B["State the connection in ordinary language"];
+  B --> C["Compare meanings, direction and evidence"];
+  C --> D{"Can a current predicate express it faithfully?"};
+  D -- yes --> E["Assert the specific relation with its context"];
+  D -- no --> F{"Is a material association itself justified?"};
+  F -- yes --> G["Use Related to only if it adds discovery value"];
+  F -- no --> H["Qualify in prose or leave unasserted"];
+  G --> I["Propose a vocabulary term only for a demonstrated gap"];
+  H --> I;
+  E --> J["Check queries and dependent views after correction"];
+}}
+''Selection starts with the claim, not the drop-down list.''
 
-Some relations are symmetric in a particular logical model; others are directional. Some kinds of parthood permit transitivity; others do not. Causal, temporal and dependency chains may contain contextual qualifications.
+== The eight current properties ==
 
-BITwiki's eight properties do not, merely by existing, authorize general rules such as:
+Read each arrow from the subject described on the source page to the subject represented by the target page. A reverse display label is metadata for reading an incoming assertion; it is not a second predicate, a second stored assertion, or a promise that any particular view renders it.
 
-<pre>
-A Depends on B, B Depends on C
-therefore A Depends on C
-</pre>
+{| class="wikitable"
+! Stored predicate !! When it fits, read source → target !! Reverse display label !! Boundary
+|-
+| [[Property:Related to|Related to]] || A documented association between subjects useful for discovery || Related to || Does not assert causation, identity, inheritance or a reciprocal stored edge.
+|-
+| [[Property:Implements|Implements]] || A realization → the method, design or specification it materially realizes || Implemented by || Inspiration, partial compatibility and use of a library are not by themselves implementation.
+|-
+| [[Property:Part of|Part of]] || A constituent → the whole that includes it in the stated sense || Has part || Physical composition, a phase in a process and group membership have different semantics. Do not chain them indiscriminately.
+|-
+| [[Property:Depends on|Depends on]] || A subject → something it materially relies on in operation, construction, interpretation or validity || Dependency of || Keep the mode and conditions of reliance clear. It is not mere sequence, use or association.
+|-
+| [[Property:Supports|Supports]] || Evidence or argument → a scoped claim for which it supplies a positive basis || Supported by || Neither proof nor a strength score. Sources sharing observations are not independent support merely because they have separate edges.
+|-
+| [[Property:Contradicts|Contradicts]] || A source result, claim or argument → the claim or prediction with which it materially conflicts || Contradicted by || Check equivalent definitions, time and conditions. Difference, negative evidence and logical incompatibility are not interchangeable. Do not infer another edge from an apparent clash in whole-page summaries.
+|-
+| [[Property:Refines|Refines]] || A more specific, extended or qualified account → an earlier account with substantial continuity || Refined by || Later date, material descent and refinement are separate claims. Refinement need not supersede every earlier use.
+|-
+| [[Property:Derived from|Derived from]] || An artifact, claim, model or representation → a source that materially contributed to its origin || Source of || A citation, common topic or prior date does not show derivation. Transformation can preserve errors as well as evidence and is not a guarantee of correctness.
+|}
 
-The conclusion may be useful for a specific dependency analysis, but only if the relation's semantics and the relevant conditions justify it. The same applies to support, contradiction and refinement: do not treat multi-hop paths as proofs.
+== Relation families and scope ==
 
-A query can traverse recorded edges without asserting that its path is a logically valid deduction.
+These families describe connections that BITwiki may need to reason about; they are not additional implemented properties.
 
-== What the current implementation checks ==
+* '''Hierarchical:''' keep instance membership, subclass inclusion and broader topics separate. A class of sensors can be a subclass of instruments; a particular sensor is an instance. A topic can be broader for navigation without making these claims.
+* '''Compositional:''' distinguish a component, a member, a portion or a phase. A probe can be inside a chamber without being part of it; a research team can participate in a project without being a structural component of its apparatus.
+* '''Causal, temporal and spatial:''' an intervention can cause an effect under stated conditions. One event can precede another without causing it, and objects can overlap or share a location without sharing identity. State the timeframe, frame of reference and kind of evidence needed for the stronger claim.
+* '''Functional:''' a system may implement a protocol, rely on an interface, enable a capability or take a role within an experiment. These are not synonyms. A role or dependency can disappear when the configuration changes without changing the identity of either endpoint.
+* '''Epistemic and provenance:''' reasons bearing on a claim are not its lineage. A synthesis can descend from a report while rebutting its conclusion. A result can support a claim without being the source from which the claim was originally derived.
 
-The eight relationship names and their inverse-display metadata appear in the repository schema and corresponding Lua data file. Their <code>Property:</code> pages declare Semantic MediaWiki type '''Page'''.
+=== When a binary edge is not enough ===
 
-The current <code>Module:BITwiki/Compiler</code> validates knowledge-object identity fields—entity type, domain, epistemic status and provenance. It does '''not''' yet implement general relation-domain/range checking, graph inference, contradiction detection or inverse edge generation.
+A qualification narrows one assertion: software version A implements a specified part of protocol version B, in a named profile. A relationship with several essential participants is better represented together: a comparison measured a sample, used an instrument and calibration, and found a value under stated conditions. Three disconnected links cannot establish that these objects participated in the ''same'' observation. Likewise, references and uncertainty belong to the particular claim or activity; they are not free-floating attributes to be attached to every edge between the same pages.
 
-Semantic MediaWiki property assertions can be written in page content and are intended to be durable graph state when the pages are published and parsed. Actual stored values, query behavior and live execution must be checked in the running wiki. Source presence and passing static validation do not certify those facts.
+In the current architecture, record consequential qualifications in prose and cite the exact record. Use a plain edge only if its unqualified reading remains defensible at that level. An addressable statement or event record could bind roles, conditions, evidence and revisions together in future. The diagram shows a possible representation, not an implemented schema or an existing set of assertions.
 
-== Quality checks for an edge ==
+{{#mermaid:graph TD;
+  O["Observation record"] -- measured subject --> S["Sample"];
+  O -- instrument and method --> I["Instrument and calibration"];
+  O -- under conditions --> C["Temperature and time"];
+  O -- reported value --> V["Value and uncertainty"];
+  O -- documented in --> E["Source record and revision"];
+  O -.-> Q["Scoped result for a comparison query"];
+}}
+''Graph composition. Join on the observation record, not on the fact that two measurements mention the same instrument. The pH reporting example in [[Measurement]] explains why these conditions matter.''
 
-Before asserting or retaining a consequential relationship:
+== Graph traversal and inference ==
 
-# Identify both source and target unambiguously.
-# Explain why the named relationship—not merely a weak association—holds.
-# Confirm direction and the intended level of abstraction.
-# Trace factual, causal or evidentiary claims to appropriate support.
-# Check whether the relation remains valid after a source, target or version changes.
-# Avoid automated inverse assertions or multi-hop deductions without independently justified semantics.
-# Where relevant, state domain, time, scope and uncertainty explicitly.
+A graph query may follow edges forward, look up incoming edges, or join different edge types to find a useful path. Searching for tools that rely on a platform is different from locating papers that support a claim. Define the allowed predicates, directions and stopping conditions before trusting the results. For interoperability, carry the source identity and revision, direction, meaning and material qualifiers; disclose when a target format flattens or loses them.
 
-A relationship is a claim made about the world or about documented knowledge; the graph does not certify that claim simply by storing it.
+{| class="wikitable"
+! Characteristic !! Meaning under a stated model !! BITwiki decision rule
+|-
+| Direction and inverse || <code>P(A,B)</code> is read from A to B. A defined inverse Q reads the same relation in the opposite direction: <code>Q(B,A)</code>. || Rendering an incoming dependency as “Dependency of” does not mint a new outgoing assertion.
+|-
+| Symmetry and asymmetry || A symmetric predicate permits the same predicate in reverse whenever it holds. An asymmetric predicate forbids that reverse for the same pair in the same scope. A predicate may be neither. || Never infer symmetry just because a label sounds reciprocal, or asymmetry merely because the source stores a direction.
+|-
+| Transitivity || If the same transitive relation holds from A to B and B to C, it holds from A to C within the model. || Test what the rule preserves. Chained dependency, support or association paths are not automatically direct assertions.
+|-
+| Reflexivity and irreflexivity || A reflexive relation holds from every entity in its specified class of application to itself; an irreflexive relation never does. Neither follows from observing or omitting one self-edge. || Inspect self-edges, including those produced by alias resolution or cycles. Do not accept or reject them across all predicates by default.
+|-
+| Cardinality || Describes how many distinct targets a subject may or must have in a stated context, or the inverse count. || Define what is counted: a record, distinct object, time slice or version. A sparse graph does not prove a minimum or maximum has been met; an editorial completeness check is not an inference about the world.
+|}
 
-== Extending the relationship vocabulary ==
+An explicitly scoped rule can draw a conclusion without asserting extra facts. If a specimen is an instance of a stated subclass of instruments, it is an instance of the instrument class under that definition. That rule does not transfer the class article's sources, parts, provenance or epistemic status to the specimen. Conversely, when A depends on B at runtime and B needs C only to build, an agent can report a mixed dependency path; it cannot certify that A needs C to run. A missing edge is generally not evidence of absence. If a result requires a closed and complete inventory, verify that precondition separately.
 
-Relations such as ''Causes'', ''Located in'', ''Authored by'', ''Precedes'', and ''Instance of'' may be important in particular subjects. They are '''not among the eight current primary relationship properties'''. Do not use them as existing semantic properties until separately defined and implemented.
+{{#mermaid:graph TD;
+  S["Specimen"] -- instance of --> K["Reviewed sensor class"];
+  K -- subclass of --> W["Instrument class"];
+  S -.-> W;
+  A["Application A"] -- runtime requires --> B["Library B"];
+  B -- build requires --> C["Tool C"];
+  A -.-> X["No conclusion about direct runtime need for Tool C"];
+}}
+''The upper dashed edge is a valid instance conclusion under the stated class rule. The lower path is useful to investigate, but does not license the proposed runtime conclusion. Neither diagram enables a rule in BITwiki.''
 
-A new relation needs a recurring use case, a clear definition, direction and examples, appropriate types, justified inference behavior if any, query tests, and a migration strategy for older assertions. Avoid automatically promoting domain-specific expressions to universal ontology rules.
+== Repository examples ==
 
-== Further reading ==
+{| class="wikitable"
+! Example in the repository !! Decision or counterexample
+|-
+| [[Semantic MediaWiki]] explicitly <code>Depends on</code> [[MediaWiki]]. [[BITwiki]] also records dependencies on both. || Each edge comes from its own source assertion. Query the incoming edges to discover dependents; do not infer that BITwiki's direct MediaWiki edge was derived from a two-hop path or that MediaWiki implements Semantic MediaWiki.
+|-
+| [[Momentum]] explicitly uses <code>Depends on</code> for its discussion of [[System boundary]]. || This is reliance of the analysis on a defined boundary, not software dependence or a claim that the quantity is a component of a boundary. A dependency export for software installations must not treat every such edge as a runtime prerequisite.
+|-
+| [[Voltage regulator]] explicitly uses <code>Related to</code> [[Feedback]]. || Useful for moving between electronics and systems science. The edge does not establish that every regulator uses the same feedback mechanism, or that everything else related to Feedback should be returned as a kind of voltage regulator.
+|-
+| [[Physarum polycephalum]] describes observed tube changes and a disputed interpretation as memory. || Attribute support to the specific observation or interpretation that the experiments bear on. Do not assert that the studies support conscious recollection, or that a challenge to the memory interpretation contradicts the reported tube changes themselves. This is reasoning from the article's prose, not a new stored edge.
+|-
+| [[Measurement]] illustrates pH reporting at specified temperature and calibration, while [[Hypertext Transfer Protocol]] describes an exchange contract. || In one case, identical numerical values do not make observations interchangeable when measurement conditions differ. In the other, a client could implement a particular profile without implementing all protocol versions. Preserve the scoped record rather than flattening either claim to a whole-page assertion.
+|}
 
-* [https://www.w3.org/TR/skos-reference/ W3C — SKOS Reference] — distinctions among hierarchical, associative and mapping relationships.
-* [https://www.w3.org/TR/prov-o/ W3C — PROV-O] — derivation and attribution as explicit provenance relationships.
-* [https://www.semantic-mediawiki.org/wiki/Help:Property_page Semantic MediaWiki — Property pages] — representation of semantic property definitions.
+== Choosing extensions without imposing an ontology ==
 
-See [[BITwiki:Ontology]], [[BITwiki:Entity types]], [[BITwiki:Semantic properties]], [[BITwiki:Provenance]] and [[BITwiki:Interoperability]].
+{| class="wikitable"
+! Reference approach !! Lesson for BITwiki
+|-
+| [https://www.w3.org/TR/rdf11-concepts/ RDF] and [https://www.w3.org/TR/rdf-schema/ RDFS] || RDF gives exchangeable triples. RDFS defines class and property hierarchies; a subproperty entailment projects a specific edge to a broader meaning. RDFS domain and range can infer endpoint types rather than report bad data. Use separate editorial validation if the intention is to flag an inappropriate endpoint.
+|-
+| [https://www.w3.org/TR/owl2-primer/ OWL 2] || Inverses, cardinality, property characteristics and chains make inference explicit. They also strengthen commitments: missing data need not violate a minimum, and a maximum can imply equality under a model instead of reporting a duplicate. Do not treat OWL axioms as form rules or enable chains by analogy.
+|-
+| [https://www.w3.org/TR/skos-reference/ SKOS] || Direct broader-topic links, transitive broader reachability and associative links serve different discovery purposes. Keep a browse hierarchy separate from subclass inference; do not assume a label match makes an exact mapping.
+|-
+| [https://www.wikidata.org/wiki/Help:Qualifiers Wikidata] and the [https://www.w3.org/TR/swbp-n-aryRelations/ W3C note on n-ary relations] || Qualifiers can narrow a claim; a separate record can bind several participants with distinct roles. An export that drops those fields may change what the assertion says.
+|-
+| [https://www.w3.org/TR/prov-o/ PROV-O] || Separate derivation between entities from the activity and agent involved. A qualified record can show how an output was produced without treating ancestry as independent corroboration.
+|-
+| [https://geneontology.org/docs/ontology-relations/ Gene Ontology] || Relation-specific rules govern whether annotations can safely be grouped. Its guidance permits certain <code>is a</code> and <code>part of</code> grouping, but does not license the same grouping through <code>has part</code> or regulation. Treat that as domain evidence, not a global rule about every BITwiki edge.
+|}
+
+Propose a new predicate only when repeated cases or consequential queries cannot be represented faithfully in prose plus the existing links. Supply its definition, direction, admissible endpoints, identity level, positive examples and near misses, scope, inverse behavior, and a test that would expose bad results. Say whether a specialized predicate truly implies a broader one. For qualified or multi-party claims, define which information must travel with the assertion and what must not be exported as a context-free edge.
+
+Begin with the minimum useful change: an editorial convention, a better query, a specialized predicate, or a qualified record. Do not default to a universal hierarchy. Any proposed bounded inference needs approved rules and domains, readable derivations, retraction behavior and counterexamples. Migration should preserve historical assertions, avoid guessing the intended meaning of legacy edges, and show what changes in queries and exports before replacing anything.
+
+== What the current source establishes ==
+
+The eight <code>Property:</code> pages declare Semantic MediaWiki type '''Page'''. The repository schema <code>bitwiki-runtime-schema.json</code> and its Lua projection list the eight names and inverse display labels. All eight set <code>derive_inverse_assertion</code> to <code>false</code>. For example, an outgoing implementation edge is written on the implementing subject's page as <code><nowiki>[[Implements::Example protocol]]</nowiki></code>. An incoming view may read that edge in reverse without storing a reverse assertion.
+
+<code>Module:BITwiki/Compiler</code> checks the knowledge-object metadata path; it does not compare relationship endpoints, enforce cardinalities, detect contradictions or implement general graph inference. Distinguish source annotations, source-derived graph exports, and the actual values parsed and stored in a running wiki. Neither a static audit nor an explanatory diagram verifies a live query or establishes that any proposed extension is deployed.
+
+See [[BITwiki:Semantic properties]], [[BITwiki:Ontology]], [[BITwiki:Evidence]], [[BITwiki:Claim validation]], [[BITwiki:Provenance]], [[BITwiki:Epistemic audit]] and [[BITwiki:Interoperability]].
 
 [[Category:BITwiki architecture]]

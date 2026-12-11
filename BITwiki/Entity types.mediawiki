@@ -1,120 +1,144 @@
 = Entity types =
 
-'''An entity type describes what kind of knowledge object a page principally represents.''' It helps readers and queries distinguish a method from a publication, a project from an implementation, and an abstract concept from a specific technological system.
+'''An entity type tells a reader or a query what kind of subject a BITwiki article represents.''' The article on [[Momentum]] is about a physical quantity, not the act of measuring it. An article on the [[Hypertext Transfer Protocol]] is about rules for exchanging messages, not a particular document that specifies those rules or a program that follows them. A useful classification preserves distinctions like these even when the subjects share a domain, vocabulary or set of sources.
 
-Types are chosen to support clear knowledge representation. They are not exhaustive claims about what exists in nature, and they should not force complex subjects into misleading categories.
+BITwiki currently records one optional primary type through [[Template:Knowledge object|the knowledge-object template]]. Its twelve reviewed labels support broad discovery but do not capture every distinction needed for computation. Choose a label because it fits the subject and helps distinguish it from plausible alternatives. If no label fits, leave it unset or surface a well-defined candidate for review. An unclassified subject is preferable to a misleading classification that appears authoritative in searches and exports.
 
-== Current types ==
+== What BITwiki classifies ==
 
-The following twelve values are the reviewed baseline entity-type vocabulary used by BITwiki's knowledge-object validator. A genuinely new type may be used provisionally and flagged for editorial normalization; it is not automatically a canonical addition, and a valid subject should not be rejected merely because this list is incomplete.
+An '''entity''' is the subject under discussion: for example, a procedure, a physical quantity, an organization or a particular edition of a work. A '''representation''' is how BITwiki describes or identifies that subject: an article, a semantic record, a diagram or an export. A '''type''' says what kind of subject it is; a '''relationship''' connects it to another subject in a specific way. A page revision can change its description or type without changing the subject. Conversely, two versions of a dataset may require separate identities even when their records look almost identical. Neither a page title nor a shared label settles identity.
 
 {| class="wikitable"
-! Type !! Meaning !! Illustrative subject
+! Distinction !! Consequence for classification
 |-
-| '''Concept''' || An idea, phenomenon, principle, theory, model or conceptual distinction studied or explained as a subject. || Feedback, causality, photosynthesis
+| Class, subclass and instance || A class groups subjects by a stated criterion. A subclass narrows that criterion: every member of the subclass is also a member of the broader class, under the same definitions and scope. An instance is a particular member, not a narrower class. A silicon wafer in a named experiment can be an instance of the wafer kind; a coating on that wafer is a part of it, not a subclass of it.
 |-
-| '''Method''' || A systematic approach to investigation, calculation, analysis, design or practice. || Sensitivity analysis, finite-element analysis
+| Object, process, event and phenomenon || An object can persist through change. A process unfolds over time; a particular occurrence is not the same as the general process type. A phenomenon singles out something observed or to be explained; it may be a pattern, effect or process, not a single ontological kind. Do not classify a natural process as a method merely because scientists use a method to study it.
 |-
-| '''Protocol''' || A prescribed procedure, agreement or specification governing actions or exchanges. || Communication protocol, experimental procedure
+| Abstraction, model and informational entity || A formal class, a mathematical quantity and a scientific model need not share a narrow type. A model represents a subject but can itself be the subject of an article. An identifiable specification, publication or data release has content and can have versions; it is not identical to a printed copy, a file that carries it, or the phenomenon it records.
 |-
-| '''Implementation''' || A particular realization of a design, method, concept or protocol in software, hardware or practice. || A named software client implementing a protocol
-|-
-| '''Project''' || An organized undertaking with goals, participants, work and outputs. || A defined research or engineering initiative
-|-
-| '''Dataset''' || An identifiable collection of data organized for analysis, distribution, validation or reuse. || A released genomic sequence dataset
-|-
-| '''Person''' || An individual represented as the subject of biography, attribution or participation. || A researcher or historical contributor
-|-
-| '''Organization''' || An institution, group, company, community or structured collective. || A laboratory, standards body or research consortium
-|-
-| '''Event''' || A bounded occurrence or period whose participants, time, setting or consequences matter. || A research expedition or scientific conference
-|-
-| '''Publication''' || A specific work made available to an audience, such as a paper, book, report or specification. || A scientific article or technical report
-|-
-| '''Location''' || A place or spatially meaningful environment treated as a subject in its own right. || A research station or geographic region
-|-
-| '''Technology''' || An engineered tool, system, platform or technological capability considered as a subject. || A sensor, processor architecture or software platform
+| Role and identity || “Reference implementation,” “source dataset” and “experimental control” describe roles relative to a specification, analysis or experiment. A subject can enter or leave a role without becoming a different entity. Preserve the context rather than promoting the role to a universal type.
 |}
 
-Examples illustrate the meaning of each type; they are not assertions that those particular pages exist or already carry those annotations.
+A [[Property:Domain|domain]] says which fields study or use the subject. Categories and portals support navigation. [[BITwiki:Book Matter|Book Matter]] and Simple/Technical presentations organize access to representations. None determines the subject's type. A type also grants no permission to publish, settles no question of existence or evidentiary standing, and is not a proxy for scope or notability.
 
-== How to choose a primary type ==
+{{#mermaid:graph TD;
+  P["Article and revision"] -- represent --> S["Subject at a stated scope"];
+  S -- primary editorial label --> T["Current Entity type"];
+  S -- disciplinary context --> D["Domain"];
+  P -- browse through --> N["Categories and portals"];
+  S -- supported relationship --> O["Other subject"];
+  S -.-> F["Candidate subject-kind and granularity facets"];
+  F -.-> M["Review and scoped mappings before any adoption"];
+}}
+''An article describes a subject; it does not turn its own navigation or format into a type. The dotted paths show possible extensions, not stored fields.''
 
-Start with the question '''what does this page actually explain?'''
+== Decide what to record ==
 
-# Identify the subject and the purpose of the article.
-# Consider the closest type in the current vocabulary.
-# Check whether the type accurately distinguishes the subject from its neighboring concepts.
-# Preserve other meaningful roles through the article and supported relationships, rather than guessing a new universal type.
-# Revisit a classification when evidence, subject identity or a justified schema revision changes it.
+# '''Resolve the subject before choosing a label.''' Read the definition, scope, examples and cited sources, not just the title or infobox. Write a short identity statement: “This article describes the HTTP protocol family, not a standards document or a server.” Determine whether the subject is a general kind, named family, particular entity, release or occurrence. Separate a genuine ambiguity about subject identity from an ambiguity about its type.
+# '''Compare at least the plausible alternatives.''' Use the definitions below as tests. What makes the subject a Method rather than a process that occurs in nature? Is the article about an engineered capability or a particular realization of a design? Check nearby articles: a useful classification distinguishes subjects a reader would otherwise confuse. Select the most specific ''defensible'' reviewed label that serves the article's principal subject, not the most specific label one can imagine.
+# '''Keep legitimate overlap without conflating subjects.''' A named software client can be a technology and an implementation. Ask which distinction organizes this article, retain the other in prose or a verified relationship such as [[Property:Implements|Implements]], and explain scope where it matters. A protocol and a document specifying that protocol are different subjects, not two descriptions of one identity. Where distinct subjects warrant separate treatment, follow [[BITwiki:Ontology|Ontology]] rather than splitting a page just to fit metadata.
+# '''Leave uncertainty visible.''' If the subject is clear but the vocabulary lacks an adequate type, prefer an unset label to an inaccurate default. Where an explicit provisional term would help resolve a demonstrated gap, first check definitions and synonyms, record the proposed meaning, affected examples and the lookup it would support, and surface it for vocabulary review. Do not put a list into the primary field, silently promote the term to a controlled value, or present it as interoperable metadata. If the subject itself is uncertain, clarify its scope before classifying it.
+# '''Correct errors with their consequences in view.''' Compare the old annotation with the article and sources. Distinguish a wrong label from an older broad label, a change in the subject's scope, or a gap in the vocabulary. Preserve the reason for a correction in the appropriate discussion or revision record. Recheck materially affected filters, views or exports; if a downstream view cannot be verified, say so. Do not relabel neighboring pages by association or treat a vocabulary warning as proof of an error.
 
-A page about a method should not be classified as an Implementation solely because the method can be implemented. A publication that reports a result is not identical to the result it reports. An organization can operate a project, but the project and organization have different identities.
+{{#mermaid:graph TD;
+  A["Read article scope and sources"] --> B["Name the subject and identity boundary"];
+  B --> C["Compare candidate definitions and neighboring subjects"];
+  C --> D{"Defensible primary label?"};
+  D -- yes --> E["Use the best supported label"];
+  E --> F["Represent other dimensions separately"];
+  D -- no --> G["Leave unset or document a defensible provisional term"];
+  G --> H["Editorial vocabulary review when needed"];
+  F --> I["Check expected matches and exclusions"];
+  H --> I;
+  I -- scope or evidence changes --> B;
+}}
+''Classification reasoning. The check is whether the decision helps distinguish the subject without introducing a false match.''
 
-A general scientific subject does not require an information-processing mechanism in order to deserve a canonical article. Where a specialized type does not yet exist, <code>Concept</code> can describe the article's treatment of a scientific phenomenon without implying that the physical phenomenon is merely an abstract object.
+== The twelve reviewed types ==
 
-== Important boundaries ==
+These are editorial labels, not an exhaustive ontology or twelve mutually exclusive natural kinds. The current field has room for one primary label.
 
-=== Concept, Method, and Protocol ===
+{| class="wikitable"
+! Type !! Use when the article principally concerns !! Do not substitute it for
+|-
+| '''Concept''' || An idea, distinction, principle, theory or model in its own right. Legacy use also groups scientific subjects the vocabulary does not distinguish. || A default for any subject explained in prose, or a guarantee that the subject is abstract.
+|-
+| '''Method''' || A systematic approach to achieving, calculating, designing or investigating something. || A naturally occurring process, a particular run, or a ruleset whose contract is the subject.
+|-
+| '''Protocol''' || A prescribed procedure, agreement or contract governing actions or exchanges. || A client that follows it, a record of an execution, or the document that specifies it.
+|-
+| '''Implementation''' || A particular realization of a design, method or protocol. || The design, broad capability or specification it realizes.
+|-
+| '''Project''' || An organized undertaking with goals, work and outputs. || Its participants, sponsoring institution or deliverable.
+|-
+| '''Dataset''' || An identifiable collection of data, with a specified release or version when that is the subject. || The generic idea of a dataset, a paper analyzing it or one file assumed to be the entire collection.
+|-
+| '''Person''' || An individual who is the subject of the record. || A role, team or person mentioned only in passing.
+|-
+| '''Organization''' || An institution, group or organized collective in its own right. || A project the body operates, a product it produces or a location it occupies.
+|-
+| '''Event''' || An occurrence or bounded series of occurrences identified by time, setting or participants. || A general process, recurring event type or plan that has not occurred.
+|-
+| '''Publication''' || An identifiable communicated work or edition, such as a paper, book, report or specification document. || Its findings, the data it analyzes or a protocol it specifies.
+|-
+| '''Location''' || A place or spatially defined setting in its own right. || An organization or event merely associated with that place.
+|-
+| '''Technology''' || An engineered capability, tool, artifact or system considered as such. || A broad label for everything used in engineering, or a substitute for a specific implementation when that is the subject.
+|}
 
-A '''Concept''' explains an idea or phenomenon. A '''Method''' describes an approach for achieving or investigating something. A '''Protocol''' specifies an expected sequence, set of rules or technical contract.
+=== Why Concept needs particular care ===
 
-One field can contain all three. A statistical hypothesis is a concept; the procedure for testing it is a method; a detailed laboratory protocol specifies the required steps and conditions.
+In the [https://github.com/bitwikiorg/wiki-content/tree/02aa939a0f7c057eeb4543fe6d57db9e6f2a43cc/Main source snapshot] used for the entity-type audit, 412 of 460 explicitly typed Main-space root articles used <code>Concept</code>. That concentration is a prompt to check both author guidance and vocabulary coverage; it does not establish that 412 labels are wrong. Some articles legitimately concern ideas or distinctions. Others group physical quantities, natural processes, components, taxa or specification families under the same filter. A broad discovery filter can be useful while still failing to answer a narrow query. Historical usage is evidence about the corpus, not an instruction to repeat it.
 
-=== Technology and Implementation ===
+The [[Property:Entity type|source property notes]] describe <code>Concept</code> as a broad normalization of legacy <code>Idea</code>, not an exact correspondence. Legacy <code>Topic</code> is no longer the default way to organize subject navigation. A vocabulary migration needs evidence about what the old label meant on each affected record.
 
-A '''Technology''' describes an engineered capability or system. An '''Implementation''' emphasizes a particular realization of an existing design, specification, method or protocol.
+== Decisions on actual BITwiki articles ==
 
-A named client may be both technological and implement a network protocol. The page's central purpose determines its primary classification; the <code>Implements</code> relationship can describe the second role where supported.
+The middle column records the reviewed source, not a change to these articles. The last column illustrates how an author or agent should reason.
 
-=== Project and Organization ===
+{| class="wikitable"
+! Article !! Existing primary label !! Decision and retrieval consequence
+|-
+| [[Semiconductor etching]] || Method || The subject is a family of fabrication techniques. A specific run has conditions and an occurrence; a named machine is an artifact. A method query should not return every machine or every etch run.
+|-
+| [[Hypertext Transfer Protocol]] || Concept || The article defines an exchange contract and covers a named protocol family. <code>Protocol</code> is a better candidate under these definitions. Neither a particular RFC edition nor an HTTP server is the family. A family-only lookup needs scope as well as the Protocol label.
+|-
+| [[Measurement]] and [[Momentum]] || Concept; Concept || One concerns obtaining a value; the other concerns the physical quantity. A query for physical quantities should not return measuring procedures. A particular measurement result would be a further, distinct information record.
+|-
+| [[Photosynthesis]] || Concept || The article covers biological process kinds, including oxygenic and other forms. Do not infer that every case releases oxygen, nor label it Method just because its mechanisms can be studied experimentally.
+|-
+| [[Silicon]] and [[Silicon wafer]] || Unset; Technology || The former concerns the element and material, not a particular specimen. The latter concerns engineered material artifacts. A materials-oriented classification can complement Technology; neither article is an instance of the other.
+|-
+| [[Physarum polycephalum]] || Unset || The subject is a taxon, not one laboratory culture, the name alone or a plasmodium observed in one experiment. An unset value keeps this distinction open without misclassifying the organism as an abstract idea.
+|-
+| [[BITwiki]] || Project || The Main-space article describes the undertaking. Other uses of the name can refer to the venture or knowledge layer. A project query must not silently treat all three descriptions as identical.
+|-
+| [[Dataset]] || Concept || The article describes a general category of information artifact, not a released collection that can be cited or downloaded. A query for actual releases must exclude the generic article even if a future system classifies both under related kinds.
+|}
 
-A '''Project''' is the undertaking; an '''Organization''' is the body or collective. Institutions may run multiple projects, and a project may involve several institutions. Membership and organizational responsibility should not be inferred from a shared name.
+== Querying, inference and vocabulary evolution ==
 
-=== Publication and Dataset ===
+Use the current primary label for broad filters: for example, find explicitly annotated methods in Electronics and then check each result's scope. Discovering an unset or provisional page requires other routes as well, such as categories, domain views, text or direct links. A query over existing annotations cannot establish that all matching subjects have been classified. Stable subject identifiers, explained mappings and provenance make it possible to exchange classifications without silently substituting a receiving system's meaning for BITwiki's.
 
-A '''Publication''' is a documented communicative work; a '''Dataset''' is data prepared or identified for analysis and reuse. A publication may describe or use a dataset without being the dataset. Separate identities can improve attribution, version tracking and citation accuracy.
+BITwiki can evaluate more precise classifications without adopting a compulsory upper ontology. Adding specialized values to the primary list is straightforward but can multiply labels and force a choice between useful dimensions. A faceted approach can distinguish ''subject kind'' (such as natural process, formal class, or information artifact) from ''identity scope'' (such as kind, named family, instance or version). Explicit relations can then record which version, realization or broader class is meant. In a future model, multiple classifications should be independently supported at the same modeling level; separate dimensions and contextual roles should not be encoded as extra copies of the same type assertion. Preserve unclassified cases and review the coverage and maintenance cost of any additional fields.
 
-=== Person, Location, and Event ===
+For interoperability, use external schemes as comparison partners. [https://basic-formal-ontology.org/ Basic Formal Ontology] distinguishes continuants from occurrents; [https://www.loa.istc.cnr.it/old/Papers/D18.pdf DOLCE] also distinguishes qualities and abstracts. [https://www.wikidata.org/wiki/Help:Basic_membership_properties Wikidata's membership properties] separate instance, subclass and part. [https://schema.org/docs/datamodel.html Schema.org's data model] offers a web-facing comparison for overlapping types and inheritance. Map only at the scope justified by the definitions; a broad, narrow or partial mapping is not an identity assertion. [https://www.w3.org/TR/skos-reference/ SKOS] is useful for organizing and mapping vocabularies without equating broader-term links with formal subclass assertions.
 
-These represent human actors, places and occurrences as independent subjects when substantive treatment warrants it. A person's name or a place mentioned incidentally in another article does not require its own page. Type availability is not a notability, privacy or publication permission.
+Any future inference must be bounded and traceable. If an item is an instance of an explicitly defined subclass, it can inherit membership of the broader class under the same assumptions. It does not thereby inherit every claim, citation, uncertainty judgment or role on the broader class's article. Do not traverse <code>Related to</code>, <code>Part of</code>, shared domains or source citations as though they were <code>subclass of</code>. Distinguish stated and derived results and make the derivation reviewable.
 
-== Type is not domain or navigation ==
+Before promoting, replacing or retiring a type, show a real lookup that it improves, with positive cases, exclusions and ambiguous cases from more than one field where relevant. Compare the present label, a narrower label, and a facet or relationship. A representative test should include articles not used to design the classification. Measure false inclusion, omissions, editorial effort and what is lost in export. A schema change, inference rule or migration requires separate review; existing annotations and their history must remain recoverable.
 
-An article's '''entity type''' identifies its primary kind of subject. Its [[Property:Domain|domain]] identifies relevant fields of inquiry. Categories and portals help readers browse; they do not define the subject's nature.
+== Source-controlled behavior ==
 
-For example, a Publication can have Biology and Medicine as subject domains while remaining a Publication. A portal for computational science can link Concepts, Datasets, Methods, People and Technologies without becoming the parent entity type of all of them.
+[[Property:Entity type|Entity type]] is a Semantic MediaWiki '''Text''' property. The reviewed vocabulary is maintained in <code>bitwiki-runtime-schema.json</code> and projected into <code>Module:BITwiki/Data/Schema</code>. When supplied, <code>entity_type</code> in [[Template:Knowledge object]] emits a primary Text annotation. Unlike <code>domain</code>, it is not split into a list. The template invokes <code>Module:Structure</code>, which delegates checks to <code>Module:BITwiki/Compiler</code>.
 
-[[BITwiki:Book Matter|Book Matter]] concerns composition and reuse within articles; it is not another automatic entity type.
+* The metadata parameters are optional. An omitted or empty type shows ''Not specified'' and does not emit a type annotation. The compiler does not require a type or substitute <code>Concept</code>.
+* A nonempty unregistered type or domain is retained as supplied through the template path and generates a vocabulary-review warning, surfaced through [[:Category:BITwiki semantic vocabulary review]]. The warning is not approval of the classification.
+* An invalid nonempty epistemic status generates an error and is not emitted as an epistemic-status annotation. Omission is not an error. The validator does not determine whether a registered type actually describes the subject or whether any article claim is true.
 
-== How the vocabulary is represented ==
+This is the behavior established by the repository source, not a measurement of the live semantic store. Facets, inheritance, crosswalks and multi-type reasoning described above are design options; they are not behavior of the current primary Text field.
 
-<code>Property:Entity type</code> is a Semantic MediaWiki '''Text''' property. The controlled values are recorded in <code>bitwiki-runtime-schema.json</code> and mirrored in <code>Module:BITwiki/Data/Schema</code> for compiler-facing checks.
-
-When a page invokes <code>Template:Knowledge object</code>, its <code>entity_type</code> parameter explicitly supplies the primary type. The template emits the relevant property assignment, and <code>Module:Structure</code> calls <code>Module:BITwiki/Compiler</code> to check required fields and supported values. An omitted field generates a diagnostic for that invocation; the template does not silently substitute <code>Concept</code>.
-
-This describes the source-controlled template path. It does not imply that every page in the corpus has been annotated, that all readers use the template, or that live MediaWiki execution has been independently verified.
-
-== Specialized types and schema evolution ==
-
-Some disciplines may benefit from narrower types such as Species, Algorithm, Chemical substance, Biological process, Software or Instrument. These are '''possible refinements, not currently supported base values'''.
-
-A proposed canonical type should answer:
-
-* Does it describe a stable distinction across multiple real knowledge objects?
-* Is it different from a Domain, Category, relationship, or document section?
-* Would it improve concrete queries, validation or reader understanding?
-* Are its boundaries and overlaps with existing types explainable?
-* Can existing data be reconciled without silently changing meaning?
-
-Promoting a type into the reviewed baseline requires updating the controlled schema and its Lua projection, reviewing affected annotations, and validating the resulting queries and documentation. Until adopted, a new explicitly supplied type is flagged for review through [[:Category:BITwiki semantic vocabulary review]]; authors should not substitute a misleading existing label merely to conform.
-
-Types may become more specialized, merge or be retired as understanding develops. Such changes should preserve provenance and avoid destroying meaningful distinctions merely to simplify a taxonomy.
-
-== Further reading ==
-
-* [https://www.w3.org/TR/skos-reference/ W3C — SKOS Reference] — concept schemes and relationships used in knowledge organization.
-* [https://www.semantic-mediawiki.org/wiki/Help:Property_page Semantic MediaWiki — Property pages] — defining the types and meanings of semantic attributes.
-
-See [[BITwiki:Ontology]], [[BITwiki:Relationships]], [[BITwiki:Semantic properties]] and [[BITwiki:Organization]].
+See [[BITwiki:Ontology]], [[BITwiki:Relationships]], [[BITwiki:Semantic properties]], [[BITwiki:Organization]] and [[BITwiki:Programmable knowledge substrate]].
 
 [[Category:BITwiki architecture]]

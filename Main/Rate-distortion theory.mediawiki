@@ -1,0 +1,31 @@
+{{Knowledge object
+ |title=Rate-distortion theory
+ |entity_type=Theory
+ |domain=Mathematics, Computer science
+ |provenance=Shannon (1959), Coding Theorems for a Discrete Source With a Fidelity Criterion
+}}
+
+= Rate-distortion theory =
+
+== Overview ==
+'''Rate-distortion theory''' asks how many bits are needed to represent a source when a reconstruction may differ from the original in a specified way. It gives a limit for [[Information theory|lossy encoding]] rather than a recipe for a particular compressor. The limit depends both on how the source generates data and on what counts as an error. The same images, for example, can pose two different coding problems if one task values accurate colors and the other values the positions of edges.<ref name="shannon">Claude E. Shannon (1959), [https://gwern.net/doc/cs/algorithm/information/1959-shannon.pdf Coding Theorems for a Discrete Source With a Fidelity Criterion], ''IRE National Convention Record'', part 4, 142–163; published reprint, §§2–5.</ref>
+
+== Rate for a specified source and loss ==
+For a discrete memoryless source with symbol <math>X</math>, let <math>\hat X</math> be a reconstructed symbol. A distortion rule <math>d(x,\hat x)</math> assigns a cost to each original–reconstruction pair. For an expected distortion budget <math>D</math>, the rate-distortion function is
+:<math>R(D)=\min_{P(\hat X\mid X):\;\mathbb E[d(X,\hat X)]\le D} I(X;\hat X).</math>
+Here <math>I</math> is [[Mutual information|mutual information]], measured in bits when logarithms use base two. The minimization is over conditional distributions, not over names of compression algorithms. The coding theorem relates the result to the minimum rate achievable asymptotically by encoding long blocks. It does not assert that a single symbol can literally be stored using a fractional number of binary digits, or that a finite-block codec has no overhead.<ref name="shannon" />
+
+== Worked example: fair independent bits ==
+Take a source of independent fair bits with distortion zero for a correct reconstruction and one for an incorrect bit. The allowed average distortion is then the allowed fraction of mismatches. For <math>0\le D\le 1/2</math>, the function is <math>R(D)=1-h_2(D)</math>, where <math>h_2(p)=-p\log_2 p-(1-p)\log_2(1-p)</math> is binary entropy, with zero terms defined by continuity. To see the lower bound, define the error bit <math>E=X\oplus\hat X</math>. Given <math>\hat X</math>, knowing <math>E</math> determines <math>X</math>, so <math>H(X\mid\hat X)=H(E\mid\hat X)\le h_2(D)</math>. The matching conditional distribution flips the input bit independently with probability <math>D</math>. It attains the bound in the minimization; the coding theorem, not the act of randomly flipping bits, supplies the compression result.<ref name="shannon" />
+
+At 10% allowed mismatches the limit is about 0.531 bits per input bit in long blocks. At 50% a constant reconstruction has that average error with zero transmitted bits. This does not guarantee that every block has at most the allowed fraction of errors, or that errors fall in harmless locations. If one symbol records a rare event that matters more than routine variations, an equal-cost mismatch rule can make its loss appear inexpensive. Preserving the event requires a different objective, not a reinterpretation of the same numerical distortion budget.
+
+== See also ==
+* [[Sampling theorem]]
+* [[Probability distribution]]
+
+== References ==
+<references />
+
+[[Category:Mathematics]]
+[[Category:Computer science]]

@@ -1,104 +1,73 @@
-{{Source status|status=source-grounded operational guide|note=Current Template, Lua, SMW, Cargo, Category, and Book Matter responsibilities for BITwiki V2.}}
+{{Source status|status=source-grounded architectural reference|note=Explains the repository's template and category contracts and how they compose with other capabilities.}}
 
 = Templates and categories =
 
-Templates and categories solve different problems.
+== Summary ==
+'''Templates''' give BITwiki a reusable interface for authoring and composing knowledge. A named input can determine what a reader sees, what the wiki records as an explicit semantic assertion, or what a query can retrieve. '''Categories''' organize pages into browseable collections. A category can explain what belongs in its collection, connect it to neighboring subjects, and display a separately defined semantic query. Together they help readers and agents move from an article to related knowledge without making article layout, navigation membership, and assertions about the subject mean the same thing.
 
-* '''Template''' = reusable/transcluded declarative content, structure, semantic emission, or stable invocation surface.
-* '''Module / Lua''' = reusable non-trivial normalization, validation, bounded inference, computation, semantic presentation, or diagnostics.
-* '''Category''' = human-readable grouping and automatic index/navigation surface.
-* '''Property / SMW''' = durable semantic attribute or relationship.
-* '''Cargo''' = repeated structured operational records when a table-shaped lifecycle is justified.
-* '''Book Matter''' = reusable content anatomy.
-* '''Special page / validation category''' = generated operational state.
+The design principle is '''consistency without rigidity'''. Give authors a common way to express what really is shared. Let articles keep the section structure, evidence, and disciplinary framing their subjects need. One article may belong to several browse collections or carry several justified Domains; neither practice requires fitting every subject to a single hierarchy.
 
-Do not use one merely because another would require more thought.
+== Templates: authoring and composition ==
+=== Parameters and structured authoring ===
+A template's parameters are an authoring contract. They name the inputs a caller can supply, explain whether values are optional, and document the effects on the caller. Use a template when it makes a meaningful pattern reusable: a knowledge-object infobox, a documented Book Matter section, or a navigation component. Do not require a field just to fill a visual slot, or silently manufacture a value for a missing assertion. Shared structure should leave room for local explanations and exceptions.
 
-== V2 composition path ==
+[https://www.mediawiki.org/wiki/Extension:TemplateData TemplateData] describes parameters, labels, examples, and expected input for editing tools. [https://www.mediawiki.org/wiki/Extension:VisualEditor VisualEditor] can use it in the template dialog, and [https://www.mediawiki.org/wiki/Extension:TemplateWizard TemplateWizard] presents a guided insertion form in the wikitext editor through WikiEditor. Both help authors fill in the wikitext call rather than creating a different representation of the article. The metadata should match what the template accepts. The form is not an editorial approval, a runtime validator, or a substitute for reading the result. The source of [[Template:Knowledge object]] includes TemplateData; that establishes the metadata contract, not editor behavior on every installation.
 
-<pre>
-wikitext author
-    ↓
-Template
-    ├── declarative rendering / transclusion
-    ├── SMW property emission
-    ├── Cargo operational storage where explicitly designed
-    └── #invoke → Scribunto/Lua for reusable procedural logic
-                         ↓
-           normalized / validated / computed projection
-</pre>
+{{#mermaid:graph TD;
+  M["TemplateData describes the parameters"] --> V["VisualEditor or TemplateWizard"];
+  V --> C["Wikitext call with explicit inputs"];
+  W["Direct wikitext editing"] --> C;
+  C --> T["Shared template contract"];
+  T --> P["Rendered component and styles"];
+  T --> S["Intentional SMW assertions"];
+  T --> D["Documented Cargo records where designed"];
+  T --> L["Conditional logic and Lua validation"];
+  L --> R["Diagnostics or review categories"];
+  L --> P;
+}}
+''Template composition. A template may use only some of these paths. Its parameter documentation should disclose any effect beyond display.''
 
-Templates are the public wikitext-facing contract. Lua is the deterministic compiler/projection layer when procedure becomes non-trivial. SMW and Cargo remain state owners; a Template or Lua module should not create a hidden competing schema.
+=== Presentation, computation and state ===
+Templates provide stable wikitext entry points; reusable components and [https://www.mediawiki.org/wiki/Extension:TemplateStyles TemplateStyles] can keep markup and sanitized CSS separate. Styling a box changes presentation, not the meaning or evidentiary standing of its contents. Use [https://www.mediawiki.org/wiki/Extension:ParserFunctions ParserFunctions] for simple decisions such as whether to display an optional field. Use Scribunto/Lua for nontrivial normalization, reusable computation, or diagnostics rather than burying such logic in nested template conditions. See [[BITwiki:Lua architecture|Lua architecture]] for the compiler contract.
 
-<code>Template:Knowledge object</code> demonstrates this split: it exposes the authoring contract, invokes <code>Module:Structure</code>, and that wrapper delegates normalization/type checking to <code>Module:BITwiki/Compiler</code> using the runtime schema projection.
+Templates can emit SMW properties and, where the template's contract calls for them, directional relationship assertions. Keep an ordinary link or a displayed inverse label distinct from an assertion. A template can also declare and populate a [https://www.mediawiki.org/wiki/Extension:Cargo Cargo] table where a reviewed data design calls for rows: measurements, specimens, dated records, datasets, or operational entries. Define what one row represents, what identifies it, and how it is maintained. A normal revision can trigger documented recording through a storage template; a display or query component must not silently write unrelated records. Neither a template nor its Lua module should establish a competing authority for the same fields. Use [[BITwiki:Programmable knowledge substrate|Programmable knowledge substrate]] for the system-level boundaries.
 
+=== In the repository: Knowledge object ===
+The template keeps documentation, its own <code>BITwiki templates</code> category, and TemplateData inside <code>&lt;noinclude&gt;</code>. The caller receives the infobox and specified effects inside <code>&lt;includeonly&gt;</code>. Neither the documentation nor that template-maintenance category is copied to every article. Keep the same distinction when adding instructions, examples, styles, or caller-specific categories. [[BITwiki:Transclusion|Transclusion]] describes the inclusion mechanisms in detail.
 
-== Canonical V2 template rules ==
-A V2 template should have:
-# a clear reusable purpose;
-# documented parameters;
-# one minimal usage example;
-# explicit dependencies where relevant;
-# source/provenance notes when inherited material or transformations matter;
-# template documentation/categories inside <code>&lt;noinclude&gt;</code>;
-# transcluding behavior inside <code>&lt;includeonly&gt;</code> only when that behavior belongs on caller pages.
+The source calls <code>Module:Structure</code> for validation and Domain/status rendering. Supplied Domains are split and deduplicated into separate <code>Domain</code> values. Omitted metadata produces no assertion; unregistered entity types or Domains can be recorded while flagging vocabulary review. An invalid, nonempty epistemic status is an error and is not stored by the status renderer. The wrapper adds diagnostics to the calling page as appropriate. This example demonstrates SMW emission and Lua-backed validation, not Cargo storage or factual verification.
 
-Use templates as pattern languages: '''consistency without rigidity'''. A template should make repeated structure easier to understand and maintain; it should not force unrelated knowledge into one shape.
+== Categories: organization and discovery ==
+=== Browse by more than one dimension ===
+An ordinary MediaWiki category is an index of pages tagged for that collection. A useful Category page states what it groups, what it excludes, its role, and relevant parents or neighbors. Subcategories and related-category links offer different paths through a subject: a parent groups a category in a broader collection, while a related link can help a reader cross into a neighboring discipline without asserting that either is a kind of the other. A page can appear under multiple useful paths. Comprehensible grouping matters more than forcing the wiki into a single tree. [https://www.mediawiki.org/wiki/Extension:CategoryTree CategoryTree] can expose existing category links as expandable navigation; it does not derive an ontology.
 
-When logic becomes procedural or reused across several presentation contexts, prefer a small <code>Module:BITwiki/*</code> function returning structured normalized state rather than deeply nested parser functions.
+Categories can also be combined with properties and computed collections. A semantic <code>#ask</code> query applies an explicit condition and can be placed on a category page alongside the ordinary membership list. A Semantic MediaWiki Concept gives a query-defined set a reusable name; it is not an authored category or a substitute for its inclusion rationale. A portal can give a reader a guided route into the same subject, using selected links or query views where appropriate. State what each list uses: a manually tagged browse collection, an explicit property, a named query, or a curated selection. They may overlap without being identical.
 
-== Canonical V2 category rules ==
-A created V2 Category page should state, when useful:
-* what it groups;
-* inclusion/exclusion criteria;
-* parent category/categories;
-* whether it is a domain, navigation group, project/meta grouping or generated operational category.
+{{#mermaid:graph TD;
+  A["Knowledge article, for example Momentum"] --> T["Explicit category tag"];
+  A --> S["Explicit semantic Domain"];
+  T --> B["Ordinary category members"];
+  S --> Q["Domain query or stored Concept"];
+  Q --> M["Computed result list"];
+  B --> C["Category page with scope and related links"];
+  M --> C;
+  C --> D["Browse members or related categories"];
+  C --> P["Open a portal or exemplar"];
+}}
+''Discovery paths. Membership and semantic query results meet on the same page without one becoming the source of the other. A stored Concept is an optional way to reuse a query.''
 
-Category pages are indexes, not directories. A page may belong to multiple categories. Category hierarchy is a navigation graph, not the ontology.
+=== In the repository: Physics and its category template ===
+[[:Category:Physics]] invokes [[Template:Knowledge domain category]]. The caller supplies Physics's scope, its inclusion and exclusion boundaries, [[Momentum]] as an exemplar, and links to related Domains. The template supplies the shared layout, a <code>#ask</code> table filtered by the explicit <code>Domain</code> value, a portal link, and membership of the calling category page in [[:Category:Knowledge domains]]. Its optional Concept link appears only if the caller supplies one; the Physics caller does not. [[:Concept:Computer science]] is a separate repository example of a reusable query-defined Domain collection.
 
-A category may include SMW/query/Lua-computed views, but those are projections over canonical state. Category membership does not silently create Entity type, Domain, or relationship assertions.
+The Physics table asks for entity type and epistemic status and limits the displayed results to 100; it is not a complete copy of the category membership list. Momentum's source supplies both <code>domain=Physics</code> in its Knowledge object call and a separate Physics category tag. The first can put it in the semantic query; the second can put it in the ordinary browse list. Neither claims that a mathematical, engineering, or other relationship holds, and the portal link does not establish equivalence or prove that a target installation serves that title. Use [[BITwiki:Semantic properties|Semantic properties]] and [[BITwiki:Relationships|Relationships]] for what those assertions mean.
 
-== State and rendering invariants ==
+== Validation, dependencies and maintenance ==
+* '''Document caller effects.''' For a reusable template, record its purpose, parameters, minimal example, dependencies, and relevant provenance. Identify whether it renders only, categorizes callers, emits properties, stores defined records, or sends diagnostics. Keep metadata and examples in agreement with the actual contract.
+* '''Keep maintenance separate from classification.''' Tracking categories can surface missing inputs, invalid standing, or unfamiliar vocabulary for review. They are a work queue, not a subject hierarchy or a ruling on the article's truth. Distinguish generated flags from intentional reader-facing grouping.
+* '''Check representative callers.''' Before a change or retirement, map callers and dependent modules, styles, categories, queries, and any storage tables. Test a normal caller, omitted and invalid inputs, and a multidisciplinary or nested caller. Check the displayed result, category membership, query result, and any intended row effects separately. Check relevant refresh behavior on the target before claiming that one source change repaired every view.
+* '''Use the maintenance indexes.''' [[Special:AllPages]] and [[Special:Categories]] help locate pages and groupings. [[Special:UncategorizedPages]], [[Special:UncategorizedTemplates]], [[Special:UnusedTemplates]], [[Special:WantedTemplates]], [[Special:WantedCategories]], and [[Special:UnusedCategories]] surface different cleanup candidates; absence of a current caller alone does not authorize retirement. Use [[Special:BrokenRedirects]] and [[Special:DoubleRedirects]] after title changes.
 
-<pre>
-Template invocation
-≠ independent semantic authority
-
-Lua-derived display
-≠ stored SMW assertion
-
-Category membership
-≠ ontology inheritance
-
-Cargo operational record
-≠ canonical knowledge object
-</pre>
-
-== Maintenance surfaces ==
-These are generated reports, not ordinary content pages:
-* [[Special:AllPages]] — enumerate pages by namespace;
-* [[Special:Categories]] — used categories;
-* [[Special:UncategorizedPages]] — ordinary pages without category tags;
-* [[Special:UncategorizedTemplates]] — templates without category tags;
-* [[Special:UnusedTemplates]] — templates with no current transclusion caller;
-* [[Special:WantedTemplates]] — referenced templates that do not exist;
-* [[Special:WantedCategories]] — used categories without an authored Category page;
-* [[Special:UnusedCategories]] — created category pages with no members;
-* [[Special:BrokenRedirects]] / [[Special:DoubleRedirects]] — redirect hygiene.
-
-
-== Release checks ==
-Before a deployment is considered clean:
-# verify current Template pages against the current live wiki;
-# review [[Special:UncategorizedTemplates]], [[Special:UnusedTemplates]] and [[Special:WantedTemplates]];
-# review [[Special:Categories]], [[Special:WantedCategories]] and [[Special:UncategorizedPages]];
-# verify semantic properties and category membership after template changes;
-# verify Lua module dependency order and actual Scribunto behavior for invoked modules;
-# verify redirects/transclusions after every rename;
-# retire compatibility templates only after current callers and rendered behavior are verified.
-
-
-See [[BITwiki:Programmable knowledge substrate]], [[BITwiki:Lua architecture]], [[BITwiki:MediaWiki substrate]], [[BITwiki:Transclusion]], and [[BITwiki:Contributing]].
+The examples above describe repository behavior and intended composition. Optional interfaces and runtime behavior need verification where used. None of these design rules changes the permissions or review process described in [[BITwiki:Contributing|Contributing]] and [[BITwiki:MediaWiki substrate|MediaWiki substrate]].
 
 [[Category:BITwiki architecture]]
 [[Category:BITwiki meta]]

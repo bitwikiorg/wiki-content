@@ -24,6 +24,7 @@ Templates do not own an independent ontology. They expose contracts over canonic
 | `Knowledge domain category` | shared composition/query surface for substantive Domain categories |
 | `Domain portal` | Domain navigation and SMW query surface |
 | `Topic portal` | focused navigation surface |
+| `BITwiki portal` and `BITwiki portal/Panel` | project reading paths, standards library, and sibling portal handoffs; scoped TemplateStyles |
 | `Source status` | editorial/source-lineage notice |
 
 ### Knowledge-object compiler path

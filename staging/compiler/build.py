@@ -15,6 +15,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from project_portal import STYLESHEET as PROJECT_PORTAL_STYLESHEET, render_project_portal
+
 ROOT = Path(__file__).resolve().parents[2]
 FRONTEND_ROOT = ROOT / "staging" / "frontend"
 DEFAULT_OUT = ROOT / "build" / "staging"
@@ -604,7 +606,14 @@ def collect_pages(manifest: dict[str, Any], schema: dict[str, Any]) -> list[dict
     source_by_title = {page["title"]: page["source"] for page in pages if page["content_model"] == "wikitext"}
     known_titles = frozenset(page["title"] for page in pages)
     link_properties = frozenset(relationships)
+    headings_by_title = {page["title"]: {h["title"] for h in page["parsed"]["headings"]} for page in pages}
     for page in pages:
+        if page["title"] == "Portal:BITwiki":
+            page["preview_html"] = render_project_portal(
+                page["source"], source_by_title["Template:BITwiki portal"],
+                source_by_title["Template:BITwiki portal/Panel"], known_titles, headings_by_title,
+            )
+            continue
         if page["content_model"] == "wikitext":
             read_source = page["source"]
             if page["title"] == "Main Page" and "{{Main page layout" in read_source:
@@ -765,6 +774,7 @@ def build(out_dir: Path) -> dict[str, Any]:
 
     for name in ("index.html", "styles.css", "app.js"):
         shutil.copy2(FRONTEND_ROOT / name, site / name)
+    shutil.copy2(ROOT / "Template" / PROJECT_PORTAL_STYLESHEET, site / "bitwiki-project-portal.css")
     # Publish only the reviewed standalone Ophanim study, not arbitrary repository HTML.
     ophanim_source = ROOT / "assets" / "ophanim"
     ophanim_site = site / "ophanim"

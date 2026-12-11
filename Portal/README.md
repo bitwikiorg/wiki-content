@@ -32,7 +32,7 @@ See `BITwiki/Navigation.mediawiki`, `BITwiki/Programmable knowledge substrate.me
 
 ## Project entry point
 
-[Portal:BITwiki](BITwiki.mediawiki) is the entry point for project purpose, governance, standards, architecture and research collections. Its goal-based paths and grouped links point to the existing authored pages and register indexes. Internals remains the encyclopedia-anatomy portal; General Reference, Community and Domains retain their existing jobs. The project route reuses the Main Page portal card and is included automatically by the repository title mapping.
+[Portal:BITwiki](BITwiki.mediawiki) is the entry point for project purpose, governance, standards, architecture and research collections. Its goal-based paths and grouped links point to the existing authored pages and register indexes. Internals remains the encyclopedia-anatomy portal; General Reference, Community and Domains retain their existing jobs. The project route reuses the Main Page portal card. `Template:BITwiki portal` provides its layout, `Template:BITwiki portal/Panel` provides its reusable cards, and `Template:BITwiki portal/styles.css` supplies the responsive design. The GitHub workbench projects these same source templates and stylesheet; it does not execute MediaWiki.
 
 ## Starter portal set
 

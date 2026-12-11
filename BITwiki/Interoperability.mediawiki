@@ -177,6 +177,18 @@ In version 2 the lab corrects the observation to <code>11.8 W/(m·K)</code> afte
 
 If a receiving spreadsheet can carry only <code>record_id</code>, <code>value</code>, and <code>unit</code>, the row loses the temperature, direction, method, and single-specimen qualification. Package the spreadsheet with a manifest that names its source version and a companion file that supplies the missing fields by record ID within that snapshot. Mark the bare extract as incomplete. If the receiving system cannot keep the extract tied to those qualifications, withhold it from material-level comparisons rather than presenting it as a general conductivity value. The incomplete row alone is not enough to reconstruct or safely round-trip the record.
 
+{{#mermaid:sequenceDiagram
+  participant Lab as Laboratory repository
+  participant Wiki as BITwiki record
+  participant Sheet as Spreadsheet consumer
+  Lab->>Wiki: Dataset v1 and scoped recorded value
+  Lab->>Wiki: Corrected dataset v2 after recalibration
+  Note over Wiki: Review update and preserve v1 as history
+  Wiki->>Sheet: Versioned extract and linked qualifications
+  Note over Sheet: Do not use the detached row as a material value
+}}
+''Reading the diagram:'' The corrected dataset replaces the old value in BITwiki’s current view only after review. Export carries the revision and a linked companion record for context. A detached row is not sufficient for material-level reuse or a faithful round trip. This example describes the exchange contract, not a deployed pipeline. See [[BITwiki:Provenance#Representing provenance in BITwiki|what to record about a transformation]].
+
 == Interoperability tests ==
 
 A proposed integration should answer:

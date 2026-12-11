@@ -27,6 +27,19 @@ Mark which links are documented, which are inferred, and which are missing or co
 
 Suppose a lab reports that test pump B uses '''20% less electricity per liter than reference pump A''' at the same steady flow and pressure rise. A translation preserves the comparison and the test conditions. A later AI summary, derived from the translation, says only that the pump “uses 20% less electricity.” A second lab uses newly collected measurements to compare the same pump models at comparable flow and pressure and reports a '''12% reduction per liter'''. A review brings the branches together.
 
+{{#mermaid:classDiagram
+  class FirstReport
+  class Translation
+  class AISummary
+  class SecondReport
+  class Review
+  FirstReport --> Translation : translated into
+  Translation --> AISummary : summarized into
+  AISummary --> Review : used in synthesis
+  SecondReport --> Review : separately collected observations
+}}
+''Reading the diagram:'' Arrows follow transmission toward the review, not the direction of a stored [[Property:Derived from|Derived from]] assertion. The first lab's report reaches the review through a translation and a summary; the second lab contributes new observations. The two branches can still share a measurement assumption.
+
 The report, translation, and AI summary trace back to one set of observations. This shared ancestry means they are not three confirmations. The second lab adds observations, but both labs could still share a systematic error, for example an assumption about how to count auxiliary electricity. Rerunning the first lab's calculation with its original inputs would test computation, not replicate the measurement. The [https://www.nationalacademies.org/read/25303/chapter/3 National Academies' report] distinguishes those checks. The combined findings could support lower electricity use per liter under the compared conditions, not one universal percentage or a claim about intermittent operation.
 
 If the first lab corrects a meter-calibration error and revises its estimate to '''16%''', the 20% wording remains part of the historical record but is no longer the lab's current estimate. Recheck the review, the unqualified summary, and any tables or derived claims that relied on the older figure. The correction does not by itself invalidate the second lab's measurements. Check whether they share the calibration problem before treating them as unaffected. Nothing about publishing a correction establishes that every copy was updated. [https://www.crossref.org/documentation/principles-practices/best-practices/versioning Crossref's versioning guidance] illustrates how to link significant corrections to the records they affect. [[BITwiki:Claim validation|Claim validation]] assesses the revised support; [[BITwiki:Epistemic audit|Epistemic audit]] addresses verification of consequential downstream corrections.

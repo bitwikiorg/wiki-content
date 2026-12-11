@@ -37,6 +37,20 @@ Suppose a source reports a sample conductivity of 0.12 S/cm, but a conversion ru
 
 Correct the stored value and the conversion rule, and add a test with known inputs in both units. Verify the rendered article and transcluded summary. If a fresh query still supplies the graph with the old value, the graph remains stale even though the text is fixed. If the current export cannot be inspected, record it as unverified rather than assuming it matches the source. A versioned historical export may remain available as history if its status is clear. The report can say “record and rendered text verified; graph stale; current export unverified” without delaying the confirmed repair or overstating closure. This is an illustrative case, not a description of an incident or deployed BITwiki machinery.
 
+{{#mermaid:stateDiagram-v2
+  state "Error located" as Found
+  state "Source corrected" as SourceCorrected
+  state "Some dependent views still open" as OpenViews
+  state "Declared scope verified" as Verified
+  [*] --> Found
+  Found --> SourceCorrected : record or transformation repaired
+  SourceCorrected --> OpenViews : stale or inaccessible view remains
+  SourceCorrected --> Verified : all material views in scope checked
+  OpenViews --> Verified : outstanding views checked and repaired if needed
+  Verified --> Found : new evidence or recurrence
+}}
+''Reading the diagram:'' These are states of confidence in the repair in the conductivity example, not enforced workflow states. Correcting the source leaves the finding open for a known stale graph or inaccessible export. Verification applies only to the declared scope and can be reopened. See [[BITwiki:Interoperability#Interoperability tests|exchange checks]] when the affected view belongs to another system.
+
 == Meta-auditing ==
 
 Test the audit itself. A tool that finds missing citations may never check whether the citations support their claims; an agent that samples only flagged articles will miss unflagged errors. Several reviewers can share a blind spot if they use the same rule, source, or generated summary. Record method and selection limits, and compare results against independently checked cases, including ordinary pages and legitimate exceptions.

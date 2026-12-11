@@ -2,7 +2,7 @@
 
 '''Interoperability is the ability to exchange and use information across systems while preserving enough meaning, identity, provenance and context for the result to remain trustworthy.''' Exchanging a file or matching two labels is not sufficient when the receiving system interprets them differently.
 
-BITwiki connects several kinds of systems: MediaWiki articles and semantic annotations, structured operational records, discussion and agent workflows, and external scholarly or knowledge-graph resources. Each has its own purpose. The objective is to make them cooperate '''without silently manufacturing equivalence, duplicating authority, or upgrading unverified claims into facts'''.
+BITwiki connects several kinds of systems: MediaWiki articles and semantic annotations, structured records and datasets, discussion and agent workflows, and external scholarly or knowledge-graph resources. Each has its own purpose. The objective is to make them cooperate '''without silently manufacturing equivalence, duplicating authority, or upgrading unverified claims into facts'''.
 
 == Three distinct problems ==
 
@@ -97,16 +97,34 @@ BITwiki and BIThub serve different functions:
 
 * '''BITwiki / MediaWiki:''' canonical public knowledge pages, revisions, structured semantic assertions and BITwiki-specific editorial context.
 * '''Semantic MediaWiki:''' properties and relations associated with wiki content, subject to the store and parser behavior of the running installation.
-* '''Cargo:''' structured operational tables for workflows that need records rather than article-centered semantic relations.
+* '''Cargo:''' general-purpose relational tables and queries for records such as observations, datasets, inventories, or workflow entries. Their use is not limited to operations; the owner of any duplicated field must still be explicit.
 * '''Scribunto/Lua:''' wiki-resident calculation, normalization, bounded validation and rendering; it is not a network transport agent.
 * '''BIThub / Discourse:''' interaction, discussion and agent participation that may reference, question, or propose revisions to canonical knowledge.
 * '''Integration services and agents:''' explicitly authorized transport, extraction, synchronization and change-proposal processes across the above boundaries.
 
 The fact that a conversation refers to a BITwiki article does not make that conversation part of the article's canonical content. A generated synthesis, agent action or Discourse discussion may be a useful contribution, but publication as durable knowledge should preserve attribution, provenance, evidentiary standing and editorial review.
 
+== Exchange mechanisms ==
+
+These mechanisms answer different questions. They can be used together, but each has a separate contract.
+
+{| class="wikitable"
+! Mechanism !! What it does !! What it does not imply
+|-
+| [https://www.w3.org/TR/rdf11-concepts/ RDF] || Represents a graph of identified resources, typed values, and relationships. A serialization such as Turtle carries that graph between systems. || An export does not create a query endpoint or supply a mapping for concepts the systems define differently.
+|-
+| [https://www.w3.org/TR/sparql11-query/ SPARQL] || Queries graph patterns in an RDF dataset, through an endpoint when a service provides one. || Having RDF available does not establish SPARQL access, federation, or permission to write.
+|-
+| [https://www.mediawiki.org/wiki/API:Main_page APIs] || Expose specific operations, such as reading a page revision or retrieving query results. Each operation has an access and response contract. || Access to a read API does not grant edit rights, and JSON returned by an API is not automatically an RDF graph.
+|-
+| [https://www.mediawiki.org/wiki/Extension:Cargo/Exporting_data Structured exports] || Deliver a selected dataset or result, for example CSV rows or JSON records from a Cargo query. || A file does not guarantee ongoing synchronization or preserve fields the export omitted. State the selection, version, and any semantic loss.
+|}
+
+The choice follows the data and the use case. An application can retrieve a versioned table through an API, obtain an RDF export of linked entities separately, or query that graph through SPARQL if a service is available. None of these examples assumes a particular BITwiki service is deployed. See [[BITwiki:Programmable knowledge substrate|Programmable knowledge substrate]] for how these capabilities fit together.
+
 == Read paths, derived views and caching ==
 
-A consuming interface may retrieve a title, revision, content fragment, semantic relation set or operational record and present it differently.
+A consuming interface may retrieve a title, revision, content fragment, semantic relation set, dataset or structured record and present it differently.
 
 <pre>
 BITwiki page / semantic state
@@ -150,6 +168,14 @@ Potential mappings include:
 The repository contains imported FOAF/OWL vocabulary property pages, but their presence alone does not demonstrate completed entity matching, a trustworthy alignment table or live federation.
 
 Before production import or export, verify source-specific licenses, usage conditions, privacy constraints, revision identity, supported formats and relevant failure modes. A system's prestige is not a substitute for examining the claims it contributes.
+
+== Worked example: exchanging a measurement record ==
+
+Suppose a laboratory repository publishes a dataset of thermal conductivity measurements. Version 1 records <code>12.4 W/(m·K)</code> for specimen <code>S-17</code>, measured parallel to its layers at <code>300 K</code>. The lab reports this as a single-specimen estimate, not a reference value for the material. An import preserves the repository's dataset identifier, version, and row identifier, alongside BITwiki's local record identifier. The specimen identifier is scoped to that dataset; it is not the identifier of the material or of any other specimen called <code>S-17</code>. Record the source locator, method, conditions, qualification, and how the value was mapped. The resulting BITwiki revision is a separate record from the lab's version.
+
+In version 2 the lab corrects the observation to <code>11.8 W/(m·K)</code> after recalibration. Once reviewed, BITwiki can update the current view while retaining the old observation as historical, linked to the old source version and the reason for correction. Exchanging the corrected row back to a consumer must not make it look like a second independent measurement. A third party's annotation is likewise a proposed change, not automatic authority over the laboratory record or the wiki.
+
+If a receiving spreadsheet can carry only <code>record_id</code>, <code>value</code>, and <code>unit</code>, the row loses the temperature, direction, method, and single-specimen qualification. Package the spreadsheet with a manifest that names its source version and a companion file that supplies the missing fields by record ID within that snapshot. Mark the bare extract as incomplete. If the receiving system cannot keep the extract tied to those qualifications, withhold it from material-level comparisons rather than presenting it as a general conductivity value. The incomplete row alone is not enough to reconstruct or safely round-trip the record.
 
 == Interoperability tests ==
 

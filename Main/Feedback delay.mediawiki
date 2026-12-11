@@ -1,0 +1,38 @@
+{{Knowledge object
+ |title=Feedback delay
+ |entity_type=Concept
+ |domain=Systems science, Engineering
+ |status=Established
+ |provenance=Åström and Murray, Feedback Systems, §9.3; University of Michigan Control Tutorials, Digital Controller Design; explicit illustrative model
+}}
+
+= Feedback delay =
+
+== Overview ==
+A '''feedback delay''' is a lag in the path by which a system's state or output affects its later behavior. A correction based on the past can arrive after the system has already moved toward its target. It can then continue pushing the system past the target, or even act against an error that has changed sign. The feedback rule still subtracts an error, but that sign alone no longer tells whether the loop will settle.<ref name="astrom">Karl Johan Åström and Richard M. Murray, [https://www.cds.caltech.edu/~murray/books/AM05/pdf/am08-analysis_04Mar10.pdf ''Feedback Systems: An Introduction for Scientists and Engineers'', chapter 9, §9.3], 2008; see delay margin and the phase contributed by a pure time delay.</ref>
+
+== Where delay enters ==
+A sensor can report a measurement late, a controller can take time to compute a response, or a change at an actuator can take time to reach the measured output. All can delay the loop, but their locations matter when tracking where a correction is pending or when a disturbance can first be observed. A pure delay shifts a signal in time without changing its shape. A gradual response can also make a correction arrive slowly, but it need not be equivalent to a pure delay: a response that begins changing immediately and a response that starts unchanged and moves later make different predictions.
+
+== Same rule, different timing ==
+Suppose a level has a fixed target and its error at step <math>t</math> is <math>e_t</math>. Apart from the correction, the level does not change. At each step the controller subtracts the reported error multiplied by a positive gain <math>k</math>. If it sees the current error, the rule is
+<math display="block">e_{t+1}=e_t-k e_t=(1-k)e_t.</math>
+With <math>k=1.2</math>, the error changes sign each step and shrinks to one fifth of its previous magnitude. For an initial error of 1 unit, the sequence begins <math>1,-0.2,0.04,-0.008</math>.
+
+If the report is one step old, the same controller instead gives
+<math display="block">e_{t+1}=e_t-k e_{t-1}.</math>
+Start with <math>e_{-1}=e_0=1</math>. The first correction produces <math>e_1=-0.2</math>. On the next step, the controller still sees the preceding positive error of 1 and subtracts 1.2 again, bringing the error to <math>-1.4</math> rather than toward zero. In this delayed model the possible repeated factors are the roots of <math>z^2-z+k=0</math>. At <math>k=1.2</math> they are a complex conjugate pair with magnitude <math>\sqrt{1.2}>1</math>, so the linear model has growing oscillations. At <math>k=0.64</math> they instead have magnitude 0.8 and the oscillations decay. A delay can destabilize a loop, but the delay alone does not determine the outcome.<ref>[https://ctms.engin.umich.edu/CTMS/index.php?example=Introduction&section=ControlDigital University of Michigan, ''Control Tutorials for MATLAB and Simulink'', Digital Controller Design], Stability and Transient Response. The article's numerical recurrence is an illustrative derivation, not a reported experiment.</ref>
+
+== Recognizing delay in a real loop ==
+Oscillation by itself does not establish that a feedback delay caused it. An outside input may be periodic, and inertia or interactions between state variables can also create oscillatory behavior. A useful record aligns the times of measurement, correction and observed response. Comparing those time series can reveal correction based on stale information and help distinguish it from a correction that was timely but acted on a system with its own slow dynamics. The numerical example above omits disturbances, actuator limits and changing dynamics; its growing oscillations are a property of the stated linear model, not a prediction of unbounded motion in a physical system.
+
+== See also ==
+* [[Feedback]]
+* [[Systems analysis]]
+* [[Measurement]]
+
+== References ==
+<references />
+
+[[Category:Systems science]]
+[[Category:Engineering]]

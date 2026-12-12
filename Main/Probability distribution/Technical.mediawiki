@@ -1,45 +1,23 @@
-{{Source status|status=Technical depth derivative|note=Advanced distribution-theory surface.}}
-{{Reading depth|base=Probability distribution|current=Technical}}
-= Probability distribution — Technical =
+{{Reading depth|base=Probability distribution}}
 
-== Induced measure ==
-If X is a random variable on probability space (Ω,F,P), the distribution of X is the pushforward measure:
+If <math>X:(\Omega,\mathcal F)\to(\mathbb R,\mathcal B)</math> is measurable, its '''distribution''' is the pushforward measure <math>P_X(B)=P(X^{-1}(B))</math>. For real-valued <math>X</math>, its cumulative distribution function is <math>F_X(x)=P(X\le x)</math>. It is nondecreasing, right-continuous, and tends to 0 and 1 at the two tails. The CDF works whether the distribution is discrete, absolutely continuous, or mixed.<ref name="cdf">NIST/SEMATECH, [https://www.itl.nist.gov/div898/handbook/eda/section3/eda362.htm Related Distributions: Cumulative Distribution Function], ''e-Handbook of Statistical Methods''.</ref>
 
-<pre>
-P_X(B) = P(X ∈ B)
-</pre>
+== Atoms, density and cumulative probability ==
+A discrete component contributes point masses. An absolutely continuous component has density <math>f</math> with interval probability obtained by integration. The density at a point is not itself a probability. In a mixed distribution, neither point masses alone nor an ordinary density alone generally describes the whole law.<ref name="mit">MIT OpenCourseWare, [https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/3a9ed254a0700f2c4f45bd16cb802fa9_MIT6_041F10_L08.pdf Lecture 8: Mixed Distributions], ''Probabilistic Systems Analysis and Applied Probability''.</ref>
 
-for measurable sets B.
+{{#mermaid:graph TD;
+ A[Real-valued quantity] --> B[Point mass at zero];
+ A --> C[Continuous positive component];
+ B --> D[Jump in cumulative probability];
+ C --> E[Smooth increase in this example];
+ D --> F[One CDF records both parts];
+ E --> F;
+}}
 
-== Discrete case ==
-A probability mass function satisfies:
+'''Reading the diagram:''' a zero waiting time can have positive probability even when positive waits have a continuous law. For example, assign probability 1/4 to immediate service and otherwise use an [[Exponential distribution|exponential wait]] with rate 1 per hour. The CDF jumps by 1/4 at zero, and at one hour is <math>1/4+(3/4)(1-e^{-1})\approx0.724</math>. The continuous part integrates to 3/4 rather than 1 because the remaining probability is at zero.
 
-<pre>
-p_X(x) = P(X=x)
-Σ_x p_X(x) = 1
-</pre>
-
-== Continuous case ==
-If absolutely continuous with respect to Lebesgue measure:
-
-<pre>
-P_X(B) = ∫_B f_X(x) dx
-</pre>
-
-The density f_X is a Radon–Nikodym derivative, not a point probability.
-
-== CDF ==
-For real-valued X:
-
-<pre>
-F_X(x)=P(X≤x)
-</pre>
-
-The CDF is nondecreasing, right-continuous, and approaches 0/1 at the tails.
-
-== Model families ==
-Parametric families index distributions by finite-dimensional parameters; nonparametric methods relax that structure.
+== Models and evidence ==
+For multivariate measurements, the individual distributions do not determine the joint law. Variation in a total can depend on whether large values tend to occur together. Likewise, location and scale summaries can remain similar while tails change. Check the relevant predictive features, not merely agreement on the mean. An empirical CDF describes the observations without committing to a finite-parameter family; estimation of an underlying law still depends on the sampling design.
 
 == References ==
-* NIST/SEMATECH statistics handbook.
-* probability theory texts.
+<references />

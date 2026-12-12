@@ -1,0 +1,51 @@
+{{Source status|status=Technical depth derivative|note=Worked methods and evidence for [[Systems analysis]].}}
+{{Reading depth|base=Systems analysis}}
+
+= Systems analysis — Technical =
+
+'''Systems analysis''' models a system or alternative at the level needed to answer a specified question. The model, performance criteria, evidence, and decision assumptions are separate artifacts. Inspect each before using a result from one model or scenario to choose a design.<ref name="nasa">NASA, [https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf#page=177 ''NASA Systems Engineering Handbook''], rev. 2 (2016), §6.8, Decision Analysis.</ref>
+
+== Scope and observables ==
+Declare the [[System boundary/Technical|system boundary]], interfaces, decision horizon and scenarios. Label which variables are externally supplied inputs, internal states, decisions, and outcomes. Do not substitute a convenient proxy for the outcome: counts of checked items, levels of work waiting, and shipments are different variables even if all have units of items or items per hour.
+
+In the [[Systems analysis/Simple|depot example]], assume a saturated, serial line with identical items, no loss, no blocking and a buffer between stations. With checking capacity 20 items per hour and packing capacity 10, sustained throughput cannot exceed the smaller rate. If both stations continuously run at capacity for an hour, the buffer increases by 10 items. This accumulation is a conditional result: if arrivals are slow, checking is throttled, or storage becomes full, the buffer evolution changes. Adding a pickup service capped at 8 items per hour reduces the bound for end-to-end dispatch to 8. The completion rate at any individual station is not a system-level service measure.
+
+== Model interactions that cross boundaries ==
+The order sent to one stage of a supply chain is external to that stage but is an internal decision when the chain as a whole is the system. In Sterman's four-stage experiment, retailer customer orders stabilized after a step increase from 4 to 8 cases per week, while decision-makers generated overshoot and oscillation further upstream. The methodological point is to measure demand, orders, inventory and outstanding replenishment separately. The fitted account emphasized underweighting orders already in transit; observing amplification in a different system does not establish that mechanism. Lee, Padmanabhan and Whang analyze additional mechanisms including forecasts, batching, rationing incentives and prices.<ref name="sterman">John D. Sterman (1989), [https://doi.org/10.1287/mnsc.35.3.321 Modeling Managerial Behavior: Misperceptions of Feedback in a Dynamic Decision Making Experiment], <i>Management Science</i> 35(3):321–339, figures 2–4.</ref><ref name="lee">Hau L. Lee, V. Padmanabhan and Seungjin Whang (1997), [https://doi.org/10.1287/mnsc.43.4.546 Information Distortion in a Supply Chain: The Bullwhip Effect], <i>Management Science</i> 43(4):546–558.</ref>
+
+{{#mermaid:sequenceDiagram
+participant C as Customer
+participant R as Retailer
+participant U as Upstream stage
+C->>R: Customer demand
+R->>U: Replenishment order
+Note over R,U: Goods are still in transit
+U-->>R: Replenishment shipment
+}}
+''Arrows identify different transactions, not a fixed schedule: one repeated input can be steady even as internal decisions fluctuate.''
+
+== Audit a trade study ==
+{| class="wikitable"
+! Check !! What should be recorded
+|-
+| Feasibility || A hard requirement or limit, and how each alternative was checked against it.
+|-
+| Performance || The value, units, scope and evidence for each model output or measured criterion.
+|-
+| Preference || The trade-off or scoring rule, including whose objectives it represents.
+|-
+| Robustness || Which plausible input, weighting or structural changes reverse the ranking.
+|}
+
+An example with exact arithmetic illustrates a preference sensitivity. Suppose feasible designs A and B have illustrative 0–100 scores for speed of 80 and 60, and for low cost of 40 and 80, respectively. If the speed weight is ''w'' and the cost weight is ''1 − w'', then the A-minus-B difference is ''60w − 40''. The ranking ties at ''w'' = 2/3 and reverses on opposite sides. The result concerns this scoring function, not the physical engineering units. A weighted sum makes sense only if its scales and compensatory trade-offs are justified; it should not allow good performance on another metric to silently override a requirement.<ref name="nasa" />
+
+== Model verification and evidence ==
+Check calculations and implementation separately from checking whether the model fits the intended use. A fixed-flow model can be informative about a bottleneck, but it does not by itself describe backlogs during a burst or feedback from a scheduling rule. Compare against data for the question being answered and record what would invalidate the preferred option.<ref name="nasa" />
+
+== Related reading ==
+* [[Decision theory/Technical|Decision theory — Technical]]
+* [[Feedback delay]]
+* [[Little's law]]
+
+== References ==
+<references />

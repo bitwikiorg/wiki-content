@@ -1,0 +1,24 @@
+{{Reading depth|base=Cross-validation|current=Simple}}
+
+= Cross-validation =
+
+== Choose what counts as new ==
+'''Cross-validation''' tests a prediction rule by putting some data aside, training on the rest, and measuring the errors on what was put aside. Repeat with different parts held out. The important choice is what goes into those parts. Holding out a reading from a machine you already know is not the same test as holding out all the readings from a machine you have never seen.<ref name="stone">[https://doi.org/10.1111/j.2517-6161.1974.tb00994.x M. Stone, “Cross-Validatory Choice and Assessment of Statistical Predictions”, §§1–2 (1974)]</ref><ref name="roberts">[https://doi.org/10.1111/ecog.02881 D. R. Roberts et al., “Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure”, hierarchical data and prediction across groups (2017)]</ref>
+
+== Same readings, two tests ==
+Imagine three machines each with two readings. Machine A always reads 0, B reads 2, and C reads 4. The prediction rule saves each machine's average from training. For a new machine it uses the average of the training readings instead. Testing one reading per machine while training on the other gives zero error. Holding out one whole machine at a time gives predictions 3, 2 and 1 for A, B and C respectively. The three machine errors are 3, 0 and 3, so the mean absolute error is 2 reading units.<ref name="roberts"/>
+
+{{#mermaid:
+graph TD
+ D["Same six readings"] --> R["Hold out one reading per machine"]
+ D --> G["Hold out an entire machine"]
+ R --> S["Training has seen each machine"]
+ G --> U["Training has not seen the held-out machine"]
+ S --> E["Mean absolute error: 0"]
+ U --> F["Mean absolute error: 2"]
+}}
+
+The diagram compares two questions on invented data, not two estimates of the same quantity. If you are forecasting, the equivalent check is whether training uses only what was available at forecast time. If you are also selecting settings, do not use the same scores both to pick the winner and to claim its performance; the [[Cross-validation/Technical|Technical presentation]] shows the separation.<ref name="roberts"/><ref name="varma">[https://doi.org/10.1186/1471-2105-7-91 Sudhir Varma and Richard Simon, “Bias in error estimation when using cross-validation for model selection”, Methods and Results (2006)]</ref>
+
+== References ==
+<references />

@@ -1,0 +1,31 @@
+{{Knowledge object
+ |title=Metastability (digital electronics)
+ |entity_type=Phenomenon
+ |domain=Electronics
+ |provenance=Chaney and Molnar (1973); Ginosar (2011); illustrative exponential-tail calculation
+}}
+
+= Metastability (digital electronics) =
+
+== Overview ==
+'''Metastability''' in digital electronics occurs when a circuit intended to settle to one of two logic states temporarily remains near an unstable intermediate state. A clocked storage element can enter this condition when its input changes close to the sampling edge. Its eventual output may be a valid zero or one, yet become valid too late for the next circuit to use. That delay makes metastability a physical timing problem, not a third logic value that a truth table can assign.<ref name="cm">Thomas J. Chaney and Charles E. Molnar (1973), [https://doi.org/10.1109/T-C.1973.223730 Anomalous Behavior of Synchronizer and Arbiter Circuits], ''IEEE Transactions on Computers'' C-22(4): 421–422.</ref>
+
+== How a binary circuit gets stuck between states ==
+A bistable storage element uses [[Feedback|feedback]] to reinforce small differences and settle to one of two states. Near the unstable balance point, the difference that starts the circuit in either direction may be very small. The circuit needs time to amplify it. The setup and hold specifications give input timing conditions for ordinary operation; violating them makes capture behavior uncertain, but does not imply that every violation produces a long-lived intermediate output. Chaney and Molnar measured anomalous transient behavior in synchronizer and arbiter circuits, showing that the problem persists even when the intended Boolean behavior is clear.<ref name="cm" /><ref name="g">Ran Ginosar (2011), [https://doi.org/10.1109/MDT.2011.113 Metastability and Synchronizers: A Tutorial], ''IEEE Design &amp; Test of Computers'' 28(5): 23–35.</ref>
+
+== Buying time, not certainty ==
+In a common single-bit synchronizer, two receiving-clock registers are placed in series. The first samples the asynchronous input and gets time to settle before the second samples its output. This reduces the probability that an unresolved state reaches useful logic, at the cost of delay. Actual resolution time is less than the full clock period once clock-to-output delay, interconnect and the next stage's setup requirement are taken into account.<ref name="g" />
+
+A common tail model makes the probability of remaining unresolved after time <math>t</math> proportional to <math>e^{-t/\tau}</math>, where <math>\tau</math> depends on the circuit and operating conditions. For illustration, if <math>\tau=20</math> picoseconds, adding 100 picoseconds of settling time multiplies that probability by <math>e^{-5}\approx0.0067</math>. This is a reduction factor, not an absolute failure rate. To estimate how often a synchronizer fails also requires information about input transitions, sampling opportunities and the circuit's measured behavior. No finite added time makes an exponential tail exactly zero.<ref name="g" />
+
+== What a synchronizer does not establish ==
+A single-bit synchronizer does not guarantee that a short input pulse is observed. Nor does separately synchronizing the bits of a word guarantee that they all emerge from the same source update. For example, when a two-bit value changes from 01 to 10, different arrival times can yield a mixed 00 or 11. This can happen even if each sampled bit has already settled to a clean logic level. Passing a word coherently is therefore a separate problem involving a transfer protocol, not simply a matter of reducing analog resolution failures.<ref name="g" />
+
+== See also ==
+* [[Logic gate]]
+* [[Digital signal processor]]
+
+== References ==
+<references />
+
+[[Category:Electronics]]

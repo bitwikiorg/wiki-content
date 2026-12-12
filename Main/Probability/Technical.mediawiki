@@ -1,40 +1,28 @@
-{{Source status|status=Technical depth derivative|note=Advanced measure-theoretic/probabilistic surface of [[Probability]].}}
-{{Reading depth|base=Probability|current=Technical}}
-= Probability — Technical =
+{{Reading depth|base=Probability}}
 
-== Probability space ==
-A probability space is:
+A '''probability space''' is a triple <math>(\Omega,\mathcal F,P)</math>. The sample space <math>\Omega</math> lists outcomes; the sigma-algebra <math>\mathcal F</math> specifies which sets can be events; <math>P</math> is a nonnegative, countably additive measure with <math>P(\Omega)=1</math>. In the standard formulation, countable additivity applies to disjoint events. It does not license summing over an uncountable collection of singleton outcomes.<ref name="kol">Andrei N. Kolmogorov, [https://www.york.ac.uk/depts/maths/histstat/kolmogorov_foundations.pdf ''Foundations of the Theory of Probability''], chapters I–II (1950 English translation of the 1933 original).</ref>
 
-<pre>
-(Ω, F, P)
-</pre>
+== Axioms, consequences and measured quantities ==
+Kolmogorov's original presentation gave finite additivity and then a continuity axiom for infinite fields. For a decreasing sequence of events <math>A_n</math> whose intersection is empty, the axiom gives <math>P(A_n)\to0</math>. With finite additivity, this yields the countable-additivity formulation on a sigma-algebra. For instance, for disjoint <math>B_1,B_2,\ldots</math> and <math>B=\bigcup_iB_i</math>, the tails <math>B\setminus\bigcup_{i=1}^nB_i</math> decrease to the empty set, so their probabilities vanish.<ref name="kol" />
 
-where:
+{{#mermaid:classDiagram
+ class OutcomeSpace
+ class EventAlgebra
+ class ProbabilityMeasure
+ class RandomVariable
+ class Distribution
+ OutcomeSpace --> EventAlgebra : measurable subsets
+ EventAlgebra --> ProbabilityMeasure : assign probabilities
+ OutcomeSpace --> RandomVariable : measurable map
+ ProbabilityMeasure --> Distribution : push forward using the random variable
+}}
 
-* Ω is the sample space;
-* F is a sigma-algebra of events;
-* P is a probability measure.
+'''Reading the diagram:''' in a measurement model, the random variable translates an outcome into a reported value. The [[Probability distribution|distribution]] is the probability measure on those values, not a new enumeration of the original outcomes.
 
-The measure satisfies non-negativity, normalization, and countable additivity.
+== Mathematical model and interpretation ==
+In a repeated-trial model, a law of large numbers describes convergence of relative frequencies under stated assumptions. That is a mathematical consequence, not a definition of all probability. In a different approach, de Finetti used coherence of assessments to constrain subjective probabilities. The two uses of the calculus raise different questions: what assumptions justify a sampling model, and which uncertain assessments can consistently be held together?<ref>Bruno de Finetti, [https://www.numdam.org/item/AIHP_1937__7_1_1_0/ ''La prévision : ses lois logiques, ses sources subjectives''], ''Annales de l'Institut Henri Poincaré'' 7, 1–68 (1937).</ref>
 
-== Countable additivity ==
-For pairwise disjoint events Aᵢ:
-
-<pre>
-P(⋃ Aᵢ) = Σ P(Aᵢ)
-</pre>
-
-This extends finite additivity to countable collections.
-
-== Random variables ==
-A random variable is a measurable function from Ω into a value space.
-
-Its induced [[Probability distribution]] describes probabilities over values rather than directly over elementary outcomes.
-
-== Interpretation layer ==
-The axioms constrain numerical coherence but do not uniquely determine whether probabilities represent frequencies, propensities, credences, or logical support.
+A formal calculation can be correct while its outcome space, chosen events or dependence assumptions are poor descriptions of the target. For example, replacing an item between draws and setting it aside produce different conditional probabilities, as shown in the [[Probability/Simple|Simple example]].
 
 == References ==
-* Kolmogorov probability foundations.
-* measure-theoretic probability texts.
-* philosophy of probability.
+<references />

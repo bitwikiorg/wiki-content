@@ -1,0 +1,36 @@
+{{Knowledge object
+ |title=Receiver operating characteristic
+ |entity_type=Method
+ |domain=Mathematics, Computer science
+ |provenance=Peterson, Birdsall and Fox (1954); Hanley and McNeil (1982); illustrative ranking and prevalence examples
+}}
+
+{{Reading depth|base=Receiver operating characteristic}}
+
+= Receiver operating characteristic =
+
+== Overview ==
+A '''receiver operating characteristic''' ('''ROC''') curve shows how the true positive rate and false positive rate of a scored detector change as its decision threshold moves. The horizontal axis uses the fraction of actual negatives flagged; the vertical axis uses the fraction of actual positives flagged. The curve compares the detector's attainable operating points in the evaluated data. It does not choose a threshold, report the probability that a flag is correct, or test whether the scores themselves are calibrated probabilities.<ref name="peterson">W. W. Peterson, T. G. Birdsall and W. C. Fox (1954), [https://doi.org/10.1109/TIT.1954.1057460 The Theory of Signal Detectability], ''Transactions of the IRE Professional Group on Information Theory'' 4(4): 171–212.</ref>
+
+== From a score to a curve ==
+For a system that ranks items by how likely they are to contain a fault, start with a threshold above all scores so nothing is flagged. Lower the threshold and tabulate the new true and false positive rates at every distinct score. At a threshold below all scores every item is flagged. A detector that catches more faults at the same false positive rate has an advantage at that operating point. Curves can cross, so the preferred detector in a low-false-alarm region need not be the one that performs better in the rest of the plot.<ref name="peterson" />
+
+== What the area measures ==
+The area under the curve (AUC) with standard linear interpolation equals the probability that a randomly drawn positive receives a larger score than a randomly drawn negative, with half credit for equal scores. This is a ranking interpretation, not an accuracy percentage at any particular threshold.<ref>James A. Hanley and Barbara J. McNeil (1982), [https://doi.org/10.1148/radiology.143.1.7063747 The Meaning and Use of the Area Under a Receiver Operating Characteristic (ROC) Curve], ''Radiology'' 143(1): 29–36.</ref>
+
+For example, take positive scores 0.9 and 0.6 and negative scores 0.7, 0.6 and 0.2. The first positive outranks all three negatives. The second outranks one, ties one and loses to one. The resulting AUC is <math>(3+1+0.5)/6=0.75</math>. Any strictly increasing transformation of every score preserves these rankings and ties, so it preserves the AUC even if the numbers become worse predictions of actual probabilities. The five examples are illustrative; their area is not a precise estimate of performance on a new population.
+
+== Why a flag may still be unreliable ==
+Suppose a threshold has an 80% true positive rate and a 5% false positive rate, and 1% of items in the population actually contain a fault. Among 10,000 items, the expected counts are 80 true flags and 495 false flags. About 14% of flags would then correspond to actual faults. This fraction depends on the [[Conditional probability|base rate]] even though the two ROC coordinates are conditional on actual class. If the kinds of positives or negatives also change between populations, the ROC curve itself need not transfer.
+
+== See also ==
+* [[Signal detection theory]]
+* [[Classification]]
+
+An ROC curve evaluates ranking across decision thresholds. Use [[Probability calibration|probability calibration]] or a score such as the [[Brier score]] when the numerical probability forecasts also matter.
+
+== References ==
+<references />
+
+[[Category:Mathematics]]
+[[Category:Computer science]]

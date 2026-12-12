@@ -1,0 +1,21 @@
+{{Reading depth|base=Minimum spanning tree}}
+
+== Why an inexpensive crossing can be safe ==
+Separate the vertices into two nonempty sets. If <math>e</math> is a minimum-weight edge crossing that cut, there exists a minimum spanning tree containing <math>e</math>. Start from an optimal tree without <math>e</math>. Adding it creates a cycle; since the tree path from one endpoint to the other had to cross the cut, remove one of its crossing edges. Its weight is at least that of <math>e</math>, so the resulting spanning tree is still optimal. If <math>e</math> is strictly lighter than every other crossing edge, the exchange would improve any tree omitting it, so every optimal tree contains it. A tie gives the weaker existence statement.<ref name="k">Joseph B. Kruskal Jr. (1956), [https://doi.org/10.1090/S0002-9939-1956-0078686-7 ''On the Shortest Spanning Subtree of a Graph and the Traveling Salesman Problem''], ''Proceedings of the American Mathematical Society'' 7(1):48–50.</ref>
+
+{{#mermaid:graph TD;
+ A[Sort allowable edges by weight] --> B[Take next edge];
+ B --> C{Endpoints already connected?};
+ C -->|Yes| D[Skip: it would close a cycle];
+ C -->|No| E[Add edge and join components];
+ D --> B;
+ E --> B;
+}}
+
+'''Reading the diagram:''' stop once the graph is connected or the candidate edges are exhausted. In the disconnected case, the selected edges form a forest, not one spanning tree.
+
+== A source-rooted route tree solves another objective ==
+Let <math>w(AB)=w(BC)=2</math> and <math>w(AC)=3</math>. The minimum spanning tree costs 4 using AB and BC. A shortest-path tree rooted at A includes AB and AC, costs 5 and has the correct distance 3 from A to C. Conversely, an installed minimum tree is economical under total edge weight but can expose bridges; robustness to link failure needs a separate design criterion.<ref>Edsger W. Dijkstra (1959), [https://doi.org/10.1007/BF01386390 ''A Note on Two Problems in Connexion with Graphs''], ''Numerische Mathematik'' 1:269–271, Problems 1–2.</ref>
+
+== References ==
+<references />

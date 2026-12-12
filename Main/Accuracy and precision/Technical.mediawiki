@@ -1,68 +1,43 @@
-{{Source status|status=Technical depth derivative|note=Advanced metrology surface of [[Accuracy and precision]].}}
-{{Reading depth|base=Accuracy and precision|current=Technical}}
+{{Source status|status=Technical depth derivative|note=Formal metrology presentation of [[Accuracy and precision]].}}
+{{Reading depth|base=Accuracy and precision}}
+
 = Accuracy and precision — Technical =
 
-== VIM distinctions ==
-VIM terminology distinguishes:
+'''Accuracy''' and '''precision''' apply to different comparisons. A precision estimate describes dispersion under a specified repeat procedure. A bias estimate uses a reference and its associated information. Neither the sample standard deviation alone nor the displayed resolution establishes agreement with a true quantity value.
 
-'''Measurement accuracy''' — closeness of agreement between a measured value and a true quantity value.
+== Metrological distinctions ==
+In the VIM, accuracy means closeness of a measured quantity value to a true quantity value and is not itself assigned a numerical quantity value. Trueness concerns closeness of the mean of an infinite number of replicate measured values to a reference quantity value; precision concerns closeness among replicate indications or measured values. Measurement bias is an estimate of systematic measurement error, not the same as that (generally unknown) error.<ref name="acc">JCGM, [https://jcgm.bipm.org/vim/en/2.13.html <i>International Vocabulary of Metrology</i>, §2.13: measurement accuracy].</ref><ref name="true">JCGM, [https://jcgm.bipm.org/vim/en/2.14.html <i>International Vocabulary of Metrology</i>, §2.14: measurement trueness].</ref><ref name="prec">JCGM, [https://jcgm.bipm.org/vim/en/2.15.html <i>International Vocabulary of Metrology</i>, §2.15: measurement precision].</ref><ref name="bias">JCGM, [https://jcgm.bipm.org/vim/en/2.18.html <i>International Vocabulary of Metrology</i>, §2.18: measurement bias].</ref>
 
-'''Measurement trueness''' — closeness between the average of an infinite number of replicate measured values and a reference quantity value.
+ISO 5725-1:2023 supplies a study framework for assessing trueness and precision in methods that yield one continuous-scale result per test. That scope is narrower than all uses of “accuracy” or “precision.” For example, a classification metric also called precision answers a different question and should not be read as variability under repeated measurement.<ref>International Organization for Standardization, [https://www.iso.org/standard/69418.html ISO 5725-1:2023: Accuracy (trueness and precision) of measurement methods and results], Part 1, official scope summary.</ref>
 
-'''Measurement precision''' — closeness of agreement among replicate indications or measured quantity values under specified conditions.
+== Exact example: the same precision does not imply the same bias ==
+In an additive model for one set of conditions, write X = Y + b + ε with b a constant systematic component within that set and ε a zero-mean repeat component. For replicate values xᵢ, the sample standard deviation is
 
-'''Measurement bias''' — estimate of systematic measurement error.
+<math display="block">s=\sqrt{\frac{\sum_i(x_i-\bar{x})^2}{n-1}}.</math>
 
-Accuracy is not itself treated as a measurable quantity with a numerical value in VIM3.
+Adding the same b to all readings changes their center, not their sample dispersion. In the [[Accuracy and precision/Simple|two-scale example]], both sets have s = 0.10 g, since their deviations from their respective means are −0.10, 0, and +0.10 g. The comparison of scale B's mean with the assigned 100.0 g reference gives a bias estimate of +1.0 g under these conditions. It does not establish a known true bias of exactly one gram. For independent repeat errors, s/√3 ≈ 0.058 g describes the standard uncertainty contribution from the three scale readings to the mean, not the uncertainty of the full comparison. The reference, conditions and calibration model can make additional contributions.<ref name="bias" /><ref name="nist">NIST Technical Note 1297, [https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-law-propagation-uncertainty Appendix A: Law of Propagation of Uncertainty].</ref>
 
-== Error model ==
-A simplified measurement model can write:
+{{#mermaid:graph TD;
+X["Replicate measurements"] --> S["Dispersion around the series mean"];
+X --> M["Estimated series mean"];
+R["Assigned reference and uncertainty"] --> D["Difference from reference"];
+M --> D;
+S --> U["One input to the uncertainty evaluation"];
+D --> B["Evaluate correction uncertainty"];
+B --> U;
+}}
+''The second branch requires a reference. If a difference is used to estimate a correction, propagate the correction uncertainty; the difference itself is not an uncertainty bound.''
 
-<pre>
-x_measured = x_true + b + ε
-</pre>
+=== Conditions are part of the result ===
+A repeatability study keeps specified factors similar, such as procedure, operator, equipment and location over a short period. A reproducibility study includes specified changes, such as different operators, locations or instruments. Scope a precision number to the conditions actually sampled. Pooling two sets from two instruments does not, by itself, estimate variability across all instruments or laboratories.<ref>JCGM, [https://jcgm.bipm.org/vim/en/2.20.html <i>International Vocabulary of Metrology</i>, §2.20: repeatability condition of measurement] and [https://jcgm.bipm.org/vim/en/2.24.html §2.24: reproducibility condition of measurement].</ref>
 
-where:
-* <code>b</code> represents systematic error/bias;
-* <code>ε</code> represents random variation.
+== Boundaries for an interpretation ==
+A specification of ±2% might describe a limit of error, a tolerance, or a statement about uncertainty. Determine which before comparing instruments. A small standard deviation does not establish adequate calibration or indicate that a different lab can reproduce the result. Conversely, a mean close to the reference in one experiment does not imply that individual results are close. Use a measurement model and uncertainty evaluation before applying a decision threshold in an engineering specification.<ref name="acc" /><ref name="nist" />
 
-Precision primarily characterizes the dispersion of ε under defined conditions.
-
-Trueness relates to b.
-
-Real measurement models are usually more complicated because correction terms and references also have uncertainty.
-
-== Estimating precision ==
-For repeated measurements <code>x_i</code>, precision can be summarized by sample standard deviation:
-
-<pre>
-s = sqrt( Σ(x_i - x̄)^2 / (n-1) )
-</pre>
-
-This estimate is conditional on the repeatability/reproducibility conditions.
-
-A low s does not reveal systematic bias.
-
-== Repeatability and reproducibility precision ==
-Repeatability precision measures dispersion under tightly controlled same-condition measurements.
-
-Reproducibility precision evaluates dispersion under intentionally changed conditions, potentially including:
-* laboratories;
-* operators;
-* instruments;
-* locations;
-* times.
-
-Interlaboratory studies can estimate variance components associated with these sources.
-
-== Uncertainty versus error ==
-Exact measurement error is generally unknown because the true value is unknown.
-
-Uncertainty quantification instead characterizes plausible values attributable to the measurand after considering available information.
-
-Corrections for known systematic effects may be applied, while residual uncertainty in the correction remains.
+== Related reading ==
+* [[Measurement/Technical|Measurement models and traceability]]
+* [[Propagation of uncertainty]]
+* [[Reproducibility/Technical|Computational reproducibility: a different use of the term]]
 
 == References ==
-* JCGM VIM 2.13–2.16.
-* JCGM 100:2008 (GUM).
-* NIST TN 1297.
+<references />

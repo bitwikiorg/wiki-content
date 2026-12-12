@@ -1,0 +1,26 @@
+{{Reading depth|base=Process capability index}}
+
+For a stable process with mean <math>\mu</math>, standard deviation <math>\sigma>0</math>, and lower and upper specification limits <math>L</math> and <math>U</math>, the standard two-sided indices are:<ref name="nist">NIST/SEMATECH, [https://www.itl.nist.gov/div898/handbook/pmc/section1/pmc16.htm What is Process Capability?], ''e-Handbook of Statistical Methods''.</ref><ref name="kane">Victor E. Kane, [https://doi.org/10.1080/00224065.1986.11978984 ''Process Capability Indices''], ''Journal of Quality Technology'' 18, 41–52 (1986).</ref>
+
+:<math>C_p=\frac{U-L}{6\sigma},\qquad C_{pk}=\min\left(\frac{\mu-L}{3\sigma},\frac{U-\mu}{3\sigma}\right).</math>
+
+The equality <math>C_{pk}=C_p</math> holds at the specification midpoint. If the process mean falls outside the interval, Cₚₖ can be negative. Use the corresponding one-sided measure if only one limit applies; do not invent the second limit.
+
+== Separating the inputs ==
+{{#mermaid:sequenceDiagram
+ participant D as Design requirements
+ participant O as Process observations
+ participant A as Capability analysis
+ D->>A: Limits and units
+ O->>A: Time order and observed variation
+ Note over A: Examine stability and measurement conditions first
+ A-->>D: Width and nearest-limit comparisons
+}}
+
+'''Reading the diagram:''' requirements determine the limits, while observations determine the estimated mean and variability. Keep these inputs distinguishable when interpreting the result.
+
+== Counterexamples and reporting ==
+In the [[Process capability index#Example|worked coating example]], Cₚ stays at 1 while Cₚₖ drops from 1 to 2/3. Under a normal model, the latter process has standardized distances −4 and +2 to the lower and upper limits; the out-of-specification probability is <math>\Phi(-4)+1-\Phi(2)\approx0.0228</math>. The result depends on both tails of the chosen model. Another distribution can produce the same two indices but different tail frequencies. Use a model and a sampling design suited to the process, distinguish within-subgroup from longer-horizon variation, and report the estimation method and precision rather than implying an exact population value.<ref name="nist" />
+
+== References ==
+<references />

@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from project_portal import STYLESHEET as PROJECT_PORTAL_STYLESHEET, render_project_portal
+from static_query_preview import QUERY_SOURCE as STATIC_QUERY_SOURCE, query_key, result_markup
 
 ROOT = Path(__file__).resolve().parents[2]
 FRONTEND_ROOT = ROOT / "staging" / "frontend"
@@ -32,6 +33,8 @@ SMW_PREDEFINED_PROPERTIES = {"Property:Has type", "Property:Imported from", "Pro
 INVOKE_RE = re.compile(r"\{\{\s*#invoke\s*:\s*([^|}\n]+)", re.IGNORECASE)
 CATEGORY_RE = re.compile(r"\[\[Category:([^\]|]+)(?:\|[^\]]*)?\]\]", re.IGNORECASE)
 COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
+# A reuse closes at "/>" and must not swallow prose up to a later </ref>.
+REF_TAG_RE = re.compile(r"<ref\b([^>]*?)(?:>(.*?)</ref\s*>|/\s*>)", re.IGNORECASE | re.DOTALL)
 LITERAL_BLOCK_RE = re.compile(
     r"<(pre|nowiki|source|syntaxhighlight)\b[^>]*>.*?</\1\s*>",
     re.IGNORECASE | re.DOTALL,
@@ -162,10 +165,9 @@ def semantic_source(source: str) -> str:
 SMW_QUERY_START_RE = re.compile(r"(?<!\{)\{\{\s*#(?:ask|show|compound_query)\s*:", re.I)
 
 
-def exclude_smw_queries(text: str) -> str:
-    """Leave assertion extraction outside balanced SMW query invocations."""
-    chunks = []
-    cursor = search = 0
+def smw_query_spans(text: str):
+    """Find balanced SMW query invocations, without interpreting arguments."""
+    search = 0
     while match := SMW_QUERY_START_RE.search(text, search):
         stack = [2]
         pos = match.end()
@@ -184,10 +186,41 @@ def exclude_smw_queries(text: str) -> str:
             # Leave malformed source unchanged rather than hiding assertions.
             search = match.end()
             continue
-        chunks.append(text[cursor:match.start()])
-        cursor = search = pos
+        yield match.start(), pos
+        search = pos
+
+
+def exclude_smw_queries(text: str) -> str:
+    """Leave assertion extraction outside balanced SMW query invocations."""
+    chunks = []
+    cursor = 0
+    for start, stop in smw_query_spans(text):
+        chunks.append(text[cursor:start])
+        cursor = stop
     chunks.append(text[cursor:])
     return " ".join(chunks)
+
+
+def prepare_read_queries(text: str, projections: dict[str, str]) -> tuple[str, dict[str, str]]:
+    literal_spans = [match.span() for match in LITERAL_BLOCK_RE.finditer(text)]
+    marker = "@@SMW-PREVIEW"
+    while marker in text:
+        marker += "-"
+    chunks, rendered = [], {}
+    cursor = 0
+    for start, stop in smw_query_spans(text):
+        if any(lo <= start < hi for lo, hi in literal_spans):
+            continue
+        left = text[text.rfind("\n", 0, start) + 1:start]
+        next_line = text.find("\n", stop)
+        right = text[stop:len(text) if next_line < 0 else next_line]
+        supported = projections.get(query_key(text[start:stop])) if not left.strip() and not right.strip() else None
+        token = f"{marker}{len(rendered)}@@"
+        chunks.extend((text[cursor:start], "\n" + token + "\n"))
+        rendered[token] = supported or '<p class="wikitext-query-note">Semantic MediaWiki query not executed in this static preview. See Source for the query.</p>'
+        cursor = stop
+    chunks.append(text[cursor:])
+    return "".join(chunks), rendered
 
 
 def parse_page(source: str, relationship_names: set[str]) -> dict[str, Any]:
@@ -275,9 +308,11 @@ def inline_markup(
             # present the same verified internal anchor as wiki rendering.
             if not label or prop not in relationships or title not in known_titles:
                 return html.escape(label or target)
-        if not title:
-            return html.escape(label or fragment)
         section = f' data-section="{html.escape(fragment, quote=True)}"' if fragment else ""
+        if not title:
+            if not fragment:
+                return html.escape(label or fragment)
+            return f'<a href="#" data-local-section{section}>{html.escape(label or fragment)}</a>'
         return f'<a href="#/page/{stable_id(title)}"{section}>{html.escape(label or title)}</a>'
 
     escaped = re.sub(r"\[\[([^\[\]]+)\]\]", wiki_link, escaped)
@@ -314,7 +349,7 @@ def strip_static_metadata(source: str) -> str:
 def search_body(source: str) -> str:
     """Derive a searchable plain-text projection; do not change canonical wikitext."""
     text = strip_static_metadata(source)
-    text = re.sub(r"<ref\b[^>]*>.*?</ref\s*>", " ", text, flags=re.IGNORECASE | re.DOTALL)
+    text = REF_TAG_RE.sub(" ", text)
     text = re.sub(r"\{\{[^{}]*\}\}", " ", text, flags=re.DOTALL)
     text = re.sub(r"\[\[([^\]|]+)\|([^\]]+)\]\]", r"\2", text)
     text = re.sub(r"\[\[([^\]]+)\]\]", r"\1", text)
@@ -411,7 +446,8 @@ def expand_static_transclusions(
 
 def render_preview(
     source: str, content_model: str, relationships: frozenset[str] = frozenset(),
-    known_titles: frozenset[str] = frozenset()
+    known_titles: frozenset[str] = frozenset(),
+    query_projections: dict[str, str] | None = None,
 ) -> str:
     """Build a readable static preview, not an execution of MediaWiki, SMW or Lua."""
     if content_model != "wikitext":
@@ -420,7 +456,41 @@ def render_preview(
     def render_inline(value: str) -> str:
         return inline_markup(value, relationships, known_titles)
 
-    text = strip_static_metadata(source)
+    # Keep source examples literal even when they resemble a link, query,
+    # reference or metadata template. Restore only escaped text, never markup.
+    marker = "@@LITERAL-PREVIEW"
+    while marker in source:
+        marker += "-"
+    nowiki: dict[str, str] = {}
+    code_blocks: dict[str, str] = {}
+
+    def protect_literal(match: re.Match[str]) -> str:
+        if match.group(1) is None:  # Ordinary comment outside a literal block.
+            return ""
+        tag = match.group(1).lower()
+        if tag not in ("nowiki", "source", "syntaxhighlight"):
+            return match[0]
+        if tag != "nowiki":
+            # Inline forms remain outside this deliberately small renderer.
+            line_start = source.rfind("\n", 0, match.start()) + 1
+            line_end = source.find("\n", match.end())
+            line_end = len(source) if line_end < 0 else line_end
+            if source[line_start:match.start()].strip() or source[match.end():line_end].strip():
+                return match[0]
+        token = f"{marker}{len(nowiki) + len(code_blocks)}@@"
+        opening_end = match[0].index(">") + 1
+        closing_start = match[0].rfind("<")
+        literal = match[0][opening_end:closing_start]
+        if tag == "nowiki":
+            nowiki[token] = html.escape(literal)
+        else:
+            literal = literal.removeprefix("\n").removesuffix("\n")
+            code_blocks[token] = f'<pre class="source-code"><code>{html.escape(literal)}</code></pre>'
+        return token
+
+    source = re.sub(COMMENT_RE.pattern + "|" + LITERAL_BLOCK_RE.pattern,
+                    protect_literal, source, flags=re.IGNORECASE | re.DOTALL)
+    text, projected_queries = prepare_read_queries(strip_static_metadata(source), query_projections or {})
     refs: list[str] = []
     ref_names: dict[str, int] = {}
 
@@ -440,10 +510,7 @@ def render_preview(
                 ref_names[name] = index
         return f"@@CITE{index}@@"
 
-    text = re.sub(
-        r"<ref\b([^>]*?)(?:>(.*?)</ref\s*>|/\s*>)",
-        render_ref, text, flags=re.IGNORECASE | re.DOTALL,
-    )
+    text = REF_TAG_RE.sub(render_ref, text)
     text = re.sub(r"<references\s*/\s*>", "@@REFERENCE_LIST@@", text, flags=re.IGNORECASE)
 
     output: list[str] = []
@@ -480,6 +547,18 @@ def render_preview(
             continue
         if in_pre:
             output.append(html.escape(line) + "\n")
+            continue
+
+        if line.strip() in code_blocks:
+            flush_paragraph()
+            close_list()
+            output.append(line.strip())
+            continue
+
+        if line.strip() in projected_queries:
+            flush_paragraph()
+            close_list()
+            output.append(projected_queries[line.strip()])
             continue
 
         heading = re.match(r"^(=+)\s*(.*?)\s*\1\s*$", line)
@@ -529,7 +608,10 @@ def render_preview(
             markup = markup.replace("@@REFERENCE_LIST@@", citations)
         else:
             markup += '\n<h3>References</h3>\n' + citations
-    return markup.replace("<p>@@REFERENCE_LIST@@</p>", "").replace("@@REFERENCE_LIST@@", "")
+    markup = markup.replace("<p>@@REFERENCE_LIST@@</p>", "").replace("@@REFERENCE_LIST@@", "")
+    for token, value in (nowiki | code_blocks).items():
+        markup = markup.replace(token, value)
+    return markup
 
 
 def namespace_name(title: str) -> str:
@@ -548,24 +630,22 @@ def resolve_target(raw_target: str, known_titles: set[str]) -> str | None:
 
 
 def validate_identity(identity: dict[str, str], schema: dict[str, Any]) -> list[dict[str, str]]:
-    if not identity:
-        return []
+    # Mirror the source-controlled Lua contract: missing metadata is valid;
+    # novel type/domain terms request review, while an asserted invalid
+    # epistemic standing is an error. This does not evaluate evidential truth.
     issues: list[dict[str, str]] = []
-    for field in ("entity_type", "domain", "status", "provenance"):
-        if not identity.get(field):
-            issues.append({"severity": "error", "code": "missing_identity", "field": field})
-
     controlled = {
         "entity_type": set(schema.get("entity_types", [])),
         "domain": set(schema.get("domains", [])),
         "status": set(schema.get("epistemic_statuses", [])),
     }
     for field, allowed in controlled.items():
-        value = identity.get(field)
-        values = [item.strip() for item in value.split(",")] if field == "domain" and value else ([value] if value else [])
+        value = (identity.get(field) or "").strip()
+        values = [item.strip() for item in value.split(",")] if field == "domain" else [value]
+        severity = "error" if field == "status" else "warning"
         for item in values:
             if item and item not in allowed:
-                issues.append({"severity": "error", "code": "invalid_controlled_value", "field": field, "value": item})
+                issues.append({"severity": severity, "code": "invalid_controlled_value", "field": field, "value": item})
     return issues
 
 
@@ -709,16 +789,44 @@ def promotion_model(page: dict[str, Any], manifest: dict[str, Any]) -> dict[str,
     }
 
 
+
+def apply_static_query_previews(pages: list[dict[str, Any]], graph: dict, relationships: frozenset[str]) -> None:
+    """Attach exact read views after constructing the existing source graph."""
+    sources = {p["title"]: p["source"] for p in pages if p["content_model"] == "wikitext"}
+    domains = {p["title"]: p["parsed"]["identity"].get("domain", "") for p in pages}
+    for page in pages:
+        title = page["title"]
+        if title not in STATIC_QUERY_SOURCE or title not in sources:
+            continue
+        expanded = expand_static_transclusions(sources[title], title, sources)
+        page["preview_html"] = render_preview(
+            expanded, "wikitext", relationships, frozenset(sources),
+            query_projections=result_markup(title, graph, domains),
+        )
+
+
 def write_json(path: Path, data: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def build(out_dir: Path) -> dict[str, Any]:
+def build(
+    out_dir: Path, *, evidence_subject: str | None = None, evidence_ledgers: list[Path] | None = None,
+) -> dict[str, Any]:
     manifest = load_json(ROOT / "manifest.json")
     schema = load_json(ROOT / "bitwiki-runtime-schema.json")
     pages = collect_pages(manifest, schema)
-    graph = build_graph(pages, set(schema.get("relationships", {}).keys()))
+    relationships = frozenset(schema.get("relationships", {}).keys())
+    graph = build_graph(pages, relationships)
+    apply_static_query_previews(pages, graph, relationships)
+
+    evidence = None
+    if evidence_subject is not None or evidence_ledgers:
+        if not evidence_subject or not evidence_ledgers:
+            raise ValueError("evidence subject and at least one ledger must be provided together")
+        from evidence_preview import collect_preview, write_preview
+        # Reject bad inputs before replacing any generated output.
+        evidence = collect_preview(ROOT, graph, evidence_subject, evidence_ledgers)
 
     site = out_dir / "site"
     data_dir = site / "data"
@@ -797,6 +905,9 @@ def build(out_dir: Path) -> dict[str, Any]:
         "graph_edge_count": len(graph["edges"]),
         "authority": "inspection projection only; MediaWiki source remains unchanged",
     }
+    if evidence is not None:
+        write_preview(site, *evidence)
+        meta["evidence_preview"] = "evidence/index.html"
     write_json(data_dir / "build-meta.json", meta)
     (site / ".nojekyll").write_text("", encoding="utf-8")
     return meta
@@ -805,8 +916,15 @@ def build(out_dir: Path) -> dict[str, Any]:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    parser.add_argument("--evidence-subject", help="opt in to a single article evidence preview")
+    parser.add_argument("--evidence-ledger", action="append", type=Path,
+                        help="reviewed JSON ledger from data/reference-audit/; repeat as needed")
     args = parser.parse_args()
-    meta = build(args.out.resolve())
+    try:
+        meta = build(args.out.resolve(), evidence_subject=args.evidence_subject,
+                     evidence_ledgers=args.evidence_ledger)
+    except (ValueError, OSError) as err:
+        parser.exit(2, f"Staging build failed: {err}\n")
     print(json.dumps(meta, indent=2))
     if meta["page_count"] == 0:
         raise SystemExit("staging compiler found no source pages")

@@ -1,0 +1,40 @@
+{{Reading depth|base=Statistical power|current=Technical}}
+
+'''Statistical power''' is an operating characteristic of a specified statistical decision rule. The power function gives its rejection probability at each parameter value. Read it over the alternative set for detection and over the null set for false rejection.<ref name="nist">NIST/SEMATECH, [https://www.itl.nist.gov/div898/handbook/prc/section1/prc13.htm ''What are statistical tests?''], §7.1.3, “Significance levels” and “Errors of the second kind.”</ref>
+
+== Power, size and nominal level ==
+Let <math>\phi(x)\in[0,1]</math> be the conditional probability that the test rejects upon observing data <math>x</math>. It is an indicator for a deterministic rule. Its power function is <math>\pi(\theta)=\mathbb E_\theta[\phi(X)]</math>. For an alternative value <math>\theta_1</math>, the probability of failing to reject is <math>1-\pi(\theta_1)</math>. A composite null requires control throughout its parameter set: the size is <math>\sup_{\theta\in\Theta_0}\pi(\theta)</math>. A test of level <math>\alpha</math> has size at most <math>\alpha</math>; equality is not required. The original Neyman–Pearson formulation optimizes the rejection probability at a single specified alternative under a fixed null rejection probability (§III(a), equation 15, in a continuous setup). That specific optimization does not say an arbitrary rule is best against every alternative.<ref name="np">J. Neyman and E. S. Pearson (1933), [https://doi.org/10.1098/rsta.1933.0009 ''On the problem of the most efficient tests of statistical hypotheses''], §III(a), equation (15), and §II, discussion of common best critical regions.</ref>
+
+== Exact discrete design ==
+Let <math>X</math> be the count of marked items in five independent Bernoulli draws with common mark probability <math>q</math>. For the null <math>q=1/2</math> and alternative <math>q=4/5</math>, compare prespecified upper-tail rules. The following is a mathematical illustration, not data from an inspection study.
+
+{| class="wikitable"
+! Rule !! Size at <math>q=1/2</math> !! Power at <math>q=4/5</math>
+|-
+| Reject only at five || <math>1/32=0.03125</math> || <math>1024/3125=0.32768</math>
+|-
+| Reject at four or five || <math>6/32=0.1875</math> || <math>2304/3125=0.73728</math>
+|-
+| Reject at five and independently with probability <math>r=3/25</math> at four || <math>1/20=0.05</math> || <math>5888/15625=0.376832</math>
+|}
+
+Under the null, four marks carry probability <math>5/32</math>, so <math>1/32+r(5/32)=1/20</math> gives <math>r=3/25</math>. Under the alternative, four marks carry probability <math>1280/3125</math>. The two deterministic upper-tail thresholds straddle 5%; prespecifying an independent random draw at the boundary interpolates between them without claiming the deterministic rule reaches 5%. Against the specified alternative, individual draws with more total marks have greater [[Likelihood ratio|likelihood ratios]]: moving from <math>X=k</math> to <math>X=k+1</math> multiplies the ratio by <math>(4/5)/(1/5)=4</math>. The random decision is confined to one set of tied likelihood ratios.<ref name="np" />
+
+{{#mermaid:
+stateDiagram-v2
+    [*] --> Count
+    Count --> Reject: X is 5
+    Count --> Keep: X is 0 to 3
+    Count --> Draw: X is 4
+    Draw --> Reject: probability 3/25
+    Draw --> Keep: probability 22/25
+    state "Fail to reject" as Keep
+}}
+
+== Design sensitivity and interpretation ==
+Even with additional data, a particular restrictive family of rules need not give a monotone sequence of powers. With six draws, rejecting at five or six has null probability <math>7/64>0.05</math>; the largest allowed deterministic upper-tail region is six marks only. Its size is <math>1/64</math> and power at <math>q=4/5</math> is <math>4096/15625=0.262144</math>, lower than under the five-draw deterministic rule. This is not a loss of information from observing a sixth draw: if permitted, one could ignore it and retain the old rule. The reversal comes from requiring a cutoff on the full count while fixing the cap.
+
+Report the alternatives, design assumptions, rule, and attainable size, not merely a target level or one power value. Check plausible variability, dependence, exclusions, and any multiple-testing adjustment that the actual procedure uses. Sample-size formulas are conditional on their model; for example, the NIST mean test formulas are stated with known and unknown standard deviation treated separately and are not applicable to the binomial illustration above.<ref>NIST/SEMATECH, [https://itl.nist.gov/div898/handbook/prc/section2/prc222.htm ''Sample sizes required''], §7.2.2.2, “Controlling the risk of accepting a false hypothesis” and standard-deviation subsections.</ref> A small power for one alternative and a non-rejection do not establish the null. A [[P-value|p-value]] addresses data under a null model, while a [[Confidence interval|confidence interval]] or [[Equivalence test|equivalence test]] is more directly suited to questions about which effect sizes are compatible with the result or small enough to disregard.
+
+== References ==
+<references />

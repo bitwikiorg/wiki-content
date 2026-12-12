@@ -1,0 +1,22 @@
+{{Reading depth|base=Probability calibration}}
+
+For binary outcomes, calibration in a specified population means that <math>\mathbb E[Y\mid P]=P</math> almost surely, where <math>P</math> is the random forecast. An empirical reliability display compares mean forecasts to observed fractions in bins. Show the bin sizes, sampling uncertainty and important subgroup definitions; an aggregate bin can hide opposite errors in different conditions.<ref name="d">A. Philip Dawid, [https://doi.org/10.1080/01621459.1982.10477856 ''The Well-Calibrated Bayesian''], ''Journal of the American Statistical Association'' 77 (1982).</ref><ref name="gui">Chuan Guo, Geoff Pleiss, Yu Sun and Kilian Q. Weinberger, [https://proceedings.mlr.press/v70/guo17a.html ''On Calibration of Modern Neural Networks''], ICML (2017), reliability diagrams and bin-based diagnostics.</ref>
+
+== Same rankings, changed probability meaning ==
+Four cases assigned 0.25 contain one event; four assigned 0.75 contain three. For these eight cases each group's fraction matches the stated forecast. Relabel the two scores as 0.10 and 0.90. The observed fractions stay at 0.25 and 0.75. The [[Receiver operating characteristic/Technical|ROC points]] are unchanged but the stated probabilities no longer match the observed fractions.
+
+{{#mermaid:sequenceDiagram
+ participant F as Forecasts
+ participant G as Fixed case groups
+ participant O as Outcomes
+ F->>G: Form groups by forecast
+ O->>G: Supply event counts and group sizes
+ Note over G: Compare observed fractions with stated probabilities
+ F->>G: Recode the same score ordering
+ Note over G: Fractions stay fixed while calibration errors can change
+}}
+
+'''Reading the diagram:''' estimate calibration on data not used to choose the recalibration rule. Different sample composition can change the observed fractions.
+
+== References ==
+<references />

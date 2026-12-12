@@ -1,0 +1,45 @@
+{{Reading depth|base=Statistical interaction|current=Technical}}
+
+'''Statistical interaction''' is the dependence of a contrast for one factor on the level of another, with the outcome, population, conditioning set, and contrast scale specified. A factorial contrast generalizes differences between means; for binary outcomes, a mean is an event probability. Fisher's factorial argument compares matched changes across conditions, treating the two factors symmetrically on the additive scale.<ref name="fisher">R. A. Fisher, [https://gwern.net/doc/statistics/decision/1937-fisher-thedesignofexperiments.pdf#page=116 ''The Design of Experiments''], 2nd ed. (1937), ch. VI, “Interaction,” pp. 104–105.</ref>
+
+== Three scales for the same four cells ==
+For binary factors <math>A,B</math>, let <math>p_{ab}=P(Y=1\mid A=a,B=b)</math>. Values are observed or model-implied conditional probabilities unless causal identification is separately justified. In these invented tutorial examples, <math>A=1</math> is the revised format and <math>B=1</math> is the hint setting.
+
+{| class="wikitable"
+! Case !! No hints, standard !! No hints, revised !! Hints, standard !! Hints, revised
+|-
+| I || 0.10 || 0.20 || 0.20 || 0.40
+|-
+| II || 0.10 || 0.20 || 0.20 || 0.30
+|}
+
+* '''Difference scale.''' <math>I_{\mathrm{add}}=(p_{11}-p_{01})-(p_{10}-p_{00})</math>. It is 0.10 in case I (10 percentage points) and 0 in case II.
+* '''Probability-ratio scale.''' With positive cell probabilities, <math>I_{\mathrm{ratio}}=(p_{11}/p_{01})/(p_{10}/p_{00})</math>. It is 1 in case I, the no-interaction value, and <math>3/4</math> in case II: the ratios are 1.5 with hints and 2 without.
+* '''Odds-ratio scale.''' Define <math>o_{ab}=p_{ab}/(1-p_{ab})</math> for probabilities strictly between zero and one. The ratio of odds ratios <math>(o_{11}/o_{01})/(o_{10}/o_{00})</math> is <math>32/27</math> in case I: the odds ratios are <math>8/3</math> with hints and <math>9/4</math> without. Even where the probability ratio is unchanged, the odds ratio need not be unchanged.<ref name="vk">Tyler J. VanderWeele and Mirjam J. Knol (2014), [https://doi.org/10.1515/em-2013-0005 “A Tutorial on Interaction”], ''Epidemiologic Methods'' 3:33–72, §§2.2–2.3, forms and scale dependence; §2.6, confounding and interpretation; §2.7, reporting.</ref>
+
+== What a regression product term measures ==
+For a saturated two-factor model with 0/1 coding and link <math>g</math>, write <math>g(p_{ab})=\beta_0+\beta_A a+\beta_B b+\beta_{AB}ab</math>. The product coefficient is <math>g(p_{11})-g(p_{01})-g(p_{10})+g(p_{00})</math>. With the identity link it is the difference contrast, with the log link it is the log of the ratio-of-probability-ratios, and with the logit link it is the log of the ratio-of-odds-ratios. A probability-scale interaction can therefore accompany a zero coefficient on a different link scale. When there are other covariates, a conditional contrast at fixed covariates and a contrast of standardized or marginal probabilities are not interchangeable.<ref name="vk" />
+
+{{#mermaid:
+sequenceDiagram
+    participant T as Same four cells
+    participant D as Identity link
+    participant P as Log probability link
+    participant O as Logit link
+    T->>D: Case I differences 0.20 versus 0.10
+    D-->>T: Difference contrast 0.10
+    T->>P: Case I probability ratios 2 versus 2
+    P-->>T: Ratio of ratios 1
+    T->>O: Case I odds ratios 8/3 versus 9/4
+    O-->>T: Ratio of odds ratios 32/27
+}}
+
+The diagram shows the probability-scale difference and the two ratios themselves, not their logarithms. Visual non-parallelism of lines joining the cell means is also scale dependent. Reversing which level is subtracted changes the sign of an additive interaction, so report the order of comparison.<ref name="fisher" /><ref name="vk" />
+
+== Interaction, aggregation and causality ==
+Interaction compares within-stratum contrasts. Confounding concerns whether a contrast estimates what would happen under an intervention, rather than reflecting differences between compared groups. [[Simpson's paradox]] concerns how pooling can alter a pattern, including reversal despite same-direction stratum-specific contrasts; it is not defined by unequal stratum-specific contrasts. Random assignment of format can support causal estimates within pre-existing, well-defined subgroups under suitable assumptions; that does not show that changing subgroup membership would change the format effect. A causal claim about jointly intervening on both factors needs separate support for both. A product term alone gives neither causal identification nor a mechanism.<ref name="vk" />
+
+Report the four cell estimates with denominators, the estimand and its scale, adjustment or randomization, and uncertainty on the interaction contrast itself. A small [[P-value|p-value]] in one stratum and a large one in another are not a test that the two contrasts differ.<ref>Andrew Gelman and Hal Stern (2006), [https://doi.org/10.1198/000313006X152649 “The Difference Between ‘Significant’ and ‘Not Significant’ is not Itself Statistically Significant”], ''The American Statistician'' 60:328–331, §1, “Introduction.”</ref> If using a [[Confidence interval|confidence interval]], compute it for the interaction using the study's sampling structure, including covariance where relevant. Choose the scale for the substantive question, not for whichever contrast looks most impressive.<ref name="vk" />
+
+== References ==
+<references />

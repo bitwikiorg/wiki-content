@@ -2,6 +2,8 @@
 import unittest
 from pathlib import Path
 
+from build import inline_markup, stable_id
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -45,9 +47,24 @@ class FrontendPerformanceContract(unittest.TestCase):
         self.assertIn("if (q) await ensureSearch();", self.js)
         self.assertIn("await ensureGraph();", self.js)
 
+    def test_internal_section_links_preserve_destination_and_escape_fragments(self):
+        fragment = 'A "quoted" heading & detail'
+        escaped = 'A &quot;quoted&quot; heading &amp; detail'
+        self.assertEqual(
+            inline_markup(f'[[Measurement#{fragment}|Read example]]'),
+            f'<a href="#/page/{stable_id("Measurement")}" data-section="{escaped}">Read example</a>',
+        )
+        self.assertEqual(
+            inline_markup(f'[[#{fragment}|Same page]]'),
+            f'<a href="#" data-local-section data-section="{escaped}">Same page</a>',
+        )
+        self.assertEqual(inline_markup('[[Measurement|Normal link]]'),
+                         f'<a href="#/page/{stable_id("Measurement")}">Normal link</a>')
+        self.assertEqual(inline_markup('[[#|Empty section]]'), 'Empty section')
+
     def test_browser_cache_busted(self):
         self.assertIn("styles.css?v=compact-20261116", self.html)
-        self.assertIn("app.js?v=compact-20261116", self.html)
+        self.assertIn("app.js?v=section-links-1", self.html)
 
 
 if __name__ == "__main__":

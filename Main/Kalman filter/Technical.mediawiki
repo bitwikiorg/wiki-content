@@ -1,0 +1,23 @@
+{{Reading depth|base=Kalman filter}}
+
+== A scalar measurement update ==
+Let the predicted state be Gaussian with mean <math>m^-</math> and variance <math>P^-</math>, and let <math>y=x+v</math> with independent zero-mean Gaussian measurement noise of variance <math>R>0</math>. Completing the square in the product of the predicted density and the likelihood gives
+:<math>K=\frac{P^-}{P^-+R},\qquad m=m^-+K(y-m^-),\qquad P=(1-K)P^-.</math>
+The term <math>y-m^-</math> is the innovation: a reading minus its predicted value. A model-propagation step can increase variance before the next reading, even though this update reduces it.<ref name="k">Rudolf E. Kalman (1960), [https://doi.org/10.1115/1.3662552 ''A New Approach to Linear Filtering and Prediction Problems''], ''Journal of Basic Engineering'' 82(1):35–45.</ref><ref name="ss">Simo Särkkä and Lennart Svensson (2023), [https://doi.org/10.1017/9781108917407 ''Bayesian Filtering and Smoothing''], 2nd ed., chapter on the Kalman filter.</ref>
+
+{{#mermaid:graph TD;
+ A[Predicted distribution] --> B[Compute expected observation];
+ C[Actual observation] --> D[Take innovation];
+ B --> D;
+ E[Forecast and observation variances] --> F[Compute gain];
+ F --> G[Correct mean and variance];
+ D --> G;
+}}
+
+'''Reading the diagram:''' the innovation measures disagreement. The gain says how much to act on it under the specified noise model.
+
+== Worked update and limits ==
+In a hypothetical passive room monitor, use <math>m^-=20</math> °C, <math>P^-=4</math> °C², <math>R=1</math> °C², and <math>y=24</math> °C. The gain is <math>4/5</math>; the posterior mean is 23.2 °C and variance is 0.8 °C². These are calculated numbers, not sensor measurements. A systematic calibration error would violate the zero-mean likelihood assumption; applying the same formulas does not eliminate it. Tracking unexpectedly large innovations can motivate investigation, but does not by itself identify the cause.<ref name="ss" />
+
+== References ==
+<references />

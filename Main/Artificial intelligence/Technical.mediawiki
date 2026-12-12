@@ -2,47 +2,41 @@
 {{Reading depth|base=Artificial intelligence|current=Technical}}
 = Artificial intelligence — Technical =
 
-== Problem formulations ==
-AI systems are commonly modeled through one or more of:
+== What is being solved? ==
+* '''Search and planning:''' specify states, allowed transitions, a goal criterion and, if relevant, a path cost. A deterministic search can score candidate routes using a supplied map without estimating a predictor from data. Its guarantees depend on the algorithm, problem formulation and assumptions, not simply its being called AI.
+* '''Supervised learning:''' specify example pairs (x, y), a predictor class and a loss; fit a predictor on training examples and estimate relevant out-of-sample performance separately. Accurate labels do not imply an action policy or a feasible route.
+* '''Sequential decision-making:''' specify actions and their consequences, available observations and an objective over time. A policy maps the information available at a decision point into an action or probability distribution over actions. An open-loop action list is fixed before new observations; a policy can choose another branch. Reinforcement learning concerns learning from consequences and is not required if a transition model and planning method suffice.<ref name="mdp">[https://inst.eecs.berkeley.edu/~cs188/textbook/mdp/markov-decision-processes.html UC Berkeley CS 188, §4.1 Markov Decision Processes, decision process and policies]</ref><ref name="aima">[https://aima.cs.berkeley.edu/global-index.html Russell and Norvig, Artificial Intelligence: A Modern Approach, fourth global edition, chapters 2–6, 11, 16–17 and 19]</ref>
 
-<pre>
-state / observation
-action
-transition dynamics
-objective / utility / reward
-knowledge or belief state
-inference / search / planning procedure
-learning procedure
-</pre>
+For example, suppose a corridor is either open or blocked with equal probability, its state is observed before choosing the route, the open shortcut costs 2, the always-available detour costs 5, and taking the shortcut when blocked incurs total cost 10. Committing to the shortcut has expected cost 6; always taking the detour costs 5; choosing after observation costs 3.5 on average, assuming observation has no cost. This is a difference in the decision problem, not evidence that a particular learning algorithm is intelligent.
 
-Different subfields emphasize different parts of this structure.
+== How methods combine ==
+Explicit search can use learned estimates. In AlphaGo, a policy network guides move selection, a value network estimates outcomes from positions, and tree search uses those estimates and simulated play to compare continuations. The published evaluation reports a 5–0 formal match against Fan Hui; the units are games of Go under this protocol, not five independent tests of general intelligence.<ref name="alphago">[https://doi.org/10.1038/nature16961 Silver et al. (2016), Mastering the game of Go with deep neural networks and tree search, abstract and Figs. 3 and 6]</ref>
 
-== Symbolic and statistical approaches ==
-Symbolic AI represents states, rules, relations, goals, or knowledge explicitly.
+{{#mermaid:graph LR;
+  X["Board position"] --> P["Policy network: candidate moves"];
+  X --> V["Value network: outcome estimate"];
+  P --> S["Tree search with simulations"];
+  V --> S;
+  S --> M["Choose a Go move"];
+  M --> E["Evaluate match performance separately"];
+}}
 
-Statistical and machine-learning approaches learn predictive or decision structure from data.
+== Research lineage and different questions ==
+Turing replaced the broad question about whether machines think with the setup of an imitation game, specifying an observable comparison rather than a direct measurement of mental states.<ref name="turing">[https://doi.org/10.1093/mind/lix.236.433 Alan M. Turing (1950), Computing Machinery and Intelligence, §1]</ref> The 1955 Dartmouth proposal for a 1956 summer research project named artificial intelligence and put forward research questions about language, learning, abstraction and problem solving. The proposal is evidence of that research agenda; its conjecture is not itself experimental confirmation.<ref name="dartmouth">[https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html McCarthy, Minsky, Rochester and Shannon, Dartmouth proposal (1955), opening statement]</ref> Later work on systems like AlphaGo demonstrates a particular combination of learned models and search. These are different contributions, not stages of a single capability scale.<ref name="alphago"/>
 
-Modern systems often combine learned models with explicit search, retrieval, planning, constraints, tools, or symbolic interfaces.
+{{#mermaid:sequenceDiagram
+  participant Q as 1950 behavioral question
+  participant P as 1955 research proposal
+  participant E as 2016 published experiment
+  Note over Q: Specify an observable task
+  Note over P: Set a multi-topic research agenda
+  Note over E: Report a measured game outcome
+}}
 
-== Scope ==
-No single capability test defines the entire field.
+== Evaluation evidence and its limits ==
+Name the object tested (checkpoint, model with tools, or deployed workflow), the task distribution, comparison protocol and the metric. Held-out samples can support an inference in the tested setting; [[Benchmark contamination|leakage]] and distribution shift can change what the result measures. In a planning system, track constraint violations, route cost and failure recovery, not only mean completion. For language systems, report separate dimensions rather than treating fluent text as evidence of factual reliability. HELM’s authors defined seven metrics across sixteen core language-model scenarios where feasible; their coverage limits are part of the report. That comparison was not a guarantee about other scenarios, later model versions or whole deployments.<ref name="helm">[https://arxiv.org/pdf/2211.09110 Liang et al., Holistic Evaluation of Language Models, abstract and evaluation design]</ref>
 
-AI includes narrow task systems, general-purpose models, agents, robots, planning systems, and multi-agent systems.
-
-
-== Formal problem classes ==
-A search problem specifies states, transitions, goal tests and possibly costs. A supervised learning problem specifies input–target examples and a loss, and estimates a predictor from finite samples. A sequential decision problem specifies actions, transition dynamics, observations and utility or reward. These formulations overlap in applications but differ in assumptions and guarantees. A symbolic planner may search a state graph without a trained model; a classifier may predict a label without a planning policy; a hybrid system may combine both. The outline and algorithm index organize these families without equating them.
-
-== Evaluation and deployment ==
-For a classifier, use held-out observations drawn from a declared target population and report calibration, error types and uncertainty as appropriate. For a planning agent, measure task completion, constraint violations, cost and recovery from unexpected transitions. For a generative model, distinguish factual accuracy from fluent output and evaluate provenance and failure rates on representative tasks. The evaluation target is the complete deployed system, including preprocessing, tools and human oversight, not just a model checkpoint. Distribution shift, leakage, correlated failures and incentives can make benchmark scores misleading.
-
-== Functional and biological boundaries ==
-Distributed AI and swarm intelligence study coordination and local interactions; organoid intelligence investigates a biohybrid computing substrate. These are not equivalent to a claim of human-like consciousness. AI capability is measured relative to tasks, and no particular benchmark score establishes general competence beyond its tested setting.
+Distinguish engineering performance from claims about mental states. [[Distributed artificial intelligence]] and [[Swarm intelligence]] concern forms of organization. [[Organoid intelligence]] proposes living neural tissue as a biocomputing substrate. Neither a coordination pattern nor a substrate choice establishes consciousness or general competence.<ref name="organoid">[https://doi.org/10.3389/fsci.2023.1017235 Smirnova et al. (2023), Organoid intelligence: the new frontier in biocomputing and intelligence-in-a-dish, abstract]</ref>
 
 == References ==
-* Russell & Norvig.
-* Nilsson.
-* standard AI research literature.
-* [https://aima.cs.berkeley.edu/global-index.html Russell and Norvig, Artificial Intelligence: A Modern Approach, fourth edition]
-* [https://scikit-learn.org/stable/model_selection scikit-learn, Model selection and evaluation]
-* [https://doi.org/10.3389/fsci.2023.1017235 Smirnova et al. (2023), Organoid intelligence]
+<references />

@@ -1,0 +1,16 @@
+{{Reading depth|base=Quantization|current=Technical}}
+= Quantization — Technical =
+
+A scalar quantizer partitions the input space, assigns one code to each cell, and decodes that code to a reconstruction value. With squared error, the conditional mean minimizes expected error for a fixed nonempty cell. That does not specify which partition minimizes error for a given bit budget.<ref>Stuart P. Lloyd, [https://web.stanford.edu/class/ee398a/handouts/papers/Lloyd%20-%20Least%20Squares%20Q%20in%20PCM.pdf#page=2 ''Least Squares Quantization in PCM''], p. 130, eqs. (13)–(14).</ref>
+
+== Distortion for a fixed partition ==
+Let independently generated inputs <math>X=0,1,2,3</math> have respective probabilities <math>1/8,1/8,3/8,3/8</math>. Group 0 and 1 as code 0, and 2 and 3 as code 1. Each pair is internally equiprobable. For a candidate reconstruction <math>a</math> within a cell with conditional mean <math>\mu</math>, the conditional mean squared error is the conditional variance plus <math>(a-\mu)^2</math>. Thus the cell means are 0.5 and 2.5, and every realized squared error is 0.25. This exact calculation applies to the chosen distribution and partition.<ref>Stuart P. Lloyd, [https://web.stanford.edu/class/ee398a/handouts/papers/Lloyd%20-%20Least%20Squares%20Q%20in%20PCM.pdf#page=2 p. 130, eqs. (13)–(14)], centroid condition for minimum squared error with fixed cells.</ref>
+
+== Coding the indices does not recover the inputs ==
+Let <math>Q</math> denote the quantizer code. Code 0 has probability 1/4 and code 1 has probability 3/4. Sending fixed one-bit labels uses one bit per sample; lossless block coding of the labels can approach <math>H(Q)=h_2(1/4)\approx0.811</math> bits per input sample under the stated source model. The reconstructed values and their squared error do not change. In contrast, an exact reconstruction of the original sequence must carry <math>H(X)=H(Q)+H(X\mid Q)=h_2(1/4)+1\approx1.811</math> bits per sample asymptotically. The extra bit is the unresolved choice within a pair. Neither entropy is an instruction to store a single input as a fractional bit.<ref>Claude E. Shannon, [https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=16 ''A Mathematical Theory of Communication''], theorem 9, exact source coding limit.</ref>
+
+== Difference from the coding limit ==
+The quantizer and the reversible index encoder demonstrate an attainable rate and distortion. They do not prove that no method can do better for the same source, squared-error rule and expected error budget. [[Rate-distortion theory/Technical#Compare an achievable point with a limit|Rate-distortion theory]] separates the optimum from such concrete designs.<ref>Claude E. Shannon, [https://gwern.net/doc/cs/algorithm/information/1959-shannon.pdf#page=10 ''Coding Theorems for a Discrete Source With a Fidelity Criterion''], theorem 1 converse and minimum mutual information.</ref>
+
+== References ==
+<references />

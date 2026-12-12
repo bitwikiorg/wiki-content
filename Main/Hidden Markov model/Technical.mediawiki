@@ -1,0 +1,28 @@
+{{Reading depth|base=Hidden Markov model}}
+
+Let <math>Z_t</math> be the hidden state and <math>Y_t</math> the observation. In the finite-state discrete-output model, the hidden chain has transition matrix <math>A_{ij}</math> and the observation probability at state <math>j</math> is <math>b_j(y)</math>. Given the state sequence, observations are conditionally independent with those state-specific laws. These assumptions give the joint factorization
+:<math>p(z_{1:T},y_{1:T})=\pi(z_1)b_{z_1}(y_1)\prod_{t=2}^T A_{z_{t-1},z_t} b_{z_t}(y_t).</math>
+The latent dynamics and the measurement model are separate parts of that expression.<ref name="rabiner">Lawrence R. Rabiner, [https://doi.org/10.1109/5.18626 ''A Tutorial on Hidden Markov Models and Selected Applications in Speech Recognition''], ''Proceedings of the IEEE'' 77, 257–286 (1989), forward and decoding procedures.</ref>
+
+== Filter an observation ==
+{{#mermaid:sequenceDiagram
+ participant B as Belief about mode
+ participant D as Detector
+ participant F as Filter
+ B->>F: Prior probability of active mode
+ D->>F: Observed pulse
+ Note over F: Weight each mode by its pulse probability
+ F-->>B: Normalize, then predict the next mode with the transition matrix
+}}
+
+'''Reading the diagram:''' the probability update changes the observer's belief, and the transition matrix advances that belief to the next time.
+
+If <math>\Pr(Z_t=\mathrm{Active})=0.6</math> before the reading and pulse probabilities are 0.8 when active and 0.2 when idle, [[Bayesian inference|Bayesian updating]] gives active probability <math>0.48/(0.48+0.08)=6/7</math>. If the transition to active has probability 0.75 from active and 0.25 from idle, next-step active probability is <math>0.75(6/7)+0.25(1/7)=19/28</math>, before seeing the next pulse.
+
+== Sum, maximize, or use later observations ==
+The forward recursion sums over earlier states:
+:<math>\alpha_t(j)=b_j(y_t)\sum_i\alpha_{t-1}(i)A_{ij}.</math>
+Here <math>\alpha_t(j)</math> is the joint likelihood of the observations up to ''t'' and state ''j'' at that time; normalizing over ''j'' gives the filtering probabilities. A Viterbi recursion uses a maximum over the candidate prefixes and retains back-pointers to recover the highest-probability complete path. Smoothing instead computes marginal probabilities using both earlier and later observations. It answers a question about one time, not a claim that the chosen per-time states form the highest-probability joint path.<ref name="rabiner" />
+
+== References ==
+<references />

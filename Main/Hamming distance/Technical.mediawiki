@@ -1,0 +1,19 @@
+{{Reading depth|base=Hamming distance|current=Technical}}
+
+== Minimum distance depends on the set of valid words ==
+For length-three binary words with even parity, every pair of distinct valid words differs in a positive even number of positions. The only such number at this length is two, so the minimum distance is <math>d=2</math>. A single flip leads outside the valid set. But the received word <code>001</code> lies at distance one from <code>000</code>, <code>011</code> and <code>101</code>; the radius-one neighborhoods overlap. Thus a detector can guarantee a warning after one flip, while no decoder can uniquely correct every one-flip error in this code.<ref>[https://doi.org/10.1002/j.1538-7305.1950.tb00463.x Richard Hamming, Error Detecting and Error Correcting Codes (1950), sections on geometric interpretation and parity checking]</ref>
+
+For the repetition code <math>\{000,111\}</math>, the minimum distance is instead three. Radius-one neighborhoods are disjoint, giving one-flip correction under the stated error bound. A distance-three membership check can detect two flips; that does not mean a receiver that always corrects to the nearest word distinguishes a two-flip event from a one-flip event. From <code>000</code>, two flips can yield <code>011</code>, which is nearer to <code>111</code>.<ref>[https://doi.org/10.1002/j.1538-7305.1950.tb00463.x Richard Hamming, Error Detecting and Error Correcting Codes (1950), sections on geometric interpretation and parity checking]</ref>
+
+{{#mermaid:stateDiagram-v2
+ [*] --> Received
+ Received --> Detection: test membership
+ Received --> Correction: choose one valid source word
+ Detection --> Invalid: outside code
+ Correction --> Ambiguous: neighborhoods overlap
+}}
+
+Whether a mismatch is counted, detected, or uniquely corrected depends on the comparison or decoding rule. If the channel admits insertions or deletions, the equal-length alignment assumption may fail and [[Edit distance]] asks a different question.
+
+== References ==
+<references />

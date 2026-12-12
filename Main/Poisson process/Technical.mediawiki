@@ -1,0 +1,24 @@
+{{Reading depth|base=Poisson process}}
+
+For a homogeneous '''Poisson process''' with rate <math>\lambda>0</math>, the increment <math>N(t+h)-N(t)</math> has the Poisson distribution with mean <math>\lambda h</math>. This law depends on interval length, not start time. Disjoint increments are independent, even though the two cumulative totals <math>N(t)</math> and <math>N(t+h)</math> normally are not.<ref name="g">Robert G. Gallager, [https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/3a19ce0e02d0008877351bfa24f3716a_MIT6_262S11_chap02.pdf Poisson Processes], MIT OpenCourseWare, chapter 2.</ref>
+
+== Counts and waiting ==
+{{#mermaid:sequenceDiagram
+ participant P as Past counting window
+ participant F as Next disjoint window
+ participant M as Model
+ P->>M: Observed earlier count
+ F->>M: Length of next window
+ Note over F,M: Use rate and duration for the next increment
+ Note over P,M: The earlier count still belongs to the cumulative total
+}}
+
+'''Reading the diagram:''' independence applies to new counts over time windows. It does not erase earlier events from the count since time zero.
+
+The probability of no events in <math>h</math> time units is <math>e^{-\lambda h}</math>. It is also the probability that the wait to the next event exceeds <math>h</math>. At two reports per hour and a 30-minute horizon, the expected count is one and the probability of no reports is <math>e^{-1}\approx0.368</math>. The probability of exactly one report is also <math>e^{-1}</math>, not one.
+
+== Model checks ==
+When the rate instead varies deterministically over time, a nonhomogeneous Poisson model can retain independent increments, but the mean count is integrated rate over the interval. Clustering, refractory periods or duplicate reports can violate independence or simple event timing rather than just changing the rate. Compare counts across time intervals and examine interarrival times; matching one average is not a validation.<ref name="g" />
+
+== References ==
+<references />

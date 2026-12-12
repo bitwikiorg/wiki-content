@@ -2,11 +2,23 @@
 {{Reading depth|base=Reproducible computational research|current=Simple}}
 = Reproducible computational research — Simple =
 
-Reproducible computational research means preserving enough of the data, code, settings, software environment, and execution steps that a computational result can be regenerated. This is a practical method for supporting reproducibility, not a synonym for all scientific reproducibility.
+'''Reproducible computational research''' leaves enough information for another person to regenerate a reported result rather than just inspect the finished chart.
 
-'''Important boundary:''' reproducible computational research ≠ general reproducibility by identity.
+== Follow one number back to its inputs ==
+Imagine a chart whose average is 20, calculated from 10, 20 and 30. A new snapshot at the same link contains 10, 20 and 60. The calculation still works, but returns 30. Keeping a copy or a stable version of the original input makes it possible to distinguish a changed dataset from a changed calculation. Keep the steps that prepared the data, too: one script may draw the chart from a table another script already changed.<ref name="sandve">[https://doi.org/10.1371/journal.pcbi.1003285 Sandve et al. (2013), Ten Simple Rules for Reproducible Computational Research, rules 1–6]</ref>
 
-== Sources ==
-* Geir K. Sandve et al., “Ten Simple Rules for Reproducible Computational Research”, ''PLOS Computational Biology'' 9(10):e1003285 (2013), DOI 10.1371/journal.pcbi.1003285.
-* Stephen R. Piccolo & Michael B. Frampton, “Tools and techniques for computational reproducibility”, ''GigaScience'' 5:30 (2016), DOI 10.1186/s13742-016-0135-4.
-* [[Reproducible computational research|Canonical article]]
+{{#mermaid:sequenceDiagram
+  participant I as Identified input
+  participant C as Calculation
+  participant F as Reported figure
+  I->>C: Original values 10 20 30
+  C->>F: Mean is 20
+  I->>C: Revised values 10 20 60
+  C->>F: Mean is 30
+}}
+
+== What to leave for the next reader ==
+Leave the exact input version or an access route, the commands in order, the software versions, and which output to compare. If a reader cannot get the original data, report that limitation. Demonstrating the commands on sample data can show that they run, but cannot recreate the published result. The [[Reproducible computational research/Technical|Technical presentation]] shows how to record and test each link.
+
+== References ==
+<references />

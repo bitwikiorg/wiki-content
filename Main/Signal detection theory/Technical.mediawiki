@@ -1,0 +1,27 @@
+{{Reading depth|base=Signal detection theory}}
+
+== Separate the criterion from the model ==
+Let <math>X</math> be a score and report a signal when <math>X>c</math>. In the equal-variance Gaussian model, noise has mean <math>0</math>, signal-present measurements have mean <math>d'</math>, and both have variance one after choosing common units. Then <math>F=1-\Phi(c)</math> and <math>H=1-\Phi(c-d')</math>. Transforming them gives <math>\Phi^{-1}(H)-\Phi^{-1}(F)=d'</math>. A shift in criterion alone changes both transformed rates equally. Compare values <math>c=1</math> and <math>c=0</math> at <math>d'=1</math>: the first gives roughly <math>(F,H)=(.159,.500)</math>, the second <math>(.500,.841)</math>. The worked numbers come from the model, not an experiment.<ref>John A. Swets, Wilson P. Tanner Jr. and Theodore G. Birdsall (1961), [https://doi.org/10.1037/h0040547 Decision Processes in Perception], ''Psychological Review'' 68(5):301–340.</ref>
+
+{{#mermaid:sequenceDiagram
+ participant R as Reference labels
+ participant S as Fixed scores
+ participant T as Threshold rule
+ participant E as Evaluation
+ R->>E: Supply actual classes
+ S->>T: Apply first criterion
+ T->>E: Count class-specific positives
+ S->>T: Apply second criterion to the same scores
+ T->>E: Compare operating points
+}}
+
+'''Reading the diagram:''' change the threshold on the same scores first, so any movement of the operating point is not mistaken for a changed sensor.
+
+== Where the invariance breaks ==
+Different class variances, drift across trials, or variability in decision thresholds can break the simple interpretation. Criterion noise is not the only explanation for departures from this model. In recognition-memory research, Benjamin, Diaz and Wee modeled threshold variability and used recognition judgments on ensembles of words to estimate its contribution to the observed curve. That is a reason to check the criterion-stability assumption, not to assume the same noise mechanism in every observer or instrument.<ref>Aaron S. Benjamin, Michael Diaz and Serena Wee (2009), [https://doi.org/10.1037/a0014351 Signal detection with criterion noise: applications to recognition memory], ''Psychological Review'' 116(1):84–115.</ref>
+
+== A rule for acting on evidence ==
+Recognition, the score assigned, the decision to report, and the downstream action can be distinct. If two actions have zero losses when correct and fixed losses <math>C_{FA}</math> and <math>C_M</math> for false alarms and misses, respectively, choose the positive action when posterior odds exceed <math>C_{FA}/C_M</math>. With fixed priors this specifies a cutoff on the [[Likelihood ratio/Technical|likelihood ratio]], not necessarily a cutoff on the raw measurement if the ratio does not increase monotonically. Do not import one domain's costs or prevalence into another domain's decision rule.<ref>W. W. Peterson, T. G. Birdsall and W. C. Fox (1954), [https://doi.org/10.1109/TIT.1954.1057460 The Theory of Signal Detectability], ''Transactions of the IRE Professional Group on Information Theory'' 4(4):171–212.</ref>
+
+== References ==
+<references />

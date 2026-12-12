@@ -1,39 +1,49 @@
-{{Source status|status=Technical depth derivative|note=Advanced feedback/control surface.}}
-{{Reading depth|base=Feedback|current=Technical}}
+{{Source status|status=Technical depth derivative|note=Formal control and modeling distinctions for [[Feedback]].}}
+{{Reading depth|base=Feedback}}
+
 = Feedback — Technical =
 
+'''Feedback''' couples a system's later behavior to an effect of its earlier behavior. A signed interaction diagram can show a hypothesized causal loop, while a dynamical model can test how its timing, gain and other elements affect stability. Neither diagram topology nor sign alone determines the dynamics.<ref name="am">Karl J. Åström and Richard M. Murray, [https://www.cds.caltech.edu/~murray/books/AM05/pdf/am08-complete_22Feb09.pdf ''Feedback Systems: An Introduction for Scientists and Engineers''], first edition, ch. 1.</ref>
+
 == Closed-loop control ==
-For plant G(s) and feedback path H(s), a standard negative-feedback transfer function is:
+In a conventional single-input, single-output linear time-invariant model, let P(s) be the plant, C(s) the controller and H(s) the measurement path. Write R(s) for the reference and Y(s) for the plant output. With zero initial conditions and just the reference input, Y = PC(R − HY). Solving for the reference-to-output transfer gives the following result.<ref name="xfer">Åström and Murray, [https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-xferfcns_24Jul2020.pdf <i>Feedback Systems</i>, second edition manuscript], §9.4, eqs. 9.27–9.28, and §9.5, Pole/Zero Cancellations.</ref>
 
-<pre>
-T(s) = G(s) / (1 + G(s)H(s))
-</pre>
+<math display="block">\frac{Y(s)}{R(s)}=\frac{P(s)C(s)}{1+P(s)C(s)H(s)}.</math>
 
-under conventional sign definitions.
+{{#mermaid:graph LR;
+R["Reference R"] --> E["Error R minus measured output"];
+E --> C["Controller C"];
+C --> P["Plant P"];
+P --> Y["Output Y"];
+Y --> H["Measurement path H"];
+H --> E;
+}}
+''The measurement path returns a transformed output, not necessarily the unaltered state. The subtraction occurs at the error calculation.''
 
-== Dynamics ==
-Feedback changes system dynamics, not just static gain.
+The formula describes one input–output relation. An algebraic cancellation that hides an unstable internal mode does not establish internal stability. Analyze plant, controller, and measurement dynamics and check how disturbances and noise enter. In the linear model the scale of a disturbance does not determine local stability. In the physical system, saturation or other nonlinearities can invalidate a model fitted near one operating point.<ref name="xfer" />
 
-Stability depends on the dynamics of the closed loop. A disturbance can reveal instability, but the stability of a linear model does not depend on how large the disturbance is. Real controllers can leave that linear regime, for example when an actuator saturates.
+== Sign is not stability ==
+A signed causal map records how a small increase is hypothesized to affect another quantity near specified conditions. In a loop of monotonic local links, multiplying their signs distinguishes a reinforcing loop from a balancing one. This does not supply rates, delay, or the joint response of interacting loops. In a frequency-dependent model, feedback intended to oppose a steady error can return at a phase where it reinforces oscillation.
 
-== A one-sample delay can change stability ==
-Consider a discrete-time accumulator, with error x at sample n, dimensionless corrective gain k > 0, and a measurement d samples old. In this idealized model the correction is subtracted from the current error:
-<pre>
-x[n+1] = x[n] − k x[n−d]
-</pre>
-* '''Current measurement (d = 0):''' The multiplier is 1 − k. The error tends to zero for 0 < k < 2.
-* '''One-sample delay (d = 1):''' The characteristic polynomial is r² − r + k. Both roots lie strictly inside the unit circle for 0 < k < 1. For 0 < k ≤ 1/4 the roots are real and have magnitude less than one; for k > 1/4 they are conjugates with magnitude √k. At k = 1 the model can sustain an oscillation without decay.
+Maxwell's analysis of governors separated decreasing, sustained and growing oscillations from nonoscillatory motion. Nyquist's later amplifier analysis addressed conditions for the stability of a closed loop using its frequency response. These are different models with a shared warning: a correction driven by a deviation does not guarantee that deviations shrink.<ref>James Clerk Maxwell (1868), [https://www.damtp.cam.ac.uk/user/gold/pdfs/teaching/old_literature/Maxwell1868.pdf On Governors], <i>Proceedings of the Royal Society of London</i> 16:270–283, opening classification of modes.</ref><ref name="nyquist">Harry Nyquist (1932), [https://doi.org/10.1002/j.1538-7305.1932.tb02344.x Regeneration Theory], <i>Bell System Technical Journal</i> 11(1):126–147.</ref>
 
-At the same gain, k = 1.2, the undelayed errors from x[0] = 1 start 1, −0.2, 0.04, −0.008. With one-sample delay and x[−1] = x[0] = 1, they start 1, −0.2, −1.4, −1.16, 0.52, and the oscillation ultimately grows. These thresholds apply to this accumulator, not to thermostats or negative feedback systems in general.
+== Testing a proposed loop ==
+{| class="wikitable"
+! Question !! Distinguishing evidence
+|-
+| Does the observed signal actually return? || Identify what is sensed or transmitted and when the later action uses it. A timer that does not read the output is a different mechanism.
+|-
+| Does the action affect the outcome at the expected scale and time? || Preserve records of disturbances, measurements, actions and subsequent outputs; check rival explanations, including a shared external driver.
+|-
+| Does the assumed model predict an observed change? || Compare outcomes when a safe change in the reference, timing or return path is introduced. Restrict the conclusion to the conditions tested.
+|}
 
-Nyquist's amplifier analysis addressed the broader question of whether a small disturbance dies away in a closed loop. In the standard continuous-time convention above, a pure delay adds phase lag without changing the open-loop gain magnitude. A gain measurement alone therefore cannot establish that the closed loop is stable.
+A negative-feedback loop can change from decaying to growing oscillation when just the measurement age changes. [[Feedback delay/Technical|Feedback delay — Technical]] works out an exact one-sample example and a distinct continuous-time delay model.
 
-== Cybernetic scope ==
-Cybernetics generalized feedback beyond engineering to biological, cognitive, and social systems.
-
-That broader analogy is useful only when a real causal loop is identified.
+== Related reading ==
+* [[Feedback/Simple|Simple: two ways a loop can act]]
+* [[Causality/Technical|Identifying causal relationships]]
+* [[Systems analysis/Technical|Systems analysis: loops and boundaries]]
 
 == References ==
-* Wiener.
-* [https://doi.org/10.1002/j.1538-7305.1932.tb02344.x Harry Nyquist, ''Regeneration Theory'', Bell System Technical Journal 11(1), 126–147 (1932).]
-* [https://www.cds.caltech.edu/~murray/FBS/Frequency_Domain_Analysis.html Åström and Murray, ''Feedback Systems'': frequency-domain analysis, the Nyquist criterion and delay margins.]
+<references />

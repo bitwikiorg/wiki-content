@@ -11,11 +11,21 @@ It asks questions such as:
 * How much information can a noisy channel carry?
 * How much do two variables tell us about each other?
 
-Its main quantity is entropy.
+One central quantity is [[Entropy|entropy]]. A fair coin provides one bit of uncertainty per toss. A coin that always lands heads provides none, even if a system sends one visible symbol to report every toss. The number of symbols sent is not the same thing as the uncertainty resolved.<ref name="shannon">[https://doi.org/10.1002/j.1538-7305.1948.tb01338.x Shannon (1948), A Mathematical Theory of Communication, July installment]</ref>
 
 Information theory measures probability and uncertainty, not the meaning or truth of a message.
 
-== Sources ==
-* Shannon (1948).
-* Cover & Thomas.
-* [[Information theory|Canonical article]]
+== Why send fewer bits in one place and more in another? ==
+A source encoder can remove predictable repetition to save space. A channel encoder can then add carefully chosen redundancy so a receiver is better able to detect or correct corruption. These steps solve different problems: the first represents the message efficiently, the second helps carry it reliably.<ref name="shannon"/>
+
+{{#mermaid:graph LR;
+ S[Source message] --> C[Compress the representation];
+ C --> E[Add protection for transmission];
+ E --> N[Noisy channel];
+ N --> R[Recover the message if decoding succeeds];
+}}
+
+The graphic describes the jobs of the two encoders, not a guarantee that recovery always works.
+
+== References ==
+<references />

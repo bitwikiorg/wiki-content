@@ -1,0 +1,27 @@
+{{Reading depth|base=Information bottleneck}}
+
+== State the relevance problem ==
+Given a joint law <math>p(x,y)</math>, choose an encoder <math>p(t\mid x)</math> so that <math>Y\to X\to T</math>. A constrained formulation minimizes <math>I(X;T)</math> at a required relevance <math>I(Y;T)\ge r</math>. A related objective minimizes <math>I(X;T)-\beta I(Y;T)</math> for <math>\beta\ge0</math>. Mutual information with the observation is not generally the entropy of a stochastic code, its file size, or the number of code labels.<ref name="t">Naftali Tishby, Fernando C. Pereira and William Bialek, [https://arxiv.org/abs/physics/0004057 ''The Information Bottleneck Method''] (arXiv version, 2000), §§3.1 and 3.3.</ref>
+
+The mean predictive distortion <math>\mathbb E_{X,T}D_{\mathrm{KL}}(p(Y\mid X)\|p(Y\mid T))</math> equals <math>I(X;Y)-I(T;Y)</math> under this factorization. The distinction from ordinary [[Rate-distortion theory]] is the way predictive distributions specify what gets lost, rather than a predefined distance between an input and its reconstruction.<ref name="t" />
+
+{{#mermaid:sequenceDiagram
+ participant D as Joint model during design
+ participant X as Observation at encoding
+ participant E as Chosen encoder
+ participant T as Representation
+ D->>E: Define relevance using observed target statistics
+ X->>E: Supply current observation
+ E->>T: Store or emit a code
+ Note over E,T: No access to the current target is assumed
+}}
+
+'''Reading the diagram:''' design and encoding have different information available. An encoder that sees the target at encoding time is a different model.
+
+== Worked example: relevance under observation noise ==
+Let <math>X=(B,N)</math> be two independent fair bits and <math>Y=B\oplus E</math>, where <math>E</math> is an independent error bit with probability <math>\epsilon</math> of being one. Store <math>B</math> with probability <math>p</math>; otherwise emit a distinct erasure symbol. Choose the erasure independently of everything else. Conditional on erasure, neither <math>X</math> nor <math>Y</math> is better predicted. Conditional on a non-erasure, the code reveals <math>B</math> but still leaves the uncertainty <math>h_2(\epsilon)</math> about <math>Y</math>, where <math>h_2</math> is binary entropy.
+
+It follows that <math>I(X;T)=p</math> and <math>I(Y;T)=p[1-h_2(\epsilon)]</math> bits. At <math>\epsilon=0.1</math> and <math>p=0.5</math> these are about 0.500 and 0.266 bits, whereas <math>H(T)=h_2(p)+p=1.5</math> bits. These are exact model consequences apart from rounding, not training results. If the target instead becomes <math>N</math>, this code retains zero target information.
+
+== References ==
+<references />

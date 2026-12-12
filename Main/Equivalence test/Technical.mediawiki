@@ -1,0 +1,44 @@
+{{Reading depth|base=Equivalence test|current=Technical}}
+
+An '''equivalence test''' seeks evidence that an estimand lies inside prespecified bounds. It tests an interval claim, not equality. Equivalence of two population means under a measurement model is distinct from agreement between their individual readings.
+
+== Intersection of two rejections ==
+For bounds <math>L<U</math> and the population contrast <math>\delta</math>, test the union null <math>H_0:\delta\le L\ \text{or}\ \delta\ge U</math> against <math>L<\delta<U</math>. The two one-sided tests (TOST) reject that null only when both component tests reject. If the union null is true, at least one component null is true; rejecting both is no more probable than rejecting that true component. This is why both tests can be performed at the same level <math>\alpha</math> without splitting it in half. The procedure's combined [[P-value|p-value]] is <math>\max(p_L,p_U)</math>.<ref name="sch">D. J. Schuirmann (1987), [https://doi.org/10.1007/BF01068419 ''A comparison of the Two One-Sided Tests Procedure and the Power Approach for assessing the equivalence of average bioavailability''], pp. 660–661, 674–675.</ref>
+
+For matching one-sided tests and an equal-tailed interval, using a strict rejection convention <math>p<\alpha</math> requires the whole central <math>100(1-2\alpha)\%</math> [[Confidence interval|confidence interval]] to lie strictly inside the equivalence bounds. At per-test <math>\alpha=0.05</math>, that interval is 90%, not the ordinary 95% interval used for a two-sided point-null test at 0.05. Apply the equivalence rule to unrounded endpoints.<ref name="sch" /><ref name="lakens">Daniël Lakens (2017), [https://doi.org/10.1177/1948550617697177 ''Equivalence Tests: A Practical Primer for t Tests, Correlations, and Meta-Analyses''], pp. 355–357 and Figure 1.</ref>
+
+{{#mermaid:
+stateDiagram-v2
+    [*] --> Lower
+    Lower --> Upper: Lower null rejected
+    Lower --> Unresolved: Lower null not rejected
+    Upper --> Supported: Upper null rejected
+    Upper --> Unresolved: Upper null not rejected
+    state "Equivalence supported" as Supported
+    state "Equivalence not established" as Unresolved
+}}
+
+The diagram short-circuits the decision after either failed component; comparing the two p-values and testing their maximum gives the same decision.
+
+== Exact normal-model procedure ==
+Use a toy measurement model in which the estimator <math>\hat\delta</math> is normally distributed with mean <math>\delta</math> and known standard error <math>s</math>. With lower and upper bounds <math>(L,U)=(-0.30,0.30)</math> units, the boundary p-values are
+:<math>p_L=1-\Phi((\hat\delta-L)/s),\qquad p_U=\Phi((\hat\delta-U)/s),</math>
+where <math>\Phi</math> is the standard normal cumulative distribution function. The most adverse null value for each test is its boundary, by monotonicity in <math>\delta</math>. The matching 90% interval is <math>\hat\delta\pm z_{0.95}s</math> with <math>z_{0.95}\approx1.644854</math>.
+
+{| class="wikitable"
+! Estimate !! Known SE !! Central 90% interval (rounded) !! TOST p-value (rounded) !! Two-sided point-null p-value (rounded)
+|-
+| +0.05 || 0.10 || [−0.1145, +0.2145] || 0.00621 || 0.61708
+|-
+| +0.05 || 0.25 || [−0.3612, +0.4612] || 0.15866 || 0.84148
+|-
+| +0.15 || 0.05 || [+0.0678, +0.2322] || 0.00135 || 0.00270
+|}
+
+The first row supports equivalence but does not reject zero. The second rejects neither null; lack of precision, not a change in the point estimate, accounts for its different equivalence decision. The third both rejects zero and supports equivalence. A precisely estimated nonzero difference can still be small relative to the tolerances. These are computed cases, not trial or calibration data.<ref name="lakens" />
+
+== What needs separate justification ==
+Prespecify the target population, estimand, units, margins, and analysis model. Unequal margins can represent unequal consequences of over- and under-reading. Keeping only one bound asks a one-sided noninferiority question, not equivalence. Plan [[Statistical power|power]] for plausible true differences within the margins; a null result on a conventional test plus a plug-in power calculation is not TOST. If the standard error is estimated or observations are paired or dependent, use an interval and reference distribution that match the design, rather than transferring the numerical normal-model calculation above.<ref name="sch" /><ref name="lakens" />
+
+== References ==
+<references />

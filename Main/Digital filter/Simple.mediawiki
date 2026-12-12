@@ -1,0 +1,19 @@
+{{Reading depth|base=Digital filter|current=Simple}}
+
+= Digital filter =
+
+== Two ways to smooth a sample stream ==
+One filter averages the current reading and the previous reading. Each reading contributes to just two outputs. Another filter averages the current reading and its own previous ''output''. Because the previous output already contains earlier readings, a brief input can leave a long, fading trace. Both examples are causal: neither needs a future input sample.<ref name="mit">[https://ocw.mit.edu/courses/hst-582j-biomedical-signal-and-image-processing-spring-2007/resources/ch2_dfilt/ MIT OpenCourseWare, Chapter 2: Digital Filters, §§2.1–2.2]</ref>
+
+{{#mermaid:
+graph TD
+ A["Current and previous readings"] --> B["Two-reading moving average"]
+ C["Current reading"] --> D["Average with previous output"]
+ D --> E["Save output for the next step"]
+ E --> D
+}}
+
+The two paths show different dependencies. The first uses two input samples. The second feeds back the previous output. After one unit pulse from rest, the first gives 0.5, 0.5, then zero. The second gives 0.5, 0.25, 0.125, and keeps halving. These are not two ways to estimate the frequency content of the original readings; they make new readings. See the [[Digital filter/Technical|Technical presentation]] for the exact assumptions and a case where a recursive implementation still has finite response.<ref name="mit"/>
+
+== References ==
+<references />

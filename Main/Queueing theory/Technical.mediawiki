@@ -1,0 +1,29 @@
+{{Reading depth|base=Queueing theory}}
+
+The '''M/M/1 queue''' is a model with Poisson arrivals at rate <math>\lambda</math>, independent exponential service times with mean <math>1/\mu</math>, one server, and unbounded waiting space. With <math>\lambda<\mu</math>, it has a stationary distribution. The length can be modeled as a continuous-time Markov process (compare the discrete-time [[Markov chain]]). The number of jobs in the system, including any in service, increases by one on an arrival and decreases by one on service completion. The completion rate is zero when the system is empty.<ref name="mit">MIT OpenCourseWare, [https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/927056a1af54772a587fd84ad4951e71_MIT2_854F16_Mm1Queue.pdf M/M/1 Queue], ''Introduction to Manufacturing Systems'' (2016).</ref>
+
+== State changes ==
+{{#mermaid:stateDiagram-v2
+ state "0 jobs" as N0
+ state "1 job" as N1
+ state "2 jobs" as N2
+ state "3 jobs" as N3
+ N0 --> N1: arrival
+ N1 --> N0: completion
+ N1 --> N2: arrival
+ N2 --> N1: completion
+ N2 --> N3: arrival
+ N3 --> N2: completion
+}}
+'''Reading the diagram:''' states repeat past three jobs; three is not a capacity limit. An arrival moves to the next higher count and a completion moves to the next lower count. Each displayed upstep has rate <math>\lambda</math>; each downstep has rate <math>\mu</math>.
+
+== Long-run mean ==
+Balance of adjacent states gives <math>\pi_{n+1}=(\lambda/\mu)\pi_n</math>. Writing <math>\rho=\lambda/\mu<1</math>, normalization gives <math>\pi_n=(1-\rho)\rho^n</math> and <math>L=\rho/(1-\rho)</math>. In the stationary model, throughput is <math>\lambda</math>; [[Little's law]] gives total mean time <math>W=1/(\mu-\lambda)</math>. Subtract the mean service time <math>1/\mu</math> to obtain mean time waiting. These are averages, not individual promises.<ref name="mit" />
+
+With completion capacity of 6 jobs per hour and arrivals at 4 per hour, mean system time is 30 minutes and mean wait is 20. At 5 arrivals per hour, mean system time doubles to 60 minutes and mean wait rises to 50. The result follows from the smaller spare capacity under this model; it is not a universal conversion from utilization to wait.
+
+== What to test before applying it ==
+Measure arrival bursts, service-time variation and the effects of retry, priority or abandonment. A finite waiting room may limit the observed line by rejecting arrivals rather than delivering faster service; offered arrivals are then not equal to admitted throughput. Kendall's analysis of Poisson input with more general service times illustrates why the service law cannot be inferred from its mean alone.<ref>Kendall, [https://doi.org/10.1111/j.2517-6161.1951.tb00080.x ''Some Problems in the Theory of Queues''] (1951).</ref>
+
+== References ==
+<references />

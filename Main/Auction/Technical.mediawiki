@@ -1,0 +1,30 @@
+{{Reading depth|base=Auction|current=Technical}}
+= Auction — Technical =
+
+An auction combines an '''allocation rule''', a '''payment rule''', and an information structure. Comparing two formats requires specifying both their outcomes at fixed bids and how participants respond to the rules. An identical ranking rule does not imply identical payments or incentives.<ref>Paul Milgrom and Robert Weber (1982), [https://web.stanford.edu/~milgrom/publishedarticles/A%20Theory%20of%20Auctions%20and%20Competitive%20Bidding.pdf#page=3 ''A Theory of Auctions and Competitive Bidding''], §2.</ref>
+
+== One item, two prices ==
+Let two bidders' private values be independent uniform draws on <math>[0,1]</math>. Each knows only their value; both are risk-neutral and have payoff <math>v-p</math> if they win and zero otherwise. There is no reserve price or entry cost and ties have probability zero under the strategies compared. Write <math>M=\max(v_1,v_2)</math> and <math>m=\min(v_1,v_2)</math>.<ref name="rough">Tim Roughgarden, [https://theory.stanford.edu/~tim/f16/l/l14.pdf#page=1 ''Incentives in Computer Science'', lecture 14, §1.1], two-bidder uniform first-price benchmark.</ref>
+
+* '''First price.''' If the rival bids half its value, a bid <math>b\in[0,1/2]</math> wins with probability <math>2b</math>. Expected payoff is <math>2b(v-b)</math>, a concave quadratic maximized at <math>b=v/2</math>. A bid above one half cannot improve on a bid of one half: each wins almost surely but costs more. Thus bidding half of value is a symmetric equilibrium of this benchmark, and the winner pays <math>M/2</math>.<ref name="rough" />
+* '''Second price.''' A bidder's bid determines whether they win, but their payment conditional on winning is the rival's bid. With private values, bidding one's value makes the win/loss decision agree with the sign of the surplus for any rival bid. At that outcome the winner pays <math>m</math>.<ref>Milgrom and Weber (1982), [https://web.stanford.edu/~milgrom/publishedarticles/A%20Theory%20of%20Auctions%20and%20Competitive%20Bidding.pdf#page=5 §2, independent private-value benchmark].</ref>
+
+== Equal averages do not fix a sale price ==
+For values <math>0.8</math> and <math>0.3</math> the payments in the classroom model are <math>0.40</math> and <math>0.30</math>, respectively. With values <math>0.8</math> and <math>0.7</math> the payments are <math>0.40</math> and <math>0.70</math>. Averaging over fresh independent draws gives <math>E[M/2]=(1/2)\int_0^1(1-x^2)\,dx=1/3</math> and <math>E[m]=\int_0^1(1-x)^2\,dx=1/3</math>. These are two different random payments with the same expectation, not equal payments sale by sale.<ref>Milgrom and Weber (1982), [https://web.stanford.edu/~milgrom/publishedarticles/A%20Theory%20of%20Auctions%20and%20Competitive%20Bidding.pdf#page=5 §2, revenue equivalence]. The integrals specialize the result to the two-bidder uniform case.</ref>
+
+{{#mermaid:sequenceDiagram
+participant V as Same private values
+participant F as First price
+participant S as Second price
+V->>F: 0.8 and 0.3
+V->>S: 0.8 and 0.3
+F-->>V: Highest value wins and pays 0.40
+S-->>V: Highest value wins and pays 0.30
+}}
+''A comparison of two hypothetical formats for identical values, not two stages of the same auction.''
+
+== What this benchmark leaves out ==
+With uncertain common value the opposing bids can be informative about what the winner receives; the winner's payment is then not the only quantity affected by the format. See [[Winner's curse/Technical|conditioning on a win]]. Changes in independence, risk attitudes, or allocation can also change the comparison. Complementarity across items creates a separate [[Auction#Multiple items and package risk|package exposure]] problem even when values are known.<ref>Milgrom and Weber (1982), [https://web.stanford.edu/~milgrom/publishedarticles/A%20Theory%20of%20Auctions%20and%20Competitive%20Bidding.pdf#page=7 §2.3, general value model].</ref>
+
+== References ==
+<references />

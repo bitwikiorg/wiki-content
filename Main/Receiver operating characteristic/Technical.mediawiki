@@ -1,0 +1,31 @@
+{{Reading depth|base=Receiver operating characteristic}}
+
+For a fixed scoring rule, let <math>S</math> be its score and <math>Y</math> the true class. At threshold <math>c</math>, the two ROC coordinates are <math>\Pr(S\ge c\mid Y=0)</math> horizontally and <math>\Pr(S\ge c\mid Y=1)</math> vertically. For the linearly interpolated empirical curve, the area is the fraction of positive–negative pairs ordered correctly, with half credit for ties.<ref name="hm">James A. Hanley and Barbara J. McNeil, [https://doi.org/10.1148/radiology.143.1.7063747 ''The Meaning and Use of the Area Under a Receiver Operating Characteristic (ROC) Curve''], ''Radiology'' 143, 29–36 (1982).</ref>
+
+== A three-point curve ==
+Use eight cases: four with score 0.25 have one positive and three negatives; four with score 0.75 have three positives and one negative. The table shows the vertices when equal scores are admitted together.
+
+{| class="wikitable"
+! Rule !! False positive rate !! True positive rate
+|-
+| Above all scores || 0/4 || 0/4
+|-
+| Admit only score 0.75 || 1/4 || 3/4
+|-
+| Admit both scores || 4/4 || 4/4
+|}
+
+Nine of the 16 pairs are correctly ordered across the groups and six pairs are tied. The resulting area is <math>(9+6/2)/16=0.75</math>. The linearly interpolated two trapezoids give the same area. This does not mean all intermediate points are available with a single deterministic threshold on tied scores.
+
+{{#mermaid:stateDiagram-v2
+ state "Flag none" as N
+ state "Flag high group" as H
+ state "Flag both groups" as A
+ N --> H: Add one false and three true flags
+ H --> A: Add three false and one true flag
+}}
+
+'''Reading the diagram:''' as the threshold falls, all cases at a given score enter together. Replacing 0.25 and 0.75 by 0.10 and 0.90 preserves these transitions, even though the new forecasts have different [[Probability calibration/Technical|calibration]] and [[Brier score/Technical|squared error]].
+
+== References ==
+<references />

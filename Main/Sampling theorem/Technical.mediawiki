@@ -1,0 +1,19 @@
+{{Reading depth|base=Sampling theorem}}
+
+== Separate spectral copies with a stated band limit ==
+Let a continuous-time signal have Fourier spectrum supported in <math>[-B,B]</math> in hertz. Uniform sampling at intervals <math>T_s=1/f_s</math> produces scaled spectral copies at offsets that are integer multiples of <math>f_s</math>. If <math>f_s>2B</math>, the copies are disjoint, and an ideal reconstruction retains only the central one with the inverse scaling. The condition uses the spectral support of the signal, not the largest component seen in the potentially aliased data.<ref name="s">Claude E. Shannon (1949), [https://doi.org/10.1109/JRPROC.1949.232969 ''Communication in the Presence of Noise''], ''Proceedings of the IRE'' 37:10–21, §II.</ref><ref name="mit">Alan V. Oppenheim, [https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/lecture-16-sampling/ ''Signals and Systems'', Lecture 16: Sampling], MIT OpenCourseWare.</ref>
+
+{{#mermaid:graph TD;
+ A[Baseband spectrum restricted to a known interval] --> B[Uniform sampling repeats spectrum];
+ B --> C[Copies disjoint under the strict inequality];
+ C --> D[Retain central copy for ideal reconstruction];
+ B --> E[Overlap mixes frequency components];
+}}
+
+'''Reading the diagram:''' the central copy can be separated only under the stated support assumptions. A finite noisy record can give an estimate under further modeling choices, not this exact reconstruction guarantee.
+
+== Joining the dots is a different model ==
+A 1 Hz cosine sampled at 4 Hz from a peak gives 1 at time zero and 0 at one quarter second. At one eighth second the cosine value is <math>1/\sqrt{2}\approx0.707</math>, whereas straight-line interpolation gives 0.5. Filling the interval by straight segments is a choice of interpolation, not the ideal bandlimited reconstruction. Near <math>f_s/2</math>, both boundary conventions and practical anti-alias-filter transition widths deserve attention.<ref name="s" /><ref name="mit" />
+
+== References ==
+<references />

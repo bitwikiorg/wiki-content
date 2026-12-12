@@ -1,0 +1,30 @@
+{{Reading depth|base=Power spectral density|current=Technical}}
+
+= Power spectral density =
+
+== Normalization for a finite estimate ==
+Let <math>x_n</math> be <math>N</math> uniformly sampled voltage values at sample rate <math>f_s</math>. Apply a real window <math>w_n</math>, use a transform length <math>M\geq N</math>, and define a two-sided periodogram on the frequency grid of spacing <math>\Delta f=f_s/M</math>:<ref name="scipy">[https://docs.scipy.org/doc/scipy-1.16.1/tutorial/signal.html#spectral-analysis SciPy User Guide, Spectral Analysis, table of normalized windowed spectral representations]</ref>
+:<math>X_w[k]=\sum_{n=0}^{N-1}w_nx_ne^{-2\pi i kn/M},\qquad
+\widehat S_2[k]=\frac{|X_w[k]|^2}{f_s\sum_{n=0}^{N-1}w_n^2}.</math>
+The unscaled transform has units of voltage and the denominator contributes hertz, so the estimate is in V²/Hz. Summation over all <math>M</math> bins gives
+:<math>\sum_{k=0}^{M-1}\widehat S_2[k]\Delta f
+=\frac{\sum_{n=0}^{N-1}w_n^2|x_n|^2}{\sum_{n=0}^{N-1}w_n^2}.</math>
+This is the window-weighted mean square of the analyzed samples, not necessarily the unweighted mean square. Removing a mean changes the analyzed samples. The rectangular window is the special case in which the weights are all one. For real signals, fold the negative-frequency contribution into the corresponding positive-frequency bins, leaving DC and an exactly sampled Nyquist frequency undoubled. Do not apply this folding to an arbitrary complex signal.<ref name="scipy"/>
+
+== Line, broadband component, and estimator ==
+A stationary-process spectrum describes an ensemble property; a single finite-record periodogram estimates it. An ideal line is a point mass; its weight is the integrated mean-square contribution. Finite observation distributes the line according to the window's spectral response. A neighboring bump may be a sidelobe or sampling artifact, not additional broadband noise or an independent line. Welch averaging reduces estimate variability by averaging modified periodograms; with shorter segments, the broader effective window response can obscure close lines even if zero padding gives more closely spaced bins.<ref name="scipy"/><ref name="welch">[https://doi.org/10.1109/TAU.1967.1161901 Peter D. Welch, “The Use of Fast Fourier Transform for the Estimation of Power Spectra”, “The Method” and “The Variances of the Estimates”, pp. 70–72 (1967)]</ref>
+
+{{#mermaid:
+sequenceDiagram
+ participant R as Record
+ participant W as Windowed segments
+ participant P as Periodogram average
+ R->>W: Select segments and weight samples
+ W->>P: Divide squared transforms by rate and window energy
+ Note right of P: Averaging trades variability against resolution
+}}
+
+The diagram follows a record through a Welch estimate. More plotted bins do not undo the information lost by observing shorter segments. See [[Spectral leakage/Technical|Spectral leakage]] for a bin-by-bin finite-record example.
+
+== References ==
+<references />

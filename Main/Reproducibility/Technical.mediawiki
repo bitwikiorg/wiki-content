@@ -2,83 +2,25 @@
 {{Reading depth|base=Reproducibility|current=Technical}}
 = Reproducibility — Technical =
 
-== Computational state ==
-A computational result can depend on a state vector such as:
+== Specify the result and comparison ==
+Name the artifact or claim, identify the inputs and conditions to hold constant, and declare an agreement rule before checking outcomes. Recompute using the original materials to check the computation. Use new data to test whether a finding replicates under a specified design. For independent studies, compare comparable estimates and their uncertainty.<ref name="nasem">[https://www.nationalacademies.org/read/25303/chapter/6 National Academies, Reproducibility and Replicability in Science (2019), chapter 3: committee definitions]</ref>
 
-<pre>
-R = F(D, C, P, E, H, S)
-</pre>
+Bitwise identity can be appropriate for a deterministic file; a numerical result may instead be compared by the absolute difference bound ε or a scale-sensitive criterion. A finite tolerance check is a pass/fail rule, not generally a transitive equivalence relation. For a stochastic analysis, a fixed seed can replay one realization; stability across seeds addresses a different question and should specify the summaries and error bounds to compare.
 
-where:
-* <code>D</code> = data;
-* <code>C</code> = code;
-* <code>P</code> = parameters/configuration;
-* <code>E</code> = software environment/dependencies;
-* <code>H</code> = hardware/runtime behavior;
-* <code>S</code> = stochastic state/random seeds.
+== A discrepancy without a change of model ==
+In ordinary binary64 arithmetic, let a=10¹⁶, b=−10¹⁶ and c=1. Then (a+b)+c yields 1, but a+(b+c) yields 0 because b+c rounds back to b. Changing reduction order can therefore alter a computed result without changing the mathematical formula or the inputs; a different library or parallel schedule may matter. A tolerance justified before replay may accept low-order differences, but a large scientifically relevant difference calls for diagnosis rather than relaxing the rule retrospectively.<ref name="numeric">[https://www.nationalacademies.org/read/25303/chapter/7 National Academies (2019), chapter 4, Box 4-1: floating-point arithmetic in parallel computation]</ref>
 
-Reproducibility requires controlling or recording every component that materially affects R.
+{{#mermaid:graph LR;
+  X["Same three floating-point values"] --> L["Cancel large values first"];
+  X --> R["Add one to the negative large value first"];
+  L --> P["Result: one"];
+  R --> Z["Result: zero"];
+}}
 
-== Exact and tolerance-based reproducibility ==
-Exact reproducibility requires identical output.
+== A discrepancy is evidence about a check ==
+If a rerun cannot start, say whether an artifact was unavailable or whether its setup failed. If it completes but disagrees, identify the first output that differs, the magnitude and the declared criterion. If an independent study disagrees, investigate measurement, sampling, design, uncertainty and scope before attributing a cause. Replaying the same bug is a match, not validation; failing to access an input is not evidence that the scientific finding is false.
 
-Numerical/scientific reproducibility may instead define:
-
-<pre>
-distance(R1, R2) ≤ ε
-</pre>
-
-or require the same inferential conclusion under accepted numerical tolerance.
-
-The equivalence relation must be part of the specification.
-
-== Environment capture ==
-Environment capture can use:
-* containers;
-* Nix/Guix-like declarative environments;
-* lockfiles;
-* immutable package snapshots;
-* virtual machines;
-* software-bill-of-materials records.
-
-Containers do not fully capture kernel, CPU, GPU, firmware, external services, or nondeterministic scheduling.
-
-== Workflow provenance ==
-A reproducible pipeline needs dependency structure:
-
-<pre>
-input artifact hashes
-→ transformation versions
-→ parameters
-→ output artifact hashes
-</pre>
-
-Workflow DAGs plus content hashes can make omitted or stale intermediate products visible.
-
-== Randomness ==
-For stochastic algorithms, setting a seed can reproduce one pseudorandom sequence, but scientific reproducibility may require demonstrating stable conclusions across seeds rather than reusing one convenient realization.
-
-Parallel random-number generation requires explicit stream/substream control.
-
-== Floating point ==
-Floating-point addition is not associative:
-
-<pre>
-(a + b) + c ≠ a + (b + c)
-</pre>
-
-in finite precision.
-
-Parallel execution can therefore change low-order bits through different reduction order.
-
-Bitwise reproducibility may require deterministic algorithms, fixed libraries, controlled hardware, or compensated arithmetic.
-
-== Reproducibility as verification ==
-Computational reproduction verifies that a documented execution path can regenerate the reported artifact.
-
-It does not validate the underlying model, data collection, causal inference, or scientific interpretation.
+For the separate use of reproducibility in precision under changed conditions, see [[Accuracy and precision/Technical|measurement precision and reproducibility conditions]].<ref name="vim">[https://jcgm.bipm.org/vim/en/2.24.html JCGM VIM3 §2.24, reproducibility condition of measurement]</ref>
 
 == References ==
-* NASEM (2019), DOI: 10.17226/25303.
-* W3C PROV.
-* JCGM VIM3 for the distinct metrological terminology.
+<references />

@@ -1,0 +1,27 @@
+{{Reading depth|base=Confidence interval|current=Technical}}
+
+= Confidence interval =
+
+== Invert acceptance regions ==
+For data <math>X</math> and fixed parameter <math>\theta</math>, a level-<math>1-\alpha</math> confidence set <math>C(X)</math> has <math>\Pr_\theta\{\theta\in C(X)\}\geq 1-\alpha</math> at each parameter in its stated model. Given acceptance regions <math>A(\theta)</math> with that probability, set <math>C(x)=\{\theta:x\in A(\theta)\}</math>. The coverage event is exactly the event that the data fall inside the acceptance region for the true value. This is the test–interval connection for matching rejection rules and boundary conventions, not a claim that any published interval matches any reported [[P-value|p-value]].<ref name="neyman">[https://doi.org/10.1098/rsta.1937.0005 Jerzy Neyman, “Outline of a Theory of Statistical Estimation Based on the Classical Theory of Probability”, §II (1937)]</ref><ref name="apts">[https://warwick.ac.uk/fac/sci/statistics/apts/students/resources/si-notes.pdf Academy for PhD Training in Statistics, ''Statistical Inference'', Theorem 14: inversion of confidence and significance procedures]</ref>
+
+== Neyman's two-draw example ==
+For two independent uniform draws from <math>[0,\theta]</math> with <math>\theta>0</math>, let <math>M=\max(X_1,X_2)</math>. Neyman's construction accepts observed maxima between <math>\theta/2</math> and <math>\theta</math>. Since <math>\Pr_\theta(M\leq m)=(m/\theta)^2</math> on that range, the probability of drawing a maximum at least half the true endpoint is <math>1-(1/2)^2=3/4</math>. For an observed maximum <math>m</math>, inversion gives
+:<math>\theta/2\leq m\leq\theta
+\quad\Longleftrightarrow\quad m\leq\theta\leq2m.</math>
+If the observed values are 0.1 and 1.9, the realized interval is [1.9, 3.8]. The 75% arises from the procedure under the model and not from averaging across endpoints or assigning a posterior probability to this interval.<ref name="example">[https://doi.org/10.1098/rsta.1937.0005 Jerzy Neyman, “Outline of a Theory of Statistical Estimation Based on the Classical Theory of Probability”, pp. 359–360, Eqs. (54)–(67) (1937)]</ref>
+
+{{#mermaid:
+graph LR
+ T["Choose a candidate endpoint theta"] --> A["Accept if maximum lies between theta over 2 and theta"]
+ A --> Q["Fix observed maximum m"]
+ Q --> I["Keep endpoints from m to twice m"]
+}}
+
+This moves from a region for possible data at each candidate parameter to a set of parameters for one observed dataset.
+
+== Where the guarantee stops ==
+If the second reading is just a copy of the first, the maximum has the distribution of a single uniform draw, not that of two independent draws. The same interval then covers when that draw exceeds half the endpoint, with probability 1/2 rather than 3/4. The interval can still look precise while its advertised coverage is wrong. Coverage also says nothing by itself about the probability of a future reading, bias outside the assumed model, or a probability assigned to the parameter conditional on the observed data.<ref name="neyman"/>
+
+== References ==
+<references />

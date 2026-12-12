@@ -1,0 +1,23 @@
+{{Reading depth|base=Markov chain}}
+
+For a finite-state, discrete-time, time-homogeneous '''Markov chain''', write <math>P_{ij}=\Pr(X_{t+1}=j\mid X_t=i)</math>. The Markov property equates this conditional probability with the one given the entire past ending at <math>X_t=i</math>, whenever the conditioning event has positive probability. Time homogeneity is a separate assumption: it makes <math>P</math> independent of <math>t</math>.<ref name="g">Robert G. Gallager, [https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/resources/mit6_262s11_chap03/ Finite-State Markov Chains], MIT OpenCourseWare, chapter 3.</ref>
+
+== From transitions to predictions ==
+Using row distributions, <math>v_{t+1}=v_tP</math>. In the [[Markov chain/Simple|illustrative machine model]], the chance of going from Running to Stopped in two steps is <math>0.8(0.2)+0.2(0.6)=0.28</math>. The two terms correspond to distinct first-step states.
+
+{{#mermaid:sequenceDiagram
+ participant I as Initial distribution
+ participant P as Apply transition matrix
+ participant J as Next distribution
+ I->>P: Supply row vector at time t
+ P->>J: Multiply by P
+ Note over J: Test whether the result equals the input
+}}
+
+'''Reading the diagram:''' a stationary row vector is unchanged by one application of the matrix. Starting from a different vector, repeated multiplication tests a different idea: convergence.
+
+== Stationarity is not always convergence ==
+A stationary distribution solves <math>\pi P=\pi</math> and sums to one. The two-state example gives <math>\pi=(2/3,1/3)</math> because probability flow from Running to Stopped equals flow in the reverse direction. For a finite irreducible aperiodic chain, distributions converge to the unique stationary distribution. If two states alternate deterministically, the uniform distribution is still stationary, but a fixed initial state keeps alternating. Check the communicating classes and periodicity before treating the stationary distribution as a time-step forecast.<ref name="g" />
+
+== References ==
+<references />

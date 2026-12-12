@@ -1,0 +1,19 @@
+{{Reading depth|base=Entity–relationship model}}
+
+== Cardinality is a requirement, not a guess ==
+For this bibliographic example, a credit records one person, one work and a role. Admit work and person records with no known credits. Require each credit to refer to both a known work and a known person; two optional links on a credit would admit dangling credit records. A many-to-many association is compatible with these constraints because it consists of many individual credits, each linking just one person to one work.<ref name="chen">Peter P. Chen (1976), [https://doi.org/10.1145/320434.320440 ''The Entity-Relationship Model: Toward a Unified View of Data''], ''ACM Transactions on Database Systems'' 1(1):9–36.</ref>
+
+{{#mermaid:erDiagram
+ WORK ||--o{ CREDIT : receives
+ PERSON ||--o{ CREDIT : makes
+}}
+
+'''Reading the diagram:''' each credit has exactly one work and one person; a work or person can be linked to zero, one, or many credits. The diagram specifies legal records, not evidence that every actual contributor to a work is known.
+
+== Which relationship owns the context? ==
+If the same person can provide different roles on one work, the pair <code>(work,person)</code> is not a sufficient key for contributions: incorporate the role, or separately identify each credited activity if one role can recur. In a hypothetical model with a three-way assignment of worker, instrument and observation, replacing it by three pairwise links can allow a combination of all three that was never observed. Preserve the assignment tuple or make it an identifiable record instead of inferring it from the existence of the pairwise links.<ref name="chen" />
+
+The [[Relational model/Technical|relational projection]] specifies the keys, checks and query behavior. Independently test that the implementation rejects missing required participants and accepts work records with no known credits. Diagramming allowed states does not enforce them.
+
+== References ==
+<references />

@@ -4,7 +4,7 @@
  |entity_type=Concept
  |domain=Computer science
  |status=Established
- |provenance=V2 public corpus; Wave 2 compiled context
+ |provenance=Graph-based knowledge representation surveyed by Hogan et al. (2021); RDF data model and semantics specified by the W3C
 }}
 {{Reading depth|base=Knowledge graph|current=Core}}
 
@@ -22,7 +22,7 @@ Knowledge graphs are used for:
 * enterprise data;
 * artificial intelligence.
 
-There is no single universally accepted definition.
+There is no single universally accepted definition. The practical questions are what the graph identifies, what its edges mean, and what its queries can legitimately conclude.<ref>Hogan et al., [https://arxiv.org/html/2003.02320 ''Knowledge Graphs''], §§1–2; published version [https://doi.org/10.1145/3447772 DOI:10.1145/3447772].</ref>
 
 == Graph structure ==
 A graph contains nodes and edges.
@@ -98,7 +98,7 @@ The scope should be stated.
 == RDF knowledge graphs ==
 [[Resource Description Framework|RDF]] is commonly used for knowledge graphs.
 
-RDF triples naturally form a directed labeled graph.
+RDF represents statements as a set of subject–predicate–object triples. Two sources may supply the same triple, but the triple itself occurs only once in that graph. If the distinction between the two assessments matters, retain it separately. An RDF dataset can contain named graphs; the act of naming a graph does not by itself specify what the name says about origin or truth.<ref>W3C, [https://www.w3.org/TR/rdf11-concepts/#section-rdf-graph RDF 1.1 Concepts and Abstract Syntax, §3] and [https://www.w3.org/TR/rdf11-concepts/#section-dataset §4].</ref>
 
 RDFS and [[Web Ontology Language|OWL]] add richer schema/ontology semantics.
 
@@ -108,7 +108,7 @@ However, knowledge graphs can also use:
 * relational backends;
 * document stores.
 
-RDF is common, not mandatory.
+The first two are choices about representation; the backends are choices about storage. The same RDF graph might be stored in a relational engine, and the storage choice does not determine its logical semantics.
 
 == Entity resolution ==
 Large knowledge graphs frequently combine sources.
@@ -174,7 +174,7 @@ RDF graphs commonly use SPARQL.
 
 Property graphs use other graph-query languages.
 
-Queries retrieve patterns; they do not necessarily perform ontology inference unless the system's query semantics includes an entailment regime.
+A query can retrieve a chain without claiming that it also holds as a direct edge. For example, the two stated Mars and Planet triples above entail the third under RDFS. A direct type pattern with simple matching need not return it unless the result has been materialized or the query is evaluated under an appropriate entailment regime. In another graph, edges merely named <code>instanceOf</code> and <code>subclassOf</code> do not activate that rule by name alone.<ref>W3C, [https://www.w3.org/TR/rdf-schema/#ch_subclassof RDF Schema 1.1, §§3.3–3.4] and [https://www.w3.org/TR/sparql11-entailment/#RDFSEntRegime SPARQL 1.1 Entailment Regimes, §4].</ref>
 
 == Knowledge graph construction ==
 Construction can involve:
@@ -213,6 +213,17 @@ An ordinary wikilink connects titles for navigation; a category assignment class
 
 [[Related to::Knowledge representation|Knowledge representation]] gives the broader disciplinary context for selecting these structures and defining their interpretation.
 
+== One claim, two graph models ==
+The [[Measurement/Technical#Calibration|Measurement article]] cites the International Vocabulary of Metrology's two-stage calibration definition. The reviewed association is “this passage explains the method”, not “this passage verifies a particular calibration took place”. The same assessment can be recorded as an RDF assertion resource linked to its claim and source, or as a typed property-graph relationship with its own metadata. A generic citation link alone would discard the distinction between explaining a method, reporting observed evidence and qualifying a claim.<ref>JCGM, [https://jcgm.bipm.org/vim/en/2.39.html VIM3 §2.39: calibration]. For the modeling patterns, see W3C, [https://www.w3.org/TR/swbp-n-aryRelations/#useCase1 ''Defining N-ary Relations on the Semantic Web'', use case 1], and Neo4j, [https://neo4j.com/docs/getting-started/appendix/graphdb-concepts/ ''Graph database concepts''].</ref>
+
+{{#mermaid:graph LR;
+A["RDF assessment resource"] -->|source| S["VIM section 2.39"];
+A -->|claim| C["Calibration clause"];
+A -->|role| R["Explains method"];
+Q["VIM section 2.39"] -->|EXPLAINS METHOD| P["Calibration clause"];
+}}
+''Top path: a distinct resource records the assessment. Bottom path: a directed relationship records it; its metadata can be attached directly to the relationship. Both paths preserve the role and exact source, but they are not one query model. See the [[Knowledge graph/Technical#Querying one assessment in two models|worked queries]].''
+
 == Identity, scope and validation ==
 An RDF triple uses a subject, predicate and object, subject to the RDF data model's identifier and literal rules. A source graph may change over time even though an RDF graph describes a particular snapshot; separating an assertion's source revision and its time of validity can be important for reproducibility. A graph schema, type and relation vocabulary help check consistency, but they do not establish that the underlying factual assertion is true.
 
@@ -220,11 +231,7 @@ An RDF triple uses a subject, predicate and object, subject to the RDF data mode
 An automatically extracted relation should carry its source and the method that produced it. A predicted link from an embedding model is a hypothesis or recommendation until checked, not a logically entailed fact. Semantic edges that are convenient for navigation must not be invented merely to increase graph density. For BITwiki, publication in MediaWiki and a source-controlled static graph projection remain distinct states until the deployed SMW assertions are actually verified.
 
 == References ==
-* [https://doi.org/10.1145/3447772 Hogan et al. (2021), “Knowledge Graphs”, ''ACM Computing Surveys'' 54(4), article 71.]
-* [https://www.w3.org/TR/rdf-concepts/ W3C Recommendation — RDF 1.1 Concepts and Abstract Syntax; RDF graphs, triples and datasets.]
-
-* Aidan Hogan et al., "Knowledge Graphs", ''ACM Computing Surveys'' 54(4) (2021). DOI: 10.1145/3447772.
-* W3C RDF/RDFS/OWL specifications.
-* Ronald Brachman and Hector Levesque, ''Knowledge Representation and Reasoning''.
+<references />
+* Ronald Brachman and Hector Levesque, ''Knowledge Representation and Reasoning'', Morgan Kaufmann, 2004.
 
 [[Category:Computer science]]

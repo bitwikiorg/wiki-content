@@ -1,0 +1,47 @@
+{{Reading depth|base=Density of states|current=Technical}}
+
+= Density of states =
+
+== From levels to a density ==
+For independent one-particle levels <math>E_i</math>, counting each resolved spin and other distinct label separately, the finite-system DOS is <math>g(E)=\sum_i\delta(E-E_i)</math>. Integrate over a window to count levels there, including multiplicities. A continuum DOS uses a large-system limit; a numerical histogram estimates a density by dividing each bin count by its width. For an intensive result divide also by the declared system size. At equilibrium, integrating the DOS times the Fermi–Dirac occupation gives the expected number (or number density) of occupied states rather than the available count.<ref name="delft">[https://solidstate.quantumtinkerer.tudelft.nl/4_sommerfeld_model/ TU Delft, Open Solid State Notes, Sommerfeld model, “Density of states” and “Fermi–Dirac distribution”]</ref>
+
+== Parabolic edge in one, two, or three dimensions ==
+Take a single isotropic band minimum with energy <math>E_c</math>, positive effective mass <math>m^*</math>, and dispersion <math>E(\mathbf{k})=E_c+\hbar^2|\mathbf{k}|^2/(2m^*)</math>, with wavevector measured relative to the minimum. For <math>\varepsilon=E-E_c>0</math> within the parabolic regime, the wavevectors below <math>E</math> form a ball of radius proportional to <math>\sqrt{\varepsilon}</math>. The cumulative count therefore grows as <math>\varepsilon^{d/2}</math>, where <math>d</math> is the number of continuous wavevector components. Differentiation gives<ref name="delft"/>
+:<math>g_d(E)\propto
+\begin{cases}
+\varepsilon^{-1/2} & d=1,\\
+1 & d=2,\\
+\varepsilon^{1/2} & d=3.
+\end{cases}</math>
+Below <math>E_c</math> this band contributes no states. Independent equivalent valleys or spins multiply the corresponding contribution only if their edges and dispersions agree. Confinement may leave several separate subband edges.<ref name="stern">[https://ncatlab.org/nlab/files/Stern-ElectronsInHeterojunctions.pdf#page=1 Frank Stern, “Electrons in Heterojunctions”, §1, Eqs. (1)–(2)]</ref> The exponents do not apply to arbitrary dispersions, and different dimensions have different normalization units.<ref name="delft"/>
+
+{{#mermaid:
+graph TD
+ A["Count wavevectors inside radius k"] --> B["Radius grows as square root of energy above edge"]
+ B --> C1["1D: cumulative count grows as square root"]
+ B --> C2["2D: cumulative count grows linearly"]
+ B --> C3["3D: cumulative count grows as power three halves"]
+ C1 --> D1["DOS falls as inverse square root"]
+ C2 --> D2["DOS is constant"]
+ C3 --> D3["DOS rises as square root"]
+}}
+
+The diagram compares the accumulated count with its derivative for each dimension. An example without comparing unlike units: quadruple the window width measured upward from the edge, keeping both windows within the parabolic regime and using the same normalization within each dimension. The expected counts are then multiplied by 2, 4, and 8, respectively. A one-dimensional DOS can diverge at the edge while its cumulative count still goes to zero as the window shrinks.
+
+== Local density and measured signal ==
+In a one-particle picture a local DOS weights each spectral contribution by <math>|\psi_i(\mathbf r)|^2</math>. Summing by energy alone loses this position dependence. Tersoff and Hamann derived a low-bias proportionality between tunneling response and surface LDOS at the tip position in an idealized model. Interpreting differential conductance versus bias as LDOS additionally relies on approximations such as a weak tunneling junction, a simple tip state, an approximately constant tip DOS in the window, and negligible thermal smearing on the energy scale of interest. The measured signal can reflect tip and sample states, tunneling matrix elements and energy broadening, not just the count of states. An absent spectral peak alone is not evidence of a bulk [[Band gap|gap]].<ref name="th">[https://doi.org/10.1103/PhysRevB.31.805 J. Tersoff and D. R. Hamann, “Theory of the scanning tunneling microscope”, Physical Review B 31, 805–813 (1985)]</ref><ref name="fischer">[https://doi.org/10.1021/jacs.5c08166 “Multireference Theory of Scanning Tunneling Spectroscopy Beyond One-Electron Molecular Orbitals: Can We Image Molecular Orbitals?”, Eq. (8) and preceding discussion]</ref>
+
+{{#mermaid:
+sequenceDiagram
+ participant S as Sample states
+ participant L as Local density
+ participant P as Probe response
+ S->>L: Weight states by amplitude at position
+ L->>P: Simple tip limit can track local density
+ Note right of P: Tip states and energy smearing can change the trace
+}}
+
+The diagram separates spatial weighting from the additional physics of the probe. Its arrows do not imply that arbitrary measurements can be inverted to find the total DOS.
+
+== References ==
+<references />

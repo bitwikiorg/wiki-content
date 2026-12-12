@@ -1,0 +1,25 @@
+{{Reading depth|base=Rate-distortion theory|current=Technical}}
+= Rate-distortion theory — Technical =
+
+With a memoryless source and expected per-symbol distortion, a concrete encoder supplies an upper bound on the minimum rate. A converse bounds what ''any'' allowed encoder can achieve. The reproduction alphabet and distortion rule are part of the problem, not diagnostics applied after choosing a compressor.<ref>Claude E. Shannon, [https://gwern.net/doc/cs/algorithm/information/1959-shannon.pdf#page=10 ''Coding Theorems for a Discrete Source With a Fidelity Criterion''], theorem 1 and converse.</ref>
+
+== Compare an achievable point with a limit ==
+Use the [[Quantization/Technical#Distortion for a fixed partition|four-input model]] with probabilities <math>(1/8,1/8,3/8,3/8)</math>, squared-error loss and real-valued reproductions. For zero distortion, <math>\hat X=X</math> almost surely and <math>R(0)=H(X)=1+h_2(1/4)\approx1.811</math> bits per sample. Independent reproduction achieves zero mutual information; under squared error, among independent reproductions the best is the constant <math>E[X]=2</math>. The minimum distortion at zero rate is <math>\operatorname{Var}(X)=1</math>, since <math>E[X^2]=5</math>.<ref>Claude E. Shannon, [https://gwern.net/doc/cs/algorithm/information/1959-shannon.pdf#page=10 theorem 1 and minimum mutual information]; [https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=16 theorem 9 for exact coding]. The numerical values specialize these results to the stated source.</ref>
+
+At the interior point <math>D=1/4</math>, pair means and lossless coding of the resulting two labels achieve rates approaching <math>h_2(1/4)\approx0.811</math> bits per sample. Thus <math>R(1/4)\le h_2(1/4)</math>, not necessarily equality. Lossless coding of the labels saves bits within that design; it adds no distortion and does not restore the original labels.<ref>Claude E. Shannon, [https://gwern.net/doc/cs/algorithm/information/1959-shannon.pdf#page=10 theorem 1, rate versus average reconstruction distortion].</ref>
+
+{| class="wikitable"
+! Reconstruction !! Expected squared error !! Asymptotic bits per source symbol
+|-
+| Exact input || 0 || Minimum 1.811…
+|-
+| Two fixed pair means || 0.25 || Achievable limit for this design 0.811…
+|-
+| Always 2 || 1 || 0
+|}
+
+== What the comparison does not show ==
+The table does not trace the full function <math>R(D)</math>. If the distortion rule instead counts every unequal original–reproduction pair as one mismatch, the same pair-mean decoder always mismatches: neither 0.5 nor 2.5 equals any source symbol. This is why specifying both allowed outputs and the cost of their errors matters before comparing rates. The same reconstruction has squared error 0.25 and mismatch rate 1.<ref>Claude E. Shannon, [https://gwern.net/doc/cs/algorithm/information/1959-shannon.pdf#page=1 introduction: dependence on the fidelity criterion].</ref>
+
+== References ==
+<references />

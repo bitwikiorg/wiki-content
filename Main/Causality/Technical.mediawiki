@@ -2,6 +2,8 @@
 {{Reading depth|base=Causality|current=Technical}}
 = Causality — Technical =
 
+'''Causal inference''' distinguishes the effect being asked about, the assumptions that let data answer the question, and the estimate that a particular sample yields. This page contrasts potential outcomes and structural causal models, then shows why conditioning can remove one source of bias and introduce another.
+
 == Causal estimands ==
 In the potential-outcomes framework, a unit may be associated with potential outcomes such as:
 
@@ -16,7 +18,7 @@ An individual treatment effect can be written:
 Y(1) - Y(0)
 </pre>
 
-but both potential outcomes for the same unit cannot generally be observed simultaneously. Causal inference therefore targets population quantities such as the average treatment effect under assumptions about assignment, consistency, interference, selection, and measurement.
+but both potential outcomes for the same unit cannot generally be observed simultaneously. One common population estimand is the average treatment effect, E[Y(1) − Y(0)]. Define the population, each treatment condition and the outcome horizon before estimation. For a simple randomized study, consistency links the observed outcome to the assigned condition, a positive assignment probability leaves each condition observable, and lack of interference lets the outcome be described without specifying everyone else's assignment. Randomization does not, by itself, prevent missing outcomes, poor measurement, or differences between assignment and treatment received.<ref name="rubin1974">Donald B. Rubin (1974), [https://dash.harvard.edu/entities/publication/73120378-82c0-6bd4-e053-0100007fdf3b Estimating causal effects of treatments in randomized and nonrandomized studies], <i>Journal of Educational Psychology</i> 66(5):688–701.</ref>
 
 == Structural causal models ==
 A structural causal model represents variables through structural assignments such as:
@@ -36,14 +38,41 @@ P(Y | X=x)          observational
 P(Y | do(X=x))      interventional
 </pre>
 
-These quantities need not be equal.
+These quantities need not be equal.<ref name="pearl2009">Judea Pearl (2009), [https://doi.org/10.1214/09-SS057 Causal inference in statistics: An overview], <i>Statistics Surveys</i> 3:96–146, §§3.2–3.3.</ref>
+
+== Worked model: when adjusting helps ==
+Suppose a plant assigns newer equipment to jobs with higher difficulty. The graph below models difficulty as a common cause of equipment choice and failure. This is a hypothesis about the assignment process, not a result inferred from the observed correlation. If difficulty is an adequate adjustment set, all compared equipment choices occur at every relevant difficulty, and the intervention is well defined, compare failure risks within difficulty levels and average those risks using the same target distribution of difficulty for both equipment choices.<ref name="pearl2009" />
+
+{{#mermaid:graph LR;
+D["Job difficulty"] --> E["Equipment choice"];
+D --> F["Job failure"];
+E --> F;
+}}
+
+For binary equipment choice E and a discrete sufficient adjustment set D, the population risk after setting E to e is then:
+
+<pre>
+Pr(F = 1 | do(E = e)) = Σd Pr(F = 1 | E = e, D = d) Pr(D = d)
+</pre>
+
+Replacing Pr(D = d) with Pr(D = d | E = e) answers a different question: it averages over the jobs that happened to receive e. A DAG does not establish that the records measure difficulty adequately or that adjustment assumptions hold.<ref name="pearl2009" />
 
 == Confounding and identification ==
 A causal effect is '''identified''' when it can be uniquely determined from the observed distribution plus stated assumptions.
 
 In a causal graph, a common cause of exposure and outcome can produce confounding. Conditioning on a common effect (a collider) can open a noncausal path and introduce selection bias, for example when inclusion in an analysis depends on both exposure and outcome.<ref>Hernán MA, Hernández-Díaz S, Robins JM (2004). [https://pubmed.ncbi.nlm.nih.gov/15308962/ A structural approach to selection bias]. ''Epidemiology'' 15(5):615–625. doi:10.1097/01.ede.0000135174.63482.43.</ref>
 
-Graphical criteria, randomized assignment, adjustment sets, instrumental variables, front-door/back-door strategies, natural experiments, and longitudinal methods provide different identification strategies under different assumptions.
+=== When conditioning creates an association ===
+Now suppose two independent faults A and B trigger an inspection S whenever at least one fault is present. The arrows point from each fault to a common effect, S. Observing inspected units does not tell us whether either fault causes the other.
+
+{{#mermaid:graph LR;
+A["Fault A"] --> S["Inspection"];
+B["Fault B"] --> S;
+}}
+
+If each fault has probability one-half, the four joint outcomes are initially equally likely. Restricting the data to S = 1 excludes the no-fault outcome. When A is absent in the selected data, B must be present. When A is present, B appears in only half of the remaining cases. The selection rule created an association between independent faults. This is why the instruction to control for every available variable is unsafe: the exclusion or inclusion of a variable must follow the modeled data-generating process.<ref name="pearl2009" />
+
+Randomized assignment, adjustment sets, instruments and longitudinal methods are not interchangeable. Each identifies particular effects under its own assumptions. Precision and model fit cannot salvage non-identification.
 
 == Counterfactuals ==
 Counterfactual theories analyze causation partly through dependence between actual events and relevant alternative possibilities.
@@ -67,7 +96,10 @@ Boundary choices can change both identifiability and interpretation.
 
 == References ==
 <references />
-* Pearl, ''Causality'', 2nd ed. (2009), DOI: 10.1017/CBO9780511803161.
-* Rubin (1974), DOI: 10.1037/h0037350.
-* Hernán & Robins, ''Causal Inference: What If'' (2020).
-* Stanford Encyclopedia of Philosophy — Counterfactual Theories of Causation; Causation and Manipulability.
+== Related reading ==
+* [[Causality/Simple|Simple: common causes and intervention]]
+* [[Selection bias]]
+* [[Simpson's paradox]]
+* [https://miguelhernan.org/whatifbook Hernán and Robins, <i>Causal Inference: What If</i>]
+* [https://plato.stanford.edu/entries/causation-mani/ <i>Stanford Encyclopedia of Philosophy</i>: Causation and Manipulability]
+* [https://plato.stanford.edu/entries/causation-counterfactual/ <i>Stanford Encyclopedia of Philosophy</i>: Counterfactual Theories of Causation]

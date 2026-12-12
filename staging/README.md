@@ -119,6 +119,8 @@ python staging/compiler/build.py --out build/staging \
 
 Open the generated **Evidence preview** link. It shows reviewed citation
 assessments separately from resolved, one-hop authored semantic relationships.
+Each evidence row links back to the presentation and, when recorded, the
+exact section in the static reader. A sectionless row links to the page top.
 The report includes readable tables, a JSON download with ledger digests, and
 Graphviz DOT source (up to 12 associations and 12 authored edges). The
 N-Triples download includes the full selected evidence slice and its ledger

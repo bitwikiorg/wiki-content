@@ -103,10 +103,16 @@ def render(data: dict) -> str:
         source = row["source_url"]
         reference = f'<a href="{escape(source, quote=True)}" rel="noreferrer">{title}</a>' if source.startswith("https://") else title
         target = row["presentation"] + (" § " + row["locator"] if row["locator"] else "")
+        # The exporter validated the local presentation and any exact section.
+        # Use the existing workbench route, not a native wiki fragment URL.
+        target_href = "../#/wiki/" + quote(row["presentation"].replace(" ", "_"), safe="")
+        if row["locator"]:
+            target_href += "?section=" + quote(row["locator"], safe="")
+        target_link = f'<a href="{target_href}">{escape(target)}</a>'
         kind = f"{row['relation']} ({row['target_kind']})"
         work = f"<br><span>Work: <code>{escape(row['work_id'])}</code></span>" if row["part_of"] else ""
         rows.append(
-            f"<tr><td>{reference}{work}</td><td><strong>{escape(kind)}</strong><br>{escape(target)}"
+            f"<tr><td>{reference}{work}</td><td><strong>{escape(kind)}</strong><br>{target_link}"
             f"<br>{escape(row['claim'])}</td><td>{escape(row['verification'])}</td></tr>"
         )
     counts = data["counts"]

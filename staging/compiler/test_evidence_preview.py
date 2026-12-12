@@ -46,6 +46,14 @@ class EvidencePreviewTests(unittest.TestCase):
             self.assertIn('href="./neighborhood.nt" download', evidence_page)
             self.assertIn('href="./neighborhood.rq" download', evidence_page)
             self.assertIn("not the authored semantic edges", evidence_page)
+            self.assertIn(
+                '<a href="../#/wiki/Markov_chain%2FTechnical?section=Stationarity%20is%20not%20always%20convergence">'
+                'Markov chain/Technical § Stationarity is not always convergence</a>', evidence_page,
+            )
+            self.assertIn(
+                '<a href="../#/wiki/Markov_chain?section=Historical%20example">'
+                'Markov chain § Historical example</a>', evidence_page,
+            )
 
     def test_unreviewed_inputs_fail_before_existing_output_is_replaced(self):
         with tempfile.TemporaryDirectory() as folder:

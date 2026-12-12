@@ -1,0 +1,22 @@
+{{Reading depth|base=Metastability (digital electronics)|current=Simple}}
+= Metastability (digital electronics) — Simple =
+
+'''Metastability''' is when a circuit takes unexpectedly long to settle on a valid zero or one. A digital circuit uses two symbols, but it carries them using physical voltages that take time to change. If an input changes very close to the instant a register tries to read it, the next stage can need an answer before the register has settled.<ref>[https://doi.org/10.1109/T-C.1973.223730 Thomas J. Chaney and Charles E. Molnar (1973), “Anomalous Behavior of Synchronizer and Arbiter Circuits,” ''IEEE Transactions on Computers'' C-22(4): 421–422], oscilloscope figures and accompanying observations.</ref>
+
+== Values and deadlines are different ==
+Researchers observed circuits that took different amounts of time to settle on different trials. In some tests the output still switched cleanly once it started moving; the problem was how late the switch began, not whether the final signal had a third value.<ref>[https://doi.org/10.1109/T-C.1973.223730 Chaney and Molnar (1973)], p. 422.</ref>
+
+{{#mermaid:
+graph LR
+  A["Input changes near capture"] --> B["Output may settle on time"]
+  A --> C["Output may settle too late"]
+  B --> D["Next stage can use the value"]
+  C --> E["Next stage may not read a valid value"]
+}}
+Both outcomes can end with zero or one. Timeout is about when the value is usable, not which value it eventually becomes.
+
+== Waiting helps but does not solve every problem ==
+A synchronizer gives a changing input more time to settle before other logic uses the result. It cannot promise a short event will be seen at all, or that bits captured independently form the same word. Those are different questions from how long one register takes to settle.<ref>[https://doi.org/10.1109/MDT.2011.113 Ran Ginosar (2011), “Metastability and Synchronizers: A Tutorial,” ''IEEE Design &amp; Test of Computers'' 28(5): 23–35], synchronizers and data transfer.</ref>
+
+== References ==
+<references />

@@ -1,0 +1,32 @@
+{{Reading depth|base=Metastability (digital electronics)|current=Technical}}
+= Metastability (digital electronics) — Technical =
+
+== Distinguish observations from the model ==
+Chaney and Molnar documented abnormal transient responses in real circuits. In selected observations from a D-type element, the onset of a transition took longer and varied across trials while the transition itself could retain an ordinary rise time. These observations establish that final Boolean levels and nominal switching times do not describe all behavior. They do not estimate a universal tail constant or establish that every late transition has the same waveform.<ref>[https://doi.org/10.1109/T-C.1973.223730 Thomas J. Chaney and Charles E. Molnar (1973), “Anomalous Behavior of Synchronizer and Arbiter Circuits,” ''IEEE Transactions on Computers'' C-22(4): 421–422], p. 422 and Figure 5.</ref>
+
+A small offset from an unstable balance in a regenerative model can grow approximately exponentially. If the initial offset has a smooth nonzero probability density near zero, that model yields a tail proportional to <math>\exp(-t/\tau)</math> for remaining unresolved after time <math>t</math>. The tail is conditional on the model and sampling opportunities, and physical values for its parameters depend on the circuit, environment and measurement criterion. Parameter fitting is a separate step. Xilinx's device-specific study, for example, compares measured event intervals with fitted behavior for a particular device family rather than deriving one parameter for all registers.<ref>[https://doi.org/10.1109/MDT.2011.113 Ran Ginosar (2011), “Metastability and Synchronizers: A Tutorial,” ''IEEE Design &amp; Test of Computers'' 28(5): 23–35], sections on metastability and synchronizer reliability.</ref><ref>[https://docs.amd.com/api/khub/documents/L4TL7bB1lC0UKXDZtPmCiw/content Peter Alfke (2005), ''Metastable Recovery in Virtex-II Pro FPGAs'', XAPP094 v3.0], Table 1 and Figure 2.</ref>
+
+== Compare relative delay and absolute rate ==
+Under one exponential tail with unchanged circuit and opportunity conditions, adding one time constant multiplies the unresolved-event probability by <math>e^{-1}\approx0.368</math>. Adding two constants multiplies it by <math>e^{-2}\approx0.135</math>. Neither value is by itself a failure probability: both are ratios to a baseline. Estimating a rate per second also requires the rate of relevant sampling opportunities and an observation criterion. An observation campaign with zero late events does not establish zero probability.<ref>[https://doi.org/10.1109/MDT.2011.113 Ran Ginosar (2011), “Metastability and Synchronizers: A Tutorial”], synchronizer reliability model.</ref>
+
+{{#mermaid:
+stateDiagram-v2
+  state "Capture attempt" as sample
+  state "Unresolved at intermediate time" as early
+  state "Settled by later deadline" as ok
+  state "Still unresolved at deadline" as late
+  [*] --> sample
+  sample --> early
+  sample --> ok
+  early --> ok
+  early --> late
+}}
+The state diagram follows the observation status over time, not a third Boolean value. A later deadline gives some previously unresolved cases time to enter the settled group.
+
+== A settled bit is not a coherent message ==
+Resolving a register's voltage state, observing an event at all, and transferring a stable multibit word are separate problems. A pulse might not coincide with any sampling edge. A word can emerge assembled from different source updates even though each individual bit is settled. The first issue is an analog resolution risk; the latter two involve event visibility and transfer semantics.<ref>[https://doi.org/10.1109/MDT.2011.113 Ran Ginosar (2011), “Metastability and Synchronizers: A Tutorial”], guidance on synchronizers, handshakes and multibit paths.</ref>
+
+''Related topics:'' [[Signal/Technical|Signal]] distinguishes sampling from quantization; [[Feedback]] explains regeneration in a broader setting.
+
+== References ==
+<references />

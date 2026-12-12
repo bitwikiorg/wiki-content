@@ -1,0 +1,109 @@
+"""Adversarial source/identity checks for the portable reference bridge."""
+import csv
+import io
+import json
+import sqlite3
+import tempfile
+import unittest
+from pathlib import Path
+
+from export_reference_evidence import COLUMNS, DCT, collect, has_ref, reference
+
+
+class ExportReferenceEvidenceTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        (self.root / "Main" / "Example").mkdir(parents=True)
+        (self.root / "Main/Example.mediawiki").write_text("canonical example")
+        (self.root / "Main/Example/Simple.mediawiki").write_text(
+            '<ref name="key">[https://doi.org/10.1234/first Primary work]</ref>\n'
+            '== Checked section ==\nA claim.<ref name="key" />\n'
+            '== Uncited section ==\nNo citation.\n'
+        )
+        self.work = {"id": "doi:10.1234/FIRST", "url": "https://doi.org/10.1234/first",
+                     "title": "Primary work", "verification": "Full paper; example checked",
+                     "discovered_via": ["Comparator", "Original work"]}
+        self.candidate = {"id": "ref:unchecked", "title": "Discovery-only",
+                          "verification": "comparator-bibliography-only",
+                          "discovered_via": ["Comparator"]}
+        self.link = {"reference_id": self.work["id"], "article": "Example",
+                     "presentation": "Example/Simple", "locator": "Checked section",
+                     "predicate": "qualifies", "claim": "A claim."}
+
+    def ledger(self, links, refs=None, name="first.json", shape="claim_reference_links"):
+        path = self.root / name
+        path.write_text(json.dumps({"references": refs or [self.work, self.candidate], shape: links}))
+        return path
+
+    def test_join_preserves_qualifies_and_excludes_unlinked_candidates(self):
+        rows, rejected = collect(self.root, [self.ledger([self.link])])
+        self.assertEqual(rejected, [])
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["reference_id"], "doi:10.1234/first")
+        self.assertEqual(rows[0]["predicate_iri"], DCT + "references")
+        buffer = io.StringIO()
+        writer = csv.DictWriter(buffer, fieldnames=COLUMNS, delimiter="\t")
+        writer.writeheader()
+        writer.writerows(rows)
+        buffer.seek(0)
+        with sqlite3.connect(":memory:") as db:
+            db.executescript("create table works(id text primary key, title text);"
+                             "create table links(work text, relation text, target_kind text);")
+            for row in csv.DictReader(buffer, delimiter="\t"):
+                db.execute("insert or ignore into works values (?,?)", (row["reference_id"], row["reference_title"]))
+                db.execute("insert into links values (?,?,?)", (row["reference_id"], row["relation"], row["target_kind"]))
+            self.assertEqual(db.execute(
+                "select title,relation,target_kind from works join links on works.id=links.work"
+            ).fetchall(), [("Primary work", "qualifies", "claim")])
+            self.assertEqual(db.execute(
+                "select id from works where id='ref:unchecked' union select work from links where relation='supports_claim'"
+            ).fetchall(), [])
+
+    def test_reject_unknown_dangling_wrong_section_and_unverified(self):
+        malformed = [
+            {**self.link, "predicate": "proves"},
+            {**self.link, "reference_id": "ref:undeclared"},
+            {**self.link, "locator": "Uncited section"},
+            {**self.link, "reference_id": self.candidate["id"]},
+            {**self.link, "presentation": "Example/Technical"},
+            {**self.link, "presentation": "../../Other"},
+        ]
+        rows, rejects = collect(self.root, [self.ledger(malformed)])
+        self.assertEqual(rows, [])
+        self.assertEqual(len(rejects), len(malformed))
+        for fragment in (
+            "unsupported relation", "undeclared reference", "scoped source citations",
+            "does not qualify", "missing Main-space source", "does not belong",
+        ):
+            self.assertTrue(any(fragment in r["reason"] for r in rejects), fragment)
+
+    def test_exact_doi_and_ambiguous_named_citation(self):
+        w = reference(self.work)
+        self.assertFalse(has_ref("", "<ref>https://doi.org/10.1234/first.extra</ref>", w))
+        self.assertTrue(has_ref("", "<ref>doi:10.1234/FIRST.</ref>", w))
+        p = '<ref name="x">doi:10.1234/first</ref><ref name="x">Different work</ref>'
+        self.assertFalse(has_ref(p, '<ref name="x" />', w))
+
+    def test_portable_semantics_and_order_independent_dedup(self):
+        relation = {"reference_id": self.work["id"], "relation": "about",
+                    "target_kind": "concept", "target": "Example"}
+        a = self.ledger([self.link])
+        b = self.ledger([relation], name="second.json", shape="links")
+        rows, rejected = collect(self.root, [a, b])
+        self.assertEqual(rejected, [])
+        self.assertEqual(rows, collect(self.root, [b, a, b])[0])
+        claim = next(row for row in rows if row["target_kind"] == "claim")
+        concept = next(row for row in rows if row["target_kind"] == "concept")
+        self.assertEqual(concept["predicate_iri"], DCT + "subject")
+        self.assertEqual(concept["subject_iri"], claim["object_iri"])
+        self.assertNotEqual(concept["object_iri"], claim["subject_iri"])
+
+    def test_resolver_conflict_is_not_silently_merged(self):
+        with self.assertRaisesRegex(ValueError, "same work"):
+            reference({**self.work, "url": "https://doi.org/10.1234/different"})
+        a = self.ledger([self.link])
+        b = self.ledger([self.link], [{**self.work, "title": "Conflicting work"}], name="conflict.json")
+        with self.assertRaisesRegex(ValueError, "identity conflict"):
+            collect(self.root, [a, b])

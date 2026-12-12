@@ -1,0 +1,160 @@
+{
+  "subject": "Power spectral density and Spectral leakage",
+  "review_date": "2026-12-12",
+  "baseline": "0dc33b567b322a2c943319496f8007bf5a8ed4ef",
+  "scope": "Window response, PSD normalization, broadband vs ideal line interpretation and a synthetic finite DFT. No operational target or invasive procedure.",
+  "article_paths": [
+    "Main/Power spectral density.mediawiki",
+    "Main/Power spectral density/Simple.mediawiki",
+    "Main/Power spectral density/Technical.mediawiki",
+    "Main/Spectral leakage.mediawiki",
+    "Main/Spectral leakage/Simple.mediawiki",
+    "Main/Spectral leakage/Technical.mediawiki"
+  ],
+  "before": "PSD canonical only; Signal/Technical mentioned leakage but no exact canonical equivalent or alias. No general Fourier treatment changed.",
+  "after": "Open paired depths for existing PSD, and canonical/paired depth spectral leakage with explicit separation of plotted grid spacing from resolving power.",
+  "comparators": [
+    {
+      "name": "Wikipedia Spectral leakage",
+      "url": "https://en.wikipedia.org/wiki/Spectral_leakage",
+      "outcome": "read",
+      "finding": "Direct checked finite windows and chosen bin frequencies; adds analytically checked exact energy partition."
+    },
+    {
+      "name": "Wikipedia Spectral density",
+      "url": "https://en.wikipedia.org/wiki/Spectral_density",
+      "outcome": "read",
+      "finding": "Direct checked estimators and total mean square; distinguishes process spectrum, PSD estimate, and line mass."
+    },
+    {
+      "name": "PlanetMath Discrete Fourier transform (curated)",
+      "url": "https://planetmath.org/discretefouriertransform",
+      "outcome": "read-adjacent",
+      "finding": "Direct treatment of projection onto sinusoidal grid supports alignment as comparison, not authority for normalization/window trade-offs."
+    },
+    {
+      "name": "Scholarpedia Measures of neuronal signal synchrony",
+      "url": "https://www.scholarpedia.org/article/Measures_of_neuronal_signal_synchrony",
+      "outcome": "indexed-adjacent-only",
+      "finding": "Indexed Welch discussion; direct open blocked, not treated as evidence."
+    },
+    {
+      "name": "Grokipedia",
+      "url": "https://grokipedia.com",
+      "outcome": "not-accessed-policy",
+      "finding": "No retry of prior blocked access; no inference of absence."
+    }
+  ],
+  "references": [
+    {
+      "id": "url:scipy-1.16.1-spectral-analysis",
+      "title": "SciPy 1.16.1 User Guide: Spectral Analysis",
+      "url": "https://docs.scipy.org/doc/scipy-1.16.1/tutorial/signal.html#spectral-analysis",
+      "verification": "page-checked: continuous/time-discrete voltage units, normalization c-den as window energy, finite spectral width and zero padding, Welch comparison",
+      "discovered_via": [
+        "Official versioned docs or full primary author paper via university archive"
+      ],
+      "use": "cited"
+    },
+    {
+      "id": "doi:10.1109/tau.1967.1161901",
+      "title": "The Use of Fast Fourier Transform for the Estimation of Power Spectra: A Method Based on Time Averaging over Short, Modified Periodograms",
+      "url": "https://doi.org/10.1109/TAU.1967.1161901",
+      "verification": "page-checked: author original pp. 70–72 from university archive, method averages modified periodograms; variance formula accounts for overlap correlations",
+      "discovered_via": [
+        "Official versioned docs or full primary author paper via university archive"
+      ],
+      "use": "cited"
+    },
+    {
+      "id": "doi:10.1109/proc.1978.10837",
+      "title": "On the Use of Windows for Harmonic Analysis with the Discrete Fourier Transform",
+      "url": "https://doi.org/10.1109/PROC.1978.10837",
+      "verification": "page-checked: paper copy held at UNR, §§II–III and Fig. 10, p. 57, leakage and window response; later figures measure main-lobe/sidelobe trade-off",
+      "discovered_via": [
+        "Official versioned docs or full primary author paper via university archive"
+      ],
+      "use": "cited"
+    }
+  ],
+  "links": [
+    {
+      "reference_id": "url:scipy-1.16.1-spectral-analysis",
+      "relation": "defines",
+      "target_kind": "claim",
+      "target": "Power spectral density/Simple#Height is not amount",
+      "claim": "Voltage density is V squared per Hz, band area gives mean-square contribution."
+    },
+    {
+      "reference_id": "url:scipy-1.16.1-spectral-analysis",
+      "relation": "formalizes",
+      "target_kind": "claim",
+      "target": "Power spectral density/Technical#Normalization for a finite estimate",
+      "claim": "Window energy normalizes the squared DFT; integrating all bins gives window-weighted mean square."
+    },
+    {
+      "reference_id": "url:scipy-1.16.1-spectral-analysis",
+      "relation": "qualifies",
+      "target_kind": "claim",
+      "target": "Power spectral density/Technical#Line, broadband component, and estimator",
+      "claim": "Finite records represent ideal tones by spectral responses; sampling a finer grid does not narrow these responses."
+    },
+    {
+      "reference_id": "doi:10.1109/tau.1967.1161901",
+      "relation": "explains_method",
+      "target_kind": "claim",
+      "target": "Power spectral density/Technical#Line, broadband component, and estimator",
+      "claim": "Welch estimates average short modified periodograms, with resolution controlled by segment window."
+    },
+    {
+      "reference_id": "doi:10.1109/proc.1978.10837",
+      "relation": "defines",
+      "target_kind": "claim",
+      "target": "Spectral leakage#Overview",
+      "claim": "A spectral line measured off its centered frequency can appear through the window response."
+    },
+    {
+      "reference_id": "doi:10.1109/proc.1978.10837",
+      "relation": "explains_method",
+      "target_kind": "claim",
+      "target": "Spectral leakage/Simple#One tone can occupy many bins",
+      "claim": "A finite observation produces bins with nonzero output from one ideal frequency."
+    },
+    {
+      "reference_id": "url:scipy-1.16.1-spectral-analysis",
+      "relation": "qualifies",
+      "target_kind": "claim",
+      "target": "Spectral leakage/Simple#One tone can occupy many bins",
+      "claim": "Tapering and zero padding are different operations; more bins do not add recorded samples."
+    },
+    {
+      "reference_id": "doi:10.1109/proc.1978.10837",
+      "relation": "formalizes",
+      "target_kind": "claim",
+      "target": "Spectral leakage/Technical#Shifted window response",
+      "claim": "Window transforms of a finite tone are centered at the tone frequency."
+    },
+    {
+      "reference_id": "doi:10.1109/proc.1978.10837",
+      "relation": "formalizes",
+      "target_kind": "claim",
+      "target": "Spectral leakage/Technical#Eight-sample example",
+      "claim": "Rectangular-window response gives the two nearest-bin weights via a geometric sum."
+    },
+    {
+      "reference_id": "url:scipy-1.16.1-spectral-analysis",
+      "relation": "qualifies",
+      "target_kind": "claim",
+      "target": "Spectral leakage/Technical#Eight-sample example",
+      "claim": "Frequency spacing changes under padding while main-lobe width does not; bin contribution and per-hertz scaling differ."
+    }
+  ],
+  "validation": {
+    "figures": 4,
+    "types": [
+      "flowchart",
+      "sequence diagram"
+    ],
+    "runtime": "Offline Mermaid 8.14 SVG and KaTeX strict on exact index source; not native MediaWiki."
+  }
+}

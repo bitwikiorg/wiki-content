@@ -24,6 +24,18 @@ A single named Cite definition may list several sources and then be reused acros
 
 Use the local gate: `python skills/bitwiki-article-quality/scripts/check_reference_ledger.py path/to/ledger.json`. [Control chart's worked example](../evaluations/control-chart-ledger.json) gives the required v1 keys and separates discovery from per-claim verification. The gate checks structure, exact local claim locators, duplicate locator IDs, recognized link/status vocabulary, and required evidence notes. It does not decide whether a source is authoritative or a claim is true; examine the located passage and rerun the derivation yourself. If a claim locator breaks after editing, remap the evidence against the new text rather than downgrading test coverage.
 
+### Review cited entries that have no typed link
+
+When reviewing a changed subject, inspect ledger entries marked cited that lack a typed association in `links` or `claim_reference_links`. In that revision, resolve named references within their own presentation and section. Record the reference ID, section, whether the citation appears inline or only in the bibliography, what was checked, and either the proposed link or why the item should remain unlinked.
+
+An inline match locates a citation; it does not establish support for the claim. Independently check the passage before linking. Do not turn metadata checks, bibliography visibility or out-of-scope evidence into claim support. This is an advisory review, not a reason to fail CI, auto-link, promote a verification status or remove a citation.
+
+Examples reproduced at `3782df3`:
+
+- JCGM VIM3 entry 2.20 appears inline in Accuracy and precision/Technical under “Conditions are part of the result.” Review it for repeatability; the adjacent reproducibility clause is a different assertion.
+- Ziegler also appears inline in Hypercube/Technical, but the ledger records only the book identity and contents. Leave it unlinked pending passage review.
+- Sweller (1988) appears only in Cognitive load’s bibliography at this revision. Do not count it as inline evidence.
+
 ### Read back a remediation, not just its linter
 
 For a previously diagnosed gap, record the verified prior and fixed Git refs and inspect only the affected family unless the scope actually grew. Existing repository audit output should narrow the search. A warning disappearing is not equivalent to correcting the content: removing a migration marker, or rewriting it in a form the regex misses, can look like success. For an intentionally repaired provenance value, also check the replacement's actual source/lineage and its supporting locators. Omission is otherwise appropriate when the field cannot be justified. For a depth repair, show that both expected nonredirect presentations exist under the same subject. Keep screenshot/render and semantic assertions as separate checks. See the [pinned readback](../evaluations/corpus-structure-pr166.md#remediation-readback-v07).

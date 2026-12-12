@@ -1,0 +1,34 @@
+{{Reading depth|base=Measurement invariance|current=Technical}}
+
+'''Measurement invariance''' in a multi-group factor model concerns restrictions on how the observed indicators depend on a latent variable. For a continuous indicator <math>Y_{jg}</math> on item <math>j</math> in group <math>g</math>, consider
+<math display="block">Y_{jg}=\nu_{jg}+\lambda_{jg}\eta_g+\epsilon_{jg},\qquad E[\epsilon_{jg}\mid\eta_g]=0.</math>
+Here <math>\nu_{jg}</math> is the conditional intercept, <math>\lambda_{jg}</math> is the loading, and <math>\eta_g</math> is the latent trait. This is a continuous linear mean model, not an ordinal response model or a definition of invariance for every measurement system.<ref name="pb">Diane L. Putnick and Marc H. Bornstein (2016), [https://doi.org/10.1016/j.dr.2016.06.004 “Measurement Invariance Conventions and Reporting”], ''Developmental Review'' 41:71–90, “Measurement Invariance Tests” and “Partial Measurement Invariance”.</ref>
+
+== Same factor, unit, and origin ==
+# '''Configural''': use a shared pattern of included factor loadings. Numerical equality is not implied.
+# '''Metric''': impose equal loadings, using compatible factor scale identification. This aligns units under the model; it does not align intercepts.
+# '''Scalar''': also impose equal intercepts. With the common scale anchored, differences of model-implied means can be interpreted as differences of latent means even if item residual variances differ.
+# '''Strict''': also impose equal residual variances. This asks for a stronger form of equivalence, not necessarily required when the target is a latent mean contrast.<ref name="pb" /><ref>William Meredith (1993), [https://doi.org/10.1007/BF02294825 “Measurement Invariance, Factor Analysis and Factorial Invariance”], ''Psychometrika'' 58:525–543, original terminology.</ref>
+
+{{#mermaid:
+stateDiagram-v2
+    [*] --> Pattern
+    Pattern --> Unit: Align loadings
+    Unit --> Origin: Align intercepts
+    Origin --> Residuals: Also align residual variances
+    Origin --> MeanComparison: Identified latent scale and supported restrictions
+    note right of MeanComparison
+      Latent means need not be equal
+    end note
+}}
+
+== Which parameter carries the two points? ==
+Let <math>\mu_g=E[\eta_g]</math>. For an item with the same loading <math>\lambda_j=2</math> in both groups,
+<math display="block">E[Y_{jB}]-E[Y_{jA}]=(\nu_{jB}-\nu_{jA})+2(\mu_B-\mu_A).</math>
+An observed difference of two fits either a two-point intercept shift and no latent difference, or no intercept shift and a one-unit latent difference. For multiple items with all group-specific intercepts free, changing <math>\mu_B</math> by <math>c</math> and subtracting <math>\lambda_{jB}c</math> from each <math>\nu_{jB}</math> leaves every mean unchanged. This is an identification ambiguity, not merely a noisy estimate that a larger sample can fix. Defensible anchors can break the ambiguity. Partial invariance can free some constraints while retaining enough anchors, but a fit improvement alone does not make the remaining anchors substantively credible.<ref name="pb" />
+
+== Report the intended claim and the model tested ==
+State which loadings and intercepts were constrained, which items anchor the scale, which groups and occasions were compared, and how sensitive results were to alternate defensible anchors. Global fit changes can flag a mismatch but do not explain its cause. For ordinal items, threshold-based models have different parameter and identification constraints; the continuous-data hierarchy above cannot be applied as written. For example, Tse and colleagues distinguish conditions for comparing latent means from conditions for comparing averages of observed ordinal responses; they also distinguish binary from polytomous indicators.<ref>Winnie Wing-Yee Tse, Mark H. C. Lai and Yichi Zhang (2024), [https://doi.org/10.3758/s13428-023-02247-6 “Does strict invariance matter? Valid group mean comparisons with ordered-categorical items”], Behavior Research Methods 56:3117–3139, authors’ abstract and introduction.</ref> Separately check whether an inferred difference is practically meaningful and whether the study design supports any causal interpretation.<ref name="pb" />
+
+== References ==
+<references />

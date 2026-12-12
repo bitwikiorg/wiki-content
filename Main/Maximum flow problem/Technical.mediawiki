@@ -1,0 +1,21 @@
+{{Reading depth|base=Maximum flow problem}}
+
+== Conservation and the optimality certificate ==
+In a finite directed graph with capacities <math>c_e\ge0</math>, a feasible flow has <math>0\le f_e\le c_e</math> and equal inflow and outflow at vertices other than the source and sink. The value is net outflow at the source. Summing conservation over vertices on the source side of a cut cancels internal edges, leaving flow out across the cut less incoming flow. The cut capacity sums outgoing capacities only. This yields the upper bound before any algorithm is run.<ref name="ff">L. R. Ford Jr. and D. R. Fulkerson (1956), [https://doi.org/10.4153/CJM-1956-045-5 ''Maximal Flow Through a Network''], ''Canadian Journal of Mathematics'' 8:399–404.</ref>
+
+== Why a reverse residual edge matters ==
+Use unit capacities on S→A, S→B, A→B, A→T and B→T. An initial unit along S→A→B→T leaves no unused forward route from S to T. That choice was not optimal. Sending a unit in the residual network from S to B, then backward from B to A, then forward to T cancels the flow on A→B and gives one unit on each direct two-link route. The outgoing cut at S has capacity 2, so the resulting flow is optimal.<ref>Jack Edmonds and Richard M. Karp (1972), [https://doi.org/10.1145/321694.321699 ''Theoretical Improvements in Algorithmic Efficiency for Network Flow Problems''], ''Journal of the ACM'' 19(2):248–264, §1.</ref>
+
+{{#mermaid:sequenceDiagram
+ participant A as First routing
+ participant R as Residual correction
+ participant O as Final delivery
+ A->>R: One unit on S to A to B to T
+ R->>R: Cancel A to B using its reverse residual edge
+ R->>O: One unit on each two-link route
+}}
+
+'''Reading the diagram:''' the correction is a change to the allocation, not physical shipment against the direction of a forbidden link. Not finding a route using only unused forward capacity does not certify optimality. In the residual graph, if the sink is unreachable, the vertices reachable from the source identify a cut whose outgoing capacities are saturated and incoming edges carry no flow.<ref name="ff" />
+
+== References ==
+<references />

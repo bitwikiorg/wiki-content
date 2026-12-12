@@ -120,7 +120,11 @@ python staging/compiler/build.py --out build/staging \
 Open the generated **Evidence preview** link. It shows reviewed citation
 assessments separately from resolved, one-hop authored semantic relationships.
 The report includes readable tables, a JSON download with ledger digests, and
-Graphviz DOT source (up to 12 associations and 12 authored edges). Solid
+Graphviz DOT source (up to 12 associations and 12 authored edges). The
+N-Triples download includes the full selected evidence slice and its ledger
+digests; it does not export the separate authored edge layer. The example
+SPARQL query lists distinct citation roles, reference records and declared
+works, without treating topic links as citations. Solid
 DOT edges are authored relationships, dotted edges describe article structure,
 and dashed edges come from the reviewed ledger. These are inspection views, not proof of claims
 or a native SMW, Cargo, or RDF query endpoint.
@@ -134,3 +138,15 @@ RDFLib. To render the DOT separately in a local environment with Graphviz:
 ```sh
 dot -Tsvg build/staging/site/evidence/neighborhood.dot -o /tmp/bitwiki-neighborhood.svg
 ```
+
+
+To run the downloaded example against the download in an isolated Python
+environment with RDFLib (not a build dependency):
+
+```sh
+python -c 'from pathlib import Path; from rdflib import Graph; p=Path("build/staging/site/evidence"); print(Graph().parse(p/"neighborhood.nt", format="nt").query((p/"neighborhood.rq").read_text()).serialize(format="csv").decode(), end="")'
+```
+
+This queries a local reviewed-ledger projection, not native SMW or Cargo
+storage. A declared canonical work groups source locators; counts of those
+works do not measure independent corroboration.

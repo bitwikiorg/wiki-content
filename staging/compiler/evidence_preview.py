@@ -17,6 +17,25 @@ table{border-collapse:collapse;min-width:40rem}table caption{text-align:left;fon
 """
 
 
+# Show distinct citation targets, roles and work IDs; dct:subject (concept
+# metadata) is intentionally not treated as reference support or a citation.
+CITATION_QUERY = """PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT DISTINCT ?target ?presentation ?role ?referenceID ?workID WHERE {
+  ?assessment a rdf:Statement ;
+              rdf:subject ?target ;
+              rdf:predicate dct:references ;
+              rdf:object ?reference ;
+              dct:type/dct:identifier ?role .
+  ?target dct:title ?presentation .
+  ?reference dct:identifier ?referenceID .
+  FILTER (!STRSTARTS(LCASE(STR(?referenceID)), "https://"))
+  OPTIONAL { ?reference dct:isPartOf/dct:identifier ?parentID . }
+  BIND (COALESCE(?parentID, ?referenceID) AS ?workID)
+}
+ORDER BY ?presentation ?target ?role ?referenceID ?workID
+"""
+
 def repo_script(root: Path, name: str):
     # Internal call sites name fixed repository code paths, never CLI-selected modules.
     spec = importlib.util.spec_from_file_location("_bitwiki_" + name, root / "scripts" / (name + ".py"))
@@ -27,7 +46,7 @@ def repo_script(root: Path, name: str):
     return module
 
 
-def collect_preview(root: Path, graph: dict, subject: str, ledgers: list[Path]) -> tuple[dict, str]:
+def collect_preview(root: Path, graph: dict, subject: str, ledgers: list[Path]) -> tuple[dict, str, str]:
     home = (root / "data" / "reference-audit").resolve()
     files = sorted({p.resolve() for p in ledgers})
     # No private/scratch input may accidentally become an inspectable site asset.
@@ -42,10 +61,11 @@ def collect_preview(root: Path, graph: dict, subject: str, ledgers: list[Path]) 
     rows, rejected = tool.collect(root, files)
     if rejected:
         raise ValueError(f"{len(rejected)} ledger associations were rejected; run the reference exporter for details")
+    selected = [row for row in rows if row["article"] == subject]
     chosen = [
         {**{k: row[k] for k in tool.WORK_COLUMNS},
          "audit_ledgers": [{"sha256": digest, "basename": name} for digest, name in row["_ledgers"]]}
-        for row in rows if row["article"] == subject
+        for row in selected
     ]
     if not chosen:
         raise ValueError(f"no selected evidence associations for {subject}")
@@ -66,7 +86,7 @@ def collect_preview(root: Path, graph: dict, subject: str, ledgers: list[Path]) 
     }
     # Reuse the standalone renderer's wrapping, quoting and semantic layering.
     renderer = repo_script(root, "render_evidence_neighborhood")
-    return report, renderer.graphviz_neighborhood(subject, graph, chosen, limit=12)
+    return report, renderer.graphviz_neighborhood(subject, graph, chosen, limit=12), tool.ntriples(selected)
 
 
 def render(data: dict) -> str:
@@ -98,7 +118,10 @@ def render(data: dict) -> str:
 <nav aria-label="Evidence preview"><a href="../#/page/{page}">Back to staged article</a></nav>
 <h1>Evidence neighborhood: {subject}</h1>
 <p>Inspection only. An authored semantic edge is a source assertion. A ledger association records how a reference was assessed. Neither proves a claim, and distinct works are not necessarily independent evidence.</p>
-<ul><li><a href="./neighborhood.json">Download neighborhood JSON</a></li><li><a href="./neighborhood.dot">Download Graphviz DOT source</a> (solid: authored edge; dotted: article structure; dashed: ledger association; at most 12 associations and 12 authored edges).</li></ul>
+<ul><li><a href="./neighborhood.json">Download neighborhood JSON</a></li><li><a href="./neighborhood.dot">Download Graphviz DOT source</a> (solid: authored edge; dotted: article structure; dashed: ledger association; at most 12 associations and 12 authored edges).</li>
+<li><a href="./neighborhood.nt" download>Download reviewed evidence RDF (N-Triples)</a> and
+<a href="./neighborhood.rq" download>sample SPARQL query</a>. This RDF includes only the reviewed evidence below,
+not the authored semantic edges above. Run the query locally; there is no query endpoint here.</li></ul>
 <h2>Authored semantic edges</h2>{authored}
 <h2>Reviewed reference associations</h2>
 <p>{counts['exported_rows']} association rows, {counts['selected_reference_records']} reference records, and {counts['selected_works']} distinct declared works.</p>
@@ -109,11 +132,13 @@ def render(data: dict) -> str:
 """
 
 
-def write_preview(site: Path, data: dict, graph_source: str) -> None:
+def write_preview(site: Path, data: dict, graph_source: str, evidence_rdf: str) -> None:
     target = site / "evidence"
     target.mkdir()
     (target / "neighborhood.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (target / "neighborhood.dot").write_text(graph_source, encoding="utf-8")
+    (target / "neighborhood.nt").write_text(evidence_rdf, encoding="utf-8")
+    (target / "neighborhood.rq").write_text(CITATION_QUERY, encoding="utf-8")
     (target / "index.html").write_text(render(data), encoding="utf-8")
     index = site / "index.html"
     html = index.read_text(encoding="utf-8")

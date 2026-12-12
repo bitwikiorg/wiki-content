@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import build
-from evidence_preview import render, repo_script
+from evidence_preview import CITATION_QUERY, render, repo_script
 
 
 class EvidencePreviewTests(unittest.TestCase):
@@ -34,6 +34,18 @@ class EvidencePreviewTests(unittest.TestCase):
             text = (site / "evidence/neighborhood.dot").read_text()
             self.assertIn("style=solid", text)
             self.assertIn("style=dashed", text)
+
+            exporter = repo_script(build.ROOT, "export_reference_evidence")
+            canonical, rejected = exporter.collect(build.ROOT, [ledger])
+            self.assertFalse(rejected)
+            selected = [row for row in canonical if row["article"] == "Markov chain"]
+            self.assertLess(len(selected), len(canonical))
+            self.assertEqual((site / "evidence/neighborhood.nt").read_text(), exporter.ntriples(selected))
+            self.assertEqual((site / "evidence/neighborhood.rq").read_text(), CITATION_QUERY)
+            evidence_page = (site / "evidence/index.html").read_text()
+            self.assertIn('href="./neighborhood.nt" download', evidence_page)
+            self.assertIn('href="./neighborhood.rq" download', evidence_page)
+            self.assertIn("not the authored semantic edges", evidence_page)
 
     def test_unreviewed_inputs_fail_before_existing_output_is_replaced(self):
         with tempfile.TemporaryDirectory() as folder:

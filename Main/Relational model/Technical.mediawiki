@@ -1,0 +1,27 @@
+{{Reading depth|base=Relational model}}
+
+== Keys, joins, and what a row counts ==
+A candidate key is a minimal set of attributes sufficient to distinguish tuples in every valid instance, not just in the sample at hand. For this model, <code>work(id,title)</code> and <code>person(id,name)</code> have separate identifiers. <code>contribution(work_id,person_id,role)</code> records at most one contribution per work–person–role combination. Foreign keys constrain which pairs are permissible; joining on them answers a question about the permitted records. The declared key does not imply a global rule for all kinds of credits.<ref>E. F. Codd (1970), [https://doi.org/10.1145/362384.362685 ''A Relational Model of Data for Large Shared Data Banks''], ''Communications of the ACM'' 13(6):377–387, §§1–2.</ref>
+
+{{#mermaid:erDiagram
+ WORK ||--o{ CONTRIBUTION : receives
+ PERSON ||--o{ CONTRIBUTION : makes
+}}
+
+'''Reading the diagram:''' a contribution requires one work and one person. A work or person can be recorded before any contributions are known. Those decisions are part of this model's scope.
+
+== Preserve missing links without inventing them ==
+A left join can preserve works with no recorded contribution. In this SQL example, count a non-null identifier on the right side, not every resulting row. A left join supplies one null-extended row when a work has no match. <code>COUNT(c.person_id)</code> gives zero there; <code>COUNT(*)</code> would give one.<ref>[https://www.sqlite.org/lang_select.html SQLite, ''SELECT''], sections 2.1 and 2.4.</ref><ref>[https://www.sqlite.org/lang_aggfunc.html SQLite, ''Built-in Aggregate Functions''], <code>count</code>.</ref>
+
+<syntaxhighlight lang="sql">
+SELECT w.id, COUNT(c.person_id) AS recorded_credits
+FROM work AS w
+LEFT JOIN contribution AS c ON c.work_id = w.id
+GROUP BY w.id
+ORDER BY w.id;
+</syntaxhighlight>
+
+If W1 has two credits, W2 has one and W3 has none, the counts are 2, 1 and 0. They count credit records, not necessarily distinct people; one person may have two different roles on the same work. A missing credit is not proof of an uncredited person, and zero recorded credits is not a claim about who did the work.
+
+== References ==
+<references />

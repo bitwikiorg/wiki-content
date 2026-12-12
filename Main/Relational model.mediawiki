@@ -1,0 +1,29 @@
+{{Knowledge object
+ |title=Relational model
+ |domain=Computer science, Mathematics
+ |provenance=E. F. Codd (1970), A Relational Model of Data for Large Shared Data Banks
+}}
+{{Reading depth|base=Relational model}}
+
+The '''relational model''' represents data as relations: sets of tuples with attributes drawn from defined domains. A query describes a result in terms of those relations, not the route through physical records used to find it. Keys identify records in the logical model; indexes and other access paths belong to implementation. This distinction allows a database to change its storage strategy without changing the logical meaning of a query.<ref name="codd">E. F. Codd (1970), [https://doi.org/10.1145/362384.362685 ''A Relational Model of Data for Large Shared Data Banks''], ''Communications of the ACM'' 13(6):377–387.</ref>
+
+== Relations and intended facts ==
+A bibliography can store one tuple per work, one per contributor and one per contribution. A tuple linking a contributor to a work records a different fact from the tuple that names the person. Queries can select rows, project attributes and join rows that share identifiers. They need not repeat the person's name in every contribution record, or use a name as an identifier.<ref name="codd" />
+
+{{#mermaid:graph LR;
+ A[Work records] --> J[Join on stable identifiers];
+ B[Contribution records] --> J;
+ C[Person records] --> J;
+ J --> D[People credited for a work];
+}}
+
+'''Reading the diagram:''' a contribution connects a person record to a work record. The join reconstructs a requested view; it does not assert that people with the same display name are identical.
+
+== Distinguish the model from the language ==
+An [[Related to::Entity–relationship model|entity–relationship model]] describes what the subject contains and which associations are meaningful. The relational model offers one way to represent those facts and constraints. SQL systems draw on relational ideas but can have duplicate output rows and special treatment of missing values; a particular SQL query should be checked for its actual row semantics.<ref>[https://www.sqlite.org/lang_select.html SQLite, ''SELECT''], sections 2.4 and 2.6.</ref>
+
+== References ==
+<references />
+
+[[Category:Computer science]]
+[[Category:Mathematics]]

@@ -38,3 +38,23 @@ The last command uses an optional, independently installed RDFLib in an isolated
 Use an isolated, disposable MediaWiki/MariaDB pair with new storage, loopback-only access, throwaway credentials, and versions pinned to a verified extension inventory. Import the draft's small dependency closure, including `Property:Provenance`, the Knowledge object template and its Lua modules, in [runbook order](../../docs/deployment.md). Run the existing MediaWiki API and browser checks against that local instance, then use native SMW to query the actual stored Text property and capture the page's RDF export. Compare identifiers and predicates explicitly; native SMW output and the reference-ledger projection are different graphs.
 
 The repository has no active Cargo producer for this bridge. To test Cargo/MariaDB separately, use a differently named **temporary fixture table** (one row per evidence association) with verified work ID, association type, and target type as separate columns. Declare/store it only inside the disposable wiki, create/populate it using the pinned extension's [Cargo maintenance workflow](https://www.mediawiki.org/wiki/Extension:Cargo/Storing_data), and compare `#cargo_query` results with the fixture's expected positives and negatives. Do not revive the retired request table, assume extension presence from source, or deploy this fixture.
+
+## Inspect evidence and authored relationships together
+
+The local workbench exports separate semantic and navigation layers. To draw a
+bounded neighborhood without treating ordinary links as semantic assertions:
+
+```sh
+python staging/compiler/build.py --out /tmp/bitwiki-workbench
+python scripts/export_reference_evidence.py data/reference-audit/*.json > /tmp/bitwiki-reviewed.tsv
+python scripts/render_evidence_neighborhood.py 'Markov chain' \
+  --graph /tmp/bitwiki-workbench/site/data/graph.json \
+  --evidence /tmp/bitwiki-reviewed.tsv | dot -Tsvg > /tmp/bitwiki-markov-evidence.svg
+```
+
+The graph includes only resolved, explicitly authored semantic edges touching
+the named subject, and reviewed ledger associations for its presentations.
+Line styles separate the two from article structure. Inverse, transitive, and
+vocabulary-equivalence edges are not inferred. An empty layer is not proof
+that relevant relationships or evidence do not exist. This is a local
+Graphviz visualization, not the native Network or KnowledgeGraph extension.

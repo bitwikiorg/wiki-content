@@ -7,6 +7,9 @@ import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+
+import export_reference_evidence as export
 
 from export_reference_evidence import COLUMNS, DCT, PROV, collect, counts, has_ref, ntriples, reference, uri
 
@@ -159,6 +162,30 @@ class ExportReferenceEvidenceTests(unittest.TestCase):
         c = self.ledger([self.link], [{**self.work, **passage1}, {**self.work, **passage2}], name="cycle.json")
         with self.assertRaisesRegex(ValueError, "not a passage"):
             collect(self.root, [c])
+
+    def test_collection_reuses_source_and_citations_without_cross_scope_leak(self):
+        technical = self.root / "Main/Example/Technical.mediawiki"
+        technical.write_text('== Checked section ==\nNew text.<ref name="key" />')
+        links = [self.link, {**self.link, "claim": "A second scoped proposition."},
+                 {**self.link, "presentation": "Example/Technical"},
+                 {**self.link, "locator": "Uncited section"},
+                 {**self.link, "locator": "Missing heading"}]
+        a = self.ledger(links)
+        with patch.object(export, "wiki_text", wraps=export.wiki_text) as read, \
+             patch.object(export, "section", wraps=export.section) as scan:
+            rows, rejected = collect(self.root, [a])
+            self.assertEqual([c.args[1] for c in read.call_args_list], ["Example", "Example/Simple", "Example/Technical"])
+            self.assertEqual(scan.call_count, 4)
+        self.assertEqual(len(rows), 2)
+        self.assertEqual([row["reason"] for row in rejected], [
+            "reference not found in the scoped source citations",
+            "reference not found in the scoped source citations",
+            "expected one section for 'Missing heading'; found 0",
+        ])
+        # Source edits between invocations must not reuse a stale cache entry.
+        simple = self.root / "Main/Example/Simple.mediawiki"
+        simple.write_text("== Checked section ==\nCitation removed.")
+        self.assertEqual(collect(self.root, [a])[0], [])
 
     def test_resolver_conflict_is_not_silently_merged(self):
         with self.assertRaisesRegex(ValueError, "same work"):

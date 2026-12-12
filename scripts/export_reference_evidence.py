@@ -14,6 +14,7 @@ import json
 import re
 import sys
 import uuid
+from functools import cache
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -129,16 +130,26 @@ def id_text(s: str) -> str:
     return " ".join(re.findall(r"\w+", html.unescape(unquote(s)).casefold()))
 
 
-def has_ref(page: str, selection: str, work: dict) -> bool:
+def named_references(page: str) -> dict[str, set[str]]:
     definitions: dict[str, set[str]] = {}
-    for m in REF.finditer(page):
-        if named(m) and m[2]:
-            definitions.setdefault(named(m), set()).add(m[2])
-    for m in REF.finditer(selection):
-        snippets = {m[2]} if m[2] else definitions.get(named(m), set())
-        if len(snippets) != 1:  # Missing or ambiguous named citation.
-            continue
-        snippet = next(iter(snippets))
+    for match in REF.finditer(page):
+        key = named(match)
+        if key and match[2]:
+            definitions.setdefault(key, set()).add(match[2])
+    return definitions
+
+
+def citation_snippets(selection: str, definitions: dict[str, set[str]]) -> tuple[str, ...]:
+    found = []
+    for match in REF.finditer(selection):
+        snippets = {match[2]} if match[2] else definitions.get(named(match), set())
+        if len(snippets) == 1:  # Missing or ambiguous named citation is not evidence.
+            found.append(next(iter(snippets)))
+    return tuple(found)
+
+
+def matches_reference(snippets: tuple[str, ...], work: dict) -> bool:
+    for snippet in snippets:
         if work["id"].startswith("doi:"):
             if re.search(r"(?<!\w)" + re.escape(work["id"][4:])
                          + r"(?![\w/-]|\.[\w])", unquote(snippet), re.I):
@@ -150,6 +161,10 @@ def has_ref(page: str, selection: str, work: dict) -> bool:
         if work["id"].startswith("doi:") and f" {id_text(work['title'])} " in f" {id_text(snippet)} ":
             return True
     return False
+
+
+def has_ref(page: str, selection: str, work: dict) -> bool:
+    return matches_reference(citation_snippets(selection, named_references(page)), work)
 
 
 def normalize_link(link: dict, shape: str) -> tuple[str, str, str, str, str, str]:
@@ -171,6 +186,21 @@ def normalize_link(link: dict, shape: str) -> tuple[str, str, str, str, str, str
 
 
 def collect(root: Path, ledgers: list[Path]) -> tuple[list[dict], list[dict]]:
+    # Reuse successful source extractions for this export only. Keys include
+    # the exact presentation and heading; named references cannot cross pages.
+    @cache
+    def source(title: str) -> str:
+        return wiki_text(root, title)
+
+    @cache
+    def definitions(title: str) -> dict[str, set[str]]:
+        return named_references(source(title))
+
+    @cache
+    def scoped_snippets(title: str, locator: str) -> tuple[str, ...]:
+        selection = section(source(title), locator)
+        return citation_snippets(selection, definitions(title))
+
     output: list[dict] = []
     diagnostics: list[dict] = []
     identities: dict[str, dict] = {}
@@ -214,15 +244,15 @@ def collect(root: Path, ledgers: list[Path]) -> tuple[list[dict], list[dict]]:
                     raise ValueError(f"unsupported relation and target-kind pair: {pred}/{kind}")
                 if evidence_status(work["verification"]) not in (("content", "identity") if pred == "about" else ("content",)):
                     raise ValueError("verification does not qualify for this relation")
-                wiki_text(root, article)
-                page = wiki_text(root, presentation)
+                source(article)
+                source(presentation)
                 if pred == "about":
                     if presentation != article:
                         raise ValueError("concept relation points to a reader presentation")
                     subject_iri, predicate_iri = uri("work", key), DCT + "subject"
                     object_iri = uri("concept", article)
                 else:
-                    if not has_ref(page, section(page, locator), work):
+                    if not matches_reference(scoped_snippets(presentation, locator), work):
                         raise ValueError("reference not found in the scoped source citations")
                     subject_iri = (uri("claim", "/".join((presentation, locator, claim))) if kind == "claim"
                                    else uri("article", presentation))

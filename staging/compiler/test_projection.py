@@ -86,6 +86,19 @@ class StagingProjectionTests(unittest.TestCase):
         issues = validate_identity(wrong, schema)
         self.assertEqual(len(issues), 1)
         self.assertEqual(issues[0]["value"], "Imaginary domain")
+        self.assertEqual(issues[0]["severity"], "warning")
+
+    def test_projection_matches_lua_optionality_and_severity(self):
+        schema = {"entity_types": ["Concept"], "domains": ["Biology"], "epistemic_statuses": ["Supported"]}
+        self.assertEqual(validate_identity({"title": "Example", "status": "  "}, schema), [])
+        issues = validate_identity(
+            {"entity_type": "Species", "domain": " Biology, Literature ", "status": "Verified"}, schema,
+        )
+        self.assertEqual(
+            [(issue["field"], issue["severity"], issue["value"]) for issue in issues],
+            [("entity_type", "warning", "Species"), ("domain", "warning", "Literature"),
+             ("status", "error", "Verified")],
+        )
 
     def test_read_preview_hides_metadata_and_renders_references(self):
         content = """{{Source status|status=test}}

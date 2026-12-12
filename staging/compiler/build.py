@@ -548,24 +548,22 @@ def resolve_target(raw_target: str, known_titles: set[str]) -> str | None:
 
 
 def validate_identity(identity: dict[str, str], schema: dict[str, Any]) -> list[dict[str, str]]:
-    if not identity:
-        return []
+    # Mirror the source-controlled Lua contract: missing metadata is valid;
+    # novel type/domain terms request review, while an asserted invalid
+    # epistemic standing is an error. This does not evaluate evidential truth.
     issues: list[dict[str, str]] = []
-    for field in ("entity_type", "domain", "status", "provenance"):
-        if not identity.get(field):
-            issues.append({"severity": "error", "code": "missing_identity", "field": field})
-
     controlled = {
         "entity_type": set(schema.get("entity_types", [])),
         "domain": set(schema.get("domains", [])),
         "status": set(schema.get("epistemic_statuses", [])),
     }
     for field, allowed in controlled.items():
-        value = identity.get(field)
-        values = [item.strip() for item in value.split(",")] if field == "domain" and value else ([value] if value else [])
+        value = (identity.get(field) or "").strip()
+        values = [item.strip() for item in value.split(",")] if field == "domain" else [value]
+        severity = "error" if field == "status" else "warning"
         for item in values:
             if item and item not in allowed:
-                issues.append({"severity": "error", "code": "invalid_controlled_value", "field": field, "value": item})
+                issues.append({"severity": severity, "code": "invalid_controlled_value", "field": field, "value": item})
     return issues
 
 

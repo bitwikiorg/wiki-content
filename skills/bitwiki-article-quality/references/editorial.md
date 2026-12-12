@@ -1,0 +1,19 @@
+# Canonical paths and evidence checks
+
+Read the current wiki source at the pinned checkout, not this map as an alternative rulebook.
+
+| Need | Owning source in the wiki-content checkout |
+|---|---|
+| Find the audience, boundaries and routes | `Portal/BITwiki.mediawiki`; `BITwiki/Organization.mediawiki`; `BITwiki/Navigation.mediawiki`; `Portal/Domains.mediawiki` |
+| Article composition and supported reading depths | `BITwiki/Page format.mediawiki`; `BITwiki/Book Matter.mediawiki`; `BITwiki/Readable depth and localization.mediawiki`; `BITwiki/Transclusion.mediawiki` |
+| Editorial workflow, sources and provenance | `BITwiki/Editorial protocol.mediawiki`; `BITwiki/Sources.mediawiki`; `BITwiki/Evidence.mediawiki`; `BITwiki/Provenance.mediawiki`; `BITwiki/Claim validation.mediawiki`; `BITwiki/Epistemic audit.mediawiki` |
+| Compare useful external coverage and find literature | `BITwiki/Comparative wiki research register.mediawiki`; `BITwiki/Research references.mediawiki`; `BITwiki/Scholarly journal register.mediawiki` (a feed discovery register, not a quality endorsement) |
+| Semantic subject identity and typed connections | `BITwiki/Entity types.mediawiki`; `BITwiki/Relationships.mediawiki`; `BITwiki/Semantic properties.mediawiki` |
+
+## From comparison to evidence
+
+1. Pin the BITwiki family and compare it to topic counterparts in Wikipedia, Scholarpedia, Grokipedia and relevant systems in the comparative register. Record exact pages or search attempts, date, and status: accessible/read, partial, inaccessible, or no relevant counterpart found. Shared wording or citations do not count as independent support. Decide which gaps are worth closing and which aliases or subtopics should remain sections.
+2. Enumerate candidate works from the compared pages, follow relevant citation trails, normalize DOI/identifier forms, and merge only verified identities. Cross-check edition, translation, version, correction, and retraction. A preprint and a published version can be related without being treated as identical; repeated citations to the same paper count once as a work.
+3. Record discovery and verification separately. The minimal portable ledger has **work ID**, exact bibliographic identity/version, discovery URLs, access status, verification status, and **assertion links**. An assertion link names the article/family, exact claim or concept, relationship (e.g. supports, qualifies, contradicts, reports on, or traces origin), relevant location in the source, and caveat. Keep work identity separate from each use; the example predicate names are record labels, not authorization to create SMW properties.
+4. Verify identity and passage separately. Resolve a DOI or stable official URL to locate the exact work where possible; leave complete locators for identifiable print/archive sources. Metadata-only, abstract-only, and passage-checked can support different claims; record the limit instead of silently promoting a result. Avoid counting a bibliography entry without a defensible link to the claim.
+5. Use the gaps to choose depth. Simple explains the subject without hiding material caveats; Technical adds mechanism, assumptions, limiting cases, methods or derivation. Use canonical fragments if they retain qualifications across contexts. Separate intellectual and evidentiary lineage from the history of wiki edits. Manuscript dates, datasets and papers may support subject provenance; Git hashes and PRs establish revision history only.

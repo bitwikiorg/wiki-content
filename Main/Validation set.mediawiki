@@ -4,7 +4,7 @@
  |entity_type=Concept
  |domain=Computer science, Science
  |status=Established
- |provenance=V2 public corpus; Wave 7 compiled context
+ |provenance=Methodological evidence: Cawley and Talbot (2010) on selection overfitting; Varma and Simon (2006) on evaluation bias and nested cross-validation
 }}
 {{Reading depth|base=Validation set|current=Core}}
 
@@ -27,12 +27,23 @@ A validation set can be used to compare:
 
 Because those choices depend on validation performance, the final selected system is indirectly adapted to the validation set.
 
+{{#mermaid:graph LR;
+  T["Training data"] --> F["Fit candidate models"];
+  F --> C["Choose a candidate"];
+  V["Validation data"] --> C;
+  C --> S["Freeze the procedure"];
+  S --> E["Evaluate final performance"];
+  H["Independent test data"] --> E;
+}}
+
+''Text equivalent:'' Training data fit candidate models. Validation data guide the choice among them. Only once the procedure is frozen does independent test data assess final performance.
+
 == Validation overfitting ==
 Repeated experimentation can overfit the validation criterion.
 
 If many alternatives are tried, the best observed validation score may partly reflect noise.
 
-This is one source of [[Model selection bias]].
+This is one source of [[Model selection bias]]. Cawley and Talbot showed that selection can overfit a noisy validation criterion, even if the candidate models are trained correctly.<ref name="cawley-talbot">Gavin C. Cawley and Nicola L. C. Talbot, [https://jmlr.org/papers/v11/cawley10a.html ''On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation''], ''Journal of Machine Learning Research'' 11, 2079–2107 (2010).</ref>
 
 == Validation and testing ==
 A [[Test set]] should remain independent of the development choices being evaluated.
@@ -42,7 +53,7 @@ If test results are repeatedly used to change the system, the test set has becom
 == Cross-validation ==
 [[Cross-validation]] estimates development performance by rotating data through training and validation roles.
 
-Nested cross-validation can separate inner model selection from outer performance estimation.
+Nested cross-validation can separate inner model selection from outer performance estimation. In simulations, Varma and Simon found that reporting the same cross-validation estimate used to select parameters could give an optimistically biased estimate; the nested estimate was substantially less biased in the settings studied.<ref name="varma-simon">Sudhir Varma and Richard Simon, [https://doi.org/10.1186/1471-2105-7-91 ''Bias in error estimation when using cross-validation for model selection''], ''BMC Bioinformatics'' 7, 91 (2006).</ref>
 
 == Related concepts ==
 [[Training set]], [[Test set]], [[Overfitting]], [[Model selection bias]], [[Validation]], and [[Data leakage (machine learning)]] provide the surrounding evaluation context.
@@ -51,18 +62,27 @@ Nested cross-validation can separate inner model selection from outer performanc
 A validation set is not a pristine test set after it has been used repeatedly to select hyperparameters, prompts or thresholds. The development procedure may optimize to random variation in its scores. It can still be useful for guiding training, but the selected score is not an unbiased final estimate of generalization.
 
 == Nested evaluation ==
-Under nested cross-validation, inner folds guide model selection while outer folds estimate performance of that selection procedure. The outer-fold data must not influence the inner selection of a corresponding fitted model. This offers a more defensible assessment than choosing the best configuration with the same cross-validation score used as the final estimate.
+Under nested cross-validation, inner folds guide model selection while outer folds estimate performance of that selection procedure. The outer-fold data must not influence the inner selection of a corresponding fitted model.
+
+{{#mermaid:sequenceDiagram
+  participant OT as Outer training fold
+  participant I as Inner selection
+  participant R as Refit candidate
+  participant H as Outer held out fold
+  OT->>I: Create inner training and validation splits
+  I->>R: Return chosen configuration
+  OT->>R: Fit using only outer training data
+  R->>H: Score the fitted model
+}}
+
+''Text equivalent:'' In each outer iteration, only outer training data enter inner selection and refitting. The held-out outer fold enters only when scoring the fitted model. This offers a more defensible assessment than choosing the best configuration with the same cross-validation score used as the final estimate.
 
 == Limits of nesting ==
 Nested cross-validation itself relies on representative sampling, valid group/time partitions, unbiased labels and correctly scoped preprocessing. Repeating experiments until an outer result looks favorable can again make that outer result part of model selection; a genuinely independent final test remains valuable where feasible.
 
 == References ==
 * [https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html scikit-learn — Nested versus Non-nested Cross-validation.]
-* [https://www.jmlr.org/beta/papers/v11/cawley10a.html Cawley & Talbot (2010), ''JMLR'' — Model Selection Bias.]
-
-* Hastie, Tibshirani & Friedman.
-* Cawley & Talbot (2010).
-* standard model-selection methodology.
+<references />
 
 [[Category:Computer science]]
 [[Category:Science]]

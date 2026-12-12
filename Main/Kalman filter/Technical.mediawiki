@@ -1,9 +1,9 @@
 {{Reading depth|base=Kalman filter}}
 
 == A scalar measurement update ==
-Let the predicted state be Gaussian with mean <math>m^-</math> and variance <math>P^-</math>, and let <math>y=x+v</math> with independent zero-mean Gaussian measurement noise of variance <math>R>0</math>. Completing the square in the product of the predicted density and the likelihood gives
+Let the predicted state be Gaussian with mean <math>m^-</math> and variance <math>P^->0</math>, and let <math>y=x+v</math> with independent zero-mean Gaussian measurement noise of variance <math>R>0</math>. Completing the square in the product of the predicted density and the likelihood gives
 :<math>K=\frac{P^-}{P^-+R},\qquad m=m^-+K(y-m^-),\qquad P=(1-K)P^-.</math>
-The term <math>y-m^-</math> is the innovation: a reading minus its predicted value. A model-propagation step can increase variance before the next reading, even though this update reduces it.<ref name="k">Rudolf E. Kalman (1960), [https://doi.org/10.1115/1.3662552 ''A New Approach to Linear Filtering and Prediction Problems''], ''Journal of Basic Engineering'' 82(1):35–45.</ref><ref name="ss">Simo Särkkä and Lennart Svensson (2023), [https://doi.org/10.1017/9781108917407 ''Bayesian Filtering and Smoothing''], 2nd ed., chapter on the Kalman filter.</ref>
+The term <math>y-m^-</math> is the innovation: a reading minus its predicted value. A model-propagation step can increase variance before the next reading, even though this update reduces it for a positive prior variance. If the predicted state is known exactly in the model (zero variance), the same update formulas give zero gain and no change.<ref name="k">Rudolf E. Kalman (1960), [https://doi.org/10.1115/1.3662552 ''A New Approach to Linear Filtering and Prediction Problems''], ''Journal of Basic Engineering'' 82(1):35–45.</ref><ref name="ss">Simo Särkkä and Lennart Svensson (2023), [https://doi.org/10.1017/9781108917407 ''Bayesian Filtering and Smoothing''], 2nd ed., chapter on the Kalman filter.</ref>
 
 {{#mermaid:graph TD;
  A[Predicted distribution] --> B[Compute expected observation];

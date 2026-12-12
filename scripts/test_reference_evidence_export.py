@@ -1,5 +1,6 @@
 """Adversarial source/identity checks for the portable reference bridge."""
 import csv
+import hashlib
 import io
 import json
 import sqlite3
@@ -7,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from export_reference_evidence import COLUMNS, DCT, collect, has_ref, reference
+from export_reference_evidence import COLUMNS, DCT, PROV, collect, has_ref, ntriples, reference
 
 
 class ExportReferenceEvidenceTests(unittest.TestCase):
@@ -44,7 +45,7 @@ class ExportReferenceEvidenceTests(unittest.TestCase):
         self.assertEqual(rows[0]["reference_id"], "doi:10.1234/first")
         self.assertEqual(rows[0]["predicate_iri"], DCT + "references")
         buffer = io.StringIO()
-        writer = csv.DictWriter(buffer, fieldnames=COLUMNS, delimiter="\t")
+        writer = csv.DictWriter(buffer, fieldnames=COLUMNS, delimiter="\t", extrasaction="ignore")
         writer.writeheader()
         writer.writerows(rows)
         buffer.seek(0)
@@ -99,6 +100,26 @@ class ExportReferenceEvidenceTests(unittest.TestCase):
         self.assertEqual(concept["predicate_iri"], DCT + "subject")
         self.assertEqual(concept["subject_iri"], claim["object_iri"])
         self.assertNotEqual(concept["object_iri"], claim["subject_iri"])
+
+    def test_nt_preserves_generic_edge_typed_assessment_and_input_digest(self):
+        link = {**self.link, "claim": 'Quoted "claim" on two\nlines.'}
+        a = self.ledger([link])
+        b = self.ledger([link], name="copied.json")
+        rows, rejected = collect(self.root, [a, b])
+        self.assertEqual(rejected, [])
+        ntriples_out = ntriples(rows)
+        self.assertEqual(ntriples_out, ntriples(collect(self.root, [b, a])[0]))
+        row, = rows
+        self.assertIn(
+            f'<{row["subject_iri"]}> <{DCT}references> <{row["object_iri"]}> .\n',
+            ntriples_out,
+        )
+        self.assertIn(f'<{PROV}wasDerivedFrom>', ntriples_out)
+        self.assertIn("sha256:" + hashlib.sha256(a.read_bytes()).hexdigest(), ntriples_out)
+        self.assertIn(json.dumps(link["claim"]), ntriples_out)
+        self.assertIn('"qualifies"', ntriples_out)
+        self.assertNotIn('"supports_claim"', ntriples_out)
+        self.assertNotIn("ref:unchecked", ntriples_out)
 
     def test_resolver_conflict_is_not_silently_merged(self):
         with self.assertRaisesRegex(ValueError, "same work"):

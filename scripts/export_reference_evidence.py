@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import html
 import json
 import re
@@ -22,6 +23,8 @@ CLAIM_PREDICATES = frozenset({
 })
 KINDS = {"cited_by": "article", "about": "concept", **{p: "claim" for p in CLAIM_PREDICATES}}
 DCT = "http://purl.org/dc/terms/"
+RDF = "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+PROV = "http://www.w3.org/ns/prov#"
 COLUMNS = (
     "reference_id", "reference_title", "source_url", "verification", "discovered_via",
     "relation", "target_kind", "article", "presentation", "locator", "claim",
@@ -156,7 +159,9 @@ def collect(root: Path, ledgers: list[Path]) -> tuple[list[dict], list[dict]]:
     identities: dict[str, dict] = {}
     batches = []
     for path in ledgers:
-        ledger = json.loads(path.read_text(encoding="utf-8"))
+        source_bytes = path.read_bytes()
+        ledger = json.loads(source_bytes.decode("utf-8"))
+        provenance = (hashlib.sha256(source_bytes).hexdigest(), path.name)
         local_ids = set()
         for record in ledger["references"]:
             work = reference(record)
@@ -170,8 +175,8 @@ def collect(root: Path, ledgers: list[Path]) -> tuple[list[dict], list[dict]]:
         keys = [k for k in ("links", "claim_reference_links") if k in ledger]
         if len(keys) != 1:
             raise ValueError(f"{path.name}: expected exactly one known association collection")
-        batches.append((path, ledger, keys[0], local_ids))
-    for path, ledger, shape, local_ids in batches:
+        batches.append((path, ledger, keys[0], local_ids, provenance))
+    for path, ledger, shape, local_ids, provenance in batches:
         # Verification is scoped to this ledger, not copied from another discovery.
         works = {w["id"]: w for w in map(reference, ledger["references"])}
         for link in ledger[shape]:
@@ -200,31 +205,98 @@ def collect(root: Path, ledgers: list[Path]) -> tuple[list[dict], list[dict]]:
                     subject_iri = (uri("claim", "/".join((presentation, locator, claim))) if kind == "claim"
                                    else uri("article", presentation))
                     predicate_iri, object_iri = DCT + "references", uri("work", key)
-                output.append(dict(zip(COLUMNS, (
+                row = dict(zip(COLUMNS, (
                     key, work["title"], work["url"], work["verification"],
                     json.dumps(work["discovered_via"], ensure_ascii=False), pred, kind, article,
                     presentation, locator, claim, subject_iri, predicate_iri, object_iri,
-                ))))
+                )))
+                row["_ledgers"] = [provenance]
+                output.append(row)
             except ValueError as err:
                 diagnostics.append({"ledger": path.name, "association": link, "reason": str(err)})
     # Sort by every projected column, so reversing inputs cannot change the export.
-    unique = {tuple(row[column] for column in COLUMNS): row for row in output}
+    unique = {}
+    for row in output:
+        key = tuple(row[column] for column in COLUMNS)
+        if key in unique:
+            unique[key]["_ledgers"] = sorted(set(unique[key]["_ledgers"] + row["_ledgers"]))
+        else:
+            unique[key] = row
     return [unique[key] for key in sorted(unique)], diagnostics
+
+
+
+def ntriples(rows: list[dict]) -> str:
+    """Serialize real RDF 1.1 N-Triples without a runtime dependency.
+
+    Reifying the generic triple preserves the ledger's typed assessment;
+    neither the generic RDF predicate nor reification asserts truth.
+    """
+    triples: set[tuple[str, str, str]] = set()
+
+    def term(iri: str) -> str:
+        return f"<{iri}>"
+
+    def node(subject: str, predicate: str, obj: str) -> None:
+        triples.add((term(subject), term(predicate), term(obj)))
+
+    def literal(subject: str, predicate: str, value: str) -> None:
+        if value:
+            triples.add((term(subject), term(predicate), json.dumps(value, ensure_ascii=False)))
+
+    for row in rows:
+        s, p, o = (row[key] for key in ("subject_iri", "predicate_iri", "object_iri"))
+        node(s, p, o)
+        typed_relation = uri("relation", row["relation"])
+        statement = uri("evidence-statement", json.dumps(
+            [s, p, o, row["relation"], row["verification"], row["discovered_via"]], ensure_ascii=False,
+        ))
+        node(statement, RDF + "type", RDF + "Statement")
+        node(statement, RDF + "subject", s)
+        node(statement, RDF + "predicate", p)
+        node(statement, RDF + "object", o)
+        node(statement, DCT + "type", typed_relation)
+        literal(typed_relation, DCT + "identifier", row["relation"])
+        literal(statement, DCT + "description", row["verification"])
+        for lead in json.loads(row["discovered_via"]):
+            literal(statement, DCT + "description", "Discovery lead: " + lead)
+        for digest, filename in row["_ledgers"]:
+            ledger = uri("audit-ledger", digest)
+            node(statement, PROV + "wasDerivedFrom", ledger)
+            literal(ledger, DCT + "identifier", "sha256:" + digest)
+            literal(ledger, DCT + "title", filename)
+
+        work = s if row["relation"] == "about" else o
+        target = o if work == s else s
+        literal(work, DCT + "identifier", row["reference_id"])
+        literal(work, DCT + "title", row["reference_title"])
+        literal(work, DCT + "identifier", row["source_url"])
+        literal(target, DCT + "title", row["presentation"])
+        literal(target, DCT + "description", row["claim"])
+        if row["locator"]:
+            literal(target, DCT + "description", "Section: " + row["locator"])
+
+    return "".join(f"{subject} {predicate} {obj} .\n" for subject, predicate, obj in sorted(triples))
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("ledgers", nargs="+", type=Path)
     parser.add_argument("--root", default=ROOT, type=Path)
+    parser.add_argument("--format", default="tsv", choices=("tsv", "nt"))
     args = parser.parse_args()
     try:
         rows, rejected = collect(args.root, args.ledgers)
     except (KeyError, TypeError, ValueError, OSError) as err:
         print(f"Invalid input: {err}", file=sys.stderr)
         return 2
-    writer = csv.DictWriter(sys.stdout, fieldnames=COLUMNS, delimiter="\t", lineterminator="\n")
-    writer.writeheader()
-    writer.writerows(rows)
+    if args.format == "nt":
+        sys.stdout.write(ntriples(rows))
+    else:
+        writer = csv.DictWriter(sys.stdout, fieldnames=COLUMNS, delimiter="\t",
+                                lineterminator="\n", extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(rows)
     print(json.dumps({"exported_rows": len(rows), "selected_works": len({row["reference_id"] for row in rows}),
                       "rejected": rejected}, ensure_ascii=False), file=sys.stderr)
     return int(bool(rejected))

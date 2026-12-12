@@ -19,3 +19,22 @@ Join on `reference_id` (DOIs are normalized case-insensitively). Read `relation`
 Optional graph columns are explicit subject, predicate, and object IRIs. A citation projects as [DCMI `references`](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/#http://purl.org/dc/terms/references) from the article or scoped claim record to the work. An explicit topic association projects as [DCMI `subject`](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/#http://purl.org/dc/terms/subject) from the work to the concept. These are deliberately weaker statements than evidentiary support. The URNs identify local records and are not deployment routes; a changed claim or locator can generate a new URN.
 
 The source check uses literal section headings and inline citations, including named reuse with one unambiguous definition. It does not expand Cite templates or transclusions, verify remote availability, match the exact claim sentence against the cited passage, or implement native RDF/SPARQL, SMW, or Cargo. Keep reviewed ledgers and human claim-source judgment authoritative.
+
+## RDF and isolated SPARQL check
+
+Choose `--format nt` for a dependency-free [RDF 1.1 N-Triples](https://www.w3.org/TR/n-triples/) projection. Alongside the weaker DCMI triples, RDF statement records retain each typed ledger assessment. Each statement points through [PROV-O `wasDerivedFrom`](https://www.w3.org/TR/prov-o/#wasDerivedFrom) to the content-addressed audit input. This is the provenance of the **assessment record**, not a replacement for the intellectual history or primary sources of its subject.
+
+```sh
+python scripts/export_reference_evidence.py --format nt \
+  data/reference-audit/process-capability-index.json \
+  data/reference-audit/causality-learning.json > /tmp/bitwiki-reference-evidence.nt
+python scripts/check_reference_sparql.py /tmp/bitwiki-reference-evidence.nt
+```
+
+The last command uses an optional, independently installed RDFLib in an isolated Python environment. The repository and export itself add no dependency. The exact DOI-and-claim query must find the two Learning presentations, two generic references, and two qualifying assessments linked to the expected input ledger digest. Negative queries must find neither a support assertion for that pair nor the unselected Taguchi source. This exercises real SPARQL locally, not a BITwiki query endpoint, a native SMW export, or a Cargo table.
+
+### Native-runtime rehearsal (not run by this exporter)
+
+Use an isolated, disposable MediaWiki/MariaDB pair with new storage, loopback-only access, throwaway credentials, and versions pinned to a verified extension inventory. Import the draft's small dependency closure, including `Property:Provenance`, the Knowledge object template and its Lua modules, in [runbook order](../../docs/deployment.md). Run the existing MediaWiki API and browser checks against that local instance, then use native SMW to query the actual stored Text property and capture the page's RDF export. Compare identifiers and predicates explicitly; native SMW output and the reference-ledger projection are different graphs.
+
+The repository has no active Cargo producer for this bridge. To test Cargo/MariaDB separately, use a differently named **temporary fixture table** (one row per evidence association) with verified work ID, association type, and target type as separate columns. Declare/store it only inside the disposable wiki, create/populate it using the pinned extension's [Cargo maintenance workflow](https://www.mediawiki.org/wiki/Extension:Cargo/Storing_data), and compare `#cargo_query` results with the fixture's expected positives and negatives. Do not revive the retired request table, assume extension presence from source, or deploy this fixture.

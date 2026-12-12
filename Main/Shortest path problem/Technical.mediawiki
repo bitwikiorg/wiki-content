@@ -1,0 +1,18 @@
+{{Reading depth|base=Shortest path problem}}
+
+== Why finalization needs a weight condition ==
+In a finite graph with nonnegative weights, let <math>d(u)</math> be the smallest tentative distance among unfinalized vertices. If a cheaper path to <math>u</math> existed, consider the first unfinalized vertex on that path. Its preceding edge from a finalized vertex would already have provided a tentative distance at most the cost of that path's prefix. With nonnegative weights the prefix is no more costly than the whole path. That contradicts the choice of <math>u</math> as the smallest tentative label. The argument explains why Dijkstra's method can finalize labels; it does not apply when an unexamined edge can reduce path cost.<ref name="d">Edsger W. Dijkstra (1959), [https://doi.org/10.1007/BF01386390 ''A Note on Two Problems in Connexion with Graphs''], ''Numerische Mathematik'' 1:269–271, Problem 2.</ref>
+
+{{#mermaid:graph LR;
+ S[Source] -->|2| T[Target];
+ S -->|5| B[Intermediate];
+ B -->|minus 4| T;
+}}
+
+'''Reading the diagram:''' finalizing T at tentative cost 2 would miss the path of cost 1 through B. The graph has a negative edge but no cycle. The example illustrates failure of a particular algorithmic rule, not failure of the shortest path to exist.
+
+== Separate local route cost from a global objective ==
+Shortest paths on a fixed graph can be used in a second optimization that compares designs. For instance, comparing average shortest paths, total network edge length, and the fraction of single-edge failures that disconnect a network gives different measurements. An algorithm that is correct on the first quantity need not solve the design problem involving all three.<ref>Atsushi Tero et al. (2010), [https://doi.org/10.1126/science.1177894 ''Rules for Biologically Inspired Adaptive Network Design''], ''Science'' 327:439–442.</ref>
+
+== References ==
+<references />

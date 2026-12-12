@@ -1,0 +1,34 @@
+{{Reading depth|base=Cross-validation|current=Technical}}
+
+= Cross-validation =
+
+== State the prediction question first ==
+Define the prediction unit, what training could know at prediction time, the procedure being evaluated, and how errors will be averaged. Separate repeated observations by entity when the intended claim is prediction for unseen entities. For forecasting, construct rolling origins using data available by each training cutoff, and compare scores at the forecast horizon of interest.<ref name="fpp">[https://otexts.com/fpp3/tscv.html Rob J. Hyndman and George Athanasopoulos, Forecasting: Principles and Practice, §5.10: Time series cross-validation]</ref> A measurement or label that arrives after the cutoff is not valid training information merely because the row has an earlier timestamp. Group blocking and time ordering guard against different mismatches and may both be needed.<ref name="roberts">[https://doi.org/10.1111/ecog.02881 D. R. Roberts et al., “Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure”, sections on temporal and hierarchical structure (2017)]</ref>
+
+For additive per-record loss, given outer test folds <math>T_k</math> and a separately fitted procedure <math>\widehat f^{(-k)}</math> for each fold, the pooled estimate is
+:<math>\widehat R=\frac{\sum_k\sum_{i\in T_k}\ell(y_i,\widehat f^{(-k)}(x_i))}{\sum_k |T_k|}.</math>
+Use an equal-weight average of entity-specific mean losses instead if each new entity is meant to count the same. For example, a group with one evaluation record at absolute error 4 and a group with nine records at error 0 give a pooled mean of 0.4 but an equal-group mean of 2. This is a change in the question, not a correction to the arithmetic. Fold-by-fold standard deviations divided by the square root of the number of folds are not automatically valid standard errors; shared training records and related evaluation observations can induce dependence.<ref name="stone">[https://doi.org/10.1111/j.2517-6161.1974.tb00994.x M. Stone, “Cross-Validatory Choice and Assessment of Statistical Predictions”, §2, Eqs. (2.3)–(2.4) (1974)]</ref><ref name="variance">[https://jmlr.org/papers/v5/grandvalet04a.html Yoshua Bengio and Yves Grandvalet, “No Unbiased Estimator of the Variance of K-Fold Cross-Validation”, covariance decomposition and main result (2004)]</ref>
+
+== Separate selection from evaluation ==
+For each outer split, carry out preprocessing, feature selection and tuning within the outer training partition. In inner splits, fit each data-dependent preprocessing step on the respective inner training data, not on all outer training records in advance. After selecting settings, refit using the outer training partition, score the corresponding outer holdout, and repeat. The outer score evaluates the selection-and-fitting rule. It is not a score for a final model trained on all records. Choosing between pipelines by inspecting their outer scores and then reporting only the winner's outer score reopens the [[Model selection bias|selection problem]].<ref name="stone"/><ref name="varma">[https://doi.org/10.1186/1471-2105-7-91 Sudhir Varma and Richard Simon, “Bias in error estimation when using cross-validation for model selection”, Methods: Nested CV with shrunken centroids and SVM (2006)]</ref>
+
+{{#mermaid:
+sequenceDiagram
+ participant O as Outer training partition
+ participant I as Inner splits
+ participant H as Outer holdout
+ O->>I: Fit transformations and compare settings within inner folds
+ I-->>O: Choose settings without seeing the outer holdout
+ O->>H: Refit with outer training data, predict once
+ H-->>O: Record evaluation loss, not a tuning decision
+}}
+
+The sequence defines which boundary each decision respects. Enlarging the search after looking at the outer scores changes the procedure that the evaluation was meant to assess.
+
+== A bounded selection example ==
+Consider a toy assessment with two prespecified prediction rules. On one shared validation case, suppose their errors <math>E_1,E_2</math> are independent, each equal to 1 with probability <math>1/2</math> and 0 otherwise. Choose the rule with lower error and break ties in favor of rule 1. The reported minimum is 1 only if both miss:
+:<math>\mathbb E[\min(E_1,E_2)]=\Pr(E_1=E_2=1)=\tfrac14.</math>
+On a fresh case, suppose both rules again have error probability <math>1/2</math>, independently of the first case and of the choice based on it. The selected rule's expected fresh-case error is then <math>1/2</math>. This calculation isolates what can happen when the selection score is reused for evaluation. It is not a universal formula for bias from two choices: candidate errors in real folds may be correlated, and fitting and test population both matter. In their simulated datasets, Varma and Simon found that nested evaluation reduced the bias caused by reporting the same cross-validation score used for tuning; this does not guarantee an unbiased estimate in another design.<ref name="varma"/>
+
+== References ==
+<references />

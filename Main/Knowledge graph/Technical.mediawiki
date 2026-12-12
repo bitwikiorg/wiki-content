@@ -2,6 +2,8 @@
 {{Reading depth|base=Knowledge graph|current=Technical}}
 = Knowledge graph — Technical =
 
+A graph model specifies what can be represented. A query specifies what to look for. An inference regime specifies which further statements to treat as consequences. These choices can interact, but none can stand in for the other.
+
 == Graph model ==
 A labeled knowledge graph can be represented as triples:
 
@@ -57,9 +59,38 @@ They support completion and ranking but do not provide classical entailment guar
 == Property graph versus RDF ==
 Property graphs typically allow properties on nodes/edges directly.
 
-RDF uses triples and graph/dataset semantics.
+RDF uses sets of triples. A subject is an IRI or blank node, a predicate an IRI, and an object an IRI, blank node or literal. A property-graph relationship can have identity and properties independent of the source and destination; systems may retain multiple relationships of the same type between the same nodes.<ref>W3C, [https://www.w3.org/TR/rdf11-concepts/#section-triples RDF 1.1 Concepts and Abstract Syntax, §3.1]; Neo4j, [https://neo4j.com/docs/getting-started/appendix/graphdb-concepts/ ''Graph database concepts''].</ref>
 
 Both can represent similar applications, but identity, typing, reification and query semantics differ.
+
+== Querying one assessment in two models ==
+Take the reviewed association from [[Measurement/Technical#Calibration|Measurement/Technical]]: VIM §2.39 explains the two-stage calibration method described in the clause. The examples project the same association with compact IDs, not the repository's exact RDF serialization or an assertion that a physical instrument was calibrated.<ref>JCGM, [https://jcgm.bipm.org/vim/en/2.39.html VIM3 §2.39: calibration].</ref>
+
+In the illustrative RDF model, use a named assessment resource. A local SPARQL query binds it and the passage via ordinary triple patterns.<ref>W3C, [https://www.w3.org/TR/swbp-n-aryRelations/#useCase1 ''Defining N-ary Relations on the Semantic Web'', use case 1], and [https://www.w3.org/TR/sparql11-query/#BasicGraphPatterns SPARQL 1.1 Query Language, §5.1].</ref>
+
+<syntaxhighlight lang="turtle">
+@prefix ex: <https://example.org/kg/> .
+ex:assessment1 ex:claim ex:calibrationClause ;
+    ex:source <https://jcgm.bipm.org/vim/en/2.39.html> ;
+    ex:role ex:explainsMethod .
+</syntaxhighlight>
+<syntaxhighlight lang="sparql">
+PREFIX ex: <https://example.org/kg/>
+SELECT ?assessment ?source WHERE {
+  ?assessment ex:claim ex:calibrationClause ;
+              ex:source ?source ;
+              ex:role ex:explainsMethod .
+}
+</syntaxhighlight>
+
+In the illustrative property graph, use an outgoing <code>EXPLAINS_METHOD</code> relationship from passage to clause, with the identifier of that assessment on the relationship. A Cypher pattern binds the passage node and the relationship rather than a separate assessment node.<ref>Neo4j, [https://neo4j.com/docs/cypher-manual/current/patterns/reference/node-and-relationship-patterns/ ''Node and relationship patterns''].</ref>
+
+<syntaxhighlight lang="cypher">
+MATCH (s:Passage)-[r:EXPLAINS_METHOD]->(:Claim {id: 'calibrationClause'})
+RETURN r.assessmentId AS assessment, s.url AS source
+</syntaxhighlight>
+
+If the property graph is populated with a <code>Passage</code> whose <code>url</code> is the VIM URL, a <code>Claim</code> with <code>id = calibrationClause</code>, and the relationship's <code>assessmentId = assessment1</code>, both queries identify the same assessment and passage. Without the role condition, the first query can also return assessments recording other roles; without constraining the relationship type, the second may also match a different relationship. Their agreement here is a consequence of the explicit mapping, not equivalence of result semantics. In particular, a generic citation is not proof of a claim, and neither pattern alone implies an entailment regime.<ref>W3C, [https://www.w3.org/TR/sparql11-entailment/ SPARQL 1.1 Entailment Regimes, §§1, 4].</ref>
 
 == Qualifiers ==
 Facts such as:
@@ -93,5 +124,5 @@ Knowledge-graph quality can include:
 These are distinct axes.
 
 == References ==
-* Hogan et al. (2021), DOI: 10.1145/3447772.
-* W3C RDF/RDFS/OWL.
+<references />
+* Hogan et al., [https://doi.org/10.1145/3447772 ''Knowledge Graphs''], §§2–3.

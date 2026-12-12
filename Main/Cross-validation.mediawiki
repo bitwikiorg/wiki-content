@@ -1,0 +1,20 @@
+'''Cross-validation''' estimates how a prediction procedure performs on data withheld from its fitting. In ''k''-fold cross-validation, a dataset is divided into ''k'' groups called folds. Each fold serves once as the evaluation set for a model fitted on the remaining folds. The fitted models are different; the procedure being evaluated is the same. The result depends on what was held out and which decisions were made without it.<ref name="kohavi">Ron Kohavi, [https://ijcai.org/proceedings/1995/147 ''A Study of Cross-Validation and Bootstrap for Accuracy Estimation and Model Selection''], IJCAI (1995).</ref>
+
+== What the score represents ==
+For example, partition 12 independent observations into three folds of four. Train on eight at a time and score four previously withheld observations. If the models correctly predict 3, 2 and 4 observations respectively, the pooled accuracy is 9/12, or 75%. This evaluates models fitted on eight observations under the specified split. It is neither an independent test of a final refit on all 12 nor evidence that future populations will have the same accuracy. For unequal fold sizes, pool per-observation losses or weight fold means when the target is the average loss per observation; some metrics require a different aggregation rule.
+
+== Match the split to the prediction task ==
+To predict for new machines, hold out whole machines if several readings come from each one. A random split of readings may instead evaluate prediction for machines already seen. For forecasting, train on observations available before the forecast and test on later ones. Stratifying folds can preserve approximate class proportions, but it does not correct for repeated entities, future information, or an unrepresentative dataset.
+
+Any transformation learned from the data, including imputation, scaling or feature selection, is fitted on each training partition before applying it to its held-out partition. Otherwise the evaluation can suffer from [[Data leakage (machine learning)|data leakage]]. Fold size trades off resemblance to the final training sample against sample size for evaluation; overlapping training sets also make fold scores dependent. Treating them as independent replicates for a standard error can seriously understate uncertainty.<ref name="variance">Yoshua Bengio and Yves Grandvalet, [https://jmlr.org/papers/v5/grandvalet04a.html ''No Unbiased Estimator of the Variance of K-Fold Cross-Validation''], ''Journal of Machine Learning Research'' 5 (2004).</ref>
+
+== Selection and evaluation ==
+If many designs compete on the same folds, the best score can benefit from chance. In nested cross-validation, each outer training partition contains an inner procedure that chooses and fits a design. The outer fold scores that entire procedure, not the best inner score. Varma and Simon demonstrated the difference in simulations that included data with no class signal: selection with the reported cross-validation estimate could still give an overly favorable result.<ref name="varma">Sudhir Varma and Richard Simon, [https://doi.org/10.1186/1471-2105-7-91 ''Bias in error estimation when using cross-validation for model selection''], ''BMC Bioinformatics'' 7, 91 (2006).</ref>
+
+A [[Validation set|validation set]] guides development; a [[Test set|test set]] can assess the frozen procedure against independent data. Nested evaluation does not replace an independent test when the intended claim concerns a different population. A [[Bootstrap (statistics)|bootstrap]] instead typically draws with replacement to study variability; it is not the rotating holdout used in ordinary cross-validation.
+
+== References ==
+<references />
+
+[[Category:Computer science]]
+[[Category:Mathematics]]

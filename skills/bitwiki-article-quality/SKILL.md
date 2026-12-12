@@ -2,7 +2,7 @@
 name: bitwiki-article-quality
 description: Generate, remediate, or audit encyclopedia articles in bitwikiorg/wiki-content using the canonical editorial standards, comparative wiki research, and source-to-render validation. Use for BITwiki article batches, not for deployment or general MediaWiki administration.
 metadata:
-  version: "0.9.0"
+  version: "0.10.0"
 ---
 
 # BITwiki article quality

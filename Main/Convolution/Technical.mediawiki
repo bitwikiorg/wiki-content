@@ -1,0 +1,19 @@
+{{Reading depth|base=Convolution}}
+
+== Linear and circular sums answer different questions ==
+For discrete sequences, <math>(x*h)[n]=\sum_k x[k]h[n-k]</math> wherever the sum converges. The reversal relative to <math>k</math> accounts for input and response offsets adding to <math>n</math>. For finite inputs starting at zero and extended by zero, lengths <math>M</math> and <math>N</math> give support within <math>0,\ldots,M+N-2</math>. For example <math>[1,2]*[1,1]=[1,3,2]</math>. If instead you wrap the indices modulo two, the last linear contribution folds into the first and the result is <math>[3,3]</math>.<ref name="mit">Alan V. Oppenheim, [https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/lecture-4-convolution/ ''Signals and Systems'', Lecture 4: Convolution], MIT OpenCourseWare.</ref>
+
+{{#mermaid:graph TD;
+ A[Two finite records] --> B[Zero extension];
+ A --> C[Periodic extension];
+ B --> D[Linear result: 1 then 3 then 2];
+ C --> E[Circular result: 3 then 3];
+}}
+
+'''Reading the diagram:''' the two results differ because the boundary model changes. To compute the full linear convolution with a discrete Fourier product, pad both records to at least <math>M+N-1</math> before transforming. This avoids wraparound; it does not add observations.<ref>[https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/lecture-11-discrete-time-fourier-transform/ MIT Signals and Systems, Lecture 11: Discrete-Time Fourier Transform], convolution property.</ref>
+
+== Check the intended operator ==
+In the earlier convention <math>C_{xy}[k]=\sum_n x[n]y[n+k]</math> for real [[Cross-correlation/Technical|cross-correlation]], swapping records reverses the lag sign. Ordinary scalar convolution is commutative under the usual convergence conditions. An observed system response does not guarantee the operation is a convolution if the system changes over time or the responses do not superpose.<ref name="mit" />
+
+== References ==
+<references />

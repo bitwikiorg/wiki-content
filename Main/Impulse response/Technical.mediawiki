@@ -1,0 +1,18 @@
+{{Reading depth|base=Impulse response}}
+
+== Recover a step response from unit samples ==
+In a discrete-time LTI model with zero initial conditions, any sequence can be represented by weighted shifted unit samples. If <math>h[n]</math> is the response to a unit sample at zero, the general output is <math>\sum_k x[k]h[n-k]</math>. For <math>h[0]=h[1]=1/2</math> and zero elsewhere, a unit step input gives outputs <math>0,1/2,1,1,\ldots</math> starting at time index −1. The step output accumulates the impulse response; differencing the step output recovers it in this model.<ref name="mit">Alan V. Oppenheim, [https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/lecture-4-convolution/ ''Signals and Systems'', Lecture 4: Convolution], MIT OpenCourseWare.</ref>
+
+{{#mermaid:graph LR;
+ A[Unit sample response] --> B[Sum shifted copies for each step sample];
+ B --> C[Step output grows from one half to one];
+ C --> D[Take first difference to recover two half-weight samples];
+}}
+
+'''Reading the diagram:''' the impulse and step responses describe different inputs to the same model. The recovery works because the model is linear, time-invariant and started from the stated reference state.
+
+== One discrete example has a simple frequency response ==
+For this two-sample model, <math>H(e^{i\omega})=(1+e^{-i\omega})/2</math>. The DC gain is one, but at the alternating input frequency <math>\omega=\pi</math> radians per sample the gain is zero: consecutive opposite signs cancel. This does not mean the system returns no output to every fast input. It is a statement about that specific frequency under the discrete model.<ref>[https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/lecture-11-discrete-time-fourier-transform/ MIT Signals and Systems, Lecture 11: Discrete-Time Fourier Transform].</ref>
+
+== References ==
+<references />

@@ -22,7 +22,19 @@ X → S ← Y
 
 conditioning on S can induce dependence between X and Y even when they are otherwise independent.
 
-More complex causal graphs produce analogous selection pathways.
+More complex causal graphs produce analogous selection pathways.<ref>[https://doi.org/10.1097/01.ede.0000135174.63482.43 Hernán, Hernández-Díaz and Robins (2004), A Structural Approach to Selection Bias]</ref>
+
+== An exact selection example ==
+Let <math>X</math> and <math>Y</math> be independent indicators, each equal to one with probability one half, and retain a unit if <math>S=1</math> exactly when <math>X=1</math> or <math>Y=1</math>. The target probabilities <math>P(Y=1\mid X=0)</math> and <math>P(Y=1\mid X=1)</math> are both one half. Within retained units the conditional probabilities are 1 and one half, respectively. Of the four equally likely pairs, only <math>(0,0)</math> is dropped. Better measurement of the selected units cannot supply the missing pair.<ref>[https://www.hsph.harvard.edu/miguel-hernan/wp-content/uploads/sites/1268/2024/04/hernanrobins_WhatIf_26apr24.pdf#page=112 Hernán and Robins, Causal Inference: What If, chapter 8]</ref>
+
+{{#mermaid:stateDiagram-v2
+ [*] --> FullSample
+ FullSample --> Retained: at least one mark
+ FullSample --> Excluded: neither mark
+ Retained --> Report: condition on being retained
+}}
+
+In this example there is zero probability of observing a unit with neither mark. Weighting the retained units alone cannot recover that cell without additional information or assumptions. The diagram describes selection, not a causal effect of either mark on the other.
 
 == Forms ==
 Selection mechanisms include sampling-frame bias, volunteer/self-selection, nonresponse, informative censoring, attrition, case-control selection, and conditioning on survival.
@@ -33,6 +45,4 @@ Correcting selection requires assumptions about how sampled and target populatio
 Weighting or standardization can adjust observed covariates but cannot automatically fix unmeasured selection.
 
 == References ==
-* Hernán & Robins, ''Causal Inference: What If''.
-* epidemiologic selection-bias literature.
-* survey-sampling and missing-data theory.
+<references />

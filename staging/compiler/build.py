@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from project_portal import STYLESHEET as PROJECT_PORTAL_STYLESHEET, render_project_portal
+from static_query_preview import QUERY_SOURCE as STATIC_QUERY_SOURCE, query_key, result_markup
 
 ROOT = Path(__file__).resolve().parents[2]
 FRONTEND_ROOT = ROOT / "staging" / "frontend"
@@ -162,10 +163,9 @@ def semantic_source(source: str) -> str:
 SMW_QUERY_START_RE = re.compile(r"(?<!\{)\{\{\s*#(?:ask|show|compound_query)\s*:", re.I)
 
 
-def exclude_smw_queries(text: str) -> str:
-    """Leave assertion extraction outside balanced SMW query invocations."""
-    chunks = []
-    cursor = search = 0
+def smw_query_spans(text: str):
+    """Find balanced SMW query invocations, without interpreting arguments."""
+    search = 0
     while match := SMW_QUERY_START_RE.search(text, search):
         stack = [2]
         pos = match.end()
@@ -184,10 +184,41 @@ def exclude_smw_queries(text: str) -> str:
             # Leave malformed source unchanged rather than hiding assertions.
             search = match.end()
             continue
-        chunks.append(text[cursor:match.start()])
-        cursor = search = pos
+        yield match.start(), pos
+        search = pos
+
+
+def exclude_smw_queries(text: str) -> str:
+    """Leave assertion extraction outside balanced SMW query invocations."""
+    chunks = []
+    cursor = 0
+    for start, stop in smw_query_spans(text):
+        chunks.append(text[cursor:start])
+        cursor = stop
     chunks.append(text[cursor:])
     return " ".join(chunks)
+
+
+def prepare_read_queries(text: str, projections: dict[str, str]) -> tuple[str, dict[str, str]]:
+    literal_spans = [match.span() for match in LITERAL_BLOCK_RE.finditer(text)]
+    marker = "@@SMW-PREVIEW"
+    while marker in text:
+        marker += "-"
+    chunks, rendered = [], {}
+    cursor = 0
+    for start, stop in smw_query_spans(text):
+        if any(lo <= start < hi for lo, hi in literal_spans):
+            continue
+        left = text[text.rfind("\n", 0, start) + 1:start]
+        next_line = text.find("\n", stop)
+        right = text[stop:len(text) if next_line < 0 else next_line]
+        supported = projections.get(query_key(text[start:stop])) if not left.strip() and not right.strip() else None
+        token = f"{marker}{len(rendered)}@@"
+        chunks.extend((text[cursor:start], "\n" + token + "\n"))
+        rendered[token] = supported or '<p class="wikitext-query-note">Semantic MediaWiki query not executed in this static preview. See Source for the query.</p>'
+        cursor = stop
+    chunks.append(text[cursor:])
+    return "".join(chunks), rendered
 
 
 def parse_page(source: str, relationship_names: set[str]) -> dict[str, Any]:
@@ -411,7 +442,8 @@ def expand_static_transclusions(
 
 def render_preview(
     source: str, content_model: str, relationships: frozenset[str] = frozenset(),
-    known_titles: frozenset[str] = frozenset()
+    known_titles: frozenset[str] = frozenset(),
+    query_projections: dict[str, str] | None = None,
 ) -> str:
     """Build a readable static preview, not an execution of MediaWiki, SMW or Lua."""
     if content_model != "wikitext":
@@ -420,7 +452,7 @@ def render_preview(
     def render_inline(value: str) -> str:
         return inline_markup(value, relationships, known_titles)
 
-    text = strip_static_metadata(source)
+    text, projected_queries = prepare_read_queries(strip_static_metadata(source), query_projections or {})
     refs: list[str] = []
     ref_names: dict[str, int] = {}
 
@@ -480,6 +512,12 @@ def render_preview(
             continue
         if in_pre:
             output.append(html.escape(line) + "\n")
+            continue
+
+        if line.strip() in projected_queries:
+            flush_paragraph()
+            close_list()
+            output.append(projected_queries[line.strip()])
             continue
 
         heading = re.match(r"^(=+)\s*(.*?)\s*\1\s*$", line)
@@ -707,6 +745,22 @@ def promotion_model(page: dict[str, Any], manifest: dict[str, Any]) -> dict[str,
     }
 
 
+
+def apply_static_query_previews(pages: list[dict[str, Any]], graph: dict, relationships: frozenset[str]) -> None:
+    """Attach exact read views after constructing the existing source graph."""
+    sources = {p["title"]: p["source"] for p in pages if p["content_model"] == "wikitext"}
+    domains = {p["title"]: p["parsed"]["identity"].get("domain", "") for p in pages}
+    for page in pages:
+        title = page["title"]
+        if title not in STATIC_QUERY_SOURCE or title not in sources:
+            continue
+        expanded = expand_static_transclusions(sources[title], title, sources)
+        page["preview_html"] = render_preview(
+            expanded, "wikitext", relationships, frozenset(sources),
+            query_projections=result_markup(title, graph, domains),
+        )
+
+
 def write_json(path: Path, data: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -718,7 +772,9 @@ def build(
     manifest = load_json(ROOT / "manifest.json")
     schema = load_json(ROOT / "bitwiki-runtime-schema.json")
     pages = collect_pages(manifest, schema)
-    graph = build_graph(pages, set(schema.get("relationships", {}).keys()))
+    relationships = frozenset(schema.get("relationships", {}).keys())
+    graph = build_graph(pages, relationships)
+    apply_static_query_previews(pages, graph, relationships)
 
     evidence = None
     if evidence_subject is not None or evidence_ledgers:

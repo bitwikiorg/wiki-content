@@ -1,31 +1,24 @@
-{{Source status|status=Technical depth derivative|note=Advanced model-selection/evaluation surface.}}
-{{Reading depth|base=Validation set|current=Technical}}
-= Validation set — Technical =
+{{Reading depth|base=Validation set}}
 
-== Selection role ==
-For candidate systems h_1,...,h_k and validation criterion C:
+A '''validation set''' supplies a model-selection criterion separate from direct fitting. For a candidate family and validation loss <math>\hat L_v(h)</math>, the choice <math>\hat h=\arg\min_h\hat L_v(h)</math> generally depends on the validation observations even when the parameters of each candidate were fitted only on training data. Selection can also include preprocessing, feature selection, tuning prompts or changing the candidate set after reviewing earlier scores.<ref name="ct">Gavin C. Cawley and Nicola L. C. Talbot, [https://www.jmlr.org/papers/v11/cawley10a.html ''On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation''], ''Journal of Machine Learning Research'' 11 (2010), sections 4–5.</ref>
 
-<pre>
-h* = argmin_h C(h, S_val)
-</pre>
+== Keep held-out roles explicit ==
+For grouped or repeated data, split on the independent unit relevant to the deployment question. With time-order dependence, use a split that respects what was observable at the time of prediction. In [[Cross-validation|nested evaluation]], run the entire selection procedure inside the outer training partition and score its selected fit on the corresponding outer assessment partition. The result estimates the behavior of that selection procedure under the design, not necessarily the performance of a final model trained on more data.<ref>Sudhir Varma and Richard Simon, [https://doi.org/10.1186/1471-2105-7-91 ''Bias in error estimation when using cross-validation for model selection''], ''BMC Bioinformatics'' 7, 91 (2006).</ref>
 
-The selected h* is statistically dependent on S_val even if its fitted parameters were learned only from S_train.
+{{#mermaid:sequenceDiagram
+ participant V as Validation results
+ participant C as Selection procedure
+ participant T as Outer or final evaluation
+ V->>C: Scores guide training and settings
+ C->>T: Submit frozen procedure or model
+ Note over T: Score held-out examples without retuning
+ T-->>C: If used to revise, role becomes development
+}}
 
-== Selection bias ==
-When C is noisy and many candidates are searched, the extremal selected estimate is optimistically biased.
+'''Reading the diagram:''' evaluation independence depends on what the result is used for, not just on how the file was named. Repeated reporting of aggregate scores can itself guide adaptive choices. A reusable-holdout guarantee needs a designed protocol and assumptions; it is not permission to inspect ordinary test results indefinitely.<ref>Cynthia Dwork and colleagues, [https://doi.org/10.1126/science.aaa9375 ''The Reusable Holdout: Preserving Validity in Adaptive Data Analysis''], ''Science'' 349, 636–638 (2015).</ref>
 
-This is model-selection overfitting.
-
-== Nested evaluation ==
-Nested cross-validation separates:
-
-<pre>
-inner folds → model/hyperparameter selection
-outer folds → performance estimation
-</pre>
-
-to reduce leakage between selection and evaluation roles.
+== Where score variation matters ==
+Common score shifts need not change which candidate wins. Candidate-specific score errors can change the ranking and make the winning score optimistic. See [[Model selection bias/Technical|the exact two-candidate example]] rather than assuming all validation noise has the same effect.<ref name="ct" />
 
 == References ==
-* Cawley & Talbot (2010).
-* statistical model-selection texts.
+<references />

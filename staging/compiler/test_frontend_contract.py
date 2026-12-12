@@ -62,9 +62,14 @@ class FrontendPerformanceContract(unittest.TestCase):
                          f'<a href="#/page/{stable_id("Measurement")}">Normal link</a>')
         self.assertEqual(inline_markup('[[#|Empty section]]'), 'Empty section')
 
+    def test_canonical_directory_and_overview_share_optional_type_filter(self):
+        self.assertIn("page.knowledge_object ?? Boolean(page.entity_type)", self.js)
+        self.assertIn("state.pages.filter(isCanonicalArticle)", self.js)
+        self.assertIn("!coreOnly || isCanonicalArticle(page)", self.js)
+
     def test_browser_cache_busted(self):
         self.assertIn("styles.css?v=compact-20261116", self.html)
-        self.assertIn("app.js?v=section-links-1", self.html)
+        self.assertIn("app.js?v=canonical-objects-1", self.html)
 
 
 if __name__ == "__main__":

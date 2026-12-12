@@ -23,6 +23,10 @@ class EvidencePreviewTests(unittest.TestCase):
             self.assertFalse((root / "default/site/evidence").exists())
             site = root / "opt-in/site"
             self.assertIn('href="./evidence/index.html"', (site / "index.html").read_text())
+            pages = {p["title"]: p for p in json.loads((site / "data/pages.json").read_text())}
+            self.assertTrue(pages["Markov chain"]["knowledge_object"])
+            self.assertIsNone(pages["Markov chain"]["entity_type"])
+            self.assertFalse(pages["Markov chain/Technical"]["knowledge_object"])
             data = json.loads((site / "evidence/neighborhood.json").read_text())
             triples = {tuple(row[k] for k in ("source", "predicate", "target")) for row in data["authored_edges"]}
             self.assertIn(("Markov chain", "Depends on", "Conditional probability"), triples)

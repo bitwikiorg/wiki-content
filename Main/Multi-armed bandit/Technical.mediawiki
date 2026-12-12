@@ -1,0 +1,28 @@
+{{Reading depth|base=Multi-armed bandit|current=Technical}}
+
+In a '''finite stochastic multi-armed bandit''', a policy chooses arm <math>A_t</math> using earlier choices and rewards and possibly private randomization. It observes reward <math>X_t</math> drawn from the chosen arm's distribution. With fixed arm distributions, conditionally independent draws and no covariates, the current choice does not observe its alternatives' rewards. The learner's history changes even though the reward model stays fixed.<ref name="ls">Tor Lattimore and Csaba Szepesvári (2020), [https://tor-lattimore.com/downloads/book/book.pdf ''Bandit Algorithms''], §§4.1–4.5.</ref>
+
+== Allocation during the test and recommendation at the end ==
+Let <math>\mu_i</math> be the mean for arm <math>i</math>, <math>\mu^*=\max_i\mu_i</math>, and <math>N_i(T)</math> the number of times arm <math>i</math> is selected through round <math>T</math>. If <math>\mathbb E[X_t\mid A_t,\text{past}]=\mu_{A_t}</math>, cumulative expected regret against choosing a best arm throughout is
+<math display="block">R_T=T\mu^*-\mathbb E\left[\sum_{t=1}^T X_t\right]=\sum_i(\mu^*-\mu_i)\mathbb E[N_i(T)].</math>
+This averages over rewards and the policy's choices. It is not an observation of the unchosen outcomes.<ref name="ls"/>
+
+In an invented two-arm example, the means are <math>3/5</math> and <math>2/5</math>. A policy selecting each arm five times incurs expected cumulative regret of 1 over ten rounds. If it then correctly recommends the better arm, its terminal gap is zero. A wrong recommendation instead has gap <math>1/5</math> for that same allocation. Trial score and recommendation quality answer different questions.
+
+{{#mermaid:
+sequenceDiagram
+    participant P as Policy
+    participant B as Selected arm
+    participant R as Evaluation
+    P->>B: Choose based on prior actions and rewards
+    B-->>P: Return one new sample
+    P->>R: Report cumulative reward during the trial
+    P->>R: Report final recommendation separately
+    Note over R: The two objectives use different loss measures
+}}
+
+== Model boundaries ==
+An approximately correct recommendation can require <math>\Pr(\mu^*-\mu_{\hat i}\le\varepsilon)\ge1-\delta</math>. A fixed-confidence analysis treats sample count as a cost and specifies a target confidence; a fixed-budget analysis holds the number of pulls fixed and evaluates the resulting recommendation. Decisions that change available options or transition the system to a new state are not described by the basic fixed-arm model. A nonstationary environment can also invalidate its regret guarantee; test the stability of the interpretation, not just the performance of the code.<ref>Eyal Even-Dar, Shie Mannor and Yishay Mansour (2006), [https://jmlr.org/papers/v7/evendar06a.html “Action Elimination and Stopping Conditions”], §2, Definition 1.</ref><ref name="ls"/>
+
+== References ==
+<references />

@@ -845,6 +845,7 @@ def build(
                 "namespace": page["namespace"],
                 "source_path": page["source_path"],
                 "content_model": page["content_model"],
+                "knowledge_object": "Template:Knowledge object" in page["parsed"]["templates"],
                 "entity_type": page["parsed"]["identity"].get("entity_type"),
                 "domain": page["parsed"]["identity"].get("domain"),
                 "status": page["parsed"]["identity"].get("status"),

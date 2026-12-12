@@ -1,0 +1,22 @@
+{{Reading depth|base=Multi-armed bandit|current=Simple}}
+
+A '''multi-armed bandit''' is a way to think about trying options when you can see only what the option you picked actually does. The name comes from imagining a row of machines with different handles, but the problem can arise anywhere feedback works this way.<ref>Tor Lattimore and Csaba Szepesvári (2020), [https://tor-lattimore.com/downloads/book/book.pdf ''Bandit Algorithms''], §§1.1–1.2.</ref>
+
+== An untested option did not fail ==
+Suppose you alternate two versions of a guide to see which helps people finish a form. In four visits, version A gets two successes in three tries, and version B gets one in one try. The observed rates are two thirds and one out of one. B did not fail on the three visits when it was never shown. Nor does one success establish that B is better. These are invented results.
+
+{{#mermaid:
+flowchart TD
+    S["One visitor sees one version"] --> A["Show A; observe completion under A"]
+    S --> B["Show B; observe completion under B"]
+    A --> AX["The result under B is unknown"]
+    B --> BX["The result under A is unknown"]
+    AX --> V["Keep separate observed counts"]
+    BX --> V
+}}
+
+== Learn now or earn now? ==
+If the goal is to help the very next visitor, you may prefer the version supported by stronger evidence. If you will use one version for many future visitors, more testing can be worth the wait. A [[Multi-armed bandit/Technical|Technical reading]] explains how these different objectives score the same trial.<ref>Eyal Even-Dar, Shie Mannor and Yishay Mansour (2006), [https://jmlr.org/papers/v7/evendar06a.html “Action Elimination and Stopping Conditions”], introduction, distinction between cumulative return and choosing one arm.</ref>
+
+== References ==
+<references />

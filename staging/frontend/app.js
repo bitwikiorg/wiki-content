@@ -186,9 +186,15 @@ function renderSidebarPortals() {
     .join('');
 }
 
+function isCanonicalArticle(page) {
+  // An authored object can omit its type without disappearing from discovery.
+  // Older preview indexes did not carry the explicit object flag.
+  return page.namespace === 'Main' && (page.knowledge_object ?? Boolean(page.entity_type)) &&
+    !/\/(Simple|Technical)$/.test(page.title);
+}
+
 function canonicalArticles() {
-  return state.pages.filter(page => page.namespace === 'Main' && page.entity_type &&
-    !/\/(Simple|Technical)$/.test(page.title));
+  return state.pages.filter(isCanonicalArticle);
 }
 
 function renderOverview() {
@@ -243,7 +249,7 @@ function renderDirectory({ q = '', namespace = '', domain = '', heading = 'All p
   const terms = query.split(/\s+/).filter(Boolean);
   const matches = state.pages
     .filter(page => (!namespace || page.namespace === namespace))
-    .filter(page => !coreOnly || (page.namespace === 'Main' && page.entity_type && !/\/(Simple|Technical)$/.test(page.title)))
+    .filter(page => !coreOnly || isCanonicalArticle(page))
     .filter(page => !domain || String(page.domain || '').split(',').some(value => value.trim() === domain))
     .map(page => {
       const entry = state.searchById.get(page.id) || {};

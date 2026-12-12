@@ -2,10 +2,12 @@
 name: bitwiki-article-quality
 description: Generate, remediate, or audit encyclopedia articles in bitwikiorg/wiki-content using the canonical editorial standards, comparative wiki research, and source-to-render validation. Use for BITwiki article batches, not for deployment or general MediaWiki administration.
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 
 # BITwiki article quality
+
+This is a portable, manually loadable skill. Open this file explicitly in the repository; the `skills/` location is not the Codex automatic discovery directory.
 
 Start at the authorized checkout and record its SHA, draft branch and allowed paths. Identify the canonical subject before editing: an unsuffixed identity, its Simple and Technical presentations, subordinate Book Matter, and any redirects are not four independent subjects. Treat Core as a legacy compatibility input, not another reading level. Do not change identity, schema, production, or merge state by implication.
 

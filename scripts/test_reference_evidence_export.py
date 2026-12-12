@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from export_reference_evidence import COLUMNS, DCT, PROV, collect, has_ref, ntriples, reference
+from export_reference_evidence import COLUMNS, DCT, PROV, collect, counts, has_ref, ntriples, reference, uri
 
 
 class ExportReferenceEvidenceTests(unittest.TestCase):
@@ -121,10 +121,49 @@ class ExportReferenceEvidenceTests(unittest.TestCase):
         self.assertNotIn('"supports_claim"', ntriples_out)
         self.assertNotIn("ref:unchecked", ntriples_out)
 
+    def test_eleven_distinct_passages_are_one_work_not_eleven_sources(self):
+        parent = "standard:jcgm-200-2012"
+        passage_ids = (3, 9, 13, 14, 15, 18, 20, 24, 26, 39, 41)
+        refs = [
+            {**self.work, "id": f"url:vim3-2-{i}", "title": f"VIM3 §2.{i}",
+             "url": f"https://jcgm.bipm.org/vim/en/2.{i}.html", "part_of": parent}
+            for i in passage_ids
+        ]
+        refs[0]["alternate_url"] = "https://www.bipm.org/alternate-edition.pdf#page=9"
+        text = "== Checked section ==\nOne qualified statement. " + "".join(
+            f'<ref>[{r["url"]} {r["title"]}]</ref>' for r in refs
+        )
+        (self.root / "Main/Example/Simple.mediawiki").write_text(text)
+        links = [{**self.link, "reference_id": r["id"]} for r in refs]
+        rows, rejected = collect(self.root, [self.ledger(links, refs)])
+        self.assertEqual(counts(rows, rejected), {"exported_rows": 11, "selected_reference_records": 11,
+                                                 "selected_works": 1, "rejected": []})
+        self.assertEqual({r["source_url"] for r in rows}, {r["url"] for r in refs})
+        self.assertEqual({r["reference_title"] for r in rows}, {r["title"] for r in refs})
+        self.assertEqual({r["work_id"] for r in rows}, {parent})
+        output = ntriples(rows)
+        count = output.count(f"<{DCT}isPartOf> <{uri('work', parent)}> .")
+        self.assertEqual(count, 11)
+        self.assertNotIn(f"<{DCT}references> <{uri('work', parent)}> .", output)
+        self.assertIn(refs[0]["alternate_url"], output)
+
+    def test_work_identity_cycles_and_cross_ledger_parent_conflicts_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "part of itself"):
+            reference({**self.work, "part_of": "DOI:10.1234/first"})
+        a = self.ledger([self.link], [{**self.work, "part_of": "work:edition-one"}])
+        b = self.ledger([self.link], [{**self.work, "part_of": "work:edition-two"}], name="second.json")
+        with self.assertRaisesRegex(ValueError, "parent-work conflict"):
+            collect(self.root, [a, b])
+        passage1 = {"id": "url:section1", "url": "https://example.org/a", "part_of": "url:section2"}
+        passage2 = {"id": "url:section2", "url": "https://example.org/b", "part_of": "url:section1"}
+        c = self.ledger([self.link], [{**self.work, **passage1}, {**self.work, **passage2}], name="cycle.json")
+        with self.assertRaisesRegex(ValueError, "not a passage"):
+            collect(self.root, [c])
+
     def test_resolver_conflict_is_not_silently_merged(self):
         with self.assertRaisesRegex(ValueError, "same work"):
             reference({**self.work, "url": "https://doi.org/10.1234/different"})
         a = self.ledger([self.link])
         b = self.ledger([self.link], [{**self.work, "title": "Conflicting work"}], name="conflict.json")
-        with self.assertRaisesRegex(ValueError, "identity conflict"):
+        with self.assertRaisesRegex(ValueError, "identity or parent-work conflict"):
             collect(self.root, [a, b])

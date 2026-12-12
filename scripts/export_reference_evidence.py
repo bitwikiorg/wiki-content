@@ -30,6 +30,8 @@ COLUMNS = (
     "relation", "target_kind", "article", "presentation", "locator", "claim",
     "subject_iri", "predicate_iri", "object_iri",
 )
+WORK_COLUMNS = COLUMNS + ("work_id", "part_of", "alternate_source_url")
+WORK_ID = re.compile(r"^[a-z][a-z0-9_-]*:[^\s<>]+$", re.I)
 HEADINGS = re.compile(r"^\s*(={2,6})\s*(.*?)\s*\1\s*$", re.M)
 REF = re.compile(r"<ref\b([^>]*?)(?:\s*/>|>(.*?)</ref\s*>)", re.I | re.S)
 NAME = re.compile(r"""\bname\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s/]+))""", re.I)
@@ -65,8 +67,23 @@ def reference(row: dict) -> dict:
             raise ValueError(f"{identifier}: DOI and resolver URL do not identify the same work")
         identifier = "doi:" + doi
         url = "https://doi.org/" + doi
+    alternate_url = row.get("alternate_url", "")
+    if (not isinstance(alternate_url, str)
+            or (alternate_url and (urlsplit(alternate_url).scheme != "https" or not urlsplit(alternate_url).hostname))):
+        raise ValueError(f"{identifier}: invalid alternate source URL")
+    parent = row.get("part_of", "")
+    if not isinstance(parent, str) or (parent and not WORK_ID.fullmatch(parent)):
+        raise ValueError(f"{identifier}: invalid part_of work identifier")
+    if parent[:4].lower() == "doi:":
+        doi = parent[4:].casefold()
+        if not DOI.fullmatch(doi):
+            raise ValueError(f"{identifier}: invalid parent DOI")
+        parent = "doi:" + doi
+    if parent == identifier:
+        raise ValueError(f"{identifier}: a reference cannot be part of itself")
     return {"id": identifier, "title": title, "url": url, "verification": verification,
-            "discovered_via": sorted({x.strip() for x in discovery})}
+            "discovered_via": sorted({x.strip() for x in discovery}),
+            "part_of": parent, "alternate_url": alternate_url}
 
 
 def evidence_status(verification: str) -> str:
@@ -170,12 +187,17 @@ def collect(root: Path, ledgers: list[Path]) -> tuple[list[dict], list[dict]]:
                 raise ValueError(f"{path.name}: duplicate reference {key}")
             local_ids.add(key)
             existing = identities.setdefault(key, work)
-            if (id_text(existing["title"]), existing["url"]) != (id_text(work["title"]), work["url"]):
-                raise ValueError(f"reference identity conflict for {key}")
+            if ((id_text(existing["title"]), existing["url"], existing["part_of"])
+                    != (id_text(work["title"]), work["url"], work["part_of"])):
+                raise ValueError(f"reference identity or parent-work conflict for {key}")
         keys = [k for k in ("links", "claim_reference_links") if k in ledger]
         if len(keys) != 1:
             raise ValueError(f"{path.name}: expected exactly one known association collection")
         batches.append((path, ledger, keys[0], local_ids, provenance))
+    for item in identities.values():
+        parent = identities.get(item["part_of"])
+        if parent and parent["part_of"]:
+            raise ValueError(f"{item['id']}: part_of must directly name a parent work, not a passage")
     for path, ledger, shape, local_ids, provenance in batches:
         # Verification is scoped to this ledger, not copied from another discovery.
         works = {w["id"]: w for w in map(reference, ledger["references"])}
@@ -210,6 +232,9 @@ def collect(root: Path, ledgers: list[Path]) -> tuple[list[dict], list[dict]]:
                     json.dumps(work["discovered_via"], ensure_ascii=False), pred, kind, article,
                     presentation, locator, claim, subject_iri, predicate_iri, object_iri,
                 )))
+                row["alternate_source_url"] = work["alternate_url"]
+                row["part_of"] = work["part_of"]
+                row["work_id"] = work["part_of"] or key
                 row["_ledgers"] = [provenance]
                 output.append(row)
             except ValueError as err:
@@ -217,7 +242,7 @@ def collect(root: Path, ledgers: list[Path]) -> tuple[list[dict], list[dict]]:
     # Sort by every projected column, so reversing inputs cannot change the export.
     unique = {}
     for row in output:
-        key = tuple(row[column] for column in COLUMNS)
+        key = tuple(row[column] for column in WORK_COLUMNS)
         if key in unique:
             unique[key]["_ledgers"] = sorted(set(unique[key]["_ledgers"] + row["_ledgers"]))
         else:
@@ -271,6 +296,11 @@ def ntriples(rows: list[dict]) -> str:
         literal(work, DCT + "identifier", row["reference_id"])
         literal(work, DCT + "title", row["reference_title"])
         literal(work, DCT + "identifier", row["source_url"])
+        literal(work, DCT + "identifier", row["alternate_source_url"])
+        if row["part_of"]:
+            parent = uri("work", row["work_id"])
+            node(work, DCT + "isPartOf", parent)
+            literal(parent, DCT + "identifier", row["work_id"])
         literal(target, DCT + "title", row["presentation"])
         literal(target, DCT + "description", row["claim"])
         if row["locator"]:
@@ -279,11 +309,20 @@ def ntriples(rows: list[dict]) -> str:
     return "".join(f"{subject} {predicate} {obj} .\n" for subject, predicate, obj in sorted(triples))
 
 
+def counts(rows: list[dict], rejected: list[dict]) -> dict:
+    return {
+        "exported_rows": len(rows),
+        "selected_reference_records": len({row["reference_id"] for row in rows}),
+        "selected_works": len({row["work_id"] for row in rows}),
+        "rejected": rejected,
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("ledgers", nargs="+", type=Path)
     parser.add_argument("--root", default=ROOT, type=Path)
-    parser.add_argument("--format", default="tsv", choices=("tsv", "nt"))
+    parser.add_argument("--format", default="tsv", choices=("tsv", "tsv-work", "nt"))
     args = parser.parse_args()
     try:
         rows, rejected = collect(args.root, args.ledgers)
@@ -293,12 +332,11 @@ def main() -> int:
     if args.format == "nt":
         sys.stdout.write(ntriples(rows))
     else:
-        writer = csv.DictWriter(sys.stdout, fieldnames=COLUMNS, delimiter="\t",
+        writer = csv.DictWriter(sys.stdout, fieldnames=WORK_COLUMNS if args.format == "tsv-work" else COLUMNS, delimiter="\t",
                                 lineterminator="\n", extrasaction="ignore")
         writer.writeheader()
         writer.writerows(rows)
-    print(json.dumps({"exported_rows": len(rows), "selected_works": len({row["reference_id"] for row in rows}),
-                      "rejected": rejected}, ensure_ascii=False), file=sys.stderr)
+    print(json.dumps(counts(rows, rejected), ensure_ascii=False), file=sys.stderr)
     return int(bool(rejected))
 
 

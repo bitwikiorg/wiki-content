@@ -58,3 +58,24 @@ Line styles separate the two from article structure. Inverse, transitive, and
 vocabulary-equivalence edges are not inferred. An empty layer is not proof
 that relevant relationships or evidence do not exist. This is a local
 Graphviz visualization, not the native Network or KnowledgeGraph extension.
+
+## Count referenced works without losing passage addresses
+
+A reference record can identify a precise passage of a larger work. Its
+`part_of` value identifies that work without replacing the passage URI, source
+URL, or claim locator. Use `--format tsv-work` to include both IDs and alternate
+source locators; the default TSV column layout is unchanged. Export statistics
+distinguish the number of selected reference records from the number of
+distinct declared works. Neither count establishes independent corroboration.
+
+For the metrology ledger, the exported VIM term pages retain distinct source
+links but group under one published work. RDF describes those paths with
+`dcterms:isPartOf`. The graph does not infer that an article cited the entire
+work just because it cited one passage. Run the local check against the separate
+metrology graph:
+
+```sh
+python scripts/export_reference_evidence.py --format nt \
+  data/reference-audit/measurement-accuracy.json > /tmp/bitwiki-metrology.nt
+python scripts/check_reference_work_sparql.py /tmp/bitwiki-metrology.nt
+```

@@ -52,3 +52,16 @@ Checkout `109e8a8dba82fcfb809c3df6d1889da04fbda1f3` added a repository RDF expor
 | Native render / data integrations | Not run. Command executed only local source and RDF verification. No MediaWiki/SMW/Cargo/DB endpoint was touched. |
 
 Reproduce with the [local replay](../scripts/replay_reference_review.py) in an isolated RDFLib environment. Also tested without RDFLib: source passed, query and render were separately `not_run`, and the command exited 1 instead of reporting a complete verification success. Original skill fixture suites still passed 9/9.
+
+## v0.5 follow-up: one diagram, two plausible meanings
+
+At `e2428d942541ec57490d643a7fd30eb42fa7b14e`, Markov chain/Simple draws the machine's Running and Stopped states. Markov chain/Technical reports a two-step Running→Stopped probability. Applying the outgoing edges in order gives 0.8 × 0.2 + 0.2 × 0.6 = 0.28, matching all four factors in Technical. A disposable mutant exchanges the two off-diagonal values and the two self-loop values while retaining the same two states, four directed edges, labels, and valid row sums. It instead gives 0.6 × 0.4 + 0.4 × 0.8 = 0.56. No authored discrepancy was found.
+
+Both alternatives rendered in standalone Chromium with Mermaid 8.14.0. Each SVG contained four directed marker-bearing paths and all four labels. Thus the label-and-syntax gate passed **both**; the source-to-claim arithmetic check accepted only the authored version. This does not verify MediaWiki rendering or SMW. Reproduce with two local commands using an already authorized isolated browser and bundle:
+
+```sh
+python skills/bitwiki-article-quality/evaluations/test_edge_fidelity.py --emit-fixture /tmp/states.json -v
+node skills/bitwiki-article-quality/evaluations/render_state_fixture.cjs /tmp/states.json /path/to/mermaid.min.js /path/to/chromium /path/to/playwright-core
+```
+
+**Discoverability check:** the skill package was tracked at `skills/bitwiki-article-quality/`, and the script/checks run by path with no skill installation. No tracked `AGENTS.md`, `.agents/skills/` link, nor outside-skill documentation pointer was found. [OpenAI's repo-local skill guide](https://developers.openai.com/blog/skills-agents-sdk) describes `.agents/skills/` as the discovery location; automatic selection is not demonstrated for this repo's current location. In an existing agent workflow, explicitly point at the versioned skill file; do not claim installation or move it by implication.

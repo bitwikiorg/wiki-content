@@ -23,5 +23,30 @@
     {"reference_id":"url:sqlite-select","relation":"explains_method","target_kind":"claim","target":"Relational model/Technical#Preserve missing links without inventing them","claim":"A SQL left join emits a null-extended row for the unmatched left record."},
     {"reference_id":"url:sqlite-aggregate-functions","relation":"explains_method","target_kind":"claim","target":"Relational model/Technical#Preserve missing links without inventing them","claim":"COUNT of the nullable joined identifier excludes unmatched extensions while COUNT(*) includes them."},
     {"reference_id":"doi:10.1145/320434.320440","relation":"formalizes","target_kind":"claim","target":"Entity–relationship model/Technical#Which relationship owns the context?","claim":"Relationship attributes and associations of multiple participants cannot in general be replaced by unqualified pairwise links without losing constraints."}
-  ]
+  ],
+  "cross_validation_followup": {
+    "base": "8baf53b717a0bb626657606a90ad792871d6102c",
+    "date": "2026-12-12",
+    "scope": "Selected claim, example, and comparator checks, not article-wide or MediaWiki runtime signoff.",
+    "findings": [
+      {
+        "rule": "BITwiki:Evidence; BITwiki:Claim validation#Critical examination; BITwiki:Page format#Reading depths represent one subject; BITwiki:Comparative wiki research register#Research discipline",
+        "target": "Relational model",
+        "comparators": [
+          "https://en.wikibooks.org/w/index.php?title=Database_Design/The_Relational_Data_Model&oldid=3503158 — classical tuples and uniqueness; not a statement that all SQL result rows are distinct."
+        ],
+        "original_locator": "Codd 1970 §§1–2; SQLite SELECT §§2.1/2.4 and count documentation. Executed exact local SQL against isolated SQLite with non-null foreign keys and no live data.",
+        "verdict": "Made the right-side non-null condition explicit; COUNT(person_id) gave 2,1,0 and COUNT(*) gave 2,1,1. These count recorded credits, not distinct people."
+      },
+      {
+        "rule": "BITwiki:Evidence; BITwiki:Claim validation#Critical examination; BITwiki:Page format#Reading depths represent one subject; BITwiki:Comparative wiki research register#Research discipline",
+        "target": "Entity–relationship model",
+        "comparators": [
+          "https://en.wikibooks.org/w/index.php?title=Database_Design/The_Entity_Relationship_Data_Model&oldid=3583391 — pedagogical cardinality examples; diagram does not enforce keys."
+        ],
+        "original_locator": "Chen 1976 §§2.2.2–2.2.3; independently checked ternary assignment projection counterexample.",
+        "verdict": "Retained optional reverse participation and mandatory participants on each credit; pairwise projections can invent an unobserved three-way tuple."
+      }
+    ]
+  }
 }

@@ -11,7 +11,7 @@ A candidate key is a minimal set of attributes sufficient to distinguish tuples 
 '''Reading the diagram:''' a contribution requires one work and one person. A work or person can be recorded before any contributions are known. Those decisions are part of this model's scope.
 
 == Preserve missing links without inventing them ==
-A left join can preserve works with no recorded contribution. In this SQL example, count a non-null identifier on the right side, not every resulting row. A left join supplies one null-extended row when a work has no match. <code>COUNT(c.person_id)</code> gives zero there; <code>COUNT(*)</code> would give one.<ref>[https://www.sqlite.org/lang_select.html SQLite, ''SELECT''], sections 2.1 and 2.4.</ref><ref>[https://www.sqlite.org/lang_aggfunc.html SQLite, ''Built-in Aggregate Functions''], <code>count</code>.</ref>
+A left join can preserve works with no recorded contribution. In this SQL example, each stored contribution has a non-null person identifier. Count that identifier, not every resulting row: in a different schema, a matched row with a null identifier would not be counted either. A left join supplies one null-extended row when a work has no match. <code>COUNT(c.person_id)</code> gives zero there; <code>COUNT(*)</code> would give one.<ref>[https://www.sqlite.org/lang_select.html SQLite, ''SELECT''], sections 2.1 and 2.4.</ref><ref>[https://www.sqlite.org/lang_aggfunc.html SQLite, ''Built-in Aggregate Functions''], <code>count</code>.</ref>
 
 <syntaxhighlight lang="sql">
 SELECT w.id, COUNT(c.person_id) AS recorded_credits

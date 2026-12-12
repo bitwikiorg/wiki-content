@@ -79,3 +79,27 @@ python scripts/export_reference_evidence.py --format nt \
   data/reference-audit/measurement-accuracy.json > /tmp/bitwiki-metrology.nt
 python scripts/check_reference_work_sparql.py /tmp/bitwiki-metrology.nt
 ```
+
+## Audit coverage between two draft commits
+
+`python scripts/report_article_review_coverage.py BASE HEAD` reads the exact Git
+objects and reports which changed Main-space sources have a comparative ledger
+mapped to them, along with each ledger's reported access outcomes. It supports
+both current cluster records and the earlier subject-level comparison format.
+It also lists changed sources without a map so reviewers can prioritize them.
+Use the starting draft commit as BASE to distinguish this work from other
+content already on the branch. A mapped entry is an audit trail, not proof
+that every page, claim, or candidate reference was independently verified.
+
+To compare the full selected association projection, generate the work-aware
+TSV and N-Triples from the **same** inputs in the **same** checkout, then run
+the optional conformance check with RDFLib:
+
+```sh
+python scripts/export_reference_evidence.py --format tsv-work data/reference-audit/*.json > /tmp/bitwiki-work-evidence.tsv
+python scripts/export_reference_evidence.py --format nt data/reference-audit/*.json > /tmp/bitwiki-work-evidence.nt
+python scripts/check_reference_conformance.py /tmp/bitwiki-work-evidence.tsv /tmp/bitwiki-work-evidence.nt
+```
+
+This compares relation roles, work grouping and alternate citation locators
+in addition to the generic graph edges. It does not replace source checking.

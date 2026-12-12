@@ -1,15 +1,54 @@
-{{Source status|status=Technical depth derivative|note=Advanced/formal surface of [[Decision theory]].}}
-{{Reading depth|base=Decision theory|current=Technical}}
+{{Source status|status=Technical depth derivative|note=Formal methods and examples for [[Decision theory]].}}
+{{Reading depth|base=Decision theory}}
+
 = Decision theory — Technical =
 
-For a finite set of outcomes, a common expected-utility form is <pre>EU(a) = Σ_s P(s|a) U(a,s)</pre>where an action a is evaluated across possible states s. Representation theorems state conditions under which preference orderings can be represented by utility functions. Different theories disagree about which probabilities, causal dependencies, preference axioms, or decision rules are appropriate.
+'''Decision theory''' separates the model of the options and their consequences from the rule for comparing them. This page contrasts known risks with uncertain probabilities, distinguishes conditional and interventional claims, and works through the value of an imperfect signal.
 
-== Modeling cautions ==
-* decision theory ≠ psychology of choice by definition
-* decision theory ≠ expected-utility theory only
-* formal optimality ≠ factual or moral correctness
+== State, action, consequence ==
+For a finite model, write V(a) = Σ<sub>s</sub> p<sub>a</sub>(s) u(x(a,s)), where a denotes a feasible act, s a state, x its resulting consequence, and u the utility assigned to that consequence. Explicitly distinguish an imposed constraint on feasible acts from a cost counted in utility. Maximizing expected file counts is only a special case in which utility is linear in that count.
+
+For a state such as the format of a batch that is fixed before a freely assigned converter choice, an act does not change the state's distribution. In other problems an act and outcome can be associated because of selection or a common cause. A conditional probability from observed historical choices need not describe what would happen if a different choice were deliberately made. The observation–intervention distinction is central when applying an expected-value model to interventions.<ref name="pearl">Judea Pearl (2009), [https://doi.org/10.1214/09-SS057 Causal Inference in Statistics: An Overview], <i>Statistics Surveys</i> 3:96–146.</ref> It does not by itself settle which philosophical decision rule is appropriate.
+
+== What a representation theorem assumes ==
+Von Neumann and Morgenstern's formulation takes lottery probabilities as given and derives a numerical utility representation for preferences that satisfy its axioms. Savage's formulation starts from preferences over acts that map states to consequences and, with different assumptions, derives both a subjective probability and a utility representation. Neither result says that agents in fact follow the axioms. In expected-utility representations, a positive rescaling and translation of the utility function preserve choice rankings, but an arbitrary increasing transformation need not preserve lottery rankings.<ref>John von Neumann and Oskar Morgenstern (1944), [https://press.princeton.edu/books/paperback/9780691130613/theory-of-games-and-economic-behavior <i>Theory of Games and Economic Behavior</i>], §3, Princeton University Press. Link to the commemorative edition.</ref><ref>Leonard J. Savage, [https://books.google.com/books?id=zSv6dBWneMEC <i>The Foundations of Statistics</i>], revised second edition (Dover, 1972), chs. 2–5; originally published in 1954.</ref>
+
+== Value of an imperfect signal ==
+Under a fixed probabilistic model and a compatible action set, the gross value of sample information is the expected utility available to an agent who may choose after seeing the signal, minus the best expected utility without seeing it. A free, optional signal cannot reduce that optimum when the agent can ignore it. A costly or delayed signal can reduce the available outcomes; compare its net result against the no-signal policy, not merely against another action that also paid for the signal.<ref name="howard">Ronald A. Howard (1966), [https://doi.org/10.1109/TSSC.1966.300074 Information Value Theory], <i>IEEE Transactions on Systems Science and Cybernetics</i> 2(1):22–26.</ref>
+
+{{#mermaid:sequenceDiagram
+participant T as Test
+participant D as Decision maker
+participant C as Converter
+T->>D: Fallible format result
+Note over D: Update probabilities before choosing
+D->>C: Choose matching specialist or general tool
+C-->>D: Observe completed files
+}}
+''The signal arrives before the choice. The actual format still determines whether a specialist succeeds.''
+
+In the [[Decision theory/Simple|file-conversion example]], each format has prior probability 1/2 and the test classifies each one correctly with probability ''q''. The symmetric error model gives posterior Pr(indicated format | signal) = ''q''. Without a test, the best mean count is 6. After a test, the general converter gives 5 and choosing the indicated specialist gives 7''q''. The latter dominates the general option ''conditional on testing'' at ''q'' > 5/7, but testing and following the signal beats the no-test policy only at ''q'' > 6/7. At ''q'' = 0.9 the net gain is 0.3 files; at ''q'' = 0.8 the indicated specialist remains best after testing but the best tested policy yields only 5.6. This comparison assumes ''q'' ≥ 1/2; otherwise deliberately choosing the opposite indication may be better. With unequal priors or unequal error rates, use the separate posteriors and optimize separately for each signal.
+
+== When a single probability is unwarranted ==
+A decision maker may accept a specified distribution for a known random mechanism but decline to assign a single distribution to an unfamiliar case. In Ellsberg's three-color urn example, 30 balls are red and 60 are black or yellow in unknown proportions. Consider bets with the same prize and no payout otherwise. A preference for red over black requires p(red) > p(black) in a single-distribution expected-utility model with the same utility for the prize in each state. Yet a preference for black-or-yellow over red-or-yellow requires p(black) + p(yellow) > p(red) + p(yellow). Cancelling p(yellow) gives the opposite inequality. The pattern challenges a model of those preferences; it does not show that a unique alternative rule follows.<ref name="ellsberg">Daniel Ellsberg (1961), [https://doi.org/10.2307/1884324 Risk, Ambiguity, and the Savage Axioms], <i>Quarterly Journal of Economics</i> 75(4):643–669.</ref>
+
+{| class="wikitable"
+! Model element !! Question to check
+|-
+| State description || Have relevant consequences or interactions been omitted?
+|-
+| Probabilities || Are these measured rates, subjective assessments, or placeholders for a sensitivity analysis?
+|-
+| Utility || Are the units and trade-offs explicit? Would a hard constraint rule out the apparent optimum?
+|-
+| Decision rule || Would another defensible model or a plausible input change the ranking?
+|}
+
+== Related reading ==
+* [[Bayesian inference]]
+* [[Causality/Technical|Causality: conditioning and intervention]]
+* [[Systems analysis/Technical|Systems analysis: comparing models and alternatives]]
+* [https://plato.stanford.edu/entries/decision-theory/ ''Stanford Encyclopedia of Philosophy'': Decision Theory]
 
 == References ==
-* Stanford Encyclopedia of Philosophy, “Decision Theory” (substantive revision 2025).
-* John von Neumann & Oskar Morgenstern, ''Theory of Games and Economic Behavior'' (1944).
-* Leonard J. Savage, ''The Foundations of Statistics'' (1954).
+<references />

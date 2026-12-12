@@ -1,0 +1,26 @@
+{{Reading depth|base=P-value|current=Technical}}
+
+= P-value =
+
+== One null value or a set ==
+Let <math>T</math> be a statistic for which larger values are declared more extreme. At a specified null parameter <math>\theta_0</math>, the upper-tail probability for observed data <math>x</math> is <math>\Pr_{\theta_0}\{T(X)\geq T(x)\}</math>. Here <math>X</math> is a hypothetical repetition from the declared model, while <math>x</math> is already observed. In a composite null, one valid construction maximizes the tail over null parameter values:
+:<math>p(x)=\sup_{\theta\in\Theta_0}\Pr_\theta\{T(X)\geq T(x)\}.</math>
+An arbitrary choice of null parameter need not control false rejection across the whole null. For a valid p-value, <math>\Pr_\theta\{p(X)\leq u\}\leq u</math> for each null <math>\theta</math> and each <math>0\leq u\leq1</math>. Equality is not required. The supremum construction works because it is at least as large as the valid point-null tail at each null parameter separately.<ref name="apts">[https://warwick.ac.uk/fac/sci/statistics/apts/students/resources/si-notes.pdf Academy for PhD Training in Statistics, ''Statistical Inference'', §§4.2–4.3, p-value calibration and one-sided tails]</ref><ref name="asa">[https://doi.org/10.1080/00031305.2016.1154108 Ronald L. Wasserstein and Nicole A. Lazar, “The ASA Statement on p-Values: Context, Process, and Purpose”, principles 1–6 (2016)]</ref>
+
+== A bounded null and a discrete decision ==
+For ten independent flips with head probability <math>\pi</math>, test <math>H_0:\pi\leq 1/2</math> using the number of heads. For each fixed threshold, the tail grows with <math>\pi</math>: using the same ten uniform random numbers and calling each a head if it is less than <math>\pi</math> makes the head count nondecreasing as <math>\pi</math> rises. Therefore the largest null tail occurs at <math>\pi=1/2</math>. Eight observed heads give <math>56/1024</math>, just above 0.05, whereas nine give <math>11/1024</math>. The nonrandomized upper-tail test that rejects for <math>p\leq0.05</math> consequently rejects only at nine or ten heads and has maximal false rejection probability <math>11/1024</math>, not 0.05. A nominal bound and an attained probability need not be the same for discrete data.<ref name="apts"/>
+
+{{#mermaid:
+flowchart TD
+ S["Null: head probability no larger than one half"] --> N["Find the largest upper tail among null coins"]
+ N --> F["It occurs at the fair coin"]
+ F --> E["Eight heads: tail 56 over 1024"]
+ F --> I["Nine heads: tail 11 over 1024"]
+ E --> A["Above the 0.05 threshold"]
+ I --> B["Below the 0.05 threshold"]
+}}
+
+The diagram derives a decision boundary from the reference distribution, rather than from a probability about the truth of the null. Fisher's t tables describe halving the symmetric two-tail probability for a specified single direction; halving is not a general rule for asymmetric or differently defined tests. When the tail, stopping rule, or reported outcome was chosen after examining data, the calculation must account for that selection before interpreting its nominal calibration.<ref name="fisher">[https://www.yorku.ca/pclassic/Fisher/Methods/chap5.htm R. A. Fisher, ''Statistical Methods for Research Workers'', Chapter V, table explanation for signed t (1925)]</ref><ref name="asa"/>
+
+== References ==
+<references />

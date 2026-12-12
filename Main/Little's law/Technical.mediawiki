@@ -1,0 +1,31 @@
+{{Reading depth|base=Little's law}}
+
+'''Little's law''' connects a time average and a per-item average using matched counting. An exact finite-window accounting identity clarifies when a measured data product agrees with occupancy, and why a completed-job cohort may not.<ref name="little">John D. C. Little, [https://doi.org/10.1287/opre.1110.0940 ''Little's Law as Viewed on Its 50th Anniversary''], ''Operations Research'' 59, 536–549 (2011), sample-path and finite-window discussion.</ref>
+
+== One sample path, two ways to count ==
+Let item ''i'' be in the system on <math>[a_i,d_i)</math>. Over the window <math>[0,T)</math>, sum the indicators of presence to get <math>N(t)</math>. For finitely many overlapping intervals, integrating that sum is equivalent to adding their individual overlap durations:
+:<math>\int_0^T N(t)\,dt=\sum_i [\min(d_i,T)-\max(a_i,0)]_+,\qquad [x]_+=\max(x,0).</math>
+
+Let ''K'' be the number of items with positive overlap. For <math>K>0</math>, division and multiplication by ''K'' give average occupancy as <math>(K/T)</math> times mean ''overlap'' duration. This particular finite-window rate is not necessarily the entry or departure rate. If the system is empty at both endpoints and all work inside the interval is fully observed, the overlapping-item, entry and departure cohorts agree, apart from zero-time or boundary-event conventions. For a long-run version, establish convergent compatible averages and verify that the boundary contributions vanish after normalization, rather than assuming an arbitrary clipped window is representative.<ref name="little" />
+
+== The unfinished item still occupies space ==
+{{#mermaid:sequenceDiagram
+ participant A as Job A
+ participant O as Observation window
+ participant B as Job B
+ participant C as Job C
+ Note over A,O: A arrived before minute 0
+ B->>O: Enter at minute 0
+ A-->>O: Exit at minute 1
+ C->>O: Enter at minute 2
+ B-->>O: Exit at minute 3
+ Note over O,C: Window closes at minute 4, C still inside
+}}
+
+'''Reading the diagram:''' the canonical example includes A for one minute, B for three, and C for two, giving six job-minutes. Using only full durations of completed A and B gives five job-minutes. Which side of the measurement window a job crosses determines which terms the two calculations include.
+
+== Limits ==
+Long-run occupancy does not distinguish a higher admitted arrival rate from a longer residence time on its own. To infer a causal effect or predict a new wait, add a model of service capacity and variability. See [[Queueing theory]] for an example where those assumptions turn the accounting identity into a model-specific prediction.
+
+== References ==
+<references />

@@ -1,0 +1,28 @@
+{{Knowledge object
+ |title=Edit distance
+ |domain=Mathematics, Computer science
+ |provenance=Wagner and Fischer (1974); illustrative string comparisons
+}}
+
+= Edit distance =
+
+== Overview ==
+An '''edit distance''' measures the least cost of changing one string into another through specified editing operations. In Levenshtein distance, inserting, deleting or substituting one symbol each costs one. The distance from <code>lamp</code> to <code>clamp</code> is one: insert a <code>c</code> at the start. The other letters are unchanged even though they now occupy different positions. A comparison that only counts mismatches at fixed positions cannot express this as a single insertion.<ref name="wf">Robert A. Wagner and Michael J. Fischer (1974), [https://doi.org/10.1145/321796.321811 The String-to-String Correction Problem], ''Journal of the ACM'' 21(1): 168–173.</ref>
+
+== Finding the least-cost alignment ==
+A dynamic-programming calculation compares successively longer prefixes of the two strings. For a pair of prefixes, consider three ways to finish the transformation: delete the last source symbol, insert the last target symbol, or align the two final symbols and pay zero if they match or one if they differ. Each option reuses a solution for shorter prefixes. Start by comparing an empty prefix with each prefix of the other string; its distance is the length of that prefix. Filling the table in prefix order takes time proportional to the product of the two string lengths for nonempty inputs.<ref name="wf" />
+
+Different edit sequences can reach the same minimum cost. For instance, <code>ab</code> can become <code>ba</code> by substituting both symbols, or by deleting the first and inserting it at the end. Each sequence costs two. The computed distance does not establish which change actually happened. If adjacent transposition is added as a unit-cost operation, the same example can instead be one edit. The operation set is part of the measurement, not a detail to fill in afterward.<ref name="wf" />
+
+== Choosing a measure ==
+[[Hamming distance]] counts mismatches in aligned strings of the same length. Edit distance is useful when positions can shift, but its cost function still needs to match the question. One insertion in a short label and one insertion in a long document have the same raw edit distance even though they affect very different fractions of the input. Likewise, two strings can be close in spelling and unrelated in meaning, or far apart in spelling and synonymous. The result describes a transformation under stated rules, not semantic similarity.
+
+== See also ==
+* [[Data structure]]
+* [[Measurement]]
+
+== References ==
+<references />
+
+[[Category:Mathematics]]
+[[Category:Computer science]]

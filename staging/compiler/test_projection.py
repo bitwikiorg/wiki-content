@@ -171,6 +171,30 @@ A '''bit''' <sub>2</sub> with [[Information theory]]<ref name="source">[https://
         self.assertIn("End.", result)
         self.assertNotIn("citation text", result)
 
+    def test_read_preview_preserves_real_documented_nowiki_examples(self):
+        relations = (ROOT / "BITwiki/Relationships.mediawiki").read_text(encoding="utf-8")
+        rendered = render_preview(relations, "wikitext")
+        self.assertIn("<code>[[Implements::Example protocol]]</code>", rendered)
+        self.assertNotIn("&lt;nowiki&gt;", rendered)
+        transclusion = (ROOT / "BITwiki/Transclusion.mediawiki").read_text(encoding="utf-8")
+        rendered = render_preview(transclusion, "wikitext")
+        self.assertIn("<code>{{#lsth:Example page|Section heading}}</code>", rendered)
+        self.assertIn("<code>{{:Example page}}</code>", rendered)
+
+    def test_literal_examples_are_not_parsed_as_references_templates_or_links(self):
+        source = ('<!-- <nowiki>hidden text</nowiki> -->'
+                  '<nowiki><ref>Example</ref> {{Reading depth|base=Example}} '
+                  '[[Example article]] <em>example</em> <!-- literal comment --></nowiki>')
+        rendered = render_preview(source, "wikitext")
+        self.assertIn("&lt;ref&gt;Example&lt;/ref&gt;", rendered)
+        self.assertIn("{{Reading depth|base=Example}}", rendered)
+        self.assertIn("[[Example article]]", rendered)
+        self.assertIn("&lt;em&gt;example&lt;/em&gt;", rendered)
+        self.assertIn("&lt;!-- literal comment --&gt;", rendered)
+        self.assertNotIn("hidden text", rendered)
+        self.assertNotIn('class="citation"', rendered)
+        self.assertNotIn("<a ", rendered)
+
     def test_untrusted_source_is_escaped(self):
         rendered = inline_markup('<img src=x onerror=alert(1)>')
         self.assertNotIn("<img", rendered)

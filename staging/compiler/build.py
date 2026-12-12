@@ -456,6 +456,26 @@ def render_preview(
     def render_inline(value: str) -> str:
         return inline_markup(value, relationships, known_titles)
 
+    # Keep source examples literal even when they resemble a link, query,
+    # reference or metadata template. Restore only escaped text, never markup.
+    marker = "@@NOWIKI-PREVIEW"
+    while marker in source:
+        marker += "-"
+    nowiki: dict[str, str] = {}
+
+    def protect_nowiki(match: re.Match[str]) -> str:
+        if match.group(1) is None:  # Ordinary comment outside a literal block.
+            return ""
+        if match.group(1).lower() != "nowiki":
+            return match[0]
+        token = f"{marker}{len(nowiki)}@@"
+        opening_end = match[0].index(">") + 1
+        closing_start = match[0].rfind("<")
+        nowiki[token] = html.escape(match[0][opening_end:closing_start])
+        return token
+
+    source = re.sub(COMMENT_RE.pattern + "|" + LITERAL_BLOCK_RE.pattern,
+                    protect_nowiki, source, flags=re.IGNORECASE | re.DOTALL)
     text, projected_queries = prepare_read_queries(strip_static_metadata(source), query_projections or {})
     refs: list[str] = []
     ref_names: dict[str, int] = {}
@@ -568,7 +588,10 @@ def render_preview(
             markup = markup.replace("@@REFERENCE_LIST@@", citations)
         else:
             markup += '\n<h3>References</h3>\n' + citations
-    return markup.replace("<p>@@REFERENCE_LIST@@</p>", "").replace("@@REFERENCE_LIST@@", "")
+    markup = markup.replace("<p>@@REFERENCE_LIST@@</p>", "").replace("@@REFERENCE_LIST@@", "")
+    for token, value in nowiki.items():
+        markup = markup.replace(token, value)
+    return markup
 
 
 def namespace_name(title: str) -> str:

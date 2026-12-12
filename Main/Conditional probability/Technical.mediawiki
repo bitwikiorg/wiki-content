@@ -2,53 +2,25 @@
 {{Reading depth|base=Conditional probability|current=Technical}}
 = Conditional probability — Technical =
 
-== Event conditioning ==
-For P(B)>0:
+== Event conditioning and the chain rule ==
+For P(B)>0, P(A | B)=P(A ∩ B)/P(B) defines a probability measure in A for fixed B. For events A₁,…,Aₙ, the chain rule multiplies P(A₁) by each P(Aᵢ | A₁∩⋯∩Aᵢ₋₁), provided the conditioning intersections have positive probability. To sum over a finite or countable partition, weight each conditional by its partition probability and omit null cells from the elementary ratio. Independence means P(A ∩ B)=P(A)P(B); equality P(A | B)=P(A) is equivalent when P(B)>0.<ref name="mit">[https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_lec03.pdf MIT 18.05, Class 3: Conditional Probability, Independence, and Bayes’ Theorem, multiplication and Bayes rules]</ref> A [[Markov chain]] makes an additional assumption: conditional on the present state, the past gives no further information about the next state.
 
-<pre>
-P(A|B)=P(A∩B)/P(B)
-</pre>
+== Conditioning on a measured value ==
+If X is continuous, P(X=x) can be zero at every x; dividing by this probability does not define a conditional law. A regular conditional law, where one exists, is a probability kernel that recovers the joint law by integration against the distribution of X. Its values are determined only almost everywhere under that distribution; a pointwise prescription requires a chosen version or further structure. For a joint density, the conditional density ratio is a version where the marginal density is positive, not a ratio of point-event probabilities.<ref name="disintegration">[https://doi.org/10.1017/S0960129518000488 Kenta Cho and Bart Jacobs (2019), Disintegration and Bayesian Inversion via String Diagrams]</ref> See [[Measurement]] for the distinction between a reading and the intended measured quantity.
 
-This defines a new probability measure over A for fixed B.
+== Selection changes the reference group ==
+Let A mean that a part was defective, and S mean that a record was retained. In an illustrative batch, 20 of 100 parts are defective. Retain 16 of those 20 records but only 20 of the 80 intact records. The risk in the full batch is 20%, whereas the retained fraction is 16/36 = 4/9, about 44%. By the multiplication rule, P(A | S) equals P(S | A)P(A) divided by P(S). For selection independent of A within a specified group B, P(A | B,S)=P(A | B) when the relevant conditional probabilities exist; this is an assumption about collection, not a feature of conditional notation.<ref name="mit"/>
 
-== Chain rule ==
-Repeated conditioning gives:
+{{#mermaid:graph TD;
+  B["100 parts: target population"] --> D["20 defective"];
+  B --> N["80 intact"];
+  D --> R["Retained: 16 defective"];
+  N --> T["Retained: 20 intact"];
+  R --> P["Observed: 16 of 36 defective"];
+  T --> P;
+}}
 
-<pre>
-P(A₁,...,Aₙ)
-= Πᵢ P(Aᵢ | A₁,...,Aᵢ₋₁)
-</pre>
-
-for a compatible ordering.
-
-== Law of total probability ==
-For partition {Bᵢ}:
-
-<pre>
-P(A)=Σᵢ P(A|Bᵢ)P(Bᵢ)
-</pre>
-
-which supplies the denominator in many applications of Bayes' theorem.
-
-== Measure-zero conditioning ==
-For continuous variables, conditioning on exact values often requires regular conditional distributions rather than the elementary ratio definition.
-
-== Causal contrast ==
-Observational conditioning:
-
-<pre>
-P(Y|X=x)
-</pre>
-
-differs conceptually from interventional quantities such as:
-
-<pre>
-P(Y|do(X=x))
-</pre>
-
-in causal modeling.
+Excluding a real population subgroup and losing a field from an otherwise retained record are different observation mechanisms. Make the target, collection rule and missingness assumptions explicit; neither the selected proportion nor an observational conditional is automatically an effect of intervention. See [[Selection bias]], [[Causality/Technical|Causality]] and [[Bayesian inference/Technical#Missing data and observation models|Bayesian modeling of missingness]].
 
 == References ==
-* probability theory texts.
-* Bayesian-statistical literature.
-* causal-inference literature.
+<references />

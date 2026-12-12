@@ -1,0 +1,22 @@
+{{Reading depth|base=Data-processing inequality}}
+
+== Equality is specific to the target ==
+For finite discrete variables with <math>X\to Y\to Z</math>, the chain rule gives <math>I(X;Y)-I(X;Z)=I(X;Y\mid Z)\ge0</math>. Equality means that, given the summary <math>Z</math>, the full observation <math>Y</math> adds no information about the chosen <math>X</math>. It does not require a reversible summary.<ref name="mit">Yury Polyanskiy and Yihong Wu, [https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/ ''Information Theory''], MIT OpenCourseWare (2016), chapters 2–3.</ref>
+
+Let <math>Y=(A,B)</math> with independent fair bits and <math>Z=A</math>. With target <math>A</math> the two mutual informations both equal one bit. With target <math>B</math>, <math>I(B;Y)=1</math> and <math>I(B;Z)=0</math>. Nothing in the encoding changed. Only the question changed.
+
+== What looks like an exception? ==
+{{#mermaid:graph TD;
+ A[Summary appears better than original] --> B[Check same target and distribution];
+ B --> C[Ask whether processor had an extra observation];
+ B --> D[Ask whether metric is mutual information];
+ C --> E[If extra input exists, bound information by full inputs];
+ D --> F[Accuracy of a fixed procedure can improve];
+}}
+
+'''Reading the diagram:''' before inferring an exception, check the input, the target model, and the quantity being compared. A downstream predictor may use a simpler summary more effectively without that summary containing more mutual information.
+
+A processor that uses another measurement <math>W</math> can produce a summary with more information about <math>X</math> than <math>Y</math> alone. For example, let <math>Y</math> be independent of a fair target bit and let <math>W=X</math>. Setting <math>Z=W</math> gives <math>I(X;Z)=1>I(X;Y)=0</math>, but the premise <math>X\to Y\to Z</math> fails. Apply the bound using <math>(Y,W)</math> as the full observation. If the premise does hold, channel-specific contraction bounds can make the generic inequality stricter.<ref name="mit" /><ref>[https://doi.org/10.1007/978-1-4939-7005-6_7 Yury Polyanskiy and Yihong Wu, ''Strong Data-Processing Inequalities for Channels and Bayesian Networks''], in ''Convexity and Concentration'', Springer, 2017, pp. 211–249.</ref>
+
+== References ==
+<references />

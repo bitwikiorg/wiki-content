@@ -1,0 +1,22 @@
+{{Reading depth|base=Brier score}}
+
+For binary <math>Y</math> with probability <math>q</math> and forecast <math>p</math>, the expected squared loss is <math>q(1-p)^2+(1-q)p^2=(p-q)^2+q(1-q)</math>. The minimum occurs uniquely at <math>p=q</math>, so this one-component binary score is strictly proper. The assertion concerns expected score under a distribution, not the observed loss on every single outcome.<ref name="gr">Tilmann Gneiting and Adrian E. Raftery, [https://doi.org/10.1198/016214506000001437 ''Strictly Proper Scoring Rules, Prediction, and Estimation''], ''Journal of the American Statistical Association'' 102, 359–378 (2007).</ref>
+
+== An example where ranking cannot see the difference ==
+Use the same eight cases as in [[Probability calibration/Technical|the calibration example]]. The forecast pair 0.25/0.75 leads to six losses of 0.25² and two of 0.75², averaging 0.1875. Relabeling the groups 0.10/0.90 keeps the same ranking but changes the average to <math>[6(0.10^2)+2(0.90^2)]/8=0.21</math>. A constant forecast of 0.50 scores 0.25 on these cases. The example compares probability accuracy for realized outcomes, not a proof that one model wins on a future dataset.
+
+{{#mermaid:graph TD;
+ A[Same outcomes and score ordering] --> B[Original probabilities];
+ A --> C[More extreme probabilities];
+ B --> D[Six small and two larger squared losses];
+ C --> E[Six smaller but two much larger losses];
+ D --> F[Average loss 0.1875];
+ E --> G[Average loss 0.21];
+}}
+
+'''Reading the diagram:''' making forecasts more extreme helps on some cases and hurts on others. The average tracks the balance but does not isolate calibration from discrimination.
+
+For a multiclass vector sum, state the normalization convention; the sum of both category losses in the two-class case is twice the binary one-component loss. The two cannot be compared numerically without a conversion.<ref>Brier, [https://journals.ametsoc.org/view/journals/mwre/78/1/1520-0493_1950_078_0001_vofeit_2_0_co_2.xml ''Verification of Forecasts Expressed in Terms of Probability''] (1950), vector probability score.</ref>
+
+== References ==
+<references />

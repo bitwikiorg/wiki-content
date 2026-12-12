@@ -712,11 +712,21 @@ def write_json(path: Path, data: Any) -> None:
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def build(out_dir: Path) -> dict[str, Any]:
+def build(
+    out_dir: Path, *, evidence_subject: str | None = None, evidence_ledgers: list[Path] | None = None,
+) -> dict[str, Any]:
     manifest = load_json(ROOT / "manifest.json")
     schema = load_json(ROOT / "bitwiki-runtime-schema.json")
     pages = collect_pages(manifest, schema)
     graph = build_graph(pages, set(schema.get("relationships", {}).keys()))
+
+    evidence = None
+    if evidence_subject is not None or evidence_ledgers:
+        if not evidence_subject or not evidence_ledgers:
+            raise ValueError("evidence subject and at least one ledger must be provided together")
+        from evidence_preview import collect_preview, write_preview
+        # Reject bad inputs before replacing any generated output.
+        evidence = collect_preview(ROOT, graph, evidence_subject, evidence_ledgers)
 
     site = out_dir / "site"
     data_dir = site / "data"
@@ -795,6 +805,9 @@ def build(out_dir: Path) -> dict[str, Any]:
         "graph_edge_count": len(graph["edges"]),
         "authority": "inspection projection only; MediaWiki source remains unchanged",
     }
+    if evidence is not None:
+        write_preview(site, *evidence)
+        meta["evidence_preview"] = "evidence/index.html"
     write_json(data_dir / "build-meta.json", meta)
     (site / ".nojekyll").write_text("", encoding="utf-8")
     return meta
@@ -803,8 +816,15 @@ def build(out_dir: Path) -> dict[str, Any]:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    parser.add_argument("--evidence-subject", help="opt in to a single article evidence preview")
+    parser.add_argument("--evidence-ledger", action="append", type=Path,
+                        help="reviewed JSON ledger from data/reference-audit/; repeat as needed")
     args = parser.parse_args()
-    meta = build(args.out.resolve())
+    try:
+        meta = build(args.out.resolve(), evidence_subject=args.evidence_subject,
+                     evidence_ledgers=args.evidence_ledger)
+    except (ValueError, OSError) as err:
+        parser.exit(2, f"Staging build failed: {err}\n")
     print(json.dumps(meta, indent=2))
     if meta["page_count"] == 0:
         raise SystemExit("staging compiler found no source pages")

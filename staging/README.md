@@ -108,3 +108,29 @@ Then open `http://localhost:8000/`.
 The workbench never writes to MediaWiki. Actual promotion remains governed by the existing deployment contract and tooling, including `scripts/deployment_plan.py` and `scripts/deploy_mediawiki.py`.
 
 A successful staging build means only that the repository projection was generated successfully. It does not prove the remote MediaWiki runtime is synchronized or executable.
+
+## Optional evidence neighborhood
+
+```sh
+python staging/compiler/build.py --out build/staging \
+  --evidence-subject "Markov chain" \
+  --evidence-ledger data/reference-audit/stochastic-chains.json
+```
+
+Open the generated **Evidence preview** link. It shows reviewed citation
+assessments separately from resolved, one-hop authored semantic relationships.
+The report includes readable tables, a JSON download with ledger digests, and
+Graphviz DOT source (up to 12 associations and 12 authored edges). Solid
+DOT edges are authored relationships, dotted edges describe article structure,
+and dashed edges come from the reviewed ledger. These are inspection views, not proof of claims
+or a native SMW, Cargo, or RDF query endpoint.
+
+The preview is opt-in and takes exactly one canonical Main-space title. Supply
+reviewed JSON files from `data/reference-audit/` only; repeat the ledger flag
+for more than one. Invalid associations block the preview before the existing
+output is replaced. Neither the normal nor the opt-in build needs Graphviz or
+RDFLib. To render the DOT separately in a local environment with Graphviz:
+
+```sh
+dot -Tsvg build/staging/site/evidence/neighborhood.dot -o /tmp/bitwiki-neighborhood.svg
+```

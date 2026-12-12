@@ -14,6 +14,7 @@ ROLE_STYLE = {
     "article": ("box", "#f3f4f6"),
     "claim": ("note", "#fef3c7"),
     "work": ("folder", "#e0f2fe"),
+    "passage": ("note", "#e0f2fe"),
 }
 
 
@@ -56,20 +57,24 @@ def graphviz_neighborhood(subject: str, graph: dict, evidence: list[dict], limit
 
     projections = sorted({
         (r["relation"], r["target_kind"], r["presentation"], r["locator"],
-         r["claim"], r["reference_id"], r["reference_title"])
+         r["claim"], r["reference_id"], r["reference_title"], r.get("part_of") or "")
         for r in evidence if r["article"] == subject
     })
-    for role, kind, presentation, locator, claim, reference, title in projections[:limit]:
-        work = node("work", reference, title + "\n" + reference)
+    for role, kind, presentation, locator, claim, reference, title, parent in projections[:limit]:
+        if parent:
+            work = node("passage", reference, title + "\n" + reference)
+            arrow(work, node("work", parent, parent), "part of work", "dashed")
+        else:
+            work = node("work", reference, title + "\n" + reference)
         if kind == "concept" and role == "about":
             arrow(work, root, "about", "dashed")
         elif kind == "article" and role == "cited_by":
             page = article_node(presentation)
             arrow(page, root, "presentation of", "dotted")
             arrow(work, page, "cited by", "dashed")
-        elif kind == "claim" and claim and locator:
+        elif kind == "claim" and claim:
             page = article_node(presentation)
-            target = node("claim", "\x00".join((presentation, locator, claim)), locator + "\n" + claim)
+            target = node("claim", "\x00".join((presentation, locator, claim)), (locator or "Article-level claim") + "\n" + claim)
             arrow(page, root, "presentation of", "dotted")
             arrow(page, target, "states", "dotted")
             arrow(work, target, role, "dashed")

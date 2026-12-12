@@ -32,6 +32,16 @@ class EvidenceNeighborhoodTests(unittest.TestCase):
         for omitted in ("Wiki link", "Depends on", "supports_claim"):
             self.assertNotIn(omitted, result)
 
+    def test_passages_remain_separate_from_parent_and_claims_without_heading_render(self):
+        record = dict(self.evidence[0], locator="", reference_id="url:term",
+                      reference_title="VIM term", part_of="standard:vim")
+        result = graphviz_neighborhood("A", self.graph, [record], 12)
+        self.assertIn("Article-level claim", result)
+        self.assertIn('style=dashed, label="part of work"', result)
+        self.assertIn('label="standard:vim"', result)
+        self.assertIn("passage_", result)
+        self.assertEqual(result.count('label="qualifies"'), 1)
+
     def test_order_limit_and_missing_subject(self):
         doubled = self.evidence + [dict(self.evidence[0], claim="Other", locator="Other")]
         a = graphviz_neighborhood("A", self.graph, doubled, 1)

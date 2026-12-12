@@ -33,6 +33,8 @@ SMW_PREDEFINED_PROPERTIES = {"Property:Has type", "Property:Imported from", "Pro
 INVOKE_RE = re.compile(r"\{\{\s*#invoke\s*:\s*([^|}\n]+)", re.IGNORECASE)
 CATEGORY_RE = re.compile(r"\[\[Category:([^\]|]+)(?:\|[^\]]*)?\]\]", re.IGNORECASE)
 COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
+# A reuse closes at "/>" and must not swallow prose up to a later </ref>.
+REF_TAG_RE = re.compile(r"<ref\b([^>]*?)(?:>(.*?)</ref\s*>|/\s*>)", re.IGNORECASE | re.DOTALL)
 LITERAL_BLOCK_RE = re.compile(
     r"<(pre|nowiki|source|syntaxhighlight)\b[^>]*>.*?</\1\s*>",
     re.IGNORECASE | re.DOTALL,
@@ -347,7 +349,7 @@ def strip_static_metadata(source: str) -> str:
 def search_body(source: str) -> str:
     """Derive a searchable plain-text projection; do not change canonical wikitext."""
     text = strip_static_metadata(source)
-    text = re.sub(r"<ref\b[^>]*>.*?</ref\s*>", " ", text, flags=re.IGNORECASE | re.DOTALL)
+    text = REF_TAG_RE.sub(" ", text)
     text = re.sub(r"\{\{[^{}]*\}\}", " ", text, flags=re.DOTALL)
     text = re.sub(r"\[\[([^\]|]+)\|([^\]]+)\]\]", r"\2", text)
     text = re.sub(r"\[\[([^\]]+)\]\]", r"\1", text)
@@ -474,10 +476,7 @@ def render_preview(
                 ref_names[name] = index
         return f"@@CITE{index}@@"
 
-    text = re.sub(
-        r"<ref\b([^>]*?)(?:>(.*?)</ref\s*>|/\s*>)",
-        render_ref, text, flags=re.IGNORECASE | re.DOTALL,
-    )
+    text = REF_TAG_RE.sub(render_ref, text)
     text = re.sub(r"<references\s*/\s*>", "@@REFERENCE_LIST@@", text, flags=re.IGNORECASE)
 
     output: list[str] = []

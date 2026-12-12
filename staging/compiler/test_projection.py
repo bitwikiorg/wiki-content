@@ -1,6 +1,7 @@
 """Regression checks for the static, source-preserving GitHub Pages projection."""
 import unittest
 from build import (
+    ROOT,
     build_graph,
     parse_page,
     stable_id,
@@ -152,6 +153,23 @@ A '''bit''' <sub>2</sub> with [[Information theory]]<ref name="source">[https://
     def test_search_indexes_body_not_only_title(self):
         content = "= Article =\nAn unusual but important biochemical oscillation."
         self.assertIn("biochemical oscillation", search_body(content))
+
+    def test_search_retains_prose_between_named_reference_reuse_and_new_definition(self):
+        source = (ROOT / "Main/Markov chain.mediawiki").read_text(encoding="utf-8")
+        self.assertIn("a stopped machine restarts differently", search_body(source))
+
+    def test_search_excludes_bibliography_without_eating_surrounding_prose(self):
+        source = (
+            'First.<ref name="a">Original citation text</ref>\n'
+            'Reuse.<ref name="a" />\n'
+            '== Next section ==\nHere is the explanation.\n'
+            'More.<ref>New citation text</ref>\n'
+            'End.<references />'
+        )
+        result = search_body(source)
+        self.assertIn("Here is the explanation", result)
+        self.assertIn("End.", result)
+        self.assertNotIn("citation text", result)
 
     def test_untrusted_source_is_escaped(self):
         rendered = inline_markup('<img src=x onerror=alert(1)>')

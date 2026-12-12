@@ -1,0 +1,29 @@
+{{Reading depth|base=Effect size|current=Technical}}
+
+An '''effect size''' is a magnitude on a declared scale. Specify the population quantity (the estimand), the statistic used to estimate it, and how uncertainty was obtained. The difference of two means uses the outcome units. A standardized mean contrast is dimensionless, but the choice of denominator gives it a specific interpretation.<ref name="lakens">Daniël Lakens (2013), [https://doi.org/10.3389/fpsyg.2013.00863 “Calculating and reporting effect sizes to facilitate cumulative science”], ''Frontiers in Psychology'' 4:863, “Between-subjects designs”, “Within-subjects designs”, and “General discussion”.</ref>
+
+== Independent groups and paired changes ==
+For two independent samples, set <math>\Delta=\bar y_1-\bar y_0</math>. If the target uses a common within-group population standard deviation, the sample pooled variance and standardized difference are
+<math display="block">s_p^2=\frac{(n_1-1)s_1^2+(n_0-1)s_0^2}{n_1+n_0-2},\qquad d_s=\frac{\Delta}{s_p}.</math>
+The denominator estimates within-group spread, not the standard error of the difference. Under the independent normal common-variance model, the usual Hedges small-sample correction multiplies <math>d_s</math> by <math>J(m)</math>, where <math>m=n_1+n_0-2</math>. An approximation is <math>J(m)\approx 1-3/(4m-1)</math>. It addresses estimation bias under that model, not confounding, incompatible measurements, or selection of published results.<ref name="hedges">Larry V. Hedges (1981), [https://doi.org/10.2307/1164588 “Distribution Theory for Glass's Estimator of Effect Size and Related Estimators”], ''Journal of Educational Statistics'' 6(2):107–128, [https://faculty.ucmerced.edu/jvevea/classes/290_21/readings/week%2010/Hedges%201981.pdf#page=8 p. 114].</ref><ref name="lakens" />
+
+For paired observations (for example, the same person before and after), one possible target standardizes by the spread of individual changes. Let <math>D=Y_1-Y_0</math>; then <math>d_z=\bar D/s_D</math>. Writing <math>r</math> for sample correlation, <math>s_D^2=s_1^2+s_0^2-2rs_1s_0</math>. With both occasion SDs equal to four and a mean change of two, a correlation of 0.50 gives <math>s_D=4</math> and <math>d_z=0.5</math>; a correlation of 0.875 gives <math>s_D=2</math> and <math>d_z=1</math>. The raw change did not increase. Stronger pairing can change the denominator, so a change-standardized number should not be pooled indiscriminately with a pooled-SD number.<ref name="lakens" />
+
+{{#mermaid:
+sequenceDiagram
+    participant C as Same two-point mean change
+    participant A as Paired correlation 0.50
+    participant B as Paired correlation 0.875
+    C->>A: Both occasion SDs are four
+    A-->>C: Change SD four gives dz 0.5
+    C->>B: Both occasion SDs are four
+    B-->>C: Change SD two gives dz 1
+}}
+
+== What remains comparable ==
+For unit changes <math>Y^*=a+bY</math> with <math>b>0</math>, a raw mean contrast scales by <math>b</math>, and a standard deviation scales by the same factor. Their ratio stays unchanged. That invariance does not hold merely because two instruments have similar names. Differences in outcome definition, measurement error, true population spread, or study design can change the comparison. A binary contrast such as <math>p_1-p_0</math> is instead already expressed in probability points; <math>p_1/p_0</math> answers a different question and needs positive baseline probability.<ref name="cochrane">Cochrane, [https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-06 “Choosing effect measures and computing estimates of effect”], §§6.4.1 and 6.5.1.2.</ref>
+
+For reporting, retain the raw contrast when its units carry meaning, state the standardizer if you report a standardized contrast, and give a compatible uncertainty interval. Do not interpret a wider interval as a smaller estimate, or treat a fixed p-value threshold as a practical decision threshold. A standardized association may have predictive use without identifying an intervention effect.<ref name="lakens" />
+
+== References ==
+<references />

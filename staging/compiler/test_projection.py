@@ -1,4 +1,6 @@
 """Regression checks for the static, source-preserving GitHub Pages projection."""
+import html
+import re
 import unittest
 from build import (
     ROOT,
@@ -194,6 +196,25 @@ A '''bit''' <sub>2</sub> with [[Information theory]]<ref name="source">[https://
         self.assertNotIn("hidden text", rendered)
         self.assertNotIn('class="citation"', rendered)
         self.assertNotIn("<a ", rendered)
+
+    def test_knowledge_graph_worked_queries_remain_copyable_text(self):
+        source = (ROOT / "Main/Knowledge graph/Technical.mediawiki").read_text(encoding="utf-8")
+        expected = re.findall(r'<syntaxhighlight lang="(?:turtle|sparql|cypher)">\n(.*?)\n</syntaxhighlight>',
+                              source, re.DOTALL)
+        self.assertEqual(len(expected), 3)
+        rendered = render_preview(source, "wikitext")
+        for code in expected:
+            self.assertIn(f'<pre class="source-code"><code>{html.escape(code)}</code></pre>', rendered)
+        self.assertNotIn("&lt;syntaxhighlight", rendered)
+
+    def test_source_code_examples_do_not_execute_wikitext(self):
+        source = ('<source lang="text">\n{{#ask: [[Example]]}}\n<ref>Example</ref>\n'
+                  '@@CITE1@@\n</source>\nProse<ref>Real citation</ref>')
+        rendered = render_preview(source, "wikitext")
+        self.assertIn('{{#ask: [[Example]]}}\n&lt;ref&gt;Example&lt;/ref&gt;', rendered)
+        self.assertNotIn('wikitext-query-note', rendered)
+        self.assertEqual(rendered.count('class="citation"'), 1)
+        self.assertIn("@@CITE1@@</code></pre>", rendered)
 
     def test_untrusted_source_is_escaped(self):
         rendered = inline_markup('<img src=x onerror=alert(1)>')

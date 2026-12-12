@@ -458,24 +458,38 @@ def render_preview(
 
     # Keep source examples literal even when they resemble a link, query,
     # reference or metadata template. Restore only escaped text, never markup.
-    marker = "@@NOWIKI-PREVIEW"
+    marker = "@@LITERAL-PREVIEW"
     while marker in source:
         marker += "-"
     nowiki: dict[str, str] = {}
+    code_blocks: dict[str, str] = {}
 
-    def protect_nowiki(match: re.Match[str]) -> str:
+    def protect_literal(match: re.Match[str]) -> str:
         if match.group(1) is None:  # Ordinary comment outside a literal block.
             return ""
-        if match.group(1).lower() != "nowiki":
+        tag = match.group(1).lower()
+        if tag not in ("nowiki", "source", "syntaxhighlight"):
             return match[0]
-        token = f"{marker}{len(nowiki)}@@"
+        if tag != "nowiki":
+            # Inline forms remain outside this deliberately small renderer.
+            line_start = source.rfind("\n", 0, match.start()) + 1
+            line_end = source.find("\n", match.end())
+            line_end = len(source) if line_end < 0 else line_end
+            if source[line_start:match.start()].strip() or source[match.end():line_end].strip():
+                return match[0]
+        token = f"{marker}{len(nowiki) + len(code_blocks)}@@"
         opening_end = match[0].index(">") + 1
         closing_start = match[0].rfind("<")
-        nowiki[token] = html.escape(match[0][opening_end:closing_start])
+        literal = match[0][opening_end:closing_start]
+        if tag == "nowiki":
+            nowiki[token] = html.escape(literal)
+        else:
+            literal = literal.removeprefix("\n").removesuffix("\n")
+            code_blocks[token] = f'<pre class="source-code"><code>{html.escape(literal)}</code></pre>'
         return token
 
     source = re.sub(COMMENT_RE.pattern + "|" + LITERAL_BLOCK_RE.pattern,
-                    protect_nowiki, source, flags=re.IGNORECASE | re.DOTALL)
+                    protect_literal, source, flags=re.IGNORECASE | re.DOTALL)
     text, projected_queries = prepare_read_queries(strip_static_metadata(source), query_projections or {})
     refs: list[str] = []
     ref_names: dict[str, int] = {}
@@ -535,6 +549,12 @@ def render_preview(
             output.append(html.escape(line) + "\n")
             continue
 
+        if line.strip() in code_blocks:
+            flush_paragraph()
+            close_list()
+            output.append(line.strip())
+            continue
+
         if line.strip() in projected_queries:
             flush_paragraph()
             close_list()
@@ -589,7 +609,7 @@ def render_preview(
         else:
             markup += '\n<h3>References</h3>\n' + citations
     markup = markup.replace("<p>@@REFERENCE_LIST@@</p>", "").replace("@@REFERENCE_LIST@@", "")
-    for token, value in nowiki.items():
+    for token, value in (nowiki | code_blocks).items():
         markup = markup.replace(token, value)
     return markup
 

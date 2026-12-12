@@ -1,0 +1,37 @@
+{{Knowledge object
+ |title=Sequential analysis
+ |entity_type=Method
+ |domain=Mathematics
+ |provenance=Lan and DeMets (1983), discrete sequential boundaries; Howard et al. (2021), time-uniform confidence sequences
+}}
+{{Reading depth|base=Sequential analysis}}
+
+= Sequential analysis =
+
+== Overview ==
+'''Sequential analysis''' studies how to draw conclusions from accumulating observations when looking, continuing, or stopping is part of the procedure. The question is not whether the data can be examined more than once, but whether the inferential guarantee accounts for every permitted opportunity to decide. The same observations can support different conclusions under fixed-sample inference, a calibrated group-sequential design, and a [[Confidence interval|time-uniform confidence sequence]].<ref>Steven R. Howard et al., [https://arxiv.org/pdf/1810.08240#page=1 ''Time-uniform, nonparametric, nonasymptotic confidence sequences''], §1 and eq. (1), published in ''Annals of Statistics'' 49(2), 2021.</ref>
+
+== Three ways to plan the looks ==
+* '''Fixed sample:''' calibrate the decision at one fixed sample size. This alone does not bound the chance of rejection at any earlier look.
+* '''Group sequential:''' make decisions at a set of discrete analyses with thresholds calibrated for crossing any boundary in the design. A maximum sample size can still be fixed in advance. Some designs allocate false-positive probability as information accumulates instead of requiring all future look times to be known from the beginning.<ref>K. K. Gordon Lan and David L. DeMets, [https://eclass.uoa.gr/modules/document/file.php/MATH301/PracticalSession3/Lan_DeMets_1983.pdf#page=2 ''Discrete Sequential Boundaries for Clinical Trials''], §2, ''Biometrika'' 70(3), 1983.</ref>
+* '''Time uniform:''' use a procedure whose guarantee holds over its entire treated time horizon, rather than separately at each look. This can support inspection at arbitrary observation times in the model. It does not automatically adjust for choosing a different outcome or hypothesis after viewing the data.<ref>Howard et al., [https://arxiv.org/pdf/1810.08240#page=1 §1, eq. (1)].</ref>
+
+== A fair coin with two looks ==
+Consider independent fair flips and one one-sided decision, “too many heads.” At six flips, five or more heads occurs on seven of the 64 equally likely six-flip strings. Add an early decision at three flips if the first three are all heads. Eight strings now qualify at the early look, and four of those also qualify at the last look. The full false-positive probability becomes <math>(8+7-4)/64=11/64</math>, above a target of <math>1/8</math>, even though neither look alone exceeds that target. Choosing a fourth-flip look requiring four heads, then keeping the final rule, gives exactly <math>(4+7-3)/64=1/8</math>. These are illustrative designs fixed before observing flips and calibrated by exact enumeration, not a general prescription for setting boundaries.<ref>Lan and DeMets, [https://eclass.uoa.gr/modules/document/file.php/MATH301/PracticalSession3/Lan_DeMets_1983.pdf#page=2 §2], for the discrete boundary design principle, not these toy thresholds.</ref>
+
+{{#mermaid:graph LR;
+D["Accumulating observations"] --> F["Fixed sample: one decision"];
+D --> G["Group sequential: discrete calibrated looks"];
+D --> T["Time uniform: simultaneous guarantee"];
+}}
+''The branches differ in what their guarantees cover, not only in how frequently a researcher looks.''
+
+== Related reading ==
+* [[P-value]] explains the tail probability for the analysis procedure being used.
+* [[Multiple testing]] treats another source of repeated opportunities for false positives.
+* [[Likelihood ratio]] compares how two models account for observations.
+
+== References ==
+<references />
+
+[[Category:Mathematics]]

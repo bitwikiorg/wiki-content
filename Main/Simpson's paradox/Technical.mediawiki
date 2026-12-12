@@ -9,13 +9,17 @@ In the canonical example both stratum differences are 0.10. Every shared mix the
 A design that is assigned before a part goes to a line can affect both line assignment and chance of passing. In that model the design is a common cause. A decision to inspect, made using both the line and a defect signal, is a common effect in a different model. Restricting to inspected parts can create [[Selection bias]]. The table records rates; it does not distinguish these causal structures.<ref>[https://doi.org/10.1093/ije/dyr041 Hernán, Clayton and Keiding (2011), The Simpson’s paradox unraveled, Figures 1–2 and discussion]</ref>
 
 {{#mermaid:graph TD;
- D[Assigned design] --> L[Production line];
- D --> P[Pass];
- L --> I[Selected for inspection];
- F[Defect signal] --> I;
+ subgraph A [Alternative A: common cause]
+   D[Assigned design] --> L1[Production line];
+   D --> P[Pass];
+ end
+ subgraph B [Alternative B: common effect]
+   L2[Production line] --> I[Selected for inspection];
+   F[Defect signal] --> I;
+ end
 }}
 
-The first two arrows depict a possible common cause; the last two depict a possible common effect. They describe two different adjustment questions. See the [[Selection bias/Technical#An exact selection example|selection example]] for a reversal-free demonstration of the second structure.
+The panels are different hypothetical models, not parts of one graph. Panel A depicts a possible common cause to consider in adjustment. Panel B depicts a common effect; restricting to selected cases can create an association. See the [[Selection bias/Technical#An exact selection example|selection example]] for a reversal-free demonstration of the second structure.
 
 == References ==
 <references />

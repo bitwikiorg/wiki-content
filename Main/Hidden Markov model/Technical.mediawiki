@@ -17,12 +17,12 @@ The latent dynamics and the measurement model are separate parts of that express
 
 '''Reading the diagram:''' the probability update changes the observer's belief, and the transition matrix advances that belief to the next time.
 
-If <math>\Pr(Z_t=\mathrm{Active})=0.6</math> before the reading and pulse probabilities are 0.8 when active and 0.2 when idle, [[Bayesian inference|Bayesian updating]] gives active probability <math>0.48/(0.48+0.08)=6/7</math>. If the transition to active has probability 0.75 from active and 0.25 from idle, next-step active probability is <math>0.75(6/7)+0.25(1/7)=19/28</math>, before seeing the next pulse.
+If <math>\Pr(Z_t=\mathrm{Active})=0.6</math> before the reading and pulse probabilities are 0.8 when active and 0.2 when idle, [[Bayesian inference|Bayesian updating]] after observing a pulse gives active probability <math>0.48/(0.48+0.08)=6/7</math>. If the transition to active has probability 0.75 from active and 0.25 from idle, next-step active probability is <math>0.75(6/7)+0.25(1/7)=19/28</math>, before seeing the next pulse.
 
 == Sum, maximize, or use later observations ==
 The forward recursion sums over earlier states:
 :<math>\alpha_t(j)=b_j(y_t)\sum_i\alpha_{t-1}(i)A_{ij}.</math>
-Here <math>\alpha_t(j)</math> is the joint likelihood of the observations up to ''t'' and state ''j'' at that time; normalizing over ''j'' gives the filtering probabilities. A Viterbi recursion uses a maximum over the candidate prefixes and retains back-pointers to recover the highest-probability complete path. Smoothing instead computes marginal probabilities using both earlier and later observations. It answers a question about one time, not a claim that the chosen per-time states form the highest-probability joint path.<ref name="rabiner" />
+Here <math>\alpha_t(j)</math> is the joint probability of the observed prefix and being in state ''j'' at time ''t'' in this discrete model. If the prefix has positive probability, divide by the sum over states to get the filtering probabilities. If the prefix has probability zero, every forward value is zero and this normalization is undefined. A Viterbi recursion uses a maximum over the candidate prefixes and retains back-pointers to recover the highest-probability complete path. Smoothing instead computes marginal probabilities using both earlier and later observations. It answers a question about one time, not a claim that the chosen per-time states form the highest-probability joint path.<ref name="rabiner" />
 
 == References ==
 <references />

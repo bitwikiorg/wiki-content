@@ -3,7 +3,7 @@
 = Data structure — Technical =
 
 == Representation and operations ==
-A data structure can be modeled as a representation space together with operations constrained by invariants. The performance and correctness of an operation are properties of the combination of:
+A data structure can be modeled as a representation space together with operations constrained by invariants. Correctness asks whether operations on valid concrete states preserve the invariant and produce the specified abstract result. Performance is a separate question. Its bound depends on the representation, operation, and resource model. Average-case and expected bounds additionally need the applicable input or randomization assumptions.<ref>Hoare, “Proof of Correctness of Data Representations,” pp. 271–281.</ref> Relevant choices include:
 
 * representation;
 * operation implementation;
@@ -42,16 +42,19 @@ More realistic systems may require I/O, cache, communication, synchronization, p
 External-memory structures minimize block transfers. Concurrent structures must account for interleavings and synchronization. Distributed structures add communication and failure assumptions.
 
 == Persistence and mutability ==
-A mutable structure changes an existing representation. A persistent structure preserves access to previous versions after updates.
+Mutability concerns whether a representation can be changed. Persistence concerns which logical versions remain available: partial persistence permits reading old versions, while full persistence also permits updating them. A persistent implementation can use internal mutations as long as it preserves the promised logical versions.<ref>[https://doi.org/10.1016/0022-0000(89)90034-2 Driscoll et al., “Making Data Structures Persistent,” pp. 86–87 (1989).]</ref>
 
 Functional programming often uses persistent immutable structures, while imperative systems commonly update structures in place. Neither choice is universally superior; performance, sharing, concurrency, and reasoning requirements determine the trade-off.
 
 == Examples of representation trade-offs ==
-An adjacency matrix offers constant-time edge-presence checks but uses quadratic space in the number of vertices. An adjacency-list representation is usually more compact for sparse graphs and supports efficient neighbor iteration.
+For the [[Data structure/Simple#One graph, two ways to store it|undirected path A–B–C–D]], a full adjacency matrix has 16 Boolean cells. Plain adjacency lists have four vertex headers and six neighbor entries, since each undirected edge occurs twice. These are logical storage counts, not byte measurements.
 
-A hash table typically gives efficient expected lookup but depends on hashing assumptions and collision handling. Balanced search trees give ordered traversal and logarithmic worst-case operations under maintained balance invariants.
+Under a unit-cost random-access model with indexed vertices, the matrix uses Θ(V²) cells and checks one candidate edge in O(1) time. Iterating over B's neighbors scans four cells in this example. Plain adjacency lists use Θ(V + E) storage and iterate over B's two entries; testing whether an edge from B exists may instead scan its list. Sorted or hashed neighbor collections can change that membership cost. The underlying graph is the same in both representations; which operations are cheaper depends on the representation.<ref>[https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/6d8aaabf67d391877f978172b293d7be_MIT6_006F11_rec13.pdf MIT 6.006, recitation 13, “Representations of Graphs,” pp. 1–2.]</ref>
+
+A hash table typically gives efficient expected lookup but depends on hashing assumptions and collision handling. In suitably balanced binary search trees, lookup, insertion and deletion can each take O(log n) worst-case time under the stated access model. Listing all n items in order still takes at least Ω(n) time to emit the output.
 
 == References ==
+<references />
 * NIST DADS, "data structure".
 * Cormen et al., ''Introduction to Algorithms'', 4th ed. (2022).
 * Liskov & Zilles (1974), DOI: 10.1145/800233.807045.

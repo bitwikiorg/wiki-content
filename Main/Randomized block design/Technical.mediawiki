@@ -1,0 +1,39 @@
+{{Reading depth|base=Randomized block design|current=Technical}}
+
+= Randomized block design =
+
+== Blocking restricts the assignments ==
+Choose the block labels from information known before treatment. In the balanced complete design with one run per treatment per block, assign a uniform permutation of the treatment labels within each block. The assignments are independent across blocks in this version; the assignments of two units in the same block are not independent because the block must contain each label once. Fisher's field-strip example illustrates planned restriction of randomization rather than adjustment after seeing the results. NIST's handbook gives a hypothetical three-batch example in which all four treatments appear in each batch; it supplies a comparison layout, not empirical results.<ref name="fisher">[https://psychclassics.yorku.ca/Fisher/Methods/chap8.htm R. A. Fisher, Statistical Methods for Research Workers, Chapter VIII, pp. 225–227]</ref><ref name="nist">[https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm NIST/SEMATECH e-Handbook, §5.3.3.2: Randomized block designs]</ref>
+
+== A three-pair worked example ==
+In an illustrative benchmark, three days each have two independent runs. Each day a fair random assignment gives one run method A and the other method B. Runtime is in milliseconds; the numbers below are invented for the calculation.
+{| class="wikitable"
+! Day !! A !! B !! A minus B
+|-
+| 1 || 12 || 10 || 2
+|-
+| 2 || 34 || 30 || 4
+|-
+| 3 || 56 || 50 || 6
+|}
+The estimated contrast is <math>\bar D=(2+4+6)/3=4</math> ms. An additive shift shared by both runs on a day drops out of that day's difference. This does not remove differences between the two runs on one day or imply that the method effect is constant.<ref name="nist"/>
+
+Under the sharp null that neither assignment changes any run's outcome, hold the outcomes fixed and swap the treatment labels independently within the three pairs. The reference distribution includes eight equally likely sign patterns, not the twenty ways of putting three A labels among six runs without regard for the day. Only the all-positive and all-negative patterns attain an absolute mean at least as large as 4 ms. The exact two-sided randomization p-value is <math>2/2^3=0.25</math>. That is a tail probability under the specified design and null, not a probability that the methods are identical. A zero average effect with nonzero individual effects is not this sharp null.<ref name="cd">[https://doi.org/10.1093/jrsssb/qkad080 Caughey et al., “Randomisation inference beyond the sharp null”, §2.2]</ref>
+
+{{#mermaid:
+sequenceDiagram
+ participant D as Three randomized pairs
+ participant N as Sharp null
+ participant R as Reference distribution
+ D->>N: Hold each run outcome fixed
+ N->>R: Flip method labels within each pair only
+ R-->>D: Two of eight absolute means reach the observed value
+}}
+
+The diagram reconstructs the assignments the experiment could actually have made. Permuting freely across days would test against a different reference distribution.
+
+== Boundaries ==
+Blocking may improve precision when the blocking characteristic predicts the outcome, but need not help when it is unrelated. A block is not always an independently assigned unit: if a treatment is applied to a whole batch, the batch is the assignment unit and its individual measurements do not themselves replicate the treatment.<ref name="units">[https://online.stat.psu.edu/stat502/Lesson07 Penn State STAT 502, Lesson 7: Randomization Design Part I, §7.1 “Experimental Unit and Replication”]</ref> Preserve block counts and treatment labels in the analysis. If treatment effects differ by block, report what units or blocks the average represents. Missing outcomes or interference across runs need separate scrutiny before applying the complete-pair test.<ref name="nist"/><ref name="cd"/>
+
+== References ==
+<references />

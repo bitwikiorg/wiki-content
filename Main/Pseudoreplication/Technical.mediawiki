@@ -1,0 +1,43 @@
+{{Reading depth|base=Pseudoreplication|current=Technical}}
+
+= Pseudoreplication =
+
+== Units follow the design and question ==
+An ''assignment unit'' receives a treatment according to the design. An ''observational unit'' is what an observation describes; several observations can be taken from one assignment unit, either across items nested inside it or at repeated times. The statistical dependence structure need not stop at the assignment unit: batches sent to the same machine can share a common shock. In a [[Randomized block design]], a block may contain several separately assigned units. Calling a grouping a block or cluster does not specify how treatments were assigned.<ref name="hurlbert">[https://doi.org/10.2307/1942661 Stuart H. Hurlbert, “Pseudoreplication and the Design of Ecological Field Experiments”, pp. 199–206 and Fig. 5 (1984)]</ref><ref name="units">[https://online.stat.psu.edu/stat502/Lesson07 Penn State STAT 502, §7.1: Experimental Unit and Replication]</ref><ref name="cm">[https://doi.org/10.3368/jhr.50.2.317 A. Colin Cameron and Douglas L. Miller, “A Practitioner's Guide to Cluster-Robust Inference”, §§II, IV and VI (2015)]</ref>
+
+== What the row count misses ==
+For a toy model, assign equal numbers of batches to two methods. Let <math>G</math> be the number of independent batches per method and <math>m</math> the readings per batch. Within each method write a reading as
+:<math>Y_{gj}=\mu+U_g+\varepsilon_{gj},\qquad
+\operatorname{Var}(U_g)=\sigma_U^2,\quad
+\operatorname{Var}(\varepsilon_{gj})=\sigma_\varepsilon^2.</math>
+Assume effects have mean zero, batch effects are independent across batches, and reading errors are independent of the batch effects and of one another. Then two different readings of one batch share the variance component <math>\sigma_U^2</math> as covariance. The mean for one method has variance
+:<math>\operatorname{Var}(\bar Y)=\frac{\sigma_U^2}{G}+\frac{\sigma_\varepsilon^2}{Gm}.</math>
+Falsely declaring all readings independent with the same marginal variance would give <math>(\sigma_U^2+\sigma_\varepsilon^2)/(Gm)</math>. If <math>G=4</math>, <math>m=5</math>, and the two variance components are 9 and 1 in squared measurement units, the true variance of a method mean in this model is 2.30 rather than 0.50. For the difference of two independent method means it is 4.60 rather than 1.00, so the standard error is approximately 2.145 rather than 1.000 measurement units. Those are model variances with known components, not estimates or confidence intervals from eight real batches.<ref name="cm"/>
+
+{{#mermaid:
+graph LR
+ A["Batch-level variation"] --> B["Shared by all readings in one batch"]
+ C["Reading-level variation"] --> D["Can average down within each batch"]
+ B --> E["More independently assigned batches address first term"]
+ D --> F["More readings per batch address second term"]
+}}
+
+The diagram separates two sources of uncertainty. As <math>m</math> grows with <math>G</math> fixed, the second term can approach zero; the first stays. This calculation uses equal batch sizes and a shared additive batch effect. Unequal sizes, time trends, and cross-batch dependence change the question or the calculation.
+
+== Match analysis to design ==
+Preserve batch and timing identifiers. A batch-level comparison can answer a batch-average question; a model of repeated readings can also estimate changes over time or within-batch variability. If estimating a regression, cluster-robust standard errors allow dependence within a specified cluster under conditions including suitable independence across clusters. Choosing clusters from the actual design and dependence matters more than choosing them from the database layout. Simple large-sample cluster-robust inference can be unreliable with few clusters or concentrated treatment assignments. It does not create experimental replication, remove confounding, or justify generalization to new sites.<ref name="hurlbert"/><ref name="cm"/>
+
+{{#mermaid:
+sequenceDiagram
+ participant D as Assignment records
+ participant A as Analysis
+ participant R as Interpretation
+ D->>A: Pass assignment unit, cluster, and timing identifiers
+ A->>R: Report contrasts with dependence-aware uncertainty
+ Note right of R: Unmeasured replication remains missing
+}}
+
+The sequence distinguishes bookkeeping from inference. A correct row linkage helps identify dependence; it cannot replace independent assignments or measurements the design never obtained.
+
+== References ==
+<references />

@@ -1,0 +1,18 @@
+{{Reading depth|base=Granger causality}}
+
+== Specify the forecast and its information set ==
+For a one-step forecast of <math>Y_{t+1}</math>, compare information from past <math>Y</math> and other included variables with that same information plus past <math>X</math>. In a linear lag model, a nested restriction sets all candidate <math>X</math> coefficients to zero. A test's interpretation depends on lag choice, residual and stationarity assumptions, and the sampling scheme. Fit improvement on the same data used for estimation is not by itself reliable out-of-sample evidence; a tuned comparison needs selection-aware evaluation.<ref name="g">Clive W. J. Granger (1969), [https://doi.org/10.2307/1912791 ''Investigating Causal Relations by Econometric Models and Cross-Spectral Methods''], ''Econometrica'' 37(3):424–438.</ref><ref name="s">Anil Seth (2007), [https://doi.org/10.4249/scholarpedia.1667 ''Granger causality''], ''Scholarpedia'' 2(7):1667.</ref>
+
+== A predictor can be a noisy reading of a common driver ==
+Let independent standard Gaussian sequences <math>H_t,\eta_t,\epsilon_t</math> define <math>X_t=H_t+\eta_t</math> and <math>Y_{t+1}=H_t+\epsilon_{t+1}</math>. The past of <math>Y</math> available at time <math>t</math> contains no information about <math>H_t</math>. Without <math>X_t</math>, the best forecast is 0 and its mean square error is 2. With <math>X_t</math>, the conditional forecast is <math>X_t/2</math> and the error variance is <math>3/2</math>. Allowing prior observations through time <math>t</math> of <math>H</math> removes the extra forecast benefit from observing <math>X_t</math>. These values describe the constructed model, not an empirical effect.<ref name="s" />
+
+{{#mermaid:graph TD;
+ H[Latent common driver at time t] --> X[Noisy readout of driver at time t];
+ H --> Y[Target at time t plus one];
+ X -.->|Improves forecast when driver is omitted| Y;
+}}
+
+'''Reading the diagram:''' the model lacks a structural arrow from the readout to the target even though the readout helps predict it. Setting the readout externally would not change the process generating the target.
+
+== References ==
+<references />

@@ -697,7 +697,18 @@ function hydrateRawTables(container) {
   }
 }
 
-function rewriteArticleLinks(container) {
+function sectionHref(page, section) {
+  const href = pageHref(page);
+  // Section parameters apply only to projected article routes, not Special pages or live URLs.
+  return section && href.startsWith('#/wiki/')
+    ? href + '?' + new URLSearchParams({ section }).toString()
+    : href;
+}
+
+function rewriteArticleLinks(container, currentPage) {
+  container.querySelectorAll('a[data-local-section]').forEach(anchor => {
+    anchor.setAttribute('href', sectionHref(currentPage, anchor.dataset.section));
+  });
   const specialByLabel = new Map([
     ['all pages', '#/all-pages'],
     ['random page', '#/random'],
@@ -710,7 +721,7 @@ function rewriteArticleLinks(container) {
     const raw = anchor.getAttribute('href').split('/').pop();
     const page = state.pageById.get(decodeURIComponent(raw));
     if (page) {
-      anchor.setAttribute('href', pageHref(page));
+      anchor.setAttribute('href', sectionHref(page, anchor.dataset.section));
       return;
     }
     const replacement = specialByLabel.get(anchor.textContent.trim().toLocaleLowerCase());
@@ -757,7 +768,7 @@ async function renderPage(id, activeView = 'read', graphLayer = 'all', section =
   });
   app.querySelector('#graphLayer')?.addEventListener('change', event => setRoute(`/wiki/${encodeURIComponent(page.title.replaceAll(' ', '_'))}`, { view: 'graph', layer: event.target.value }));
   hydrateRawTables(app);
-  rewriteArticleLinks(app);
+  rewriteArticleLinks(app, page);
   app.querySelectorAll('[data-scroll-to]').forEach(button => {
     button.addEventListener('click', () => app.querySelector(`#${button.dataset.scrollTo}`)?.scrollIntoView({ behavior: 'smooth' }));
   });
@@ -772,13 +783,25 @@ async function renderPage(id, activeView = 'read', graphLayer = 'all', section =
     });
   });
   if (section && view === 'read') {
+    // Only exact staged heading labels are supported; native MediaWiki aliases
+    // and generated anchors may differ from this static projection.
     const match = page.parsed.headings.findIndex(heading => heading.title === section);
-    const heading = match >= 0 ? document.getElementById(`section-${match + 1}`) : null;
-    if (heading) requestAnimationFrame(() => {
-      heading.setAttribute('tabindex', '-1');
-      heading.focus({ preventScroll: true });
-      heading.scrollIntoView();
-    });
+    const heading = match >= 0 ? app.querySelector(`[id="section-${match + 1}"]`) : null;
+    const destination = heading || app.querySelector('.page-title, .view');
+    if (destination) {
+      if (!heading) {
+        const notice = document.createElement('p');
+        notice.setAttribute('role', 'status');
+        notice.textContent = `Section “${section}” is not available in this preview. Showing the page from the top.`;
+        destination.insertAdjacentElement(destination.matches('.view') ? 'afterbegin' : 'afterend', notice);
+      }
+      requestAnimationFrame(() => {
+        if (!destination.isConnected) return;
+        destination.setAttribute('tabindex', '-1');
+        destination.focus({ preventScroll: true });
+        destination.scrollIntoView();
+      });
+    }
   }
   wireGraphNodeClicks();
 }

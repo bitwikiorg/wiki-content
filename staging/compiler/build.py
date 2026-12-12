@@ -306,9 +306,11 @@ def inline_markup(
             # present the same verified internal anchor as wiki rendering.
             if not label or prop not in relationships or title not in known_titles:
                 return html.escape(label or target)
-        if not title:
-            return html.escape(label or fragment)
         section = f' data-section="{html.escape(fragment, quote=True)}"' if fragment else ""
+        if not title:
+            if not fragment:
+                return html.escape(label or fragment)
+            return f'<a href="#" data-local-section{section}>{html.escape(label or fragment)}</a>'
         return f'<a href="#/page/{stable_id(title)}"{section}>{html.escape(label or title)}</a>'
 
     escaped = re.sub(r"\[\[([^\[\]]+)\]\]", wiki_link, escaped)

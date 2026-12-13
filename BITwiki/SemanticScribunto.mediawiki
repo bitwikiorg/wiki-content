@@ -12,11 +12,11 @@ The upstream [https://github.com/SemanticMediaWiki/SemanticScribunto/blob/master
 local results = mw.smw.ask({
     '[[Depends on::MediaWiki]]',
     '?Depends on',
-    'limit=20'
-}) or {}
+    limit = 20
+})
 </syntaxhighlight>
 
-This is an illustrative example, not a deployed module or verified production invocation. A real adapter must check the installed interface's result and error contract; do not collapse a failure into an empty valid result. Preserve qualification and provenance where available. Normalize one result into a documented interface-neutral structure if several views consume it.
+This is an illustrative example, not a deployed module or verified production invocation. The documented interface may return nil when there are no values; a table represents structured results and other return forms require inspection. A real adapter must check the installed version's result and error contract and distinguish an unavailable interface, failed invocation and a valid empty result where that contract allows. Do not silently replace every non-table response with an empty table. Preserve qualification and provenance where available. Normalize one result into a documented interface-neutral structure if several views consume it.
 
 == Appropriate uses ==
 Incoming relationship views, knowledge-health diagnostics and comparison functions are potential consumers. The result is a view or review candidate, not a new canonical assertion. A query must use the governed predicate and direction; recursive traversal needs an explicit depth, visited-node set and result bound. Choose a direct SMW query for simple tabular retrieval. Keep external transport, credentials and approval outside Scribunto; do not store facts incidentally during display.

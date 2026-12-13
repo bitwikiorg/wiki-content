@@ -18,5 +18,14 @@ Use the same eight cases as in [[Probability calibration/Technical|the calibrati
 
 For a multiclass vector sum, state the normalization convention; the sum of both category losses in the two-class case is twice the binary one-component loss. The two cannot be compared numerically without a conversion.<ref>Brier, [https://journals.ametsoc.org/view/journals/mwre/78/1/1520-0493_1950_078_0001_vofeit_2_0_co_2.xml ''Verification of Forecasts Expressed in Terms of Probability''] (1950), vector probability score.</ref>
 
+== Exact score versus a binned diagnostic ==
+Group the observations by identical issued probabilities <math>p_k</math>. Let <math>n_k</math> be the size of each group, <math>o_k</math> its event fraction, <math>\bar o</math> the overall event fraction, and <math>N</math> the total count. In the one-component binary convention, the Murphy decomposition is
+
+:<math>\mathrm{BS}=\bar o(1-\bar o)+\sum_k\frac{n_k}{N}(p_k-o_k)^2-\sum_k\frac{n_k}{N}(o_k-\bar o)^2.</math>
+
+The second term penalizes miscalibration and the third credits resolution. Combining distinct forecasts into one bin and substituting the bin mean yields a decomposition of the coarsened forecasts, not necessarily of the original score.<ref name="murphy">Allan H. Murphy, [https://doi.org/10.1175/1520-0450%281973%29012%3C0595%3AANVPOT%3E2.0.CO%3B2 ''A New Vector Partition of the Probability Score''], ''Journal of Applied Meteorology'' 12, 595–600 (1973).</ref><ref name="stephenson">David B. Stephenson, Caio A. S. Coelho and Ian T. Jolliffe, [https://doi.org/10.1175/2007WAF2006116.1 ''Two Extra Components in the Brier Score Decomposition''], ''Weather and Forecasting'' 23, 752–757 (2008), §2.</ref>
+
+For example, issue 0.20 when the outcome is 0 and 0.80 when it is 1. The original average squared loss is 0.04. Put both in one bin and its mean forecast and event frequency are both 0.50. Scoring those two replacement forecasts gives 0.25. The binned point sits on the diagonal, but the grouping has hidden all resolution. These two outcomes illustrate the arithmetic; they do not estimate real-world calibration.
+
 == References ==
 <references />

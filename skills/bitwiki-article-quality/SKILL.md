@@ -2,7 +2,7 @@
 name: bitwiki-article-quality
 description: Generate, remediate, or audit encyclopedia articles in bitwikiorg/wiki-content using the canonical editorial standards, comparative wiki research, and source-to-render validation. Use for BITwiki article batches, not for deployment or general MediaWiki administration.
 metadata:
-  version: "0.11.1"
+  version: "0.12.0"
 ---
 
 # BITwiki article quality
@@ -12,6 +12,8 @@ This is a portable, manually loadable skill. Open this file explicitly in the re
 Start at the authorized checkout and record its SHA, draft branch and allowed paths. Identify the canonical subject before editing: an unsuffixed identity, its Simple and Technical presentations, subordinate Book Matter, and any redirects are not four independent subjects. Treat Core as a legacy compatibility input, not another reading level. Do not change identity, schema, production, or merge state by implication.
 
 Load only the route you need:
+
+- **Whole-corpus quality pass:** use the [comprehensive subject pass](references/comprehensive-pass.md). It maps each check to the canonical section and defines exactly when a page or family may enter the completed count.
 
 - **Generate or remediate:** read [canonical paths and evidence checks](references/editorial.md). Inspect all presentations of the subject. Use external wiki comparators for discovery, not as evidence that the underlying claim is true.
 - **Audit or validate:** run `python skills/bitwiki-article-quality/scripts/scan_articles.py "Probability" "Decision theory"` from repo root, substituting the actual titles. It reads source only and emits JSON candidates; omitted signals are not proof of quality. Follow up with claim/source and rendered review. For an exact Git-to-Git corpus comparison, use the structural screen below.

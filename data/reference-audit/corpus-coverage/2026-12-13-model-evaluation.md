@@ -1,0 +1,8 @@
+# Cross-validation and validation-set comparisons, December 13
+
+Parent: `1deb7c7c70128213bda780b20b3ceec605a0f217`. Two subjects with four external receipts. Six source pages checked for the recorded claims; four changed.
+
+- **Cross-validation:** [Wikipedia](https://en.wikipedia.org/wiki/Cross-validation_(statistics)) distinguishes ordinary and nested evaluation. [AI Wiki](https://aiwiki.ai/wiki/cross-validation) also does, but its introductory benefit and ten-fold recommendation can be read too broadly. Read [Kohavi's original study](https://ijcai.org/proceedings/1995/147): the recommendation was for model selection on datasets like those used in that study, not a substitute for dependence-aware splitting. Preserve BITwiki's distinct new-machine and forecasting cases. Add the conditional independence counterexample from [Bates, Hastie and Tibshirani](https://pmc.ncbi.nlm.nih.gov/articles/PMC11412612/), Theorem 1, limited to Gaussian homoskedastic OLS and squared error.
+- **Validation set:** [Wikipedia's broader three-way split](https://en.wikipedia.org/wiki/Training,_validation,_and_test_data_sets#Validation_data_set) and [AI Wiki](https://aiwiki.ai/wiki/validation_set) describe validation as part of model choice, not the final assessment. Retain the existing Cawley–Talbot, Varma–Simon and Dwork citations. Add a concrete leaderboard example based on [Blum and Hardt's original study](https://proceedings.mlr.press/v37/blum15.html): score disclosure alone can affect subsequent submissions. Keep the distinction between observing a score and observing raw labels.
+
+No exhaustive bibliography or native rendering check. Local source validation and reading-depth tests are separate from claim verification.

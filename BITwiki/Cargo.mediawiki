@@ -1,0 +1,47 @@
+= Cargo =
+
+'''Cargo''' provides BITwiki with an available relational data layer: declared tables, rows, queries, joins and result presentation. It complements rather than replaces the semantic graph. Multiple observations of a subject are not necessarily separate subject identities.
+
+== Current state ==
+The 12 December 2026 inspection identified Cargo 3.9.4 and an empty [https://bitwiki.org/w/api.php?action=cargotables&format=json Cargo table inventory]. The server-side audit likewise found no declared tables or Cargo page/backlink records; current source scans found no storage, declaration or query consumer. The historical knowledge-request queue is retired from deployable source, as documented in [[BITwiki:MediaWiki substrate]]. The availability of Cargo does not require a new dataset.
+
+SMW remains the canonical layer for page relations. Cargo can own separately justified repeated records. When both representations carry similar information, document which source governs each field and which is a projection.
+
+== Define the grain ==
+[[BITwiki:Scholarly journal register]] contained 143 pages including its root and 142 subpages at the inspection. The registry already has maintained versioned data. Journals, feeds, sample items and notices have different identities and cardinalities; a relational projection could make comparisons easier, but must not become a competing source or require migration merely because Cargo is enabled.
+
+A scientific observation table is another candidate: one row per observation, with observation identifier, specimen, value, units, conditions and source. Different experimental conditions must not collapse into a single row. Define uniqueness, missing values and compatible units before joining or aggregating data.
+
+The following hypothetical declaration and query are illustrative, not deployed or an authorization to create a table:
+
+<pre>
+{{#cargo_declare:_table=Observation
+ |ObservationID=String
+ |Specimen=Page
+ |Value=Float
+ |Unit=String
+ |Source=String
+}}
+</pre>
+
+<pre>
+{{#cargo_query:tables=Observation
+ |fields=ObservationID,Specimen,Value,Unit,Source
+ |limit=20
+}}
+</pre>
+
+An approved storage template would populate declared fields through <code>#cargo_store</code>. Before adopting such a schema, define field ownership, keys, explicit experimental conditions, authorization, table creation/recreation, migration and test results. Do not publish restricted workflow records as public table rows.
+
+== Integration ==
+Cargo exposes native Lua functions through <code>mw.ext.cargo</code>. No existing module used the interface at inspection. Prefer a direct query for straightforward selection; use a shared Lua adapter when several consumers need normalization or computation. Do not make incidental rendering a persistence path. A cross-store combination with SMW requires explicit matching identifiers and handling of unmatched rows. See [[BITwiki:Semantic MediaWiki]], [[BITwiki:Lua architecture]] and [[BITwiki:Interoperability]].
+
+== References ==
+* [https://www.mediawiki.org/wiki/Extension:Cargo MediaWiki — Cargo]
+* [https://www.mediawiki.org/wiki/Extension:Cargo/Storing_data Cargo — storing data]
+* [https://www.mediawiki.org/wiki/Extension:Cargo/Querying_data Cargo — querying data]
+* [https://www.mediawiki.org/wiki/Extension:Cargo/Other_features#Lua_support Cargo — Lua support]
+* [[BITwiki:Extensions]]
+
+[[Category:BITwiki architecture]]
+[[Category:BITwiki meta]]

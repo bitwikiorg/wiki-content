@@ -1,0 +1,57 @@
+= Semantic MediaWiki =
+
+'''Semantic MediaWiki''' (SMW) is BITwiki's canonical layer for typed properties, page-to-page relations and semantic queries. A page describes a subject; a property records an assertion about it. An ordinary link is navigation, not a semantic assertion. [[BITwiki:Ontology]], [[BITwiki:Semantic properties]] and [[BITwiki:Relationships]] define the governed vocabulary and its meaning.
+
+== Current application ==
+
+The 12 December 2026 production inspection identified SMW 7.4.0 using its SQL store, 6,349 property assignments, 19 declared property pages and one Concept. The three SMW schema pages were system schemas, not user-defined models. The current-revision scan found 53 of 1,342 nonredirect main-namespace pages with literal <code>#ask</code> markup; that count does not cover every indirect consumer.
+
+[[Template:Knowledge object]] accepts governed metadata; the Lua compiler checks vocabulary and [[Module:Structure]] produces Domain/status annotations. [[Template:Domain portal]] uses semantic queries for navigation. A verified [https://bitwiki.org/w/api.php?action=ask&query=%5B%5BScribunto%5D%5D%7C%3FDepends%20on%7Climit%3D1&format=json Ask API query] returned MediaWiki and Lua as dependencies of Scribunto. These are stored assertions rather than independent evidence of truth.
+
+== Authoring and retrieval ==
+
+Use the knowledge-object template for its governed fields. Use a defined relationship with its intended endpoints, direction and qualifiers. The existing Scribunto article illustrates a dependency annotation:
+
+<pre>[[Depends on::MediaWiki]]</pre>
+
+The following bounded query selects pages asserting that dependency:
+
+<pre>
+{{#ask: [[Depends on::MediaWiki]]
+ |?Depends on
+ |format=table
+ |limit=20
+}}
+</pre>
+
+This is an example of selecting stored data, not all real-world dependencies. A missing result is not a negative assertion. An incoming relation can be displayed with an appropriate inverse label without minting a duplicate assertion.
+
+A Concept can package a stable selection when more than one consumer needs it. Concept:Computer science was defined but had no observed query consumer at inspection. A subobject can represent an assertion or observation with its own attributes and qualification. No literal subobject invocation was observed in the current-revision scan. Neither mechanism should be introduced solely to increase structural coverage.
+
+{| class="wikitable"
+! Need !! Representation
+|-
+| Explain a concept, method and evidence || Article or Book Matter
+|-
+| Record a governed relationship || Typed SMW property
+|-
+| Retrieve a repeatable selection || SMW query or justified Concept
+|-
+| Represent repeated observations with independent row identity || [[BITwiki:Cargo|Cargo]] or a justified structured model
+|-
+| Transform a structured semantic result || [[BITwiki:SemanticScribunto|SemanticScribunto]] and Lua
+|}
+
+== Opportunities and limits ==
+
+Relationship views can reuse established assertions, domain coverage views can reveal review candidates, and correction investigations can locate explicitly modeled dependents. These are proposed uses requiring bounded queries, reviewed semantic definitions and an identified consumer. Do not treat co-occurrence as a relation, membership in a query as evidence, or a missing property as proof of absence. Preserve qualification and provenance in exports and derived views. See [[BITwiki:Claim validation]], [[BITwiki:Knowledge visualization]] and [[BITwiki:Interoperability]].
+
+== References ==
+* [https://www.mediawiki.org/wiki/Extension:Semantic_MediaWiki MediaWiki — SMW]
+* [https://www.semantic-mediawiki.org/wiki/Help:Inline_queries SMW — inline queries]
+* [https://www.semantic-mediawiki.org/wiki/Help:Subobjects SMW — subobjects]
+* [https://bitwiki.org/Special:Properties Live property inventory]
+* [[BITwiki:Extensions]]
+
+[[Category:BITwiki architecture]]
+[[Category:BITwiki meta]]

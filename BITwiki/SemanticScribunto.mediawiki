@@ -1,0 +1,30 @@
+= SemanticScribunto =
+
+'''SemanticScribunto''' is the native Lua interface to Semantic MediaWiki. It connects the semantic store to BITwiki's deterministic transformation runtime, rather than supplying a separate store. Use it where structured query results require a computation that a direct SMW query and its result formats cannot adequately express.
+
+== Current state ==
+Production registered version 3.0.0 on 12 December 2026; deployed extension source registers <code>mw.smw</code>. No current Module-namespace consumer was identified. The existing Lua compiler therefore is not an SMW-query engine. Registration establishes availability of an interface, not the runtime behavior of a particular future invocation.
+
+== Query contract ==
+The upstream [https://github.com/SemanticMediaWiki/SemanticScribunto/blob/master/docs/mw.smw.ask.md ask interface] describes native structured retrieval. A hypothetical bounded module could retrieve subjects that assert a dependency on MediaWiki:
+
+<syntaxhighlight lang="lua">
+local results = mw.smw.ask({
+    '[[Depends on::MediaWiki]]',
+    '?Depends on',
+    'limit=20'
+}) or {}
+</syntaxhighlight>
+
+This is an illustrative example, not a deployed module or verified production invocation. A real adapter must check the installed interface's result and error contract; do not collapse a failure into an empty valid result. Preserve qualification and provenance where available. Normalize one result into a documented interface-neutral structure if several views consume it.
+
+== Appropriate uses ==
+Incoming relationship views, knowledge-health diagnostics and comparison functions are potential consumers. The result is a view or review candidate, not a new canonical assertion. A query must use the governed predicate and direction; recursive traversal needs an explicit depth, visited-node set and result bound. Choose a direct SMW query for simple tabular retrieval. Keep external transport, credentials and approval outside Scribunto; do not store facts incidentally during display.
+
+== References ==
+* [https://www.mediawiki.org/wiki/Extension:Semantic_Scribunto MediaWiki — SemanticScribunto]
+* [https://github.com/SemanticMediaWiki/SemanticScribunto/blob/master/docs/mw.smw.ask.md SemanticScribunto — ask]
+* [[BITwiki:Semantic MediaWiki]], [[BITwiki:Scribunto]], [[BITwiki:Lua architecture]], [[BITwiki:Extensions]]
+
+[[Category:BITwiki architecture]]
+[[Category:BITwiki meta]]

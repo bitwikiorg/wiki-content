@@ -1,0 +1,64 @@
+= Extensions =
+
+'''Extensions''' are the runtime capabilities through which BITwiki's MediaWiki platform supports knowledge representation, computation, semantic querying, presentation and editorial interfaces. [[BITwiki:MediaWiki substrate]] defines the platform contract and [[BITwiki:Programmable knowledge substrate]] explains how these capabilities compose. This article serves as the entry point for finding the appropriate capability and its BITwiki-specific guidance.
+
+== Choose by the knowledge task ==
+
+{| class="wikitable"
+! Task !! Capability !! Operating guidance
+|-
+| Assert typed relations and retrieve related subjects || Semantic MediaWiki || [[BITwiki:Semantic MediaWiki]]
+|-
+| Normalize, compute or validate deterministic inputs || Scribunto/Lua || [[BITwiki:Scribunto]], [[BITwiki:Lua architecture]]
+|-
+| Maintain keyed observations and repeated records || Cargo || [[BITwiki:Cargo]]
+|-
+| Transform semantic query results through Lua || SemanticScribunto || [[BITwiki:SemanticScribunto]]
+|-
+| Refresh views dependent on changed semantic data || SemanticDependencyUpdater || [[BITwiki:SemanticDependencyUpdater]]
+|-
+| Represent reusable citation resources || SemanticCite and Cite || [[BITwiki:SemanticCite]], [[BITwiki:Sources]]
+|-
+| Explore relationships, link paths and distributions || KnowledgeGraph, Network, SRF, SCQ, Mermaid || [[BITwiki:Knowledge visualization]]
+|-
+| Exchange graph assertions || RDF export and SMW API; SPARQL when a store exists || [[BITwiki:RDF and SPARQL]], [[BITwiki:Interoperability]]
+|}
+
+Choose the smallest composition that preserves meaning and answers an existing question. Identify the maintained source, data owner, consumer, scope and behavior when the source changes. An installed component is not by itself a reason to use it; a query is not an evidentiary judgment and a parser function is not permission to publish.
+
+== Production capability inventory ==
+
+The following inventory describes the instance observed on 12 December 2026 (MediaWiki 1.43.13). [https://bitwiki.org/Special:Version Special:Version] and the [https://bitwiki.org/w/api.php?action=query&meta=siteinfo&siprop=extensions&format=json siteinfo API] identify 34 enabled extensions plus the Vector skin. These observations are dated rather than an evergreen deployment guarantee.
+
+{| class="wikitable"
+! Family !! Enabled extensions !! Application / qualification
+|-
+| Semantic store and companion services || SemanticMediaWiki 7.4.0; SemanticScribunto 3.0.0; SemanticCompoundQueries 4.0.1; SemanticDependencyUpdater 5.2.1; SemanticCite 5.0.1; SemanticDrilldown 5.0.2; SemanticMetaTags 5.0.0; SemanticResultFormats 6.0.2 || SMW's stored properties and queries are in use; several companion capabilities have no observed authoring consumer.
+|-
+| Structured records || Cargo 3.9.4 || No declared tables at inspection.
+|-
+| Computation and composition || Scribunto; ParserFunctions 1.6.1; Capiunto; LabeledSectionTransclusion || Lua compiler and template functions are in use; Capiunto supplies Lua-based infobox construction. See [[BITwiki:Templates and categories]] and [[BITwiki:Transclusion]].
+|-
+| Visualization and presentation || KnowledgeGraph 3.2.0; Network 4.1.0; Mermaid 3.1.0; CategoryTree; Math; SyntaxHighlight 2.0; Details 1.2.1; TabberNeue 2.7.1; TemplateStyles 1.0; Title Icon 6.1 || Distinguish semantic graphs, page links, authored diagrams and display features.
+|-
+| References || Cite || Existing inline citations and reference lists.
+|-
+| Editorial interfaces || VisualEditor; VisualEditorPlus 3.0.0-alpha; WikiEditor 0.5.4; TemplateWizard 0.1.0; TemplateData 0.1.2; InputBox 0.3.0 || Editing assistance does not confer editorial authority. TemplateData describes supported parameters.
+|-
+| BITCORE components || Wanda 2.0.0; WandaScore 1.0.0; WandaScribe 1.0.0; AIEditingAssistant 3.0.0-alpha || Custom integration surfaces; provider-dependent behavior requires independent verification. A fallback score is not a quality assessment.
+|}
+
+The audit also identified installed but unloaded extensions including SemanticExtraSpecialProperties, Maps, SubPageList, SimpleBatchUpload and SemanticWatchlist. This is a selected list, not an exhaustive list of bundled code. Presence on disk is not availability in the parser or permission to activate an extension.
+
+== Inspection and adoption ==
+
+# Identify the target instance and its version and registration evidence.
+# Inspect actual consumers: page source and revision, template, module, property, table, query or interface. Distinguish registered, available, operating, used and proposed capabilities.
+# Identify a concrete need and compare existing mechanisms; do not invent duplicate logic or stores.
+# Verify the intended behavior in an authorized test environment, including missing data, cache behavior, resource bounds and access restrictions. A read request can invoke extension code, so avoid side-effecting production probes.
+# Preserve source ownership, editorial authority and provenance. Document the maintained interface and the path for correction.
+
+See [[BITwiki:Editorial protocol]], [[BITwiki:Comparative wiki research register]] and [[BITwiki:MediaWiki substrate]].
+
+[[Category:BITwiki architecture]]
+[[Category:BITwiki meta]]

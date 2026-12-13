@@ -1,0 +1,44 @@
+= RDF and SPARQL =
+
+'''RDF and SPARQL''' provide interoperable graph representation and query. RDF is a data model for graph statements; SPARQL is a language and associated protocol for querying RDF datasets. They do not by themselves define BITwiki's ontology or the validity of its claims. [[BITwiki:Interoperability]] defines the meaning and provenance to preserve during exchange.
+
+== Observed deployment ==
+
+On 12 December 2026, the [https://bitwiki.org/w/index.php?title=Special:ExportRDF/Scribunto RDF export of Scribunto] returned RDF/XML with its semantic predicates, including the dependency relationship. An authorized server-side inspection found no configured SPARQL store, no triplestore container and no endpoint at the inspected routes. The current SMW store is its SQL store.
+
+{| class="wikitable"
+! Capability !! Responsibility !! Observed status
+|-
+| RDF export || Serialize selected semantic assertions with identifiers and predicates || Operational
+|-
+| RDF dataset/store || Maintain a defined graph for computation || Separate RDF store not deployed
+|-
+| SPARQL endpoint || Execute queries against a defined RDF dataset || Not deployed
+|}
+
+The working SMW Ask API is not a SPARQL endpoint. An external consumer can load an authorized export into its own compatible RDF library. A future service could maintain an exported dataset separately, with explicit dataset scope, refresh, source revision, mapping and access controls. This is a prospective integration, not a deployment claim.
+
+== Query and preserve meaning ==
+
+A bounded generic inspection of a locally loaded RDF dataset might use:
+
+<syntaxhighlight lang="sparql">
+SELECT ?subject ?predicate ?object
+WHERE {
+  ?subject ?predicate ?object .
+}
+LIMIT 20
+</syntaxhighlight>
+
+This does not run against a BITwiki SPARQL endpoint. Inspect the actual export's predicate IRIs before writing subject-specific queries. Preserve identifiers, source revision, qualified scope, language and datatype information as applicable. An RDF triple is not necessarily a fully qualified claim, and an external identifier or matching label does not establish equivalence. Avoid lossy round trips that discard caveats.
+
+Wikidata's [https://query.wikidata.org/ query service] illustrates a query interface over a maintained RDF dataset, not a model BITwiki must copy. See [[BITwiki:Programmable knowledge substrate]], which already distinguishes RDF export from a prospective query service.
+
+== References ==
+* [https://www.semantic-mediawiki.org/wiki/Help:RDF_export SMW — RDF export]
+* [https://www.w3.org/TR/rdf11-concepts/ W3C — RDF 1.1 Concepts]
+* [https://www.w3.org/TR/sparql11-query/ W3C — SPARQL 1.1 Query]
+* [[BITwiki:Semantic MediaWiki]], [[BITwiki:Extensions]], [[BITwiki:Provenance]]
+
+[[Category:BITwiki architecture]]
+[[Category:BITwiki meta]]

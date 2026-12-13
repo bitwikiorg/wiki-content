@@ -1,0 +1,34 @@
+= SemanticDependencyUpdater =
+
+'''SemanticDependencyUpdater''' (SDU) detects changes in Semantic MediaWiki data and can refresh explicitly selected dependent pages. Its function is maintaining the consistency of computed semantic views, not judging the truth of claims.
+
+== Current state ==
+The 12 December 2026 inspection identified version 5.2.1 and the default trigger property <code>Semantic Dependency</code>, which holds a semantic query as text. No site override or current usage of that trigger property was identified. The extension is available but has no observed authoring consumer; actual change propagation has not been tested in this inspection.
+
+BITwiki's [[Property:Depends on]] is an independently defined page-valued semantic relationship, not the SDU trigger property. The mere presence of a dependency edge does not configure refresh propagation.
+
+{| class="wikitable"
+! Dependency !! Meaning
+|-
+| Semantic || An asserted subject–object relation
+|-
+| View || A page or computed projection consumes a relation or query result
+|-
+| Evidentiary || A claim relies on a particular observation, source or interpretation
+|}
+
+Only explicitly configured operational dependencies belong to SDU. A refreshed view does not establish that a dependent assertion remains warranted. [[BITwiki:Epistemic audit]] and [[BITwiki:Provenance]] govern evidentiary reassessment.
+
+== Candidate application ==
+A domain portal derives a list from the Domain property of knowledge objects. A property change may alter the results of that portal. An SDU trigger could refresh a precisely defined set of dependent pages if the query, direction and configuration are validated and approved. Do not confuse the set of consumers to refresh with the set of objects selected by their queries.
+
+The [https://www.mediawiki.org/wiki/Extension:SemanticDependencyUpdater upstream manual] describes the trigger property and the required text datatype. Before adopting a trigger, establish its source and target direction, old/new data behavior, and deletion/rename behavior. Test cycles, fan-out, repeated edits, cache refresh and jobs in an authorized test environment. Avoid unbounded update cascades.
+
+When a scientific paper is corrected, semantic links may help locate candidate dependent material; a reviewer still determines whether the corrected evidence changes each claim. SDU can support the technical part of that process but does not replace it.
+
+== References ==
+* [https://www.mediawiki.org/wiki/Extension:SemanticDependencyUpdater MediaWiki — SDU]
+* [[BITwiki:Semantic MediaWiki]], [[BITwiki:Relationships]], [[BITwiki:Editorial protocol]], [[BITwiki:Extensions]]
+
+[[Category:BITwiki architecture]]
+[[Category:BITwiki meta]]

@@ -25,5 +25,10 @@ With completion capacity of 6 jobs per hour and arrivals at 4 per hour, mean sys
 == What to test before applying it ==
 Measure arrival bursts, service-time variation and the effects of retry, priority or abandonment. A finite waiting room may limit the observed line by rejecting arrivals rather than delivering faster service; offered arrivals are then not equal to admitted throughput. Kendall's analysis of Poisson input with more general service times illustrates why the service law cannot be inferred from its mean alone.<ref>Kendall, [https://doi.org/10.1111/j.2517-6161.1951.tb00080.x ''Some Problems in the Theory of Queues''] (1951).</ref>
 
+== When a short line hides rejected demand ==
+If one server accepts work only when idle and has no waiting places, a job that arrives while it is busy is rejected. Under Poisson attempts at rate <math>\lambda</math> and independent exponential service at rate <math>\mu</math>, occupancy has just two states. Stationary balance gives <math>p_0\lambda=p_1\mu</math>, so the busy fraction is <math>p_1=\lambda/(\lambda+\mu)</math>. With these Poisson attempts, the fraction of arrivals that find the server busy is also <math>p_1</math>. The equality of arrival and time averages does not follow for an arbitrary arrival process.<ref>Ronald W. Wolff, [https://doi.org/10.1287/opre.30.2.223 ''Poisson Arrivals See Time Averages''], ''Operations Research'' 30, 223–231 (1982).</ref><ref>Ward Whitt, [https://www.columbia.edu/~ww2040/ErlangBandCFormulas.pdf ''The Erlang B and C Formulas''], loss model and its steady-state blocking probability.</ref>
+
+For eight attempts per hour and a mean service time of 15 minutes (<math>\mu=4</math> per hour), the server is busy two-thirds of the time. Two-thirds of attempts are rejected; the admitted rate is <math>8(1-2/3)=8/3</math> per hour. Accepted jobs spend 15 minutes on average in the system and never wait. [[Little's law]] recovers average occupancy as <math>(8/3)(1/4)=2/3</math>, using arrivals that actually entered. A dashboard that reports only waiting time would show zero and miss the rejected demand.
+
 == References ==
 <references />

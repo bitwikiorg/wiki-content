@@ -17,17 +17,34 @@ R_S(h) = (1/n) Σ_i ℓ(h(x_i),y_i)
 
 Generalization analysis studies how R(h) relates to R_S(h) for h chosen using S.
 
+== Distinguish risk from the gap ==
+The target risk is the expected loss on new examples from a specified population. The generalization gap is the difference between that risk and the measured training loss. A small gap is not evidence of good performance by itself: 40% training error and 41% target error give a one-point gap but poor predictions if the task requires high accuracy. The target risk is usually unknown; an independent test sample estimates it.
+
+== What an independent test set establishes ==
+For a predictor fixed before evaluation, let the test set contain ''m'' independent draws from the target distribution, with loss between 0 and 1. Write R_test for the mean test loss. Applying Hoeffding's inequality to the losses and their negatives gives:<ref name="Hoeffding">Wassily Hoeffding (1963). [https://www.cs.rpi.edu/academics/courses/spring06/random/hoefding.pdf Probability Inequalities for Sums of Bounded Random Variables], Theorem 2. ''Journal of the American Statistical Association'' 58(301):13–30. [https://doi.org/10.1080/01621459.1963.10500830 DOI].</ref>
+
+<pre>
+Pr(|R_test − R(h)| ≥ ε) ≤ 2 exp(−2mε²).
+</pre>
+
+With 1,000 independent test examples, the resulting two-sided 95% bound is about ±4.3 percentage points for the error rate. This is a conservative guarantee over repeated test samples, not an exact interval. It does not apply unchanged if those test results were used to pick the model, if the test cases are dependent, or if the sample does not represent deployment. See [[Overfitting/Technical]] for a worked model-selection example.
+
 == Uniform and algorithm-dependent approaches ==
-Classical approaches bound generalization through complexity measures such as VC dimension, Rademacher complexity, margins, stability, or compression.
+Complexity-based bounds can control the gap simultaneously across a hypothesis class. Algorithm-dependent approaches use properties of the learning procedure itself. For example, Bousquet and Elisseeff derived bounds using stability: a bound on how much removing or replacing a training point can change the algorithm's loss.<ref name="Stability">Olivier Bousquet and André Elisseeff (2002). [https://www.jmlr.org/papers/v2/bousquet02a.html Stability and Generalization]. ''Journal of Machine Learning Research'' 2:499–526.</ref> Neither approach is needed to apply the independent-test calculation above to a fixed model.
 
-Modern deep-learning theory also studies optimization bias, implicit regularization, interpolation, scale, and data structure.
+== Worked example: the population changes ==
+A classifier makes errors on 2% of cases in group A and 20% in group B. Suppose these within-group rates stay fixed but the mix of cases changes. By the law of total probability:
 
-== Shift ==
-If training distribution P_train differs from target P_target, ordinary iid generalization bounds may no longer describe deployment risk.
+{| class="wikitable"
+|+ Overall error changes even if neither group's error rate changes
+! Population !! Share of A !! Share of B !! Overall error
+|-
+| Original || 90% || 10% || 3.8%
+|-
+| New || 10% || 90% || 18.2%
+|}
 
-This motivates domain adaptation, robustness, invariant prediction, and distribution-shift analysis.
+More original-population test data would narrow the uncertainty around 3.8%; it would not make that number an estimate for the new population. This example assumes the within-group rates transfer. If they also change, reweighting alone is not sufficient.
 
 == References ==
-* Vapnik.
-* Shalev-Shwartz & Ben-David.
-* modern statistical/deep-learning generalization literature.
+<references />

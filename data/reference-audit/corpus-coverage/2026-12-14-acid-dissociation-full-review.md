@@ -15,3 +15,6 @@ Checked two IUPAC Gold Book definitions and Bordwell's original author account. 
 
 ## Diagram smoke test
 The exact extracted diagram rendered in standalone Mermaid 10.9.5 in headless Chromium: four SVG nodes, three edges, and the expected comparison labels. This validates the diagram payload independently of MediaWiki; no matched MediaWiki runtime or extension render was tested.
+
+## Measurement evidence and note triage
+Added an NMR measurement example from the Szakács–Hägele publisher excerpt and a temperature example from Bates and Pinching’s original ammonium study (Table 3). Recalculated the ratio rather than treating a difference in pKa as a ratio. Classified all 23 formerly unidentified leads and grouped five duplicate explanatory notes without treating them as sources. The current inventory has 193 rows, including unresolved source candidates; this is not a count of verified works. Checked that the Chemistry portal, Activity (chemistry), and Buffer solution link to this page. No matching offline MediaWiki runtime was available for an integration check.

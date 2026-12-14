@@ -20,5 +20,10 @@ The probability of no events in <math>h</math> time units is <math>e^{-\lambda h
 == Model checks ==
 When the rate instead varies deterministically over time, a nonhomogeneous Poisson model can retain independent increments, but the mean count is integrated rate over the interval. Clustering, refractory periods or duplicate reports can violate independence or simple event timing rather than just changing the rate. Compare counts across time intervals and examine interarrival times; matching one average is not a validation.<ref name="g" />
 
+== Changing rates without adding dependence ==
+Let the deterministic intensity be two per hour for the first half hour and six per hour for the second. Independent increments have means <math>2/2=1</math> and <math>6/2=3</math>, respectively. The probability of silence is <math>e^{-1}</math> in the first half and <math>e^{-3}</math> in the second. Both this model and a homogeneous rate-four process assign the same Poisson distribution to the full-hour count, so that count alone cannot distinguish the models.
+
+To simulate the changing-rate model, start with candidate events from a homogeneous rate-six process. Independently retain each candidate in the first half with probability <math>2/6=1/3</math>, and retain all candidates in the second half. This is thinning: the proposal rate must bound the desired intensity and the retention probability at a candidate time is the target intensity divided by the proposal intensity. Here the conditional retention decision uses the time, not the previous retained events.<ref>P. A. W. Lewis and G. S. Shedler, [https://doi.org/10.1002/nav.3800260304 ''Simulation of Nonhomogeneous Poisson Processes by Thinning''], ''Naval Research Logistics Quarterly'' 26, 403–413 (1979), §1 and theorem 1.</ref>
+
 == References ==
 <references />

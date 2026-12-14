@@ -1,7 +1,7 @@
 {{Knowledge object
  |title=Shortest path problem
  |domain=Mathematics, Computer science
- |provenance=Dijkstra (1959), A Note on Two Problems in Connexion with Graphs, Problem 2
+ |provenance=Dijkstra (1959), A Note on Two Problems in Connexion with Graphs, Problem 2; Bellman (1958), On a routing problem; Larson and Odoni, Urban Operations Research, Problem 6.1
 }}
 {{Reading depth|base=Shortest path problem}}
 
@@ -11,7 +11,12 @@ The '''shortest path problem''' asks for an allowed route between vertices of a 
 The question can concern one pair, one source and all destinations, or all pairs. In each case the graph is given. Choosing which edges to build is a different optimization problem: minimizing total installed length can reduce alternate routes, while adding an alternate path can increase reliability without shortening the best path between a particular pair. This distinction matters when assessing [[Physarum polycephalum/Technical|adaptive transport networks]] on several measures rather than one.<ref>Atsushi Tero et al. (2010), [https://doi.org/10.1126/science.1177894 ''Rules for Biologically Inspired Adaptive Network Design''], ''Science'' 327:439–442.</ref>
 
 == How the weights constrain the method ==
-With equal positive weights, breadth-first exploration finds a route with the fewest edges. With nonnegative weights, Dijkstra's method repeatedly finalizes the smallest current distance and uses it to improve estimates at neighbors. Nonnegative weights make it safe to finalize because a later leg cannot subtract cost. Negative edge weights require different reasoning, and a reachable negative cycle that can reach the destination precludes a finite optimum over walks.<ref name="d" />
+With equal positive weights, breadth-first exploration finds a route with the fewest edges. With nonnegative weights, Dijkstra's method repeatedly finalizes the smallest current distance and uses it to improve estimates at neighbors. Nonnegative weights make it safe to finalize because a later leg cannot subtract cost. Negative edge weights require a method that can revise earlier distance estimates, such as Bellman–Ford.<ref>Richard Bellman (1958), [https://doi.org/10.1090/qam/102435 ''On a routing problem''], ''Quarterly of Applied Mathematics'' 16(1):87–90, §5.</ref>
+
+== When a cycle rules out a cheapest route ==
+If repeated vertices are allowed, a negative-weight cycle makes the cost unbounded below for a particular start and destination only when the start can reach the cycle and the cycle can reach the destination. Every extra lap then reduces the cost of a walk that still arrives at the destination. A cycle in a dead end cannot lower the cost of that trip.<ref>Richard C. Larson and Amedeo R. Odoni, [https://web.mit.edu/course/other/urban_or_book/OldFiles/www/book/chapter6/problems6/6.1.html ''Urban Operations Research'', Problem 6.1(d)], MIT-hosted author text.</ref> This is different from having no route at all, or explicitly requiring a route never to revisit a vertex.
+
+For example, take a directed edge from S to T costing 5, plus S→A costing 0, A→B costing 1 and B→A costing −2. With no edge out of this branch toward T, the only S-to-T walk still costs 5. Add B→T at cost 4 and a walk through the branch after ''k'' full laps costs 5 − ''k''. The destination is reachable in both cases, but only the second has no cheapest walk.
 
 == Related models ==
 * [[Minimum spanning tree]] minimizes the total weight of chosen connecting edges.

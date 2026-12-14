@@ -24,5 +24,26 @@ The forward recursion sums over earlier states:
 :<math>\alpha_t(j)=b_j(y_t)\sum_i\alpha_{t-1}(i)A_{ij}.</math>
 Here <math>\alpha_t(j)</math> is the joint probability of the observed prefix and being in state ''j'' at time ''t'' in this discrete model. If the prefix has positive probability, divide by the sum over states to get the filtering probabilities. If the prefix has probability zero, every forward value is zero and this normalization is undefined. A Viterbi recursion uses a maximum over the candidate prefixes and retains back-pointers to recover the highest-probability complete path. Smoothing instead computes marginal probabilities using both earlier and later observations. It answers a question about one time, not a claim that the chosen per-time states form the highest-probability joint path.<ref name="rabiner" />
 
+== A likely state at each time can make an impossible path ==
+Choose the decoding objective before choosing the algorithm. If the cost is the number of wrongly labeled positions, choosing the most probable state separately at each time minimizes the expected cost without path constraints. If the cost is getting the entire path wrong, choose the most probable complete path instead.<ref>Jüri Lember and Alexey A. Koloydenko, [https://jmlr.org/papers/v15/lember14a.html ''Bridging Viterbi and Posterior Decoding: A Generalized Risk Approach to Hidden Path Inference Based on Hidden Markov Models''], ''Journal of Machine Learning Research'' 15, 1–58 (2014), §§1.2 and 2.</ref>
+
+For example, take a two-step model with identical observation laws for states A, B and C, and assume the two readings have positive probability. The readings do not reweight the paths. Start in A with probability 0.58 or B with probability 0.42, and use transitions from A to A or C with probabilities 31/58 and 27/58, and from B to B or C with probabilities 36/42 and 6/42. Let C be absorbing.
+
+{| class="wikitable"
+|+ Posterior probabilities after both readings
+! State at the first step !! A at the second step !! B at the second step !! C at the second step !! First-step total
+|-
+! A
+| 0.31 || 0 || 0.27 || 0.58
+|-
+! B
+| 0 || 0.36 || 0.06 || 0.42
+|-
+! Second-step total
+| 0.31 || 0.36 || 0.33 || 1
+|}
+
+The marginal choices are A, then B, even though the transition from A to B has probability zero. Viterbi chooses B, then B, the path with posterior probability 0.36. If every reported path must be possible, a decoder that optimizes expected per-position accuracy must also impose a path constraint; merely selecting marginal modes does not enforce it.
+
 == References ==
 <references />

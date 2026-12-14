@@ -6,7 +6,7 @@
  |status=Established
  |provenance=Methodological evidence: Cawley and Talbot (2010) on selection overfitting; Varma and Simon (2006) on evaluation bias and nested cross-validation
 }}
-{{Reading depth|base=Validation set|current=Core}}
+{{Reading depth|base=Validation set}}
 
 = Validation set =
 
@@ -60,6 +60,9 @@ Nested cross-validation can separate inner model selection from outer performanc
 
 == Model-selection feedback ==
 A validation set is not a pristine test set after it has been used repeatedly to select hyperparameters, prompts or thresholds. The development procedure may optimize to random variation in its scores. It can still be useful for guiding training, but the selected score is not an unbiased final estimate of generalization.
+
+== When test feedback becomes development data ==
+Even if no test row is used for fitting, inspecting test scores and choosing the next model based on them makes that set part of the development feedback. For example, if two settings score 78% and 84% on the same holdout and you choose the latter because of that difference, 84% is a selection score, not a fresh assessment of the winner. Freeze the selection rule or model before looking at the final test, and report which data informed which decisions.<ref>Cynthia Dwork et al. (2015), [https://doi.org/10.1126/science.aaa9375 ''The reusable holdout: Preserving validity in adaptive data analysis''], ''Science'' 349(6248):636–638. See also the authors' [https://arxiv.org/abs/1506.02629 longer treatment] on adaptively selected hypotheses.</ref>
 
 == Nested evaluation ==
 Under nested cross-validation, inner folds guide model selection while outer folds estimate performance of that selection procedure. The outer-fold data must not influence the inner selection of a corresponding fitted model.

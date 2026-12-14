@@ -18,3 +18,6 @@ The exact extracted diagram rendered in standalone Mermaid 10.9.5 in headless Ch
 
 ## Measurement evidence and note triage
 Added an NMR measurement example from the Szakács–Hägele publisher excerpt and a temperature example from Bates and Pinching’s original ammonium study (Table 3). Recalculated the ratio rather than treating a difference in pKa as a ratio. Classified all 23 formerly unidentified leads and grouped five duplicate explanatory notes without treating them as sources. The current inventory has 193 rows, including unresolved source candidates; this is not a count of verified works. Checked that the Chemistry portal, Activity (chemistry), and Buffer solution link to this page. No matching offline MediaWiki runtime was available for an integration check.
+
+## Macroscopic versus site-level interpretation
+Resolved a gap in the successive-dissociation explanation using the original SAMPL6 paper. Its data covered 24 molecules spectrophotometrically, with NMR evidence about dominant microstates for eight, not measured microscopic constants for those eight. The article now distinguishes a pooled dissociation step from a specific transition and includes a freshly derived two-route ideal-limit example (log₁₀2 checked). Standalone diagram evidence is unchanged.

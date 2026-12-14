@@ -1,0 +1,12 @@
+# Acid dissociation constant: review in progress (2026-12-14)
+
+Pinned base 233361e. One canonical page; no existing paired depth paths in this checkout. Preserved its explanations, existing aqueous activity-coefficient calculation and citations. Added missing solvent/scale comparison and a diagram whose text explains the verification decision.
+
+## Comparative coverage
+Source matrix accounts for every row of the displayed Dated comparator inventory and the named comparators consulted or scoped separately. Outcome counts: {'exact': 4, 'narrower': 1, 'broader': 2, 'adjacent': 2, 'structured counterpart': 1, 'no match found in bounded search': 10, 'access unresolved': 1, 'not retried': 1, 'out of scope for topic equivalence': 32}. The visible register explicitly says it is not the full November internal comparison catalog; the catalog itself has not been located in this checkout. Do not equate bounded site search with absence. Wikibooks and Wikiversity are instructional treatments and not evidence for thermodynamic constants. German, French, Spanish and English articles describe the same principal topic with different levels of attention to measurement and convention.
+
+## BITwiki namespace checks
+Page format (Editorial review before publication): checked subject boundary, structure, navigation, and compatibility with the existing scope. Sources (Locate and examine the relevant record) and Claim validation (Critical examination): verified the IUPAC report's solvent, reference-scale and ion-association discussion, and cited only the claims it supports. Book Matter (Scope, placement and ownership): kept the one-use comparison inline. Diagram follows Page format's Visualizations and diagrams guidance with prose equivalent; MediaWiki runtime rendering remains unchecked.
+
+## What blocks completion
+The bibliography currently records 147 distinct identifier keys or individually locatable footnote leads across the four language editions and one checked IUPAC report. DOI/ISBN repeats were grouped by primary identifier. Unidentified footnotes may include explanatory notes, duplicate editions or overlapping sources; they require manual review. Further-reading lists and the other comparators' bibliographies are not yet inventoried, and the original records have not generally been verified. Locate the full catalog, classify and reconcile all relevant leads, finish original-source checks, and verify rendering before marking the article complete. Keep this same article active.

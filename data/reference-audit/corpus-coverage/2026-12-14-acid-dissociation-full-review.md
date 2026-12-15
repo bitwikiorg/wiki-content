@@ -1,4 +1,4 @@
-# Acid dissociation constant: review in progress (2026-12-14)
+# Acid dissociation constant: completed comparative review (2026-12-14)
 
 Pinned base 233361e. One canonical page; no existing paired depth paths in this checkout. Preserved its explanations, existing aqueous activity-coefficient calculation and citations. Added missing solvent/scale comparison and a diagram whose text explains the verification decision.
 
@@ -30,3 +30,35 @@ Rechecked five records, distinguishing an official report summary, author abstra
 
 ## Late scheduled wake: separating molecular structure from medium
 After the direct commit, checked five additional existing records and added the National Bureau of Standards primary study. Read Table 1, including the corrected column and temperature, before using the data. Distinguish changing structure at fixed solvent from changing solvent at fixed structure. Broader metals and biological references were not used to assert generic pKa values. The original-source and native-render gates remain open.
+
+## Final comparative review and native acceptance (2026-12-15 UTC)
+
+Reviewed one canonical article, with no existing paired depth paths. The 39-entry November catalog is reconciled into 70 distinct comparator systems in the source matrix. English, German, Spanish, and French Wikipedia treatments were compared as content rather than title hits; HandWiki is derivative, classroom wikis are narrower, and Carbonic acid is adjacent. The matrix preserves searches, failures, out-of-scope decisions, and the prior no-retry instruction. No search absence is represented as proof that a page does not exist.
+
+The article preserves the draft's activity-coefficient calculation and examples. Added three explanatory distinctions missing from the pinned draft: conjugate acid pKa versus base pKb; intrinsic versus apparent constants when the defined reaction changes; and what water's levelling effect does and does not imply. The Chemistry portal and both Activity (chemistry) and Buffer solution link to the article. The canonical page links to four existing articles. Its one-use worked examples and diagram stay inline; no new standalone Book Matter or unrelated semantic property is needed.
+
+### Passage-to-claim checks
+
+| Claim in article | Source and relevant material |
+| --- | --- |
+| Definition, scaling, successive steps, and conditional extrapolation | IUPAC 15441, definition and notes, plus A00080 for the nth proton. The concentration expression is an approximation after activity coefficients are neglected. |
+| Activity convention and dimensions | Ewing et al. (1994), IUPAC recommendations, solution-activity and standard-equilibrium expressions; standard concentration makes the quotient dimensionless. |
+| Activity ratio, not a universal concentration ratio | IUPAC P04524 definition + algebra from the equilibrium expression; example 10^(6−5) = 10. |
+| Conjugate-acid acidity and base basicity | IUPAC B00611 and A00532; algebra uses one aqueous activity convention at the same temperature. |
+| Standard Gibbs energy | IUPAC S05915 definition; RT ln(10) at 298.15 K = 5.71 kJ/mol, not an in-solution Gibbs change at equilibrium. |
+| Macroscopic versus microscopic states | Işık et al. (2021), Introduction and Conclusion; the factor of two is the article's idealized derivation, not a reported experiment. |
+| Carbonic-acid reaction definition | Pines et al. (2016), §2.1 equations 1–3 and abstract; 6.35 involves aqueous CO₂, 3.49 ± 0.05 is a method-dependent estimate for H₂CO₃ alone. |
+| Ionic strength and extrapolation | IUPAC 2006 NMR Guidelines, recommendations on reporting ionic strength and extrapolation; the 0.64 calculation is illustrative, not a universal correction. |
+| Measured observables | Szakács and Hägele (2004) publisher abstract (chemical shift); Allen et al. (1998) original abstract (multiwavelength UV data and pH control). No numerical result inferred from titles. |
+| Actual temperature effects | Bates and Pinching (1949), original Table 3; 10^(10.0813−8.5387) ≈ 35. Not generalized to other acids. |
+| Molality standard state | Goldberg et al. (2002), original §2; table conventions are explicit. |
+| Solvent, ion pairing and scale | Leito et al. (2025), IUPAC report solvent-scale and successive ionization/ion separation discussion; Bordwell (1988), pp. 456–457 and DMSO table. |
+| Levelling | IUPAC L03506 definition and equal moderately dilute concentration examples HCl and HI. |
+| Distinguishing solvent change from structural change | Brauer et al. (1967), original Table 1 corrected column and stated temperature and mass fraction. |
+| Relative-acidity network | Kütt et al. (2006), publisher abstract describes directly linked relative-acidity measurements and self-consistent acetonitrile scale. |
+
+The bibliography now has 153 records, not 153 claim-verified sources. It preserves comparator discovery locators, source identities, editions and source-specific dispositions. Adjacent texts, explanatory notes, teaching materials, identity-only records and inaccessible original passages are not promoted to article evidence. Direct cloud HTTP failures were not treated as broken links where an official publisher or deposited original established the record. Full-text access limits remain in the bibliography.
+
+### Native test
+
+The exact final UTF-8 article was checked through MediaWiki 1.43.13 revision 2065 in the isolated test instance. SHA-256: `8079dc8ca188569274ace0e4c57094c0e7b90ff255290103d0aa3c517afdbcdf`. Browser observed one Mermaid SVG with the four intended labels, 17 rendered Cite references, the diagram text equivalent, and no parser error elements. API found zero parse warnings, four valid internal links, and the Chemistry category. Those are the applicable features of this article; no Lua, Cargo, SMW, or template behavior is asserted. No test or change was made to production.

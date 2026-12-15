@@ -1,6 +1,6 @@
 # Extension coverage for the 13 reviewed articles
 
-Comparative review and extension coverage are separate. All 13 articles have verified baseline checks. Acid dissociation constant, Activity (chemistry), AdS/CFT correspondence, Adaptation (systems), Adsorption isotherm, and Adsorption also have validated semantic enhancements. All extension audits remain open. The private baseline showed visible charts and article RDF subjects on all 13; plain RDF page metadata is not a typed topic edge.
+Comparative review and extension coverage are separate. All 13 articles have verified baseline checks. Acid dissociation constant, Activity (chemistry), AdS/CFT correspondence, Adaptation (systems), Adsorption isotherm, Adsorption, and Adverse selection also have validated semantic enhancements. All extension audits remain open. The private baseline showed visible charts and article RDF subjects on all 13; plain RDF page metadata is not a typed topic edge.
 
 Acid dissociation constant uses the existing Knowledge object template and records two article associations, to Activity (chemistry) and Chemical equilibrium. Exact article SHA256 `b71156cafbc2ec0306d0c2392ffd915d8d7c80ec7e3a6ce9e5db72da6dd07f81`: private MediaWiki rendered 17 unchanged citations and its original Mermaid chart, returned both relationships through Semantic MediaWiki, and exported both through RDF. V2 passed.
 
@@ -15,3 +15,5 @@ Adaptation (systems) makes its existing Feedback mechanism link queryable and re
 Adsorption isotherm makes its existing Adsorption link queryable, grounded in the article’s IUPAC-cited definition. Native MediaWiki verified the query and RDF edge, the existing domain metadata, six unchanged references, and both original charts against exact SHA256 `5fa3b9db4317f5955bc4944cb1ef8e04a5a81e56ef68263e0f1968c04c74a58b`. No article prose changed.
 
 Adsorption makes the existing Biosorption link queryable where the article distinguishes surface binding from other removal mechanisms, with Xu et al. (2020) already cited. Native MediaWiki verified the query and RDF edge, existing domain metadata, all seven original references, and both original charts against exact SHA256 `9c8ad2e3381b686d2ef358154ed4726e7754476e49af4a4f340a31b1db62c9bd`. No article prose changed.
+
+Adverse selection makes the existing Signaling game link queryable and cites Spence’s original signaling model (1973, DOI 10.2307/1882010) beside that claim, leaving the separate screening discussion unchanged. Native MediaWiki verified the query and RDF edge, two existing domains, six references including the five originals, and the original XY chart against exact SHA256 `186d5456815c2e3fb037aa5ab221f865996ec5949a752e82b6944e70d45a90e0`. No article prose changed.

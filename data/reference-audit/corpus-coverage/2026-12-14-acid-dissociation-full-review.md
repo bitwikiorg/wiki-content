@@ -27,3 +27,6 @@ Checked seven previously unresolved records against author abstracts, or against
 
 ## Direct resume after delayed 8:30 PM wake
 Rechecked five records, distinguishing an official report summary, author abstract, and identity-only publisher records. The existing IUPAC NMR citation now leads to the official article landing page with its ion-strength and extrapolation summary and a direct DOI. The article's claims and chart payload are unchanged. Original-source and MediaWiki gates remain open.
+
+## Late scheduled wake: separating molecular structure from medium
+After the direct commit, checked five additional existing records and added the National Bureau of Standards primary study. Read Table 1, including the corrected column and temperature, before using the data. Distinguish changing structure at fixed solvent from changing solvent at fixed structure. Broader metals and biological references were not used to assert generic pKa values. The original-source and native-render gates remain open.

@@ -1,6 +1,6 @@
 # Extension coverage for the 13 reviewed articles
 
-Comparative review and extension coverage are separate. All 13 articles have verified baseline checks. Acid dissociation constant, Activity (chemistry), and AdS/CFT correspondence also have validated semantic enhancements. All extension audits remain open. The private baseline showed visible charts and article RDF subjects on all 13; plain RDF page metadata is not a typed topic edge.
+Comparative review and extension coverage are separate. All 13 articles have verified baseline checks. Acid dissociation constant, Activity (chemistry), AdS/CFT correspondence, and Adaptation (systems) also have validated semantic enhancements. All extension audits remain open. The private baseline showed visible charts and article RDF subjects on all 13; plain RDF page metadata is not a typed topic edge.
 
 Acid dissociation constant uses the existing Knowledge object template and records two article associations, to Activity (chemistry) and Chemical equilibrium. Exact article SHA256 `b71156cafbc2ec0306d0c2392ffd915d8d7c80ec7e3a6ce9e5db72da6dd07f81`: private MediaWiki rendered 17 unchanged citations and its original Mermaid chart, returned both relationships through Semantic MediaWiki, and exported both through RDF. V2 passed.
 
@@ -9,3 +9,5 @@ The CSV distinguishes authoring, inherited behavior, and staging limitations. Gr
 Activity (chemistry) uses the existing Chemistry knowledge object and semantically links its cited definitions of chemical potential and chemical equilibrium. Private MediaWiki verified the original seven citations and Mermaid chart, both query results and the two RDF edges against exact SHA256 `697d149610e3a2b8a7630ca9538bab84dded5d46000b55e8dbff1f5a8ec98159`. The article prose is unchanged.
 
 AdS/CFT correspondence uses the existing Concept metadata in Physics and Mathematics and makes its existing Holographic principle link queryable. Maldacena and Witten support the relationship, not a general proof of holography. Native MediaWiki confirmed the query and RDF edge, ten unchanged citations, the original bulk–boundary flowchart, and no parser warnings against exact SHA256 `daffdc8a7b25aa858d7ca7cd74a2857df18fbb5684dab89e476113ad7d3ec8ad`. The article prose is unchanged.
+
+Adaptation (systems) makes its existing Feedback mechanism link queryable and reuses the existing Ashby citation beside it. Feedback is one mechanism, not a requirement for all adaptation. Native MediaWiki verified the query and RDF edge, existing domain metadata, nine unchanged reference entries and the original control comparison flowchart, with zero parser warnings, against exact SHA256 `babe1de3a900ec82f473288bbe214af49ef8e4e9d1b57b51cc38e0d08fb62364`. No article prose changed.

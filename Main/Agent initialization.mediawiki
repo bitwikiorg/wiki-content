@@ -1,4 +1,4 @@
-{{Source status|status=Issue 35 synthesis article|note=Engineering synthesis grounded in agent lifecycle, BDI initialization/reasoning, identity/authorization, and provenance literature. No single universal agent initialization sequence exists.}}
+{{Source status|status=Comparative review|note=Engineering synthesis grounded in agent lifecycle, BDI initialization/reasoning, identity/authorization, and provenance literature. No single universal agent initialization sequence exists.}}
 {{Knowledge object
  |title=Agent initialization
  |entity_type=Concept
@@ -6,7 +6,7 @@
  |status=Emerging
  |provenance=Dennis et al. (2020); Bordini, Hübner & Wooldridge (2007); FIPA Agent Management Specification
 }}
-{{Reading depth|base=Agent initialization|current=Core}}
+{{Reading depth|base=Agent initialization}}
 
 = Agent initialization =
 
@@ -28,7 +28,7 @@ execution
 → repeatedly observe, decide, act, and update
 </pre>
 
-Classical BDI systems make the distinction visible: an agent program can define initial beliefs, goals, and plans, after which the runtime enters its reasoning cycle and updates those structures from percepts and events.
+Classical belief–desire–intention (BDI) systems make the distinction visible. A program can specify initial beliefs, goals and plans; during execution the runtime handles events and decides which intentions to advance. These initial structures guide reasoning, but are not credentials or permission to use a particular tool.<ref>Dennis et al. (2020). [https://link.springer.com/article/10.1007/s10458-020-09453-y Agent programming in the cognitive era]. ''Autonomous Agents and Multi-Agent Systems'' 34:37, discussion of BDI-based agent programming languages.</ref><ref>Bordini, Hübner and Wooldridge (2007). [https://www.wiley.com/en-us/programming-multi-agent-systems-in-agentspeak-using-jason-p-9780470029008 Programming Multi-Agent Systems in AgentSpeak using Jason]. Wiley. [https://jason-lang.github.io/doc/ Jason interpreter documentation].</ref>
 
 Persistent modern agents add further problems because relevant state can live outside the process that is starting.
 
@@ -55,16 +55,12 @@ Not every agent needs every step.
 
 A system that retrieves persistent state before resolving the intended agent risks loading valid state under the wrong subject.
 
-Thus the ordering can matter:
+A useful distinction is between the agent's persistent identity, the identity of this run, and the scope of authority granted for the current task. A run identifier can locate a record, but does not prove who may read it or what actions are allowed. Likewise, an authentic checkpoint can establish what was saved without establishing that a permission in it still applies. NIST's February 2026 concept paper identifies agent identity, authentication and delegation of authority as design questions. It is a concept paper, not a prescribed start-up protocol.<ref>Booth, Fisher, Galluzzo and Roberts (2026). [https://www.nccoe.nist.gov/sites/default/files/2026-02/accelerating-the-adoption-of-software-and-ai-agent-identity-and-authorization-concept-paper.pdf Accelerating the Adoption of Software and AI Agent Identity and Authorization]. NIST NCCoE draft concept paper, “Considerations”.</ref>
 
-<pre>
-resolve identity
-→ resolve identity-scoped state
-→ validate authority and provenance
-→ enter normal action loop
-</pre>
+{{#mermaid:graph TD; A["Choose fresh start or continuation"] --> B["Bind agent, run and task scope"]; B --> C["If restoring, validate checkpoint ownership and compatibility"]; C --> D{"State fit and current authority confirmed?"}; D -->|Yes| E["Record decision and enable the allowed work"]; D -->|No| F["Hold consequential actions and reconcile"]; F --> D;}}
+''Figure: a defensive initialization pattern, not a platform standard. Starting a process does not start authorized work. A failed state or authority check holds the affected actions until resolved.''
 
-This ordering is a BITwiki engineering synthesis, not a universal standard.
+''Worked example.'' A documentation assistant resumes after a crash. Its saved checkpoint identifies which pages it reviewed and says a final report was queued for publication. Since the checkpoint, the owner's grant has changed to draft-only. The reviews can remain part of the same run if the saved scope and versions still match. The queued publication must remain held. Before attempting an allowed side effect after a failure, check whether it already happened: a checkpoint may have been written before the outcome was recorded. Resuming work and repeating an external action are different decisions.
 
 == Initialization and memory ==
 [[Agent memory (artificial intelligence)|Agent memory]] is not automatically trustworthy merely because it is persistent.
@@ -77,10 +73,10 @@ Initialization may need to determine:
 * whether later evidence invalidated earlier entries;
 * whether records were produced by trusted or untrusted sources.
 
-Loading persistent state is therefore a reconstruction problem, not always a simple file read.
+Loading persistent state is therefore a reconstruction problem, not always a simple file read. A provenance record can link a checkpoint (an entity) to the activity that produced it and the agent associated with that activity. W3C PROV-O supplies those vocabulary terms; it does not authenticate the record or authorize the resumed run.<ref>W3C (2013). [https://www.w3.org/TR/prov-o/#description-starting-point-terms PROV-O: The PROV Ontology], §3.1, especially Entity, Activity, Agent, wasGeneratedBy and wasAssociatedWith.</ref>
 
 == Initialization and lifecycle ==
-Agent-management research distinguishes lifecycle states such as initiated, active, suspended, or in transit. Initialization can be understood as the transition from a created/restored representation into an execution-ready state.
+The FIPA Agent Management Specification describes a possible platform life cycle with states including initiated, active, waiting and suspended. That is a platform management view: a state label tells the platform how to manage an instance, not which restored records or grants are valid for its next action.<ref>Foundation for Intelligent Physical Agents (2004). [https://www.academia.edu/4379560/FIPA_AGENT_MGT_SPECIFICATION FIPA Agent Management Specification], SC00023K, §5.1 and Figure 3, archived copy of the original specification.</ref>
 
 The exact lifecycle differs by platform. The important general point is that an agent can exist as a managed entity before it is ready to act.
 
@@ -93,7 +89,7 @@ These operations should not be conflated.
 * '''Recovery''' reconstructs state after failure.
 * '''Fork''' creates a new branch of state and may create a new identity.
 
-Each operation implies different expectations about inherited state and continuity.
+Each operation implies different expectations about inherited state and continuity. For example, LangGraph groups saved checkpoints by thread; it supports resuming or forking from a selected checkpoint. Work after that checkpoint can execute again, including calls to external services. A fork records a different history of the computation; it does not mint new authority or undo previous external effects.<ref>LangChain, [https://docs.langchain.com/oss/python/langgraph/persistence Persistence] and [https://docs.langchain.com/oss/python/langgraph/use-time-travel Use time-travel], LangGraph documentation. See “Threads” and the distinction between replay and fork.</ref>
 
 == Failure modes ==
 Initialization errors can create failures that are difficult to diagnose later because they alter the starting conditions of every subsequent step.
@@ -113,11 +109,6 @@ Such errors can lead to [[State misbinding (artificial intelligence)|state misbi
 "Initialization" is ordinary systems terminology and individual agent frameworks define concrete startup procedures. However, there is no single field-standard bootstrap sequence covering contemporary persistent, tool-using AI agents. This article synthesizes established lifecycle, BDI, provenance, and IAM concerns into a general concept.
 
 == References ==
-* Louise A. Dennis et al., “Agent programming in the cognitive era”, ''Autonomous Agents and Multi-Agent Systems'' 34 (2020).
-* Rafael H. Bordini, Jomi F. Hübner, and Michael Wooldridge, ''Programming Multi-Agent Systems in AgentSpeak using Jason'', Wiley, 2007.
-* Foundation for Intelligent Physical Agents, ''FIPA Agent Management Specification'' (agent lifecycle and management).
-* [https://www.nist.gov/news-events/news/2026/02/new-concept-paper-identity-and-authority-software-agents NIST, “New Concept Paper on Identity and Authority of Software Agents” (2026).]
-* [https://www.w3.org/TR/prov-o/ W3C, ''PROV-O: The PROV Ontology'' (2013).]
-* [https://en.wikipedia.org/wiki/Belief%E2%80%93desire%E2%80%93intention_software_model Wikipedia — Belief–desire–intention software model.] Used as an orientation source; underlying BDI literature was consulted separately.
+<references />
 
 [[Category:Computer science]]

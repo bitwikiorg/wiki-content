@@ -1,0 +1,12 @@
+# Agent initialization — canonical comparative review
+
+Parent 1b6f23e4c8f4b0c60bd9f3a9878db1d475c18a29. Read canonical, Simple, and Technical. The two depth pages and the subject’s related articles were not edited.
+
+## Comparison and decisions
+- English BDI pseudocode separates initialization from its recurring reasoning loop; French, German and Spanish multiagent-system entries put BDI within a wider architecture. HandWiki is not independent proof. FIPA manages process states, while operational startup can additionally need durable-state and authority reconciliation. The article now cites the original specification archive and distinguishes that model from general AI agent execution.
+- Retained the original restart/resume/recover/fork distinctions, metadata ownership, and failure cases. Replaced the legacy Core reading-depth parameter on the canonical article only. Added a concrete draft-only restoration case where the agent can retain prior review state but cannot publish under a changed grant. The chart makes the branch explicit, with a caption and prose guidance; it is an illustrative design, not a universal protocol.
+- Scope separated across sources: BDI program state, FIPA lifecycle, NIST's agent identity concept paper, W3C provenance vocabulary, and LangGraph’s platform-specific checkpoint behavior. None alone authenticates restored state or authorizes a resumed task. Remote effects are not implicitly reversed by a fork.
+- Comparison ledger covers 78 source outcomes, all 39 register entries and six additional primary/implementation sources; reports broader and adjacent results, bounded misses, scope exclusions and access limits. Across the accessible BDI, MAS, framework, and provenance trails, 129 evidence locators are grouped into 110 verified or candidate identities. Broader bibliography items do not substantiate new technical claims without an original check; two limited index entries are labeled, not treated as complete bibliographies.
+
+## Native validation
+Exact private page SHA256 `36be62bc4c5c740279d9502dbdd7103b89ebde12dd950d654127e2eafa598587`, revision 2068: 6 rendered reference entries, 1 rendered Mermaid SVG with asserted decision labels, 7 resolved internal links including both depths, and no parse warnings. Templates expanded through Lua; local SMW verified Concept, Computer science, Emerging, and intellectual provenance. No live, deployment, or production action.

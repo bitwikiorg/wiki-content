@@ -24,3 +24,6 @@ Resolved a gap in the successive-dissociation explanation using the original SAM
 
 ## Original-record cross-check, Dec 14 at 8:00 PM AST
 Checked seven previously unresolved records against author abstracts, or against the NIST hosted full review section where noted. Added three sources beside the claims they support: UV observables, molality-based buffer tables, and the relative-acidity network in acetonitrile. The nitric-acid number was deliberately not copied because the paper reports a molarity convention. Verification depth is labeled for each row. No runtime check or full review claimed.
+
+## Direct resume after delayed 8:30 PM wake
+Rechecked five records, distinguishing an official report summary, author abstract, and identity-only publisher records. The existing IUPAC NMR citation now leads to the official article landing page with its ion-strength and extrapolation summary and a direct DOI. The article's claims and chart payload are unchanged. Original-source and MediaWiki gates remain open.

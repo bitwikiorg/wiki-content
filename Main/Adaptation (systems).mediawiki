@@ -1,19 +1,19 @@
-{{Source status|status=Wave 9 compiled article|note=Systems-adaptation concept grounded in complex-adaptive-systems, biology, learning, and control literature.}}
+{{Source status|status=Comparative review|note=Cross-domain concept; compare the response rule, system boundary and time window before identifying a mechanism.}}
 {{Knowledge object
  |title=Adaptation (systems)
  |entity_type=Concept
  |domain=Systems science, Biology, Computer science
  |status=Established
- |provenance=V2 public corpus; Wave 9 compiled context
+ |provenance=Cybernetics, adaptive control and complex adaptive systems; see Ashby (1960), Åström and Wittenmark (1973), and Holland (1992).
 }}
-{{Reading depth|base=Adaptation (systems)|current=Core}}
+{{Reading depth|base=Adaptation (systems)}}
 
 = Adaptation (systems) =
 
 == Overview ==
 In systems science, '''adaptation''' is change in a system's state, structure, policy, organization, or behavior in response to internal or environmental conditions such that persistence, fit, or performance is maintained or improved relative to some criterion.
 
-Adaptation appears in biological, computational, engineered, ecological, and social systems.
+Adaptation appears in biological, computational, engineered, ecological, and social systems. Specify what is changing, what performance or viability criterion it affects, and over what time window. A response can improve one criterion while worsening another. In Ashby's account, the criterion is keeping selected essential variables within limits, not achieving universal improvement.<ref name="Ashby">W. Ross Ashby (1960). ''[https://link.springer.com/book/10.1007/978-94-015-1320-3 Design for a Brain]'', 2nd ed., [https://ashby.info/Ashby%20-%20Design%20for%20a%20Brain%20-%20The%20Origin%20of%20Adaptive%20Behavior.pdf#page=94 §§3/14 and 7/11].</ref>
 
 == Mechanisms ==
 Systems can adapt through:
@@ -27,7 +27,15 @@ Systems can adapt through:
 * policy or strategy change;
 * network rewiring.
 
-No one mechanism defines all adaptation.
+No one mechanism defines all adaptation. In adaptive control, the useful distinction is between a controller reacting under its existing rule and a mechanism that updates the rule or its settings. An ordinary fixed-gain thermostat can change its output without learning a new rule. The self-tuning regulator of Åström and Wittenmark instead estimates a model and recomputes a regulator from that estimate; the paper's formal results concern a specified class of stochastic systems, not arbitrary plants.<ref name="AW">Karl J. Åström and Björn Wittenmark (1973). [https://portal.research.lu.se/en/publications/on-self-tuning-regulators-2/ On self-tuning regulators]. ''Automatica'' 9(2):185–199. DOI: 10.1016/0005-1098(73)90073-3. See the system description and estimator/regulator analysis. [https://lup.lub.lu.se/search/files/8888379/7017.pdf#page=42 Open university copy].</ref>
+
+=== Worked example: the same trace can hide two mechanisms ===
+Imagine a room loses more heat after a window is opened. A fixed thermostat can run the heater for longer under its existing rule. A self-tuning controller can also update its estimate of heat loss and use that estimate to change future commands. A graph of temperature alone could look similar in both cases. Look at the controller settings or predicted responses before and after the disturbance to distinguish the mechanisms. The room is an illustration, not the plant used in the cited regulator study.<ref name="AW" />
+
+{{#mermaid:graph LR; D["Room loses more heat"] --> X["Temperature falls"]; X --> F["Fixed rule"]; F --> U["Heater runs longer"]; X --> E["Estimate new heat loss"]; E --> T["Update controller settings"]; T --> C["New settings drive later commands"];}}
+''Figure: two responses to the same disturbance. The fixed rule changes the current command. The self-tuning route also changes how later commands are determined. The diagram does not imply that an update is always beneficial.
+
+One proposed hierarchy, ''practopoiesis'', calls a change between levels of organization an adaptive ''traverse''. It distinguishes processes that modify a system's capabilities (for example, plasticity) from the mechanisms that use those capabilities to produce behavior. This is a theoretical account of cognition, not an established rule for how many levels all adaptive systems require.<ref>Danko Nikolić (2015). [https://arxiv.org/abs/1402.5332 Practopoiesis: Or how life fosters a mind]. ''Journal of Theoretical Biology'' 373:40–61. DOI: 10.1016/j.jtbi.2015.03.003. See the definition of an adaptive traverse in §2.5.</ref>
 
 == Adaptation and evolution ==
 Biological evolution can produce adaptation across generations.
@@ -47,7 +55,12 @@ Adaptation changes the system in response to conditions.
 
 A robust system may require little change; an adaptive system may reconfigure to remain effective.
 
-The two can complement each other.
+The two can complement each other. Distinguish robustness to a class of disturbances from recovery time after a disturbance. Holling's ecological analysis, for example, separates persistence of relationships under change from the ability to return to an equilibrium and the speed of that return. A system may persist even when its trajectories fluctuate widely.<ref name="Holling">C. S. Holling (1973). [https://www.annualreviews.org/content/journals/10.1146/annurev.es.04.110173.000245 Resilience and stability of ecological systems]. ''Annual Review of Ecology and Systematics'' 4:1–23. See “Two views,” pp. 1–3. [https://sciences.ucf.edu/biology/d4lab/wp-content/uploads/sites/23/2024/08/Holling-1973.pdf Open copy of the original publication].</ref>
+
+A narrower use of ''perfect adaptation'' describes an output that returns to its prior steady value after a sustained input change. That property is about a specified output, not a return of every internal variable to its old value. Araujo and Liotta study conditions for this property in mathematical models of networks; their result does not establish that every adaptive system, or every biological network, has it.<ref>Robyn P. Araujo and Lance A. Liotta (2018). [https://www.nature.com/articles/s41467-018-04151-6 The topological requirements for robust perfect adaptation in networks of any size]. ''Nature Communications'' 9:1757. See Results, “Mathematical requirements for RPA”.</ref>
+
+=== When is a stimulus no longer a disturbance? ===
+Martín, de Lope and Maravall propose a particular test: for a specified event and observation interval, the probability of a system transition conditional on the event may eventually become the same as the baseline transition probability. That describes loss of a specific event's ability to perturb the measured behavior. It does not require the event itself to stop occurring, or give a convergence guarantee for every adaptive process. A system can also keep adjusting as other agents change its environment.<ref>José Antonio Martín H., Javier de Lope and Darío Maravall (2009). [https://link.springer.com/article/10.1007/s11047-008-9096-6 Adaptation, anticipation and rationality in natural and artificial systems]. ''Natural Computing'' 8:757–775. See §2.2, especially the formal definition and the distinction from the generalized proposal in §3.2.</ref>
 
 == Adaptation and optimization ==
 Some adaptive systems can be modeled as optimizing an objective.
@@ -57,16 +70,21 @@ Others change through local rules, selection, feedback, or path-dependent dynami
 == Complex adaptive systems ==
 A complex adaptive system contains interacting components whose behavior or structure changes in response to experience/environment, potentially altering the environment for other components.
 
-Adaptation can therefore be coevolutionary rather than one-way adjustment to a fixed environment.
+Adaptation can therefore be coevolutionary rather than one-way adjustment to a fixed environment. Holland distinguished the rules an agent uses at a particular moment from the processes that change its repertoire over experience, including assigning credit to useful rules and discovering new rules. The distinction is useful in a market model where multiple agents learn and each agent's actions change what the others observe. It does not imply that the whole market maximizes a shared objective.<ref name="Holland1992">John H. Holland (1992). [https://www.jstor.org/stable/20025416 Complex adaptive systems]. ''Daedalus'' 121(1):17–30, especially pp. 25–26.</ref>
+
+In ecology, Levin describes how interactions among organisms shape ecosystem-level properties such as nutrient flows, which can in turn change local conditions. This is a cross-scale feedback claim, not evidence that the ecosystem itself learns as a single agent. Levin poses, rather than settles, whether such systems become more buffered or approach critical states.<ref>Simon A. Levin (1998). [https://slevin.princeton.edu/publications/ecosystems-and-biosphere-complex-adaptive-systems Ecosystems and the biosphere as complex adaptive systems]. ''Ecosystems'' 1:431–436. DOI: 10.1007/s100219900037. See pp. 431–433. [https://www.cs.columbia.edu/~traub/sloan/LevinEcos.pdf Open copy of the original publication].</ref>
+
+In a social example, the Five Graces Group proposes treating language as a complex adaptive system: what speakers hear and say shapes their later choices, and those choices become part of what other speakers encounter. This connects changes within speakers to changes in the community without making either one equivalent to biological evolution. It is the paper's proposed explanatory framework, not a claim that every feature of language arises by a single mechanism.<ref>The Five Graces Group (Clay Beckner and colleagues; 2009). [https://www.unm.edu/~jbybee/downloads/BecknerEtAl2009ComplexAdaptiveSystem.pdf Language Is a Complex Adaptive System: Position Paper]. ''Language Learning'' 59 (Suppl. 1):1–26. DOI: 10.1111/j.1467-9922.2009.00533.x. See “Introduction: Shared Assumptions,” pp. 2–3.</ref>
 
 == Related concepts ==
 [[Complex system]], [[Feedback]], [[Learning]], [[Robustness]], [[Generalization (machine learning)]], [[Autonomous agent (artificial intelligence)]], and [[Network]] provide the adaptation context.
 
 == References ==
-* John H. Holland, ''Hidden Order: How Adaptation Builds Complexity'' (1995).
-* Melanie Mitchell, ''Complexity: A Guided Tour'' (2009).
-* complex adaptive systems and biological adaptation literature.
-* Araujo & Liotta, robust perfect adaptation in biological networks (2018).
+<references />
+
+== Further reading ==
+* John H. Holland, ''[https://www.hachettebookgroup.com/titles/john-h-holland/hidden-order/9780201442304/ Hidden Order: How Adaptation Builds Complexity]''. First published 1995; linked publisher record is the paperback.
+* Melanie Mitchell (2009), ''[https://academic.oup.com/book/51004 Complexity: A Guided Tour]''. A broader orientation to complexity, not a source for the thermostat example.
 
 [[Category:Systems science]]
 [[Category:Biology]]

@@ -1,0 +1,7 @@
+# Extension coverage for the 13 reviewed articles
+
+Comparative review and extension coverage are separate. Twelve articles have verified baseline checks, while Acid dissociation constant also has a validated semantic enhancement. All extension audits remain open. The private baseline showed visible charts and article RDF subjects on all 13; plain RDF page metadata is not a typed topic edge.
+
+Acid dissociation constant uses the existing Knowledge object template and records two article associations, to Activity (chemistry) and Chemical equilibrium. Exact article SHA256 `b71156cafbc2ec0306d0c2392ffd915d8d7c80ec7e3a6ce9e5db72da6dd07f81`: private MediaWiki rendered 17 unchanged citations and its original Mermaid chart, returned both relationships through Semantic MediaWiki, and exported both through RDF. V2 passed.
+
+The CSV distinguishes authoring, inherited behavior, and staging limitations. GraphViz, Network, KnowledgeGraph and Semantic Result Formats are not loaded in the tested instance. Cargo is loaded, but no article-side or inherited consumer was verified. RDF export does not imply a SPARQL endpoint. These observations do not describe production. No extension was installed or activated.

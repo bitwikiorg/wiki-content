@@ -21,3 +21,6 @@ Added an NMR measurement example from the Szakács–Hägele publisher excerpt a
 
 ## Macroscopic versus site-level interpretation
 Resolved a gap in the successive-dissociation explanation using the original SAMPL6 paper. Its data covered 24 molecules spectrophotometrically, with NMR evidence about dominant microstates for eight, not measured microscopic constants for those eight. The article now distinguishes a pooled dissociation step from a specific transition and includes a freshly derived two-route ideal-limit example (log₁₀2 checked). Standalone diagram evidence is unchanged.
+
+## Original-record cross-check, Dec 14 at 8:00 PM AST
+Checked seven previously unresolved records against author abstracts, or against the NIST hosted full review section where noted. Added three sources beside the claims they support: UV observables, molality-based buffer tables, and the relative-acidity network in acetonitrile. The nitric-acid number was deliberately not copied because the paper reports a molarity convention. Verification depth is labeled for each row. No runtime check or full review claimed.

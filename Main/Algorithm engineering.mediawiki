@@ -21,16 +21,18 @@ Experimental algorithmics emphasizes combining measurement with theoretical anal
 
 A typical cycle is:
 
-<pre>
-problem
-→ model
-→ design
-→ analysis
-→ implementation
-→ experiment
-→ interpretation
-→ revised model or design
-</pre>
+{{#mermaid:graph TD;
+ P[Problem] --> M[Model];
+ M --> D[Design];
+ D --> A[Analyze];
+ A --> I[Implement];
+ I --> E[Experiment];
+ E --> R[Interpret results];
+ R -- Revise model --> M;
+ R -- Redesign --> D;
+}}
+
+Define the problem and model, then design and analyze a method. Implement it, run experiments, and interpret the results. The evidence can send the work back to revise the model or redesign the method.
 
 The cycle can repeat many times.
 
@@ -118,7 +120,7 @@ An algorithm optimized for average data can still need a fallback for pathologic
 
 Benchmark design should reflect actual deployment risk.
 
-Controlled synthetic inputs and real datasets answer different questions. Varying one input feature in a synthetic test can help explain when performance changes; running on representative real instances checks whether that finding transfers to the intended use. For example, a sorting experiment can vary the share of repeated keys while holding array length fixed, then check whether the resulting ranking still holds on representative production inputs.<ref>David S. Johnson (2002), [https://web.cs.dal.ca/~eem/gradResources/A-theoreticians-guide-to-experimental-analysis-of-algorithms-2001.pdf A Theoretician's Guide to the Experimental Analysis of Algorithms], “Choosing a Testbed,” pp. 215–250 of ''Data Structures, Near Neighbor Searches, and Methodology''. The sorting example here is illustrative, not a result reported by Johnson.</ref>
+Controlled synthetic inputs and real datasets answer different questions. Varying one input feature in a synthetic test can help explain when performance changes; running on representative real instances checks whether that finding transfers to the intended use. For example, a sorting experiment can vary the share of repeated keys while holding array length fixed, then check whether the resulting ranking still holds on representative production inputs.<ref name="johnson">David S. Johnson (2002), [https://web.cs.dal.ca/~eem/gradResources/A-theoreticians-guide-to-experimental-analysis-of-algorithms-2001.pdf A Theoretician's Guide to the Experimental Analysis of Algorithms], “Choosing a Testbed,” pp. 215–250 of ''Data Structures, Near Neighbor Searches, and Methodology''. The sorting example here is illustrative, not a result reported by Johnson. For time reporting, see principle 8, pet peeve 17, p. 23 of the linked manuscript.</ref>
 
 == Implementation ==
 
@@ -175,8 +177,28 @@ Many production systems use one method for small subproblems and another for lar
 === Worked example: a winning method changes with input size ===
 Consider two hypothetical costs in the same units: A costs n² and B costs 16n log₂ n. At n = 64, A costs 4,096 and B costs 6,144, so A is faster by this cost model. At n = 128, A costs 16,384 and B costs 14,336, so B is faster. A measurement at either size alone would miss the reversal. In a real hybrid, test the switch on both sides of any proposed cutoff and on inputs different from those used to choose it.
 
-{{#mermaid:xychart-beta; title "Cost ratio across sampled input sizes"; x-axis "Input size n (powers of two)" [16, 32, 64, 128, 256]; y-axis "Cost A divided by cost B" 0 --> 2.2; line [0.25, 0.4, 0.667, 1.143, 2]; line [1, 1, 1, 1, 1];}}
-''Figure: below the horizontal line at 1, A has lower modeled cost; above it, B does. The plot samples five sizes and brackets the reversal between 64 and 128. These are calculated examples, not measured run times or a recommended cutoff for a sorting library.''
+{| class="wikitable"
+|+ Modeled cost ratio at five input sizes
+! scope="col" | Input size ''n''
+! scope="col" | Cost A / cost B
+|-
+! scope="row" | 16
+| 0.25
+|-
+! scope="row" | 32
+| 0.40
+|-
+! scope="row" | 64
+| 0.667
+|-
+! scope="row" | 128
+| 1.143
+|-
+! scope="row" | 256
+| 2.00
+|}
+
+A ratio below 1 favors A and a ratio above 1 favors B. The sampled sizes bracket the reversal between 64 and 128. These are calculated examples, not measured run times or a recommended cutoff.
 
 == Memory hierarchy ==
 
@@ -308,6 +330,8 @@ Randomizing run order can reduce systematic drift, but repetition alone does not
 
 Report distributions rather than only the fastest run. Also identify the unit that was actually repeated. Thousands of iterations in one process do not reveal variation between process invocations or builds. Kalibera and Jones treat builds, executions, and iterations as different levels in an experiment and recommend spending repetitions where the uncertainty arises. This can improve an estimate of the effect without treating every inner iteration as independent.<ref>Tomas Kalibera and Richard E. Jones (2013), [https://kar.kent.ac.uk/33611/ Rigorous Benchmarking in Reasonable Time], ISMM. DOI: 10.1145/2464157.2464160. See the author's corrected manuscript and its discussion of levels of repetition.</ref>
 
+Discarding a fixed number of warm-up iterations does not guarantee a stable timing interval. In microbenchmarks on several just-in-time virtual machines, Barrett and colleagues observed some runs that slowed down and others that did not settle. Inspect timing traces from repeated fresh processes. If a startup phase is distinguishable, report it separately from the stable interval; if no stable interval appears under the tested conditions, say so rather than labeling the remaining measurements steady state.<ref>Edd Barrett et al. (2017), [https://soft-dev.org/pubs/html/barrett_bolz-tereick_killick_mount_tratt__virtual_machine_warmup_blows_hot_and_cold_v6/ Virtual Machine Warmup Blows Hot and Cold], ''Proceedings of the ACM on Programming Languages'', OOPSLA. DOI: 10.1145/3133876. See §§1, 5–5.1 and 9.</ref>
+
 == Statistical interpretation ==
 
 For repeated measurements, useful summaries include:
@@ -338,6 +362,8 @@ training/tuning instances
 </pre>
 
 All compared methods should receive fair tuning budgets.
+
+Suppose a solver runs for 60 seconds without certifying an optimum and first reaches the best result of that run at 12 seconds. Reporting only 12 seconds uses information gained after that moment: the solver had not yet established that it would find nothing better. Report the full run time and how the best result changed during the run. To compare time to a target quality, choose the target before seeing the results.<ref name="johnson" />
 
 == Energy efficiency ==
 
@@ -462,6 +488,8 @@ The strongest results connect both.
 * [[Related to::Optimization]]
 * [[Related to::Reproducible computational research]]
 * [[Related to::Computer architecture]]
+
+{{#knowledgegraph:nodes=Algorithm engineering|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
 

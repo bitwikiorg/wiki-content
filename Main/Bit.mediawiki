@@ -1,4 +1,3 @@
-{{Source status|status=2026 reviewed interdisciplinary synthesis|note=Issue #41: formal claims follow source definitions; philosophical interpretations and cross-domain analogies remain qualified.}}
 {{Knowledge object
  |title=Bit
  |entity_type=Concept
@@ -11,15 +10,15 @@
 = Bit =
 
 == Overview ==
-A '''bit''' is a unit for quantifying information on a base-two logarithmic scale. The term also denotes a '''binary digit''', a symbol chosen from a two-element alphabet such as 0 and 1. These are related but not identical: the presence of a binary symbol does not guarantee one bit of [[Entropy|Shannon entropy]]. The bit is a mathematical unit with applications to [[Information theory]], [[Computation]], [[Portal:Physics|Physics]], [[Genetics]], and [[Cognition]], rather than a quantity defined by silicon hardware.
+A '''bit''' is a unit for quantifying information on a base-two logarithmic scale. The term also denotes a '''binary digit''', a symbol chosen from a two-element alphabet such as 0 and 1. These are related but not identical: the presence of a binary symbol does not guarantee one bit of [[Related to::Entropy|Shannon entropy]]. The bit is a mathematical unit with applications to [[Related to::Information theory]], [[Computation]], [[Portal:Physics|Physics]], [[Genetics]], and [[Cognition]], rather than a quantity defined by silicon hardware.
 
 == Definition and scope ==
 In [[Information theory]], one bit of entropy corresponds to an uncertain choice between two equally probable alternatives. A biased choice between two outcomes has less than one bit of average Shannon entropy; a deterministic binary variable has zero. A particular rare outcome may carry more than one bit of ''self-information'' even when its variable has only two possible values.
 
-The information-theoretic bit must be distinguished from (1) a Boolean truth value, (2) a physical two-state implementation, (3) a binary storage location, (4) a source's statistical uncertainty, and (5) the semantic meaning or truth of a message. An ideal string of ''n'' binary symbols has 2^n possible encodings; its source's entropy may be much lower. [[Information]] and [[Information theory]] discuss the boundary between probabilistic measures and meaning.
+The information-theoretic bit must be distinguished from (1) a Boolean truth value, (2) a physical two-state implementation, (3) a binary storage location, (4) a source's statistical uncertainty, and (5) the semantic meaning or truth of a message. ''n'' binary positions can form <math>2^n</math> distinct strings; its source's entropy may be much lower. [[Information]] and [[Information theory]] discuss the boundary between probabilistic measures and meaning.
 
 == Mathematical measures ==
-For N equally likely messages, Hartley information is log<sub>2</sub>(N) bits. An outcome x of probability p(x) has self-information -log<sub>2</sub> p(x). The average, H(X) = -Σ p(x) log<sub>2</sub> p(x), is Shannon entropy (using 0 log 0 = 0). Conditional entropy measures the uncertainty remaining about one variable given another. Mutual information measures their statistical dependence, not semantic understanding.
+For <math>N</math> equally likely messages, Hartley information is <math>\log_2(N)</math> bits.<ref name="hartley">R. V. L. Hartley (1928), [https://doi.org/10.1002/j.1538-7305.1928.tb01236.x “Transmission of Information”], ''Bell System Technical Journal'' 7, 535–563.</ref> An outcome <math>x</math> of positive probability <math>p(x)</math> has self-information <math>-\log_2 p(x)</math>. The average is Shannon entropy, <math>H(X)=-\sum_x p(x)\log_2 p(x)</math>, using <math>0\log_2 0=0</math> by continuity. Conditional entropy measures the uncertainty remaining about one variable given another. Mutual information measures their statistical dependence, not semantic understanding.<ref name="shannon">C. E. Shannon (1948), [https://doi.org/10.1002/j.1538-7305.1948.tb01338.x “A Mathematical Theory of Communication”], ''Bell System Technical Journal'' 27, 379–423, [https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=1 Introduction], [https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=11 §6] and [https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=17 §9 coding illustration]; [https://doi.org/10.1002/j.1538-7305.1948.tb00917.x continuation], 623–656.</ref>
 
 {| class="wikitable"
 ! Situation !! Shannon entropy
@@ -35,15 +34,29 @@ For N equally likely messages, Hartley information is log<sub>2</sub>(N) bits. A
 
 Fractions of a bit are valid average information measures. A bit is not a universal metaphysical minimum of information.
 
+== Written digits and average information ==
+Suppose a box holds 12 equally likely tickets: six circles, four squares, one triangle and one star. After each draw the ticket is returned. Only the shape is recorded, so the shape probabilities are 6/12, 4/12, 1/12 and 1/12. A fixed-length binary code for these four labels writes two digits for every draw. A variable-length code could use <code>0</code> for circle, <code>10</code> for square, <code>110</code> for triangle and <code>111</code> for star. No codeword is the beginning of another. This property, called being a ''prefix code'', lets a reader distinguish concatenated codewords without inserting a separator.<ref name="huffman">David A. Huffman (1952), [https://doi.org/10.1109/JRPROC.1952.273898 “A Method for the Construction of Minimum-Redundancy Codes”], ''Proceedings of the IRE'' 40(9), 1098–1101, [https://web.stanford.edu/class/ee398a/handouts/papers/Huffman%20-%20Min%20Redundancy%20Codes%20-%20IRE52.pdf pp. 1098–1099].</ref>
+
+The variable-length code writes (6 × 1 + 4 × 2 + 1 × 3 + 1 × 3) ÷ 12 = 5/3 digits per draw on average, about 1.667. The entropy of the shape source is about 1.626 bits per draw. A triangle has self-information log<sub>2</sub>(12), about 3.585 bits, even though its variable-length codeword has three digits and its fixed-length codeword has two. Self-information is calculated from probability, not from the assigned codeword. The two code lengths count only the encoded shape labels, not a codebook, storage overhead or errors in transmission.<ref name="shannon" />
+
+{{#mermaid:graph TD;
+ A[Code length] --> B[One label];
+ A --> C[Mean per draw];
+ B --> D[Whole digits];
+ C --> E[Can be fractional];
+}}
+
+''Every written codeword has a whole-number length even when the expected length per draw is fractional.''
+
 == Across disciplines ==
 === Computing and engineering ===
-Binary digits are useful for reliable digital encoding, circuits, memory, software, [[Computer architecture]], and [[Communication]]. Their discrete symbolic representation is not identical to their noisy physical implementation. A binary storage cell need not contain one bit of source entropy. A logical gate can transform symbols without its abstract logical operation defining a thermodynamic energy cost.
+Binary digits are useful for reliable digital encoding, circuits, memory, software, [[Computer architecture]], and communication. Their discrete symbolic representation is not identical to their noisy physical implementation. A binary storage cell need not contain one bit of source entropy. A logical gate can transform symbols without its abstract logical operation defining a thermodynamic energy cost.
 
 === Physics ===
-Information is instantiated in physical states, although mathematical information measures can be defined independently of particular materials. [[Entropy|Gibbs entropy]] and Shannon entropy share logarithmic probability forms but have distinct physical interpretations and units. Under specified assumptions, resetting an unbiased, unknown binary memory at temperature T incurs a minimum thermodynamic cost associated with k<sub>B</sub>T ln 2. Landauer's principle does not assign that cost to every elementary computing operation.
+Information is instantiated in physical states, although mathematical information measures can be defined independently of particular materials. [[Entropy|Gibbs entropy]] and Shannon entropy share logarithmic probability forms but have distinct physical interpretations and units. Under specified assumptions, resetting an unbiased, unknown binary memory at temperature T incurs a minimum thermodynamic cost associated with k<sub>B</sub>T ln 2. Landauer's principle does not assign that cost to every elementary computing operation.<ref name="landauer">Rolf Landauer (1961), [https://doi.org/10.1147/rd.53.0183 “Irreversibility and Heat Generation in the Computing Process”], ''IBM Journal of Research and Development'' 5, 183–191, [https://www.cpt.univ-mrs.fr/~verga/pdfs/Landauer-1961uq.pdf#page=5 discussion of reset].</ref>
 
 === Quantum information ===
-A [[Qubit|qubit]] is a quantum two-level information system, not simply a classical bit with two values known at once. Quantum amplitudes, measurement statistics, entanglement, and accessible classical information require a distinct formalism. One qubit does not automatically communicate two classical bits.
+A [[Related to::Qubit|qubit]] is a quantum two-level information system, not simply a classical bit with two values known at once. Quantum amplitudes, measurement statistics, entanglement, and accessible classical information require a distinct formalism. One qubit does not automatically communicate two classical bits.
 
 === Biology and cognition ===
 In biological sequences, sensory signals and neural spike trains, bits measure statistical uncertainty, coding or dependence under specified models. Calling these processes informational does not establish that DNA or neurons are ordinary silicon digital computers. See [[Bioinformatics]], [[Genetics]], [[Memory]], and [[Systems biology]].
@@ -60,9 +73,12 @@ The definitions and numerical examples are mathematical consequences of stated p
 == Related concepts ==
 [[Information]], [[Information theory]], [[Entropy]], [[Probability]], [[Probability distribution]], [[Logic]], [[Computation]], [[Measurement]], [[Computer architecture]], [[Data structure]], [[Knowledge representation]], [[Genetics]].
 
+{{#knowledgegraph:nodes=Bit|properties=Related to|depth=1|width=100%|height=350px}}
+
 == References ==
-* [https://doi.org/10.1002/j.1538-7305.1928.tb01236.x Hartley, R. V. L. (1928). "Transmission of Information". ''Bell System Technical Journal'' 7:535–563.] Quantifying equiprobable alternatives.
-* [https://doi.org/10.1002/j.1538-7305.1948.tb01338.x Shannon, C. E. (1948). "A Mathematical Theory of Communication". ''Bell System Technical Journal'' 27:379–423]; [https://doi.org/10.1002/j.1538-7305.1948.tb00917.x continuation, 623–656]. Information, entropy and channels.
+<references />
+
+== Further reading ==
 * [https://plato.stanford.edu/entries/information-entropy/ Stanford Encyclopedia of Philosophy, "Information Processing and Thermodynamic Entropy".] Logical versus thermodynamic erasure.
 * [https://doi.org/10.1038/nature10872 Bérut et al. (2012). "Experimental verification of Landauer's principle". ''Nature'' 483:187–189.] Physical erasure in a controlled experimental system.
 * [https://plato.stanford.edu/entries/information-semantic/ Stanford Encyclopedia of Philosophy, "Semantic Conceptions of Information".] Statistical versus semantic information.

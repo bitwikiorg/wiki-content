@@ -1,4 +1,3 @@
-{{Source status|status=Issue 35 synthesis article|note=Engineering synthesis grounded in identity/persistence theory, agent identifiers, provenance, and 2026 agent identity/IAM work. "Agent self-identity" is not presented as a single standardized field term.}}
 {{Knowledge object
  |title=Agent self-identity
  |entity_type=Concept
@@ -53,7 +52,9 @@ An implementation can anchor persistent identity using combinations of:
 * lifecycle records;
 * cryptographic keys or attestations.
 
-No single anchor is universally sufficient. A verified credential can support attribution when the issuer, subject and verification context are known. It does not settle which memories or commitments belong to an agent. For example, SPIFFE distinguishes the workload identifier from the verifiable document that carries it. A renewed credential can represent the same workload identifier; that fact alone does not authorize it to load a particular agent's state. Likewise, W3C DID Core distinguishes the identified subject from a controller authorized to change the identifier's document.<ref>SPIFFE, [https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/ SPIFFE concepts] and [https://spiffe.io/docs/latest/deploying/svids/ Working with SVIDs], workload identifiers and short-lived verifiable credentials.</ref><ref>W3C, [https://www.w3.org/TR/did-core/ Decentralized Identifiers (DIDs)], “DID Subject” and “DID Controller”. This is an identity-data-model comparison, not a required agent architecture.</ref>
+No single anchor is universally sufficient. A verified credential can support attribution when the issuer, subject and verification context are known. It does not settle which memories or commitments belong to an agent. For example, SPIFFE distinguishes the workload identifier from the verifiable document that carries it. A renewed credential can represent the same workload identifier; that fact alone does not authorize it to load a particular agent's state. Likewise, W3C DID Core distinguishes the identified subject from a controller authorized to change the identifier's document.<ref name="spiffe">SPIFFE, [https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/ SPIFFE concepts] and [https://spiffe.io/docs/latest/deploying/svids/ Working with SVIDs], workload identifiers and short-lived verifiable credentials.</ref><ref>W3C, [https://www.w3.org/TR/did-core/ Decentralized Identifiers (DIDs)], “DID Subject” and “DID Controller”. This is an identity-data-model comparison, not a required agent architecture.</ref>
+
+Several running instances can share a logical workload identifier. Two records attributed to the same authenticated workload therefore need not come from the same execution. To distinguish the runs, record a separate execution identifier for each and link that run to the workload it ran as. A provenance record can represent a run as an activity associated with an agent. That association records attribution; it does not authenticate the record or grant either run permission.<ref name="spiffe" /><ref name="prov-o" />
 
 == Identity and state ==
 Identity and state are related but different.
@@ -88,7 +89,14 @@ A clone creates an additional identity problem. Copying an agent's state does no
 === Worked example: a rotation and a fork ===
 A documentation assistant moves to a new host and receives a new credential. If the authorized migration preserves its persistent subject and the new runtime is bound to that subject, it can continue the same approved draft work. Now suppose a reviewer copies the same checkpoint into a separate sandbox to try a new approach. That copy can inherit approved material and cite the original run, but its changes belong to the sandbox branch. A draft-only branch does not gain publishing rights just because its parent once held them.
 
-{{#mermaid:graph TD; A["Agent and saved checkpoint"] --> B["Authorized migration and credential rotation"]; A --> C["Copy checkpoint into a separate sandbox"]; B --> D["Same subject if continuity is explicitly preserved"]; C --> E["Separate branch with recorded parent"]; D --> F["Check present authority for the requested action"]; E --> F;}}
+{{#mermaid:graph TD;
+ A[Same checkpoint] --> B[Authorized move];
+ A --> C[Sandbox copy];
+ B -- If bound --> D[Same subject];
+ C --> E[Separate branch];
+ D --> F[Check current grant];
+ E --> F;
+}}
 ''Figure: identical starting material can produce a continuation or a separate branch. Neither path carries old permission forward automatically.
 
 == Operational continuity ==
@@ -103,7 +111,7 @@ A robust system therefore needs to answer questions such as:
 * Which state is inherited after restart?
 * Which state belongs to a predecessor, clone, user, task, or other agent instead?
 
-NIST's 2026 NCCoE concept paper discusses how to identify and authenticate agents and how to delegate and audit actions on behalf of accountable principals. It is a draft project concept, not an adopted agent standard. W3C PROV-O can describe which activity produced a checkpoint and which agent was associated with that activity. It makes the attribution explicit but does not prove that the record is correct or that a present grant remains valid.<ref>Booth, Fisher, Galluzzo and Roberts (2026), [https://csrc.nist.gov/pubs/other/2026/02/05/accelerating-the-adoption-of-software-and-ai-agent/ipd Accelerating the Adoption of Software and Artificial Intelligence Agent Identity and Authorization], NCCoE concept paper; Fisher and Galluzzo, [https://www.nist.gov/blogs/cybersecurity-insights/back-future-why-agentic-ai-needs-strong-identity-foundation Back to the Future: Why Agentic AI Needs a Strong Identity Foundation].</ref><ref>W3C (2013), [https://www.w3.org/TR/prov-o/#description-starting-point-terms PROV-O: The PROV Ontology], §3.1, especially Entity, Activity, Agent and wasAssociatedWith.</ref>
+NIST's 2026 NCCoE concept paper discusses how to identify and authenticate agents and how to delegate and audit actions on behalf of accountable principals. It is a draft project concept, not an adopted agent standard. W3C PROV-O can describe which activity produced a checkpoint and which agent was associated with that activity. It makes the attribution explicit but does not prove that the record is correct or that a present grant remains valid.<ref>Booth, Fisher, Galluzzo and Roberts (2026), [https://csrc.nist.gov/pubs/other/2026/02/05/accelerating-the-adoption-of-software-and-ai-agent/ipd Accelerating the Adoption of Software and Artificial Intelligence Agent Identity and Authorization], NCCoE concept paper; Fisher and Galluzzo, [https://www.nist.gov/blogs/cybersecurity-insights/back-future-why-agentic-ai-needs-strong-identity-foundation Back to the Future: Why Agentic AI Needs a Strong Identity Foundation].</ref><ref name="prov-o">W3C (2013), [https://www.w3.org/TR/prov-o/#description-starting-point-terms PROV-O: The PROV Ontology], §3.1, especially Entity, Activity, Agent and wasAssociatedWith.</ref>
 
 == BITwiki engineering synthesis: identity continuity invariant ==
 The following formulation is a BITwiki engineering synthesis rather than established field terminology:
@@ -135,7 +143,7 @@ This article synthesizes those lines into a persistent-state concept and should 
 
 The semantic graph shows what is explicitly related to agent self-identity. The link network shows connections to other BITwiki articles, including [[State misbinding (artificial intelligence)|state misbinding]] and [[Identity drift (artificial intelligence)|identity drift]].
 
-{{#knowledgegraph:nodes=Agent self-identity|properties=Related to|depth=1|height=350px}}
+{{#knowledgegraph:nodes=Agent self-identity|properties=Related to|depth=1|width=100%|height=350px}}
 
 {{#network:Agent self-identity}}
 

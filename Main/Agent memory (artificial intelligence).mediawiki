@@ -1,4 +1,3 @@
-{{Source status|status=Wave 8 compiled article|note=Agent-memory concept grounded in 2024–2026 RL and foundation-model agent-memory literature; taxonomy remains active.}}
 {{Knowledge object
  |title=Agent memory (artificial intelligence)
  |entity_type=Concept
@@ -61,10 +60,18 @@ Agent memory may also include writing, updating, consolidation, forgetting, conf
 == When two memories disagree ==
 Suppose a project assistant saved “use blue for the caption” and later saved a confirmed change to “use green.” Both notes may match a search for the caption color. A good answer to “what color should we use now?” uses the confirmed update; a question about the earlier decision can still require the older note. If the update is missing or its scope is wrong, retrieving the most similar sentence cannot resolve the conflict. The application needs some way to connect each note to its source, date, scope and any replacement. An old memory is not a new authorization to act.
 
-{{#mermaid:graph TD; A["Earlier note: blue"] --> R["Both notes match the topic"]; B["Confirmed update: green"] --> R; R --> Q{"What is the question about?"}; Q -->|Current decision| G["Use green if the update applies"]; Q -->|Earlier decision| C["Keep blue as historical evidence"]; Q -->|Unclear or missing| H["Check the source or say unknown"];}}
-''Figure: relevance finds candidate records; the question and the status of each record decide which answer it supports. The same stored notes can support different answers about different times.''
+{{#mermaid:graph TD;
+ R[Both notes match] --> Q{Evidence fits?};
+ Q -- No --> H[Verify or abstain];
+ Q -- Yes --> T{Effective date?};
+ T -- From change --> G[Use green];
+ T -- Before --> C[Blue: history];
+}}
+''Figure: relevance finds candidate records. This diagram asks which instruction applied on the date in question: use green from its effective date and blue before it, if the evidence supports the answer. What the store held on that date is a separate question.''
 
-Wu and colleagues' LongMemEval tests long-term conversational memory across five abilities, including temporal reasoning, updating facts, and abstaining when the answer is not supported. These are separate from retrieving a matching passage, and a benchmark result does not by itself establish safe retention or permission handling.<ref>Di Wu et al. (2025), [https://proceedings.iclr.cc/paper_files/paper/2025/hash/d813d324dbf0598bbdc9c8e79740ed01-Abstract-Conference.html LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory], ICLR.</ref>
+Suppose the blue note was already in the store and the confirmed green instruction took effect on Monday, but was not imported until Thursday. After Thursday, the store can distinguish “Which instruction applied Tuesday?” (green) from “Which instruction could the agent retrieve from this store on Tuesday?” (blue). Zep's temporal knowledge graph distinguishes when facts apply from when they entered the store. The dates answer different questions; neither date by itself proves that a record came from an authorized source or applies to the intended task.<ref>Preston Rasmussen et al. (2025), [https://arxiv.org/html/2501.13956v1 Zep: A Temporal Knowledge Graph Architecture for Agent Memory], arXiv preprint 2501.13956, §§2.1 and 2.2.3.</ref>
+
+Wu and colleagues' LongMemEval tests long-term conversational memory across five abilities, including temporal reasoning, updating facts, and abstaining when the answer is not supported. These are separate from retrieving a matching passage, and a benchmark result does not by itself establish safe retention or permission handling. One diagnostic is to run the same question twice, first with the records normally retrieved and then with only the known relevant evidence the system is allowed to read. LongMemEval used this second condition to test the reading stage. A difference can show that evidence access or selection matters; it does not isolate a single cause of the original error.<ref>Di Wu et al. (2025), [https://proceedings.iclr.cc/paper_files/paper/2025/hash/d813d324dbf0598bbdc9c8e79740ed01-Abstract-Conference.html LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory], ICLR. [https://proceedings.iclr.cc/paper_files/paper/2025/file/d813d324dbf0598bbdc9c8e79740ed01-Paper-Conference.pdf#page=10 §5.5, p. 10, fig. 6].</ref>
 
 == Human-memory analogy ==
 Terms such as “working”, “episodic”, “semantic”, “short-term”, and “long-term” are often borrowed from cognitive science.
@@ -72,6 +79,8 @@ Terms such as “working”, “episodic”, “semantic”, “short-term”, a
 These analogies can be useful, but computational systems do not automatically implement the corresponding biological mechanisms. In particular, calling an event log ''episodic'' describes a function of the software; it does not imply the conscious recollection meant by that term in human-memory research.<ref>Endel Tulving and Karl K. Szpunar (2009), [https://www.scholarpedia.org/article/Episodic_memory Episodic memory], ''Scholarpedia'' 4(8):3332.</ref>
 
 == Related concepts ==
+{{#knowledgegraph:nodes=Agent memory (artificial intelligence)|properties=Related to|depth=1|width=100%|height=350px}}
+
 [[AI agent]], [[Memory]], [[Working memory]], [[Database]], [[Knowledge representation]], [[Related to::Provenance]], and [[Large language model]] clarify the computational/biological boundary.
 
 [[Information]] provides the broader representational context: agent memory is a mechanism for retaining and recalling selected information across time, not a synonym for information itself.

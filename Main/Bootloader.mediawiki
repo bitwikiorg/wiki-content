@@ -13,6 +13,37 @@
 
 [[Related to::Operating system|Operating-system]] startup, [[Related to::Computer architecture|architecture]] and [[Related to::Computer security|security]] are related but distinct research domains.
 
+== Selection, permission and evidence ==
+[[Related to::Firmware|Firmware]] can be responsible for deciding which startup image to load; the bootloader prepares the next stage of startup. The UEFI specification distinguishes the platform's choice of an image from the role of an operating-system loader.<ref name="uefi-start">UEFI Forum, [https://uefi.org/specs/UEFI/2.11/02_Overview.html#boot-manager ''UEFI Specification 2.11''], §2.1, “Boot Manager.”</ref> Selection does not by itself establish permission. A startup policy can base permission on image validation.<ref name="uefi-validation">UEFI Forum, [https://uefi.org/specs/UEFI/2.11/32_Secure_Boot_and_Driver_Signing.html#uefi-image-validation ''UEFI Specification 2.11''], §32.5, “UEFI Image Validation.”</ref>
+
+A measurement record provides evidence about startup; its existence is not itself a decision to prevent or allow anything. One example of this distinction is the measured-boot concept documented by Microsoft. In [[Related to::Attestation|remote attestation]], a verifier appraises evidence under a policy rather than treating the record's presence as a verdict.<ref name="measured-boot">Microsoft Learn, [https://learn.microsoft.com/en-us/windows/security/operating-system-security/system-security/secure-the-windows-10-boot-process#measured-boot “Secure the Windows boot process”], “Measured Boot.”</ref><ref name="rats">Internet Engineering Task Force, [https://www.rfc-editor.org/rfc/rfc9334.html#section-1 ''Remote ATtestation procedureS (RATS) Architecture''], RFC 9334, §1, Attester and Verifier roles.</ref>
+
+=== Two fictional status cards ===
+The cards below are invented status reports, not a log from a device. Each reports a selection and whether a measurement record exists. Only one reports a permission decision.
+
+{| class="wikitable"
+! Card !! Selection !! Permission !! Evidence
+|-
+! scope="row" | Amber
+| Selected || Permitted || Recorded
+|-
+! scope="row" | Indigo
+| Selected || Not reported || Recorded
+|}
+
+Amber reports permission, not execution. Indigo leaves permission unknown: it does not report either allowance or rejection. The record on each card is not an attestation result, and neither card establishes that the image ran.
+
+{{#mermaid:graph TD;
+  A[Selected image] --> B[Permission];
+  A --> C[Evidence];
+  B --> D[Was it allowed];
+  C --> E[What was logged];
+}}
+''These are two questions about a selected image, not a required order of startup steps.''
+
+== Outgoing semantic relationships ==
+{{#knowledgegraph:nodes=Bootloader|properties=Related to|depth=1|width=100%|height=350px}}
+
 == Incoming semantic relationships ==
 {{#ask:
  [[Related to::Bootloader]]

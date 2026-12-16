@@ -9,7 +9,7 @@
 = Auction =
 
 == Overview ==
-An '''auction''' is a rule-governed procedure that uses bids to allocate goods, services or rights and determine payments. The rules specify who may bid, what they can bid for, which information is visible, how bidding ends, and how allocations and payments are selected. A procurement auction can ask suppliers to bid to provide a service instead of asking buyers to bid for an item. The format is a choice in [[Mechanism design]], not merely a way to discover a price that already exists.<ref name="vickrey">William Vickrey (1961), [https://www.math.utoronto.ca/mpugh/Teaching/Sci199_03/vickrey.pdf “Counterspeculation, Auctions, and Competitive Sealed Tenders”], ''Journal of Finance'' 16(1), 8–37, §I.</ref>
+An '''auction''' is a rule-governed procedure that uses bids to allocate goods, services or rights and determine payments. The rules specify who may bid, what they can bid for, which information is visible, how bidding ends, and how allocations and payments are selected. A procurement auction can ask suppliers to bid to provide a service instead of asking buyers to bid for an item. The format is a choice in [[Related to::Mechanism design|Mechanism design]], not merely a way to discover a price that already exists.<ref name="vickrey">William Vickrey (1961), [https://www.math.utoronto.ca/mpugh/Teaching/Sci199_03/vickrey.pdf “Counterspeculation, Auctions, and Competitive Sealed Tenders”], ''Journal of Finance'' 16(1), 8–37, §I.</ref>
 
 == What the rules change ==
 For one item and no reserve, four idealized sale formats illustrate differences in what a bid does.<ref name="mw">Paul R. Milgrom and Robert J. Weber (1982), [https://web.stanford.edu/~milgrom/publishedarticles/A%20Theory%20of%20Auctions%20and%20Competitive%20Bidding.pdf#page=3 “A Theory of Auctions and Competitive Bidding”], ''Econometrica'' 50(5), 1089–1122, §2, pp. 1090–1096.</ref>
@@ -28,21 +28,39 @@ For one item and no reserve, four idealized sale formats illustrate differences 
 
 An ideal Dutch clock with no informative events before acceptance amounts to selecting a threshold; the highest threshold wins at its own price. That is the same strategy-to-outcome rule as the sealed first-price auction. An ascending auction need not be interchangeable with a sealed second-price auction. If competitors learn from withdrawals, what a bidder knows near the end of a multi-bidder ascending auction can differ from what they know when submitting a single private bid.<ref name="mw" />
 
+A procurement auction need not rank submissions by cost alone. Suppose a fictional library's digitization tender declares that it will rank qualifying submissions by quality credits minus price credits. One submission earns 80 − 60 = 20 points; another earns 100 − 75 = 25. The second is ranked higher even though its price component is higher. This follows from that particular scoring rule. The score is not the contract price; the award and payment still follow the tender's stated terms.<ref>Yeon-Koo Che (1993), [https://www.columbia.edu/~yc2271/files/papers/Scoring%20auctions.pdf#page=4 Design Competition through Multidimensional Auctions], ''RAND Journal of Economics'' 24(4): 668–680, §2. DOI: 10.2307/2555752.</ref>
+
 == Why the second price changes incentives ==
 Assume one item, known private values, monetary payoffs equal to value minus payment when winning, no reserve, and no concern for what others pay. Fix the highest competing bid at 70. A bidder who values the item at 90 prefers to win at a payment of 70; a bidder who values it at 60 prefers to lose. The rule offers that same choice for any highest competing bid: if it lies below your value you want to win, if above you want to lose, and if equal you are indifferent. Bidding your value implements the preferred decision without knowing the competing bid. The argument does not require competitors to bid truthfully. It does require the private-value payoff assumption; a bid may carry evidence about common value or affect other payoffs in a different mechanism.<ref name="vickrey" /><ref name="mw" />
 
-A first-price winner instead controls the bill directly through the bid. Raising the bid can increase the chance of winning but reduces the surplus on purchases that would have been won anyway. In the symmetric independent-private-value benchmark with risk-neutral bidders, standard formats can produce the same ''expected'' seller revenue, not the same payment in each sale. Risk aversion, different information or a different allocation rule can change that comparison. Myerson's revenue-maximization result also does not make highest revenue the only objective: withholding an item below a reserve can favor revenue even when allocation would have produced gains from exchange.<ref name="mw" /><ref>Roger B. Myerson (1981), [https://pubsonline.informs.org/doi/10.1287/moor.6.1.58 “Optimal Auction Design”], ''Mathematics of Operations Research'' 6(1), 58–73, especially §§2, 5–6.</ref>
+A first-price winner instead controls the bill directly through the bid. Raising the bid can increase the chance of winning but reduces the surplus on purchases that would have been won anyway. In the symmetric independent-private-value benchmark with risk-neutral bidders, standard formats can produce the same ''expected'' seller revenue, not the same payment in each sale. Risk aversion, different information or a different allocation rule can change that comparison. Myerson's revenue-maximization result also does not make highest revenue the only objective: withholding an item below a reserve can favor revenue even when allocation would have produced gains from exchange.<ref name="mw" /><ref name="myerson">Roger B. Myerson (1981), [https://pubsonline.informs.org/doi/10.1287/moor.6.1.58 “Optimal Auction Design”], ''Mathematics of Operations Research'' 6(1), 58–73, especially §§2, 5–6.</ref>
+
+[[Related to::Game theory|Game theory]] distinguishes what a rule does to a fixed set of bids from how participants may respond to the rule.
+
+=== When the highest bid does not win ===
+{{#mermaid:graph TD;
+ A[Highest bid] --> Q{Meets reserve?};
+ Q -- Yes --> B[Allocate item];
+ Q -- No --> C[Leave unallocated];
+ B --> D[Apply payment rule];
+}}
+
+Suppose a one-item classroom exercise announces a reserve of 9 points before bids are submitted. With a highest sealed bid of 8, the item is not allocated and there is no winner's payment. Under the same rule, if the unique highest bid is 9 or more, that bidder wins and the stated payment rule applies. The reserve determines eligibility for an award; it does not by itself set the payment. The chart describes these classroom rules, not a universal requirement of auctions.<ref name="myerson" />
 
 == When bids reveal something about value ==
-A person who knows what an item is worth to them faces a different problem from a buyer estimating resale proceeds from incomplete information. In the second case, winning against other bidders can carry adverse information: the others' signals may have been less favorable than the winner's. Ignoring this selection is the basis of the [[Winner's curse|winner's curse]]. Information rules can therefore affect what a bid means, not just how bids are submitted.<ref name="mw" />
+A person who knows what an item is worth to them faces a different problem from a buyer estimating resale proceeds from incomplete information. In the second case, winning against other bidders can carry adverse information: the others' signals may have been less favorable than the winner's. Ignoring this selection is the basis of the [[Related to::Winner's curse|winner's curse]]. Information rules can therefore affect what a bid means, not just how bids are submitted.<ref name="mw" />
 
 == Multiple items and package risk ==
 Auctioning several items introduces a different issue. Suppose two regional licenses are worth 100 together to one bidder, but either alone is worth only 25. Bidding 45 separately for each would leave a gain of 10 if both were obtained and a loss of 20 if only one were obtained. This is an ''exposure'' problem caused by complementarity, not the winner's curse: the example assumes known values. A bid for an all-or-nothing package can avoid that specific exposure, but the mechanism must select compatible combinations of bids and specify the payments. In work on U.S. spectrum license auctions, Milgrom analyzes what simultaneous ascending bidding permits bidders to learn and how complementarities complicate separate bids; that case is not a general ranking of auction formats.<ref>Paul Milgrom (2000), [https://doi.org/10.1086/262118 “Putting Auction Theory to Work: The Simultaneous Ascending Auction”], ''Journal of Political Economy'' 108(2), 245–272, especially §§2–4.</ref>
+
+A separate question is how the mechanism compares submitted packages. Suppose one submission claims both items A and B for 95 points, and two other submissions claim A alone for 50 and B alone for 48. If the declared rule maximizes the total of compatible submitted bids and each item can be awarded once, the two single-item submissions are compatible and total 98. The two-item submission cannot be combined with either. The result compares submitted scores under one allocation rule; it does not reveal anyone's underlying value or determine the payments by itself.<ref>Michael H. Rothkopf, Aleksandar Pekeč and Ronald M. Harstad (1998), [https://cs.uwaterloo.ca/~klarson/teaching/F04-886/papers/rothkopf.pdf Computationally Manageable Combinational Auctions], ''Management Science'' 44(8): 1131–1147, §2, p. 1136. DOI: 10.1287/mnsc.44.8.1131.</ref>
 
 == See also ==
 * [[Game theory]]
 * [[Mechanism design]]
 * [[Winner's curse]]
+
+{{#knowledgegraph:nodes=Auction|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
 <references />

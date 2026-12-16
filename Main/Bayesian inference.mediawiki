@@ -1,10 +1,9 @@
-{{Source status|status=Reviewed subject overview|note=See the linked sources and worked examples.}}
 {{Knowledge object
  |title=Bayesian inference
  |entity_type=Concept
  |domain=Mathematics, Philosophy
  |status=Established
- |provenance=Spiegelhalter and Rice, Bayesian statistics (2009), surveys prior, likelihood, and posterior
+ |provenance=Spiegelhalter and Rice (2009); Gelman et al., Bayesian Data Analysis, third edition; Gelman, Meng and Stern (1996)
 }}
 {{Reading depth|base=Bayesian inference}}
 
@@ -17,7 +16,31 @@ Priors may draw on previous evidence or scientific knowledge; likelihoods descri
 
 The [[Bayesian inference/Simple|Simple presentation]] shows how the same scanner signal changes two different starting probabilities. The [[Bayesian inference/Technical|Technical presentation]] covers prior sensitivity, prediction, multiple observations and missing data.
 
-See [[Conditional probability]] for the meaning and direction of the probabilities, and [[Measurement]] for how instrument readings are connected to the quantity of interest.
+See [[Related to::Conditional probability|conditional probability]] for the direction of the update and [[Related to::Measurement|measurement]] for how an observation is connected to the quantity of interest.
+
+== Posterior probability and prediction ==
+The posterior describes uncertainty about a hypothesis or parameter after observing data. A posterior prediction instead asks about a new observable outcome. It combines the predictions for each possible hypothesis or parameter value, weighted by the posterior.<ref name="bda3">Andrew Gelman et al., [https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=42 ''Bayesian Data Analysis'', third edition], §§1.3 and 2.1, equations 1.4 and 2.6.</ref>
+
+Suppose a toy spinner has one fixed but unknown type. After observing earlier spins, suppose the posterior probability of type A is 3/4 and that of type B is 1/4. A spin lands on blue with probability 3/4 for type A and 1/4 for type B. The probability the spinner is type A is 3/4, but the predicted chance of blue on the next spin is (3/4 × 3/4) + (1/4 × 1/4) = 5/8.
+
+{{#mermaid:graph TD;
+ A{Which question?};
+ A --> B[Spinner type];
+ A --> C[Next color];
+ B --> D["Type A: 3/4"];
+ C --> E["Blue: 5/8"];
+}}
+
+The same observations support two different probabilities: one about the fixed spinner and one about a new spin.
+
+If the spins are independent given the type, the predicted chance of two blues in a row is (3/4 × (3/4)²) + (1/4 × (1/4)²) = 7/16. Squaring the single-spin prediction gives 25/64 instead. That would treat the two outcomes as independent even after averaging over types, but both spins share the same unknown type.
+
+The calculation follows from the chosen model; it does not show that the model fits the observations. For example, simulate sequences of the same length under the fitted model and compare their longest runs of blue with the longest observed run. This checks a feature of the data used to fit the model, not predictions on new data. A discrepancy can prompt a closer look at assumptions such as independence; it does not establish what caused the difference.<ref>Andrew Gelman, Xiao-Li Meng and Hal Stern (1996), [https://www3.stat.sinica.edu.tw/statistica/j6n4/j6n41/j6n41.htm “Posterior Predictive Assessment of Model Fitness via Realized Discrepancies”], ''Statistica Sinica'' 6: 733–760, §2.</ref>
+
+== Related concepts ==
+For two hypotheses, when the odds and [[Related to::Likelihood ratio|likelihood ratio]] are defined, the likelihood ratio multiplies the prior odds to give the posterior odds. This expresses the update as a comparison of hypotheses rather than a prediction of a new outcome.<ref>Andrew Gelman et al., [https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=18 ''Bayesian Data Analysis'', third edition], §1.3, p. 8, equation 1.5.</ref>
+
+{{#knowledgegraph:nodes=Bayesian inference|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
 <references />

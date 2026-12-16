@@ -1,36 +1,45 @@
-{{Source status|status=Wave 11 compiled article|note=Public concept compiled from the Wave 11 decentralized-systems context.}}
 {{Knowledge object
  |title=Arbitrage
  |entity_type=Concept
  |domain=Mathematics, Systems science
  |status=Established
- |provenance=V2 public corpus; Wave 11 compiled context
+ |provenance=Harrison and Kreps (1979), no-arbitrage pricing; Shleifer and Vishny (1997), limits of arbitrage; Aramonte, Huang and Schrimpf (2021), automated market makers
 }}
 {{Reading depth|base=Arbitrage|current=Core}}
 
 = Arbitrage =
 
 == Overview ==
-'''Arbitrage''' is a trading strategy that seeks to profit from inconsistent prices or economically equivalent payoffs across markets, instruments, or states while minimizing or hedging net exposure to the underlying price movement.
+'''Arbitrage''' in a financial model is a position that can yield a gain without a risk of loss or a positive initial cost. Different prices for economically equivalent claims are one way such an opportunity can arise. In practice, the word also describes attempts to profit from a discrepancy while reducing the risk of price changes. Costs, limits on funding, and uncertainty about execution or settlement can separate the practical activity from the mathematical definition.<ref name="hk">J. Michael Harrison and David M. Kreps (1979), [https://www.sfu.ca/~kkasa/HarrisonKreps_79.pdf#page=9 Martingales and arbitrage in multiperiod securities markets], ''Journal of Economic Theory'' 20(3): 381–408, §3, pp. 389–390. DOI: 10.1016/0022-0531(79)90043-7.</ref><ref name="sv">Andrei Shleifer and Robert W. Vishny (1997), [https://shleifer.scholars.harvard.edu/publications/limits-arbitrage The Limits of Arbitrage], ''Journal of Finance'' 52(1): 35–55. DOI: 10.1111/j.1540-6261.1997.tb03807.x.</ref>
 
-In idealized finance, a pure arbitrage produces a non-negative payoff in every state and a positive payoff in at least one state without net initial cost. Real-world arbitrage is usually less perfect because of execution risk, capital constraints, fees, latency, settlement, inventory, and model risk.
+== The idealized definition ==
+In a standard model, an arbitrage position has nonpositive initial cost, an end payoff that is nonnegative with probability one, and a strictly positive payoff with positive probability. After the initial position is established, a self-financing strategy uses only the portfolio's own resources: there are no outside deposits or withdrawals. A favorable average payoff is not enough: a possibility of loss with positive probability fails the payoff condition.<ref name="hk" />
 
-In automated market makers, arbitrageurs trade when pool-implied prices diverge from external markets. Their trades can move reserve ratios toward external prices while extracting value from the discrepancy.
+If two claims pay exactly the same amounts at the same times in each modeled state, their different labels do not justify different prices in a frictionless market that rules out arbitrage and permits offsetting positions. The two payoff streams cancel in the model, leaving an initial surplus. If the model includes a zero-interest cash account, holding the surplus there keeps it positive at maturity. This argument is about equivalent claims under the model. Similar expected payoffs do not make two claims equivalent. Ross used no-arbitrage reasoning in a separate, factor-based theory of asset pricing.<ref name="hk" /><ref>Stephen A. Ross (1976), [https://doi.org/10.1016/0022-0531(76)90046-6 The arbitrage theory of capital asset pricing], ''Journal of Economic Theory'' 13(3): 341–360.</ref>
 
-Arbitrage is not a guarantee of instant price equality. Frictions and risk create a band within which discrepancies may persist.
+=== Test a hypothetical payoff ===
+{{#mermaid:graph TD;
+ A[Zero initial cost] --> B{Loss possible?};
+ B -- Yes --> C[Fails test];
+ B -- No --> D{Gain possible?};
+ D -- Yes --> E[Meets test];
+ D -- No --> F[No gain];
+}}
 
-== Boundaries ==
-* arbitrage ≠ ordinary speculation
-* arbitrage opportunity ≠ guaranteed executable profit
-* arbitrage pressure ≠ perfect price equality
+Suppose there are two possible outcomes and each has positive probability. At zero initial cost, a fictional payoff of 0 units in one outcome and 2 in the other meets the test. A payoff of −1 and 2 fails because a loss is possible; a favorable average would not change that. If both payoffs are zero there is no gain. The diagram tests the payoffs assumed in the example, not whether a real transaction could produce them.<ref name="hk" />
+
+== Frictions and price differences ==
+Quoted prices need not be the prices at which transactions actually occur. Fees can absorb a quoted difference, and [[Related to::Slippage|slippage]] can change the price received relative to the price expected. Delays, failed execution, settlement uncertainty and limits on inventory or borrowed funds can leave an apparent discrepancy without a certain positive payoff. Shleifer and Vishny explain how funding constraints can limit even specialized arbitrageurs, particularly when prices move against them before a discrepancy closes. Persistent differences therefore do not, by themselves, establish a frictionless arbitrage opportunity.<ref name="sv" /><ref name="bis">Sirio Aramonte, Wenqian Huang and Andreas Schrimpf (2021), [https://www.bis.org/publications/defi-risks-and-decentralisation-illusion DeFi risks and the decentralisation illusion], ''BIS Quarterly Review'', December 2021, Box A.</ref>
+
+In an [[Related to::Automated market maker|automated market maker]], the pool’s reserves help determine the quoted exchange rate. Transactions responding to a difference from another market can change reserve ratios and move the pool’s implied price toward the outside price. This pressure does not require immediate equality. Angeris and colleagues show in an idealized constant-product market maker model with a fixed, infinitely liquid outside reference market that a proportional fee can leave a band of price differences for which there is no profitable adjustment. The band is a model result, not a claim that a fee alone determines real prices or execution outcomes.<ref name="bis" /><ref>Guillermo Angeris et al., [https://cryptoeconomicsystems.pubpub.org/pub/angeris-uniswap-analysis/release/15 An Analysis of Uniswap Markets], ''Cryptoeconomic Systems'', §2.1, equation (3).</ref>
 
 == Related concepts ==
-[[Automated market maker]], [[Constant-product market maker]], [[Liquidity pool]], [[Price impact]], [[Slippage]], and [[Game theory]] provide the market context.
+[[Constant-product market maker]], [[Liquidity pool]], [[Price impact]], and [[Game theory]] provide related market and modeling context.
+
+{{#knowledgegraph:nodes=Arbitrage|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
-* Stephen A. Ross, “The Arbitrage Theory of Capital Asset Pricing” (1976), for no-arbitrage foundations.
-* Andrei Shleifer & Robert Vishny, “The Limits of Arbitrage” (1997).
-* BIS, “Trading in the DeFi era: automated market-maker” (2021), for AMM arbitrage mechanics.
+<references />
 
 [[Category:Mathematics]]
 [[Category:Systems science]]

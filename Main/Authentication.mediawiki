@@ -1,33 +1,45 @@
-{{Source status|status=Wave 13 compiled article|note=Public concept compiled from the Wave 13 Internet/Web/platform context.}}
 {{Knowledge object
  |title=Authentication
  |entity_type=Concept
  |domain=Computer science, Technology
  |status=Established
- |provenance=V2 public corpus; Wave 13 compiled context
+ |provenance=NIST SP 800-63-4 Digital Identity Model; NIST SP 800-63B-4 authentication assurance and authenticator management (2025)
 }}
 {{Reading depth|base=Authentication|current=Core}}
 
 = Authentication =
 
 == Overview ==
-'''Authentication''' is the process of establishing confidence that a claimant controls or corresponds to an asserted identity, account, credential, or authenticator under a defined system.
+'''Authentication''' establishes confidence in a claimed identity or account for a particular interaction. For account sign-in, a service checks whether the claimant controls an authenticator bound to the account. The result supports treating the claimant as that subscriber under the service's rules; it need not identify the person by legal name. Authentication is also used for devices, programs and services. The NIST digital identity guidelines cited here address people using networked services.<ref name="model">National Institute of Standards and Technology (July 2025), [https://pages.nist.gov/800-63-4/sp800-63/model/ ''Digital Identity Guidelines'', SP 800-63-4], Digital Identity Model.</ref>
 
-Authentication answers a question such as “is this claimant the enrolled subscriber or account holder?” Systems can authenticate people, devices, software, or services using passwords, cryptographic keys, tokens, biometrics, or combinations of evidence.
+== Authenticators and assurance ==
+An authenticator is a means of demonstrating the account link. Systems use means such as passwords, physical tokens or credentials based on [[Related to::Cryptography|cryptography]]. In the NIST model, a biometric characteristic can be used with a physical authenticator; it is not treated as a standalone authenticator. An authentication assurance level expresses the strength required of the sign-in process. Greater confidence in control of a bound authenticator does not, by itself, make an account name correspond to a legal identity.<ref name="aal">National Institute of Standards and Technology (July 2025), [https://pages.nist.gov/800-63-4/sp800-63b/aal/ ''Digital Identity Guidelines: Authentication and Authenticator Management'', SP 800-63B-4], §2, Authentication Assurance Levels.</ref>
 
-Authentication does not decide what an authenticated subject is allowed to do. That is the role of authorization.
+== Authentication, proofing and permission ==
+Identity proofing gathers and checks evidence about who someone is. Authentication checks the link to an enrolled account or identity at an interaction. [[Related to::Authorization|Authorization]] applies rules about what a subject may do. A service can authenticate a pseudonymous account without knowing its holder's legal name. The service can also give two authenticated accounts different permissions.<ref name="model" />
 
-== Boundaries ==
-* authentication ≠ authorization
-* authentication ≠ identity proofing
-* authentication ≠ proof of real-world identity in every system
+=== Worked example: a reading club ===
+In a fictional reading club, a member signs in to an account called PaperOwl. A successful sign-in supports the link to that account under the club's rules. Under club policy, ordinary members can view the schedule, but only organizers can edit it. PaperOwl is not an organizer, so the member can view the schedule but cannot edit it. Nor does it establish PaperOwl's legal name, which the club did not check when the account was created.<ref name="model" />
+
+{{#mermaid:graph TD;
+ A[Accepted sign-in] --> B[Account link checked];
+ B --> C{Next question?};
+ C -- Can edit --> P[Check permission];
+ C -- Legal name --> I[Check identity evidence];
+}}
+
+The branches show separate questions, not steps every sign-in must perform. Stronger authentication can increase confidence in the account link without changing any permissions or supplying missing legal-identity evidence.<ref name="aal" />
+
+== Replacing an authenticator versus recovery ==
+Someone who can still authenticate at the assurance level the service requires may need to replace an authenticator. That differs from account recovery when the person can no longer authenticate at the required level. In recovery, the service evaluates the available evidence under its recovery rules; a request is not itself evidence of control.<ref>National Institute of Standards and Technology (July 2025), [https://pages.nist.gov/800-63-4/sp800-63b/events/ ''Digital Identity Guidelines: Authentication and Authenticator Management'', SP 800-63B-4], §4, Authenticator Event Management.</ref>
 
 == Related concepts ==
-[[Identity]], [[Computer security]], [[Cryptography]], [[Authorization]], [[Federation (information technology)]] provide neighboring concepts.
+[[Identity]], [[Computer security]], and [[Federation (information technology)|federation]] provide further context for how services represent identities and rely on authentication.
+
+{{#knowledgegraph:nodes=Authentication|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
-* NIST SP 800-63B-4, ''Digital Identity Guidelines: Authentication and Authenticator Management'', final, July 2025.
-* NIST SP 800-63-4, ''Digital Identity Guidelines'', final, July 2025.
+<references />
 
 [[Category:Computer science]]
 [[Category:Technology]]

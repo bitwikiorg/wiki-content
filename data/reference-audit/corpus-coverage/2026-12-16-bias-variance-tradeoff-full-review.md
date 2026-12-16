@@ -1,0 +1,11 @@
+# Bias–variance tradeoff: canonical comparative review
+
+## Post-reset acceptance — Bias–variance tradeoff v2
+
+Pinned parent `1ee32293d50ab805eeaafc7d8adac6aac3fec3bf`, Main control `0d93f212488095e68b3509528843daba1c7b2e4a`. Exact final revision: 5,739 LF bytes, SHA-256 `75180132147e93393752f21d1e22954be46f9413d346883a324b4f881c5fc6ce`, Git `98a80bfb68eda16d4764bd1837753d8785f596c0`.
+
+- 64 comparator dispositions: 62 approved register entries, plus French translation and Japanese treatment. 40 normalized work/resource identities and 136 literal locators. English and HandWiki are not independent; French is a translation. Mathematical, classification, and empirical complexity claims are distinct. Inaccessible or adjacent material is not article support.
+- Verified Geman–Bienenstock–Doursat §3.1 printed pp. 9–10, ESL §7.3 Eq. 7.9, Belkin et al. Fig. 2. The pointwise decomposition uses squared prediction loss, finite second moments, fixed input, and independent fresh test noise. At that input, two different predictors yield the same expected error 5 by 4+0+1 and 0+4+1. Fig. 2 is empirical test risk for random Fourier features on MNIST, not individual component estimates or a universal curve. The editorial reviewer held v1 on figure scope, then verified only the targeted v2 correction.
+- Independent exact private MediaWiki reader pass, immutable raw revision 2074 sealed before and after. Desktop and 390px reader route, chart 288×347 with six 16px labels and five arrows, six inline MathML and a 297.1×69.8 three-row formula fit. Four Cite forward/return routes to three notes and separate further-reading DOI rendered correctly. Native first-attempt KnowledgeGraph popups at both widths for Overfitting, Underfitting, and Generalization (machine learning), and normal reload, agreed with Ask, RDF, and head JSON-LD; exact en-dash title and functional named provenance preserved. No parser errors, JS errors, redlinks, or overflow. Both protected variants (private revisions 454 and 455) stayed byte-exact and returned correctly from both widths. Disposable private fixture retired; no production or shared staging change.
+
+Audit notes and findings remain outside the reader copy. No merge or deployment.

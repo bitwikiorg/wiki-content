@@ -1,4 +1,3 @@
-{{Source status|status=Comparative editorial review|note=Distinguishes algorithm, implementation, and execution; verifies correctness and termination separately.}}
 {{Knowledge object
  |title=Algorithm
  |entity_type=Concept
@@ -11,9 +10,9 @@
 = Algorithm =
 
 == Overview ==
-An '''algorithm''' is a well-specified procedure for transforming an input or state toward a result. Algorithms are fundamental to [[Computation|computation]] because they describe ''how'' a task is to be carried out independently of any one [[Programming language|programming language]] or machine.
+An '''algorithm''' is a well-specified procedure for transforming an input or state toward a result. Algorithms are fundamental to [[Related to::Computation|computation]] because they describe ''how'' a task is to be carried out independently of any one [[Programming language|programming language]] or machine.
 
-An algorithm may later be expressed as a [[Program (computing)|program]], but the two are not identical. The same algorithm can have many implementations, and a program can contain many algorithms together with input/output handling, interfaces, error handling, and other behavior.
+An algorithm may later be expressed as a [[Related to::Program (computing)|program]], but the two are not identical. The same algorithm can have many implementations, and a program can contain many algorithms together with input/output handling, interfaces, error handling, and other behavior.
 
 == Definition and scope ==
 NIST defines an algorithm in terms of computable steps for obtaining a result.<ref name="nist">Paul E. Black, [https://xlinux.nist.gov/dads/HTML/algorithm.html Algorithm], NIST ''Dictionary of Algorithms and Data Structures''.</ref> Classical mathematical accounts usually add that an algorithm has a finite description, follows effective rules, and terminates after finitely many steps when it is intended to produce a completed result.
@@ -38,7 +37,7 @@ Useful questions about an algorithm include:
 * '''Correctness''' — does the algorithm satisfy that specification?
 * '''Termination or progress''' — under what conditions does it finish or continue making useful progress?
 * '''[[Computational complexity|Complexity]]''' — how do time, memory, communication, or other resource requirements scale?
-* '''[[Data structure|Data structures]]''' — how is information organized for the operations the algorithm performs?
+* '''[[Related to::Data structure|Data structures]]''' — how is information organized for the operations the algorithm performs?
 * '''Determinism''' — are transitions fixed by the current state and input, or can randomness or nondeterminism affect execution?
 * '''Approximation''' — is an exact result required, or is a bounded/heuristic result acceptable?
 
@@ -55,16 +54,20 @@ Correctness and efficiency are different properties. An algorithm can be correct
 
 Correctness is often established by a combination of specification, invariants, proofs, tests, and assumptions about the computational model. Efficiency is commonly analyzed asymptotically, but the relevant resource may be time, memory, communication, storage access, energy, or another constrained quantity.
 
+Correctness also depends on what the specification says about ties. Suppose three records appear in the order 2:A, 1:B, 2:C, where the number is the sort key. Both 1:B, 2:A, 2:C and 1:B, 2:C, 2:A contain the same records in ascending key order. Only the first output preserves the input order of the two equal-key records, as a stable sort requires.<ref>[https://xlinux.nist.gov/dads/HTML/stable.html Stable], ''Algorithms and Theory of Computation Handbook'' (CRC Press, 1999), reproduced in NIST ''Dictionary of Algorithms and Data Structures'', Paul E. Black (ed.).</ref>
+
 === Worked example: one rule, a sequence of states ===
 Given two positive integers, the remainder form of Euclid's algorithm replaces a pair (a, b) with (b, r), where r is the remainder of a divided by b. If b is zero, it returns a.<ref>Paul E. Black, [https://xlinux.nist.gov/dads/HTML/euclidalgo.html Euclid's algorithm], NIST ''Dictionary of Algorithms and Data Structures''.</ref> For (119, 34), the first remainder is 17 and the second is 0.
 
-{{#mermaid:flowchart LR;
- A["Input pair: 119, 34"] -->|"remainder 17"| B["Next pair: 34, 17"];
- B -->|"remainder 0"| C["Stop pair: 17, 0"];
- C --> D["Return 17"];
+{{#mermaid:graph TD;
+ A["(119, 34)"] -- Remainder 17 --> B["(34, 17)"];
+ B -- Remainder 0 --> C["(17, 0)"];
+ C --> D[Return 17];
 }}
 
-'''Reading the diagram:''' each box is a state of one execution. The algorithm is the rule that works for any allowed input, not this particular list of states. A number divides both a and b exactly when it divides both b and r, since a equals a multiple of b plus r. This preserves the common divisors. The second number decreases until it reaches zero, so the procedure terminates. These are separate reasons for trusting the result and knowing it finishes.
+'''Reading the diagram:''' the paired numbers show successive states of one execution, followed by its result. The algorithm is the rule that works for any allowed input, not this particular list of states. A number divides both a and b exactly when it divides both b and r, since a equals a multiple of b plus r. This preserves the common divisors. The second number decreases until it reaches zero, so the procedure terminates. These are separate reasons for trusting the result and knowing it finishes.
+
+A quantity that strictly decreases at each continuing step can prove termination when it takes values in a well-founded order, one that admits no infinite descending chain. In the remainder algorithm, the nonnegative integer in the second position strictly decreases on each step until it reaches zero. In contrast, starting from 1 and repeatedly halving a positive rational number never reaches zero in exact arithmetic, even though the number decreases at every step. The kind of value that decreases matters to the proof.<ref>Robert W. Floyd (1967), [https://pageperso.lis-lab.fr/~shantanu.das/imdseminar/papers/Floyd-AssigningMeanings1967.pdf#page=14 Assigning Meanings to Programs], ''Proceedings of Symposia in Applied Mathematics'' 19:19–32, p. 31.</ref>
 
 == Major families ==
 Common families include deterministic, randomized, online, parallel, distributed, approximation, numerical, cryptographic, graph, search, sorting, optimization, and learning algorithms. These classifications overlap: one algorithm can belong to several families.
@@ -74,6 +77,9 @@ Algorithms and [[Data structure|data structures]] are tightly coupled. A represe
 
 == Epistemic notes ==
 "Algorithm" is an established concept, but its exact boundary varies between mathematics, theoretical computer science, software practice, and popular usage. In particular, popular discussions often call any automated decision process an "algorithm" even when it is better described as a heuristic, model, policy, or large software system.
+
+== Related concepts ==
+{{#knowledgegraph:nodes=Algorithm|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
 <references />

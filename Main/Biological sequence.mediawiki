@@ -1,19 +1,18 @@
-{{Source status|status=Wave 12 compiled article|note=Public concept compiled from the Wave 12 biology/bioinformatics bridge context.}}
 {{Knowledge object
  |title=Biological sequence
  |entity_type=Concept
  |domain=Biology, Computer science
  |status=Established
- |provenance=V2 public corpus; Wave 12 compiled context
+ |provenance=NIH terminology resources; W3C RDF Schema and Tabular Data Model; W3C Music Notation Community Group
 }}
 {{Reading depth|base=Biological sequence|current=Core}}
 
 = Biological sequence =
 
 == Overview ==
-A '''biological sequence''' is an ordered representation of biological monomers or states, most commonly nucleotide sequences for DNA/RNA and amino-acid sequences for proteins.
+A '''biological sequence''' is an ordered representation of biological monomers or states, most commonly nucleotide sequences for DNA/RNA and amino-acid sequences for proteins.<ref name="nih">National Human Genome Research Institute, [https://www.genome.gov/genetics-glossary/Nucleotide “Nucleotide”] and [https://www.genome.gov/genetics-glossary/Protein “Protein”], ''Talking Glossary of Genomic and Genetic Terms''.</ref>
 
-Sequence data are typically represented symbolically using alphabets such as A, C, G and T/U for nucleic acids or amino-acid codes for proteins. The symbolic record represents an inferred or measured molecular sequence rather than being the physical molecule itself.
+A symbolic alphabet provides labels for the units represented in a record. The symbolic record represents an inferred or measured molecular sequence rather than being the physical molecule itself.
 
 Sequences can contain ambiguity codes, gaps, masked positions, quality information, coordinates, identifiers, and metadata. Reference sequences and sample-derived sequences can differ because of biological variation, sequencing error, assembly, or representation choices.
 
@@ -24,13 +23,32 @@ Biological sequence is foundational to alignment, database search, annotation, g
 * sequence ≠ sequence annotation
 * sequence similarity ≠ functional identity
 
+== Order, uncertainty and coverage ==
+An ordered record is a [[Related to::Data structure|data structure]] in which the positions of entries matter. An inventory could instead tell how many times each label appears without retaining its position. RDF Schema illustrates that distinction with conventions for ordered and unordered containers.<ref name="rdf">World Wide Web Consortium, [https://www.w3.org/TR/rdf-schema/#ch_bag ''RDF Schema 1.1''], §§5.1.2–5.1.3.</ref> [[Related to::Metadata|Metadata]] can describe what was recorded and which positions an excerpt covers.
+
+Consider a fictional sound log with three slots. “Tap, silence, chime” and “tap, chime, silence” contain the same labels, but the positions differ. A middle slot can be reported in three different ways:
+
+* '''Unrecorded:''' The middle position is included, but there is no observation for it.
+* '''Silence:''' The observer listened and reported no sound during the middle interval.
+* '''Outside the excerpt:''' The excerpt explicitly covers only the first and third positions. It makes no statement about the middle interval.
+
+{{#mermaid:graph TD;
+ A[Middle slot] --> B[Unknown];
+ A --> C[Silence];
+ A --> D[Outside];
+}}
+
+''“Unknown” and “outside the excerpt” do not report silence. “Recorded silence” is an observation within the stated interval.''
+
+The three labels are conventions of this fictional log. In music notation, a rest specifies silence in a score, not what a recording captured.<ref name="music">W3C Music Notation Community Group, [https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/rest/ ''MusicXML 4.0'', “The rest element”].</ref> As another example of the distinction between a mark and its interpretation, the W3C tabular data model separates a cell's literal text from its interpreted value, which can be null.<ref name="tabular">World Wide Web Consortium, [https://www.w3.org/TR/tabular-data-model/#cells ''Model for Tabular Data and Metadata on the Web''], §4.5, “Cells.”</ref> These examples illustrate [[Related to::Uncertainty|uncertainty]] and record scope, not rules for biological notation.
+
 == Related concepts ==
 [[Sequence alignment]], [[Biological database]], [[Sequence annotation]], [[Genomics]], [[Phylogenetics]], and [[Information]] provide the sequence context.
 
+{{#knowledgegraph:nodes=Biological sequence|properties=Related to|depth=1|width=100%|height=350px}}
+
 == References ==
-* NCBI / GenBank documentation on nucleotide sequence records and annotated sequence data.
-* EMBL-EBI, “Exploring biological sequences” training resource.
-* NCBI Bookshelf, ''Sequence — Evolution — Function'', sequence-analysis glossary.
+<references />
 
 [[Category:Biology]]
 [[Category:Computer science]]

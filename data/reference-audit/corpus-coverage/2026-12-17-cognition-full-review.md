@@ -17,3 +17,9 @@ At 390 px one graph node clipped initially; tested zoom and pan restored the bou
 ## Source provenance
 
 The ledger records 235 bibliographic identities or inventory entries across 370 sightings, not 235 verified originals. Exact candidate and protected citations were compared with their recorded locations. Derivatives, indexed excerpts, unresolved items and bibliography-only matches are labeled at their access depth. The publisher identifiers and the readable PDF for Zhang and Norman are manifestations of one work. The preserved 2011 article and authors’ reply are not two independent trials. No content from a blocked source was treated as verified.
+
+## Canonical source cleanup
+
+A forward-only follow-up removes one inherited, non-rendering editorial note from the canonical source. All substantive prose, the diagram, the four typed relationships, source metadata, and both protected reading-depth sources are unchanged. The same four canonical citation locations move one line earlier; the other 366 inventory sightings and the original discovery and validation scope are unchanged.
+
+The adjusted canonical revision was retested at 1440 and 390 px. The six real diagram arrows, four note round trips, four graph destinations, 12 article routes, protected reading levels, two category membership links and one semantic category query passed again. The four adjacent text links also worked at 390 px with JavaScript disabled. Native topic relationships and legitimate source provenance remained present, and all 42 source pins were stable during retest. The canonical article no longer invokes the editorial template. This correction does not add another reviewed article.

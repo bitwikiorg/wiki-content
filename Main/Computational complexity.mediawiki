@@ -1,10 +1,9 @@
-{{Source status|status=Wave 6 compiled article|note=Computational-complexity concept grounded in theoretical computer science.}}
 {{Knowledge object
  |title=Computational complexity
  |entity_type=Concept
  |domain=Computer science, Mathematics
  |status=Established
- |provenance=V2 public corpus; Wave 6 compiled context
+ |provenance=Hartmanis and Stearns (1965); Cook, The P Versus NP Problem; Stanford Encyclopedia of Philosophy, Computability and Complexity
 }}
 {{Reading depth|base=Computational complexity|current=Core}}
 
@@ -13,31 +12,42 @@
 == Overview ==
 '''Computational complexity''' studies how much computational resource is required to solve problems as input size grows.
 
-Common resources include time, memory, communication, randomness, parallelism, and circuit size.
+The model determines what counts as a step and how input size is measured. Time can count machine steps and space can count memory units. Other measures apply to particular models, including communication, random bits, parallel depth, and circuit size.<ref>Juris Hartmanis and Richard E. Stearns, [https://doi.org/10.1090/S0002-9947-1965-0170805-7 “On the Computational Complexity of Algorithms”], ''Transactions of the American Mathematical Society'' 117, 1965, pp. 285–306, §I, pp. 285–286 (machine steps).</ref><ref name="sep">[https://plato.stanford.edu/archives/spr2026/entries/computability/ ''Computability and Complexity''], Stanford Encyclopedia of Philosophy, Spring 2026 archive, §4.</ref>
 
 == Problems and algorithms ==
 Complexity theory primarily classifies computational problems, while algorithm analysis studies the resource use of particular algorithms.
 
-A problem can have many algorithms with different resource costs.
+A problem can have many algorithms with different resource costs. A bound for one [[Algorithm|algorithm]] does not establish the best possible bound for the problem.<ref name="sep"/>
 
 == Asymptotic growth ==
 Resource use is commonly expressed as a function of input size n.
 
-Asymptotic notation such as O(n), O(n log n), O(n²), or exponential bounds describes growth while abstracting away machine-specific constants.
+Asymptotic upper bounds such as O(n), O(n log n), O(n²), or O(2ⁿ) describe how a cost can grow for sufficiently large n, up to a constant factor. An upper bound need not be tight and does not give an exact operation count.<ref>[https://xlinux.nist.gov/dads/HTML/bigOnotation.html “Big-O notation”], NIST Dictionary of Algorithms and Data Structures.</ref>
 
 This is not the same as measured wall-clock performance.
 
 == Complexity classes ==
 A complexity class groups problems solvable under specified resource bounds and computational models.
 
-Important examples include P, NP, PSPACE, and EXPTIME.
-
-Relations among classes can encode major open questions such as P versus NP.
+'''P''' contains the decision problems decidable in deterministic polynomial time. '''NP''' contains the decision problems whose yes instances have polynomial-length certificates checkable in deterministic polynomial time; no certificate is accepted for a no instance. P is contained in NP. Whether the two classes are equal is open.<ref>Stephen Cook, [https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf ''The P Versus NP Problem''], Clay Mathematics Institute, pp. 1–2.</ref> Other resource bounds give classes such as PSPACE (polynomial space) and EXPTIME (deterministic exponential time).<ref name="sep"/>
 
 == Worst, average, and parameterized views ==
 Complexity can be studied under worst-case, average-case, amortized, smoothed, parameterized, or distribution-specific assumptions.
 
-A worst-case bound does not directly predict every practical input.
+Worst-case cost is the maximum over inputs of a given size. Average-case cost is an expectation under a stated input distribution. Amortized analysis instead controls the total cost over a sequence of operations and does not require a probability distribution.
+
+== Example: two ways to find a key ==
+Suppose a sorted list has 15 distinct keys and allows direct access to any position. Count one key comparison per inspected position. A linear scan checks positions in order; binary search checks a midpoint and discards the half that cannot contain the key.<ref>[https://xlinux.nist.gov/dads/HTML/linearSearch.html “Linear search”] and [https://xlinux.nist.gov/dads/HTML/binarySearch.html “Binary search”], NIST Dictionary of Algorithms and Data Structures.</ref>
+
+For an arbitrary key in this list, the worst cases are 15 comparisons for the scan and 4 for binary search. But if every request asks for the first key, the scan needs just 1 comparison. Binary search checks positions 8, 4, 2, and 1, still taking 4. That particular workload does not reverse the worst-case growth rates; it illustrates why a worst-case bound alone does not predict a given request.
+
+{{#mermaid:graph TD;
+  A["Find first key"];
+  B["Scan: 1"];
+  C["Binary: 4"];
+  A --> B;
+  A --> C;
+}}
 
 == Computability and complexity ==
 [[Computability]] asks whether an effective solution exists at all.
@@ -51,12 +61,15 @@ computable ≠ tractable
 </pre>
 
 == Related concepts ==
-[[Algorithm]], [[Computability]], and [[Turing completeness]] distinguish resource classification from computability and universality.
+[[Turing completeness]] concerns which computations a model can express, not the resources it needs to express them.
+
+* [[Related to::Computability]] asks whether an effective solution exists.
+* [[Related to::Algorithm]] is a particular procedure whose cost can be analyzed.
+
+{{#knowledgegraph:nodes=Computational complexity|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
-* standard computational-complexity texts.
-* Stanford Encyclopedia of Philosophy, “Computability and Complexity”.
-* ACM CS2023 foundations.
+<references />
 
 [[Category:Computer science]]
 [[Category:Mathematics]]

@@ -1,10 +1,9 @@
-{{Source status|status=Wave 0 compiled rewrite|note=Core article normalized against Turing, NIST, SEP, ACM/IEEE-CS, and Wave 0 shared context.}}
 {{Knowledge object
  |title=Computation
  |entity_type=Concept
  |domain=Computer science
  |status=Established
- |provenance=V2 public corpus; Wave 0 compiled context
+ |provenance=Turing (1937); NIST Dictionary of Algorithms and Data Structures; Stanford Encyclopedia of Philosophy, Computation in Physical Systems
 }}
 {{Reading depth|base=Computation|current=Core}}
 
@@ -22,10 +21,10 @@ Two levels should be distinguished.
 
 '''Concrete computation''' concerns physical systems that implement computational structures. A laptop, calculator, microcontroller, or quantum processor is a physical system whose organization permits it to realize computations.
 
-A physical system can also be ''modeled'' computationally without itself being a computer. Simulating a hurricane does not by itself establish that a hurricane literally implements the same computation as the simulation.
+A physical system can also be ''modeled'' computationally without itself being a computer. Simulating a hurricane does not by itself establish that the hurricane implements the same computation as the simulation.<ref name="physical">[https://plato.stanford.edu/archives/spr2026/entries/computation-physicalsystems/ ''Computation in Physical Systems''], Stanford Encyclopedia of Philosophy, Spring 2026 archive, §§1, 2.1 and 2.5.</ref>
 
 == Computational models ==
-A [[Model|model]] of computation specifies the abstract resources and operations available to a computing system. It normally identifies some combination of:
+A model of computation specifies the abstract resources and operations available to a computing system.<ref>[https://xlinux.nist.gov/dads/HTML/modelOfComputation.html “Model of computation”], NIST Dictionary of Algorithms and Data Structures.</ref> It normally identifies some combination of:
 
 * '''state''' or configuration;
 * allowable operations;
@@ -41,12 +40,25 @@ A [[Algorithm|algorithm]] is a method or procedure. A [[Program (computing)|prog
 
 This distinction allows the same algorithm to be represented by different programs and executed by different machines while remaining equivalent at a chosen level of abstraction.
 
+== Example: checking parity ==
+Start in a state called even, and read one bit at a time. A 0 leaves the state unchanged; a 1 switches between even and odd. On input 101 the states are odd, odd, then even, so the input contains an even number of 1s. A program can store that state as a Boolean value. A physical device could instead use two switch positions to represent the same two states. The trace below shows one execution on one input, not the rule itself.
+
+{{#mermaid:graph TD;
+  A["Start: even"];
+  B["1: odd"];
+  C["0: odd"];
+  D["1: even"];
+  A --> B;
+  B --> C;
+  C --> D;
+}}
+
 == Computability ==
 '''[[Computability]]''' asks whether a problem or function can be computed by an effective procedure under a stated model.
 
-Turing's 1936 work introduced the machine model now called a Turing machine and showed that some precisely stated mathematical problems are not computable by such procedures. Other formalizations developed by Church, Post, Kleene, and others proved equivalent for the classical notion of effective calculability, motivating the Church–Turing thesis.
+Turing introduced the machine model now called a Turing machine and used it to show limits on what a procedure can compute.<ref>A. M. Turing, [https://doi.org/10.1112/plms/s2-42.1.230 “On Computable Numbers, with an Application to the Entscheidungsproblem”], ''Proceedings of the London Mathematical Society'', series 2, 42(1), 1937, pp. 230–265, §§1–2, 8 and 11.</ref> He later proved that, for functions on the positive integers, his machine-based notion agrees with Church’s λ-definability and general recursiveness.<ref>A. M. Turing, [https://doi.org/10.2307/2268280 “Computability and λ-definability”], ''Journal of Symbolic Logic'' 2(4), 1937, pp. 153–163, p. 153.</ref>
 
-The Church–Turing thesis is not simply a theorem inside one formal system. It connects an informal notion—effective calculation—with formal models of computation.
+The Church–Turing thesis connects the informal notion of effective calculation with a formal notion of computability. Equivalence among formal models helps support the thesis but does not, by itself, prove that any model captures the informal notion.<ref>[https://plato.stanford.edu/archives/spr2026/entries/church-turing/ ''The Church–Turing Thesis''], Stanford Encyclopedia of Philosophy, Spring 2026 archive, §1.</ref>
 
 == Complexity ==
 Computability and [[Computational complexity|computational complexity]] answer different questions.
@@ -54,23 +66,26 @@ Computability and [[Computational complexity|computational complexity]] answer d
 * Computability: can the problem be solved algorithmically at all?
 * Complexity: how many resources are required?
 
-A problem may therefore be computable in principle while requiring impractical time or memory at relevant input sizes.
+A problem may therefore be computable in principle while requiring impractical time or memory at relevant input sizes.<ref>[https://plato.stanford.edu/archives/spr2026/entries/computability/ ''Computability and Complexity''], Stanford Encyclopedia of Philosophy, Spring 2026 archive, §4.</ref>
 
 == Interaction and nondeterminism ==
-Not every computation is a single deterministic input-to-output calculation. Systems may be interactive, concurrent, distributed, randomized, probabilistic, reactive, or long-running. In such cases, behavior may depend on messages, external events, timing, randomness, or other agents.
+Not every computation is a single deterministic input-to-output calculation. Systems may be interactive, concurrent, distributed, randomized, probabilistic, reactive, or long-running. In such cases, behavior may depend on messages, external events, timing, randomness, or other agents. A nondeterministic transition rule allows more than one next step without necessarily assigning probabilities. A probabilistic automaton, by contrast, specifies probabilities for its transitions.<ref>Michael O. Rabin, [https://doi.org/10.1016/S0019-9958(63)90290-0 “Probabilistic Automata”], ''Information and Control'' 6(3), 1963, pp. 230–245, pp. 230–231.</ref>
 
 == Applications ==
-Computation underlies software, digital communication, databases, scientific simulation, cryptography, control systems, machine learning, graphics, robotics, bioinformatics, and embedded systems.
+Computation underlies software, digital communication, databases, scientific simulation, cryptography, control systems, machine learning, graphics, robotics, bioinformatics, and embedded systems. For an illustration of this breadth, the CS2023 curriculum includes separate areas for graphics, networking, data management, and specialized platform development.<ref>[https://csed.acm.org/knowledge-areas/ ''Computer Science Curricula 2023'', Knowledge Areas], ACM, IEEE Computer Society and AAAI.</ref>
 
-The concept also appears in philosophy of mind, cognitive science, physics, and biology, where researchers debate when a physical or biological process should count as computation rather than merely being describable by a computational model.
+The concept also appears in philosophy of mind, cognitive science, physics, and biology, where researchers debate when a physical or biological process should count as computation rather than merely being describable by a computational model.<ref name="physical"/>
 
-== Epistemic notes ==
+== Scope across disciplines ==
 Computation is an established central concept, but its boundary is context-dependent. Formal computer science, engineering practice, philosophy of computation, natural computation, and cognitive science sometimes use different criteria. Claims about computational power or impossibility should therefore name the model and resource assumptions.
 
+== Related concepts ==
+* [[Related to::Computability]] concerns whether any effective procedure can solve a given problem.
+* [[Related to::Computational complexity]] concerns what resources a procedure requires.
+
+{{#knowledgegraph:nodes=Computation|properties=Related to|depth=1|width=100%|height=350px}}
+
 == References ==
-* Alan M. Turing, "On Computable Numbers, with an Application to the Entscheidungsproblem", ''Proceedings of the London Mathematical Society'' s2-42, 230–265 (1937). DOI: 10.1112/plms/s2-42.1.230.
-* [https://www.nist.gov/dads/HTML/modelOfComputation.html NIST DADS — Model of computation]
-* [https://plato.stanford.edu/entries/computation-physicalsystems/ Stanford Encyclopedia of Philosophy — Computation in Physical Systems]
-* [https://csed.acm.org/knowledge-areas/ ACM/IEEE-CS CS2023 — Knowledge Areas]
+<references />
 
 [[Category:Computer science]]

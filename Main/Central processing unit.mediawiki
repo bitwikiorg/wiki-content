@@ -11,8 +11,6 @@
 
 {{:Central processing unit/Simple}}
 
-== Canonical semantic relationships ==
-
 == Boundaries and organization ==
 
 {| class="wikitable"
@@ -28,6 +26,23 @@
 |-
 | [[Related to::Compiler|Compiler]] || Translates programs into target instructions, subject to language and ABI semantics
 |}
+
+== From package to scheduling context ==
+
+A processor package is the physical unit containing the processor. A core is an execution unit within it, and a hardware thread is an execution context a core provides. The operating system can schedule runnable software threads on the logical CPUs it sees; a software thread is work to run, not a piece of the processor.<ref name="linux-topology">Linux kernel documentation, [https://www.kernel.org/doc/html/latest/arch/x86/topology.html x86 Topology], §§4.2–4.3, “Cores” and “Threads”.</ref>
+
+For one Intel Core i5-12400 package, Intel specifies six cores and twelve hardware threads. With all twelve hardware contexts exposed and online, Linux can see twelve logical CPUs. This is a count of scheduling contexts, not twelve physical cores. Hardware threads on the same core share execution resources, so doubling the context count does not imply doubling throughput.<ref>Intel, [https://www.intel.com/content/www/us/en/products/sku/134586/intel-core-i512400-processor-18m-cache-up-to-4-40-ghz/specifications.html Core i5-12400 specifications], SKU 134586, “CPU Specifications”.</ref><ref name="linux-topology" /><ref>Intel, [https://cdrdv2-public.intel.com/789583/325462-sdm-vol-1-2abcd-3abcd-4.pdf Intel 64 and IA-32 Architectures Software Developer’s Manual], document 325462, Vol. 1, §2.2.8.</ref>
+
+{{#mermaid:graph TD;
+  P["One i5-12400 package"] -- contains --> C["6 physical cores"];
+  C -- provide in total --> H["12 hardware contexts"];
+  H -- if all exposed and online --> L["12 Linux logical CPUs"];
+}}
+''The first two arrows describe the processor; the last shows how its contexts appear to Linux under the stated assumption.''
+
+=== Related topics ===
+
+{{#knowledgegraph:nodes=Central processing unit|properties=Related to|depth=1|width=100%|height=350px}}
 
 == Incoming relationships ==
 

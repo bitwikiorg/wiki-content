@@ -1,60 +1,61 @@
-{{Source status|status=Wave 6 compiled article|note=Computability concept grounded in recursion theory and theoretical computer science.}}
 {{Knowledge object
  |title=Computability
  |entity_type=Concept
  |domain=Computer science, Mathematics, Philosophy
  |status=Established
- |provenance=V2 public corpus; Wave 6 compiled context
+ |provenance=Turing (1937), Computability and λ-definability; Stanford Encyclopedia of Philosophy, Computability and Complexity
 }}
 {{Reading depth|base=Computability|current=Core}}
 
 = Computability =
 
 == Overview ==
-'''Computability''' studies which functions and problems can be solved by effective procedures under formal models of computation.
-
-It asks what can be computed in principle, independently of whether the computation is practical.
+'''Computability''' concerns which functions can be computed and which problems can be solved by effective procedures under formal models of computation. It asks whether a procedure exists in principle, not whether it is practical.<ref name="computability">[https://plato.stanford.edu/archives/spr2026/entries/computability/ ''Computability and Complexity''], Stanford Encyclopedia of Philosophy, Spring 2026 archive, §§2.2–2.4 and §4.</ref>
 
 == Computable functions ==
-A function is Turing-computable when some [[Turing machine]] produces the correct output for every valid input and halts.
+A [[Turing machine]] computes a function by halting with its value on each input where the function is defined. A '''total computable function''' is defined on every input in its specified input set, so the machine must halt with a value on every such input. A '''partial computable function''' can be undefined on some inputs. In the convention where a halt returns a valid value, the machine runs forever on inputs where the function is undefined.<ref name="computability"/>
 
-Equivalent models include lambda-definability and general recursive functions.
+For functions on the positive integers, Turing showed that his notion of computable function agrees with λ-definability and general recursiveness.<ref>A. M. Turing, [https://doi.org/10.2307/2268280 “Computability and λ-definability”], ''Journal of Symbolic Logic'' 2(4), 1937, pp. 153–163, p. 153.</ref>
 
 == Decision problems ==
-A decision problem asks for a yes/no answer for inputs.
-
-A problem is decidable if an algorithm halts with the correct answer on every input.
-
-Some problems are undecidable.
+A decision problem asks which inputs belong to a set. The set is '''decidable''' if one algorithm always halts and answers yes for members and no for nonmembers. Equivalently, its yes/no indicator is a total computable function. A set is '''recognizable''' if a procedure accepts every member and never accepts a nonmember. On nonmembers it may reject or run forever.<ref name="computability"/>
 
 == Halting problem ==
-The halting problem asks whether an arbitrary program/machine will halt on an input.
+The halting problem asks whether a given program or machine will halt on a given input. No general algorithm correctly decides all such pairs. The set of halting pairs is recognizable: simulate the given machine and accept when it halts. A simulation that is still running does not by itself establish that the machine never halts.<ref name="computability"/>
 
-No general algorithm can decide this correctly for all program/input pairs.
+== Example: a fixed step limit ==
+Suppose a simulator checks whether a machine on a given input has halted at the start or within eight moves. If so, it returns yes. Otherwise it returns no to the bounded question, even if the machine would halt on move nine. The test decides the bounded question because it always stops. In contrast, a procedure that returns the first halting step has no value for a machine that never halts. Simulating until the machine halts computes this partial function, not a decider for the unbounded question.
+
+{{#mermaid:graph TD;
+  A["Check through 8"];
+  B["Halted by 8"];
+  C["Not by 8"];
+  A --> B;
+  A --> C;
+}}
+
+The right branch leaves open whether the machine halts later.
 
 == Church–Turing thesis ==
-The Church–Turing thesis identifies formal Turing-computability with the informal notion of effective calculability.
-
-The thesis is supported by convergence among independent models and extensive practice, but it is not a formal theorem about an already formalized external concept.
+The Church–Turing thesis identifies formal Turing-computability with the informal notion of effective calculability. The equivalence of several formal models supports the thesis, but cannot by itself prove that any of them captures the informal notion.<ref>[https://plato.stanford.edu/archives/spr2026/entries/church-turing/ ''The Church–Turing Thesis''], Stanford Encyclopedia of Philosophy, Spring 2026 archive, §1.</ref>
 
 == Computability and complexity ==
-A problem can be computable yet require enormous resources.
-
-[[Computational complexity]] studies resource requirements after computability has established that a solution procedure exists.
-
-Therefore:
+A problem can be computable yet require enormous resources. [[Computational complexity]] studies the resources, such as time and space, that a computation uses as a function of input size.<ref name="computability"/>
 
 <pre>
 computable ≠ efficiently computable
 </pre>
 
 == Related concepts ==
-[[Computation]], [[Algorithm]], [[Turing machine]], and [[Computational complexity]] separate existence of an effective procedure from resource requirements.
+An [[Algorithm|algorithm]] specifies a procedure, while [[Computation|computation]] is its execution.
+
+* [[Related to::Turing machine]] provides a formal model for asking whether a procedure exists.
+* [[Related to::Computational complexity]] asks what resources a procedure requires.
+
+{{#knowledgegraph:nodes=Computability|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
-* Stanford Encyclopedia of Philosophy, “Computability and Complexity”.
-* SEP, “Turing Machines”.
-* recursion/computability theory texts.
+<references />
 
 [[Category:Computer science]]
 [[Category:Mathematics]]

@@ -1,10 +1,9 @@
-{{Source status|status=Wave 2 compiled article|note=Public philosophy/cognitive/knowledge-organization concept grounded in SEP and W3C SKOS.}}
 {{Knowledge object
  |title=Concept
  |entity_type=Concept
  |domain=Philosophy, Computer science
  |status=Established
- |provenance=V2 public corpus; Wave 2 compiled context
+ |provenance=Margolis and Laurence, Concepts; W3C SKOS Reference and OWL 2 Direct Semantics
 }}
 {{Reading depth|base=Concept|current=Core}}
 
@@ -15,7 +14,7 @@ A '''concept''' is a unit or constituent of thought or structured meaning used i
 
 Concepts help cognitive agents and information systems group particulars, recognize patterns and reason about kinds of things.
 
-The nature of concepts is disputed. Philosophers have treated concepts as mental representations, abilities, abstract objects or other structures.
+The nature of concepts is disputed. Philosophers have treated concepts as mental representations, abilities, abstract objects or other structures.<ref name="sep">Eric Margolis and Stephen Laurence, [https://plato.stanford.edu/archives/spr2026/entries/concepts/ ''Concepts''], Stanford Encyclopedia of Philosophy, Spring 2026 edition, §§1–2.</ref>
 
 == Concepts and words ==
 A concept is not the same thing as a word.
@@ -69,21 +68,21 @@ On this account, concepts are internal representational structures that particip
 * language;
 * decision-making.
 
-Different psychological theories propose prototype, exemplar, theory-like, symbolic or distributed representations.
+Different accounts emphasize typical features or links to explanatory knowledge, and differ in how they think such information is represented.<ref name="sep" /> In an exemplar account, classification can instead draw on information stored about particular examples, as in Medin and Schaffer's model.<ref>Douglas L. Medin and Marguerite M. Schaffer, [https://doi.org/10.1037/0033-295X.85.3.207 ''Context Theory of Classification Learning''], ''Psychological Review'' 85(3), 1978, pp. 207–238, abstract and p. 207.</ref>
 
 == Concepts as abilities ==
 Ability-based theories treat possessing a concept partly as having capacities to discriminate, infer, classify or use expressions appropriately.
 
 This avoids assuming that every concept is a stored internal symbol.
 
-It also emphasizes competence and use.
+It also emphasizes competence and use.<ref name="sep" />
 
 == Concepts as abstract objects ==
-Another tradition treats concepts as abstract entities such as Fregean senses.
+Another family of views treats concepts as abstract objects. Some accounts identify them with Fregean senses.
 
 On this view, different thinkers can grasp the same concept because concepts are not identical with private mental states.
 
-The challenge is explaining how minds stand in relation to such abstract objects.
+The challenge is explaining how minds stand in relation to such abstract objects.<ref name="sep" />
 
 == Concept structure ==
 Some concepts appear to have definitional structure.
@@ -92,12 +91,12 @@ Others appear prototype-like or theory-like.
 
 For example, mathematical concepts can often be defined with high precision, while biological/social concepts can have fuzzy or contested boundaries.
 
-A single universal theory of concept structure remains controversial.
+A single universal theory of concept structure remains controversial.<ref name="sep" />
 
 == Concepts in knowledge organization ==
 Knowledge organization systems often represent concepts explicitly.
 
-The W3C Simple Knowledge Organization System (SKOS) defines <code>skos:Concept</code> as a flexible resource representing an idea or notion in a concept scheme.
+The W3C Simple Knowledge Organization System (SKOS) defines <code>skos:Concept</code> as a class whose instances are resources representing concepts. A concept may be associated with a concept scheme.
 
 SKOS concepts can have:
 * preferred labels;
@@ -107,17 +106,31 @@ SKOS concepts can have:
 * related-concept links;
 * mappings to other concept schemes.
 
-SKOS deliberately avoids committing to one philosophical theory of concepts.
+SKOS does not use these vocabulary features to settle what concepts are in philosophy or psychology.<ref name="skos">Alistair Miles and Sean Bechhofer (eds.), [https://www.w3.org/TR/2009/REC-skos-reference-20090818/ ''SKOS Simple Knowledge Organization System Reference''], W3C Recommendation, 18 August 2009, §§3–5 and 8, especially §8.1 and §8.3 (conditions S22 and S24).</ref>
+
+== Example: direct and inferred links ==
+Suppose an index records Bicycle as a direct broader concept for Electric bicycle, and Vehicle as a direct broader concept for Bicycle. Both recorded links use <code>skos:broader</code>. Under the SKOS data model, these statements also imply that Vehicle is an ancestor of Electric bicycle via <code>skos:broaderTransitive</code>. They do not imply an additional <code>skos:broader</code> assertion between the two. This is an illustrative vocabulary, not a formal classification of all bicycles or vehicles.<ref name="skos" />
+
+{{#mermaid:graph TD;
+    A["Electric bicycle"];
+    B["Bicycle"];
+    C["Vehicle"];
+    A -->|Direct| B;
+    B -->|Direct| C;
+    A -. Inferred .-> C;
+}}
+
+The solid arrows show the two recorded links. The dotted arrow shows the ancestor inferred from them, not a new direct link. No arrow asserts that one OWL class is a subclass of another.
 
 == Concepts and classes ==
-Formal ontology languages often use '''classes''' to denote sets/categories of individuals satisfying class conditions.
+In the direct semantics of OWL 2, a class is interpreted as a set of individuals in the object domain.<ref>[https://www.w3.org/TR/2012/REC-owl2-direct-semantics-20121211/#Interpretations ''OWL 2 Web Ontology Language Direct Semantics'', Second Edition], W3C Recommendation, 11 December 2012, §2.2, class interpretation function.</ref>
 
 A concept and a formal class can correspond in some systems, but they should not be identified by definition.
 
-A concept can remain vague, contested or pragmatically defined while a formal class requires explicit semantics.
+A concept can remain vague, contested or pragmatically defined while a formal class has specified semantics. In particular, an asserted SKOS broader link does not by itself assert an OWL subclass relation.<ref name="skos" />
 
 == Concept schemes ==
-A concept scheme is an organized collection of concepts and semantic relationships.
+A concept scheme organizes concepts and may record their semantic relationships.
 
 Examples include:
 * thesauri;
@@ -125,17 +138,25 @@ Examples include:
 * taxonomies;
 * controlled vocabularies.
 
-Concept schemes usually support indexing and navigation more than heavy logical inference.
+Concept schemes can support indexing and navigation without requiring the full formal semantics of an OWL ontology.<ref name="skos" />
 
-== BITwiki application ==
-BITwiki uses Concept as a local entity type and also has a MediaWiki Concept namespace for semantic query structures.
+== Concepts in wiki software ==
+BITwiki uses Concept as an entity type. Separately, the Semantic MediaWiki extension uses its <code>Concept:</code> namespace to store queries for reuse. Neither use is a general definition of what a concept is.<ref>Semantic MediaWiki, [https://www.semantic-mediawiki.org/wiki/Help:Concepts ''Help: Concepts''], overview of reusable semantic queries.</ref>
 
-Those implementation roles should not be mistaken for a universal definition of a concept.
+== Related concepts ==
+An [[Entity]] can be the subject of a concept without being the concept itself. A [[Category]] groups items, and a [[Taxonomy]] organizes its subjects in a hierarchy.
+
+* [[Related to::Category]]
+* [[Related to::Entity]]
+* [[Related to::Taxonomy]]
+
+{{#knowledgegraph:nodes=Concept|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
-* [https://plato.stanford.edu/entries/concepts/ Stanford Encyclopedia of Philosophy — Concepts]
-* [https://www.w3.org/TR/skos-reference/ W3C — SKOS Reference]
-* [https://www.w3.org/TR/skos-primer/ W3C — SKOS Primer]
+<references />
+
+== Further reading ==
+* W3C, [https://www.w3.org/TR/skos-primer/ ''SKOS Simple Knowledge Organization System Primer''].
 
 [[Category:Philosophy]]
 [[Category:Computer science]]

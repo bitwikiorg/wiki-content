@@ -1,10 +1,9 @@
-{{Source status|status=Wave 6 compiled article|note=Computer-network concept grounded in networking literature.}}
 {{Knowledge object
  |title=Computer network
  |entity_type=Concept
  |domain=Computer science, Technology
  |status=Established
- |provenance=V2 public corpus; Wave 6 compiled context
+ |provenance=IETF IPv4 host and router requirements; ACM/IEEE-CS/AAAI Computer Science Curricula 2023
 }}
 {{Reading depth|base=Computer network|current=Core}}
 
@@ -13,7 +12,7 @@
 == Overview ==
 A '''computer network''' is a collection of interconnected computing devices that exchange data using communication links and protocols.
 
-Networks range from local device connections to global internetworks.
+Networks range from local device connections to global internetworks.<ref>ACM, IEEE Computer Society and AAAI. [https://doi.org/10.1145/3664191 ''Computer Science Curricula 2023''], §3, Networking and Communication (NC).</ref>
 
 == Nodes and links ==
 A network contains endpoints and intermediate devices connected through wired, wireless, optical, or virtual links.
@@ -35,10 +34,20 @@ A simplified Internet-oriented stack includes:
 * transport;
 * application.
 
-Layering separates responsibilities but real implementations can cross boundaries for performance or control.
+Layering separates responsibilities but real implementations can cross boundaries for performance or control.<ref name="hosts">IETF, [https://www.rfc-editor.org/rfc/rfc1122.html ''Requirements for Internet Hosts: Communication Layers''], RFC 1122, §§1.1.3, 2.3.3 and 3.3.1.1.</ref>
+
+== Example: one packet, two links ==
+A computer sends a print job to a printer on a different local network. Follow one IPv4 packet across two Ethernet links, with one router between them. Assume ordinary forwarding without address translation or source routing. The computer puts the packet into a frame addressed to the router's interface on the first link.<ref name="hosts" />
+
+The router follows its forwarding information and sends the packet in a new frame addressed to the printer on the second link. The IP destination remains the printer; the recipient of the Ethernet frame changes. This does not mean that every field of the IP header stays unchanged.<ref>IETF, [https://www.rfc-editor.org/rfc/rfc1812.html#section-5.2.1 ''Requirements for IP Version 4 Routers''], RFC 1812, §§5.2.1 and 5.2.4.3.</ref>
+
+{{#mermaid:graph TD;
+    A["Computer"] --> R["Router"];
+    R --> B["Printer"];
+}}
 
 == Internet ==
-The Internet is a global internetwork using the Internet Protocol family.
+The [[Internet]] is a global internetwork using the Internet Protocol family.
 
 It is an important computer network, but:
 
@@ -51,15 +60,24 @@ Private networks, local networks, sensor networks, data-center fabrics, and spec
 == Network and distributed system ==
 A network provides communication.
 
-A [[Distributed system]] adds coordinated application computation, replicated or partitioned state, failure handling, and system-level behavior across networked components.
+A [[Distributed system|distributed system]] adds coordinated behavior across networked components. It may also replicate or partition state or handle failures explicitly, depending on its design.
 
 == Related concepts ==
 [[Distributed system]] and [[System boundary]] distinguish communication substrate from the larger coordinated systems built on top of networks.
 
+== Knowledge graph ==
+[[Related to::Internet]]
+[[Related to::Distributed system]]
+[[Related to::System boundary]]
+
+{{#knowledgegraph:nodes=Computer network|properties=Related to|depth=1|width=100%|height=350px}}
+
 == References ==
+<references />
+
+== Further reading ==
 * Kurose & Ross, ''Computer Networking: A Top-Down Approach''.
 * Tanenbaum & Wetherall, ''Computer Networks''.
-* ACM CS2023.
 
 [[Category:Computer science]]
 [[Category:Technology]]

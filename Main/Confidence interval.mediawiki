@@ -1,9 +1,22 @@
-{{Reading depth|base=Confidence interval}}
+{{Reading depth|base=Confidence interval|current=Core}}
 
-A '''confidence interval''' is a range calculated by a statistical procedure with a stated coverage rate. For a 95% procedure, if sampling and interval construction were repeated under the assumed model, at least 95% of the intervals should contain the true parameter when coverage is guaranteed, or about 95% when coverage is approximate. The parameter is fixed in this interpretation. After the interval is calculated, 95% is not a probability assigned to the parameter lying between those particular endpoints.<ref name="nist">NIST/SEMATECH, [https://itl.nist.gov/div898/handbook/prc/section1/prc14.htm ''What are confidence intervals?''], ''e-Handbook of Statistical Methods''.</ref>
+A '''confidence interval''' is a range calculated by a statistical procedure with a stated coverage rate. For a 95% procedure, if sampling and interval construction were repeated under the assumed model, the long-run share of intervals containing the true parameter would be at least 95% for a procedure that guarantees that level, or about 95% for one calibrated approximately. The parameter is fixed in this interpretation. After the interval is calculated, 95% is not a probability assigned to the parameter lying between those particular endpoints.<ref name="nist">NIST/SEMATECH, [https://itl.nist.gov/div898/handbook/prc/section1/prc14.htm ''What are confidence intervals?''], ''e-Handbook of Statistical Methods''.</ref>
 
 == A mean measured with noise ==
 Suppose a stable measurement process produces 25 independent normally distributed readings with sample mean 10.0 units. In this illustrative model the population standard deviation is known to be 2.0 units. The standard error of the mean is 2/√25 = 0.4 units; a two-sided 95% normal interval is 10.0 ± 1.96 × 0.4, or approximately [9.22, 10.78] units. The interval estimates the process mean, not the range of an individual future reading. When the population standard deviation is unknown, the corresponding interval for independent normal data estimates it from the sample and uses a Student t critical value.<ref name="nist" /><ref name="mean">NIST/SEMATECH, [https://itl.nist.gov/div898/handbook/eda/section3/eda352.htm ''Confidence Limits for the Mean''], ''e-Handbook of Statistical Methods''.</ref>
+
+== A mean is not the next reading ==
+Now predict one new reading, independent of the original 25 and from the same normal process. The difference between the next reading and the original sample mean has mean zero. Because the two are independent, their variances add: the variance of that difference is 2² + 2²/25. The 95% normal prediction interval for one new reading is therefore 10.0 ± 1.96 × 2√(1 + 1/25), or approximately [6.00, 14.00] units. It is wider because it includes variability in the next reading as well as uncertainty in the estimated mean. In repetitions that draw both a new sample and an independent next reading, the prediction procedure using the unrounded normal cutoff covers the next reading 95% of the time under this model. That is a different target from coverage of the fixed mean.<ref>NIST/SEMATECH, [https://itl.nist.gov/div898/software/dataplot/refman1/auxillar/predlimi.htm ''Prediction Limits (Mean)''], ''Dataplot Reference Manual'', discussion of prediction for a single future observation. Its formula uses estimated variance; the example here derives the known-variance case.</ref><ref>Pierre Youssef, [https://bpb-us-e1.wpmucdn.com/wp.nyu.edu/dist/e/20482/files/2021/01/Probability-and-statistics-NYUAD.pdf#page=70 ''Probability and Statistics''], NYU Abu Dhabi, 2020–2021, p. 70, known-variance prediction interval.</ref>
+
+{{#mermaid:graph TD;
+    A["Same sample"];
+    B["Mean: 9.22–10.78"];
+    C["Next: 6–14"];
+    A --> B;
+    A --> C;
+}}
+
+The branches compare two targets under the same model, not two confidence levels. Endpoints are approximate; the lengths of the boxes are not to scale.
 
 == Coverage belongs to the procedure ==
 The same number printed on two intervals does not guarantee the same reliability. An interval computed as though repeated readings were independent can be too narrow when they drift together. Even correct sampling coverage for the process mean does not address a miscalibrated instrument or a sample that systematically excludes part of the intended population. A [[Bootstrap (statistics)|bootstrap interval]] depends on whether its resampling scheme represents the relevant variation for that statistic. Even with independent observations, ordinary resampling can misrepresent uncertainty about the endpoint of a uniform distribution: the resample often repeats the observed maximum exactly, but a fresh sample almost surely does not reach the population endpoint.<ref name="bickel-freedman">Peter J. Bickel and David A. Freedman, [https://doi.org/10.1214/aos/1176345637 ''Some Asymptotic Theory for the Bootstrap''], ''Annals of Statistics'' 9, 1196–1217 (1981), §6, counterexample 2.</ref> Reporting the parameter, sampling design and construction method makes the coverage claim assessable.
@@ -14,6 +27,13 @@ A prediction interval instead targets a future observation or another unobserved
 * [[Bayesian inference]]
 * [[Measurement]]
 * [[Selection bias]]
+
+== Related concepts ==
+* [[Related to::P-value]]
+* [[Related to::Bootstrap (statistics)]]
+* [[Related to::Bayesian inference]]
+
+{{#knowledgegraph:nodes=Confidence interval|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
 <references />

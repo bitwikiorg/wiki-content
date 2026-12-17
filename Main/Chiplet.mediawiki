@@ -10,10 +10,27 @@
 
 '''Reading depth:''' [[Chiplet/Simple|Simple]] · [[Chiplet/Technical|Technical]]
 
+== Which data stays on a chiplet? ==
+
+The non-stacked AMD EPYC 7003 design illustrates what a die boundary changes. In one socket, a processor core and its local L3 cache are on the same core chiplet. If that L3 supplies the data, the core can receive it without crossing to the I/O die. If the data instead comes from main memory, it passes through the memory controller on the separate I/O die and then over a die-to-die link to the core chiplet. The package contains both paths.<ref>AMD. [https://docs.amd.com/api/khub/documents/cdbcpYJAub6P1i3lB2DRJg/content AMD EPYC 7003 Series Microarchitecture Overview], publication 57075, rev. 3.0, §§2.2, 2.4–2.5 (Figs. 2-2, 2-4 and 2-5).</ref>
+
+{{#mermaid:graph TD;
+  L["Local L3"] -- Same die --> C["Core"];
+  M["Main memory"] --> I["I/O die controller"];
+  I -- Die link --> C;
+}}
+''Arrows show data returning toward the core. These are two possible sources; an L3 miss does not always go to main memory.''
+
 == Related topics ==
-* [[Integrated circuit]]
-* [[Semiconductor packaging]]
+* [[Related to::Integrated circuit|Integrated circuit]]
+* [[Related to::Semiconductor packaging|Semiconductor packaging]]
 * [[Semiconductor foundry]]
 * [[High-bandwidth memory]]
+
+{{#knowledgegraph:nodes=Chiplet|properties=Related to|depth=1|width=100%|height=350px}}
+
+== References ==
+<references />
+
 [[Category:Electronics]]
 [[Category:Engineering]]

@@ -1,68 +1,56 @@
-{{Source status|status=Wave 5 compiled article|note=Logical consistency concept grounded in proof theory and model theory.}}
 {{Knowledge object
  |title=Consistency (logic)
  |entity_type=Concept
  |domain=Mathematics, Philosophy
  |status=Established
- |provenance=V2 public corpus; Wave 5 compiled context
 }}
 {{Reading depth|base=Consistency (logic)|current=Core}}
 
 = Consistency (logic) =
 
-== Overview ==
-'''Logical consistency''' is a property of a set of statements or formal system indicating that contradiction or triviality is not derivable under the relevant logic.
+'''Logical consistency''' concerns whether statements can hold together under a specified logic. There are two ways to ask: can the proof rules derive a contradiction, and is there a model in which all the statements are true? In classical first-order logic these tests agree; the first uses proofs, the second uses models.<ref name="OLP">Open Logic Project. [https://builds.openlogicproject.org/content/first-order-logic/proof-systems/introduction.pdf “Introduction”], ''Proof Systems'', §1, final consistency and satisfiability equivalence.</ref>
 
-The exact formulation depends on the logic and proof system.
+== Proofs and models ==
 
-== Syntactic consistency ==
-In a classical setting, a theory T is syntactically consistent if there is no formula φ such that:
+* '''Syntactic consistency.''' In a classical proof calculus, a theory ''T'' is consistent if no sentence ''φ'' has both ''T'' ⊢ ''φ'' and ''T'' ⊢ ¬''φ''. Classically, a contradiction allows every sentence to be derived (explosion). Paraconsistent logics block this inference: deriving a contradiction need not make every sentence derivable.<ref>Graham Priest, Koji Tanaka, and Zach Weber. [https://plato.stanford.edu/entries/logic-paraconsistent/ “Paraconsistent Logic”], ''Stanford Encyclopedia of Philosophy'', §1.</ref>
+* '''Satisfiability.''' A theory is satisfiable under a semantics if at least one model makes every sentence in it true. For propositional logic, a model is a truth assignment; for classical first-order logic, it is a structure interpreting the language. One interpretation that fails is not enough to show unsatisfiability; all interpretations must fail.<ref name="OLP"/>
+* '''Why the tests agree.''' Soundness of the classical first-order calculus means that any sentence derivable from ''T'' must hold in every model of ''T''. Thus a model rules out deriving both a sentence and its negation. Conversely, if ''T'' has no model, every sentence is a semantic consequence of ''T'' (there is no countermodel). Completeness of the classical first-order calculus then makes every sentence, including a sentence and its negation, derivable from ''T''.<ref name="OLP"/>
 
-<pre>
-T ⊢ φ
-and
-T ⊢ ¬φ
-</pre>
+== Worked example ==
 
-Equivalent formulations may define consistency by requiring that not every formula be derivable.
+Take the two premises ''P'' and ''P'' → ''Q''. Assigning both ''P'' and ''Q'' true satisfies them. Now add ¬''Q''. No assignment works: the first premise forces ''P'' true, and the conditional then forces ''Q'' true. The proof test gives the same result: derive ''Q'' by modus ponens from the first two premises, while ¬''Q'' is itself a premise.<ref>Open Logic Project. [https://forallx.openlogicproject.org/html/Ch17.html “Basic rules for TFL”], ''forall x: Calgary'', chapter 17, §17.4 (conditional elimination).</ref>
 
-== Semantic consistency ==
-A set of statements is satisfiable when there is a model in which they are all true.
+{{#mermaid:%%{init: { "themeVariables": { "fontSize": "16px" } } }%%
+graph TD;
+    A["P and P → Q"];
+    B["P = Q = true fits"];
+    C["Add ¬Q"];
+    D["No assignment fits"];
+    A --> B;
+    A --> C;
+    C --> D;
+}}
 
-Soundness guarantees that satisfiability implies syntactic consistency.
+== What consistency does not establish ==
 
-For classical first-order logic, completeness also connects consistency to satisfiability.
-
-== Consistency is not truth ==
-A consistent theory can still be false about the world.
-
-Consistency only rules out a particular kind of internal logical failure.
-
-Therefore:
-
-<pre>
-consistency ≠ truth
-</pre>
-
-== Consistency and completeness ==
-Logical consistency is also distinct from completeness.
-
-A consistent formal theory may leave some statements undecided.
-
-Gödel's incompleteness theorems show strong limits on sufficiently expressive formal systems containing arithmetic.
-
-== Relative consistency ==
-A consistency proof usually relies on some background theory.
-
-Showing that theory A has a model if theory B is consistent establishes relative consistency rather than an assumption-free guarantee.
+* '''Truth about the world.''' A model shows that the statements can hold together, not that the model describes the system being studied.
+* '''Completeness of a theory.''' A theory is complete in this sense if it proves each sentence or its negation. In the worked example before adding ¬''Q'', an unused variable ''R'' can be true in one satisfying assignment and false in another. By soundness, neither ''R'' nor ¬''R'' follows. This notion of completeness is different from completeness of a proof calculus.<ref name="OLP"/>
+* '''A proof of its own consistency.''' Gödel's second incompleteness theorem limits what a consistent, effectively axiomatized theory with enough arithmetic can prove: it cannot prove its own consistency as expressed by the usual formalized consistency statement. This is a result about what a particular theory can prove, not a limitation on the completeness of the classical first-order calculus established by Gödel’s earlier completeness theorem.<ref>Panu Raatikainen. [https://plato.stanford.edu/entries/goedel-incompleteness/ “Gödel's Incompleteness Theorems”], ''Stanford Encyclopedia of Philosophy'', §§3.1–3.2.</ref><ref name="OLP"/>
+* '''An assumption-free guarantee.''' A relative consistency proof shows that consistency of one theory entails consistency of another, for example by a model construction justified in an appropriate background theory.<ref>Joan Bagaria. [https://plato.stanford.edu/entries/set-theory/index.html “Set Theory”], ''Stanford Encyclopedia of Philosophy'', §§6.3–7 (relative-consistency example using the constructible universe).</ref>
 
 == Related concepts ==
-[[Inference]], [[Description logic]], [[Ontology]], [[Database]], and [[Distributed system]] clarify how logical consistency differs from database and distributed-system consistency notions.
+
+[[Inference]] supplies the rules used in the proof test. In [[Description logic]], an [[Ontology|ontology]] can be checked for consistency by asking whether it has a model; this is the definition used by OWL 2 Direct Semantics.<ref>Boris Motik, Peter F. Patel-Schneider, and Bernardo Cuenca Grau, eds. [https://www.w3.org/TR/owl2-direct-semantics/#Inference_Problems ''OWL 2 Web Ontology Language Direct Semantics''], W3C Recommendation, 11 December 2012, §2.5.</ref> By contrast, consistency in a [[Database|database]] or [[Distributed system|distributed system]] can refer to integrity constraints or to what clients observe across copies; those are not the classical proof test above.
+
+* [[Related to::Inference]]
+* [[Related to::Description logic]]
+* [[Related to::Ontology]]
+
+{{#knowledgegraph:nodes=Consistency (logic)|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
-* Encyclopedia of Mathematics, “Consistency”.
-* Open Logic Project.
-* Gödel completeness/incompleteness literature.
+
+<references />
 
 [[Category:Mathematics]]
 [[Category:Philosophy]]

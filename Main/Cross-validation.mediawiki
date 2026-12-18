@@ -5,6 +5,27 @@
 == What the score represents ==
 For example, partition 12 independent observations into three folds of four. Train on eight at a time and score four previously withheld observations. If the models correctly predict 3, 2 and 4 observations respectively, the pooled accuracy is 9/12, or 75%. This evaluates models fitted on eight observations under the specified split. It is neither an independent test of a final refit on all 12 nor evidence that future populations will have the same accuracy. For unequal fold sizes, pool per-observation losses or weight fold means when the target is the average loss per observation; some metrics require a different aggregation rule.
 
+=== When pooling changes which pairs count ===
+
+An accuracy score counts correctly classified records, but the area under the receiver operating characteristic curve (ROC AUC) is a ranking measure. With no tied scores, it is the fraction of positive–negative pairs for which the positive case receives the higher score. Averaging a separate AUC for each held-out fold uses only pairs within those folds. Pooling all held-out scores before computing AUC also compares scores assigned by different fitted models.<ref>[https://link.springer.com/article/10.1007/s00180-022-01288-3 Riikka Numminen et al., “Quicksort leave-pair-out cross-validation for ROC curve analysis”], §2, discussion of pooled versus averaged k-fold cross-validation.</ref>
+
+In this constructed two-fold example, each fitted model scores one positive and one negative case in its own held-out fold. The grid compares every positive score with every negative score. A win means the positive score is higher.
+
+{| class="wikitable" style="font-size:16px;"
+|+ Positive–negative score comparisons
+! scope="col" | Positive score
+! scope="col" | Negative A: 0.8
+! scope="col" | Negative B: 0.1
+|-
+! scope="row" | A: 0.9
+| Win (same fold) || Win (different folds)
+|-
+! scope="row" | B: 0.2
+| Loss (different folds) || Win (same fold)
+|}
+
+Both within-fold comparisons are wins, so the mean of the two fold AUCs is 1. Pooling adds the two cross-fold comparisons, one win and one loss, so the pooled AUC is 3/4 = 0.75. In the added comparisons the scores come from different fits, which need not put scores on comparable scales. Report which pairs the summary uses. This example does not establish a general direction of bias or a universally preferable aggregation rule.
+
 == Match the split to the prediction task ==
 To predict for new machines, hold out whole machines if several readings come from each one. A random split of readings may instead evaluate prediction for machines already seen. For forecasting, train on observations available before the forecast and test on later ones. Stratifying folds can preserve approximate class proportions, but it does not correct for repeated entities, future information, or an unrepresentative dataset. Kohavi's recommendation of ten stratified folds was for model selection on classification datasets like those tested with C4.5 and naive Bayes. It is not a rule for clustered or time-ordered data.<ref name="kohavi"/>
 
@@ -14,6 +35,13 @@ Any transformation learned from the data, including imputation, scaling or featu
 If many designs compete on the same folds, the best score can benefit from chance. In nested cross-validation, each outer training partition contains an inner procedure that chooses and fits a design. The outer fold scores that entire procedure, not the best inner score. Varma and Simon demonstrated the difference in simulations that included data with no class signal: selection with the reported cross-validation estimate could still give an overly favorable result.<ref name="varma">Sudhir Varma and Richard Simon, [https://doi.org/10.1186/1471-2105-7-91 ''Bias in error estimation when using cross-validation for model selection''], ''BMC Bioinformatics'' 7, 91 (2006).</ref>
 
 A [[Validation set|validation set]] guides development; a [[Test set|test set]] can assess the frozen procedure against independent data. Nested evaluation does not replace an independent test when the intended claim concerns a different population. A [[Bootstrap (statistics)|bootstrap]] instead typically draws with replacement to study variability; it is not the rotating holdout used in ordinary cross-validation.
+
+== Semantic relationships ==
+
+* [[Related to::Validation set]]
+* [[Related to::Test set]]
+
+{{#knowledgegraph:nodes=Cross-validation|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
 <references />

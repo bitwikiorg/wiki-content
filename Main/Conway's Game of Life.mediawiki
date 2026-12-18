@@ -9,9 +9,9 @@
 
 = Conway's Game of Life =
 
-'''Conway's Game of Life''' is a two-dimensional binary cellular automaton devised by mathematician John Horton Conway and introduced to a wide audience by Martin Gardner in the October 1970 issue of ''Scientific American''.<ref name="gardner">[https://www.scientificamerican.com/article/mathematical-games-1970-10/ Gardner, M. (1970), “Mathematical Games: The fantastic combinations of John Conway's new solitaire game ‘life’,” ''Scientific American'' 223(4), 120–123.]</ref>
+'''Conway's Game of Life''' is a two-dimensional binary cellular automaton devised by mathematician John Horton Conway and introduced to a wide audience by Martin Gardner in the October 1970 issue of ''Scientific American''.<ref name="gardner">[https://www.scientificamerican.com/article/mathematical-games-1970-10/ Gardner, M. (1970), “Mathematical Games: The fantastic combinations of John Conway's new solitaire game ‘life’,” ''Scientific American'' 223(4), 120–123.], p. 120 for the update rules. doi:10.1038/scientificamerican1070-120.</ref>
 
-Life evolves on a square lattice of cells. Each cell is either live or dead. All cells update simultaneously from the eight cells in their Moore neighborhood. The rule is commonly written '''B3/S23''': a dead cell is born when exactly three neighbors are live, and a live cell survives when two or three neighbors are live.
+Life is a kind of [[Automaton (computation)|automaton]] that evolves on a square lattice of cells. Each cell is either live or dead. All cells update simultaneously from the eight cells in their Moore neighborhood. The rule is commonly written '''B3/S23''': a dead cell is born when exactly three neighbors are live, and a live cell survives when two or three neighbors are live.
 
 Despite its name, Life is a mathematical dynamical system. Its cells are not biological organisms.
 
@@ -40,7 +40,7 @@ iff either:
 
 Otherwise the next state is dead.
 
-The update is synchronous.
+The update is synchronous: all neighbor counts come from generation ''t'', including counts for cells that will change in the next generation.<ref name="gardner" />
 
 == Birth and survival notation ==
 
@@ -70,7 +70,7 @@ Possible implementations include:
 
 Boundary conditions can alter pattern behavior.
 
-A glider on a torus can eventually wrap around and interact with itself, which does not happen in the same way on an infinite empty lattice.
+On a torus, opposite edges are identified. A glider can cross an edge and reappear on the opposite side without a collision. On the infinite lattice it can keep translating without returning to its starting coordinates.
 
 == Initial configuration ==
 
@@ -208,7 +208,7 @@ A universal construction can be enormous and slow relative to conventional hardw
 
 == Logical universality versus physical universality ==
 
-Universal computation is sometimes implemented through glider streams representing bits or signals.
+[[Computation]] in Life can use glider streams to represent bits or signals.
 
 The Life universe remains governed only by local cell updates.
 
@@ -250,7 +250,7 @@ A deterministic finite-state system must eventually enter a previously visited s
 
 Therefore every finite-board trajectory eventually becomes periodic, including the special case of a fixed point.
 
-This result does not imply that the infinite-lattice system is periodic.
+A single board of fixed size cannot provide the unbounded memory assumed by the universality claim. Its eventual recurrence does not imply that trajectories on the infinite lattice are periodic.
 
 == Sparse simulation ==
 
@@ -260,7 +260,7 @@ A sparse implementation can store only live cells.
 
 To compute the next generation, it counts neighbors for live cells and their nearby candidate birth sites.
 
-All cells with nonzero chance of changing must be considered.
+The candidates are the currently live cells and their neighbors. A dead cell outside this set has no live neighbors and cannot be born on the next tick.
 
 == Hashlife ==
 
@@ -298,6 +298,32 @@ current = next
 </pre>
 
 or an equivalent method preserving simultaneous state transition.
+
+=== Worked check: one seed, three update methods ===
+
+Take a 3×3 board with permanently dead cells outside it and no wraparound. Start with only the three cells of the middle row alive. In the table, <code>1</code> means live and <code>0</code> means dead. Each group of three digits is one board row from left to right. Each in-place sweep visits each cell exactly once and immediately overwrites its state.
+
+{| class="wikitable" style="font-size:16px;"
+|+ Board rows before and after one update
+! scope="col" | Method
+! scope="col" | Top
+! scope="col" | Middle
+! scope="col" | Bottom
+|-
+! scope="row" | Initial board
+| <code>000</code> || <code>111</code> || <code>000</code>
+|-
+! scope="row" | Correct: read the initial board throughout
+| <code>010</code> || <code>010</code> || <code>010</code>
+|-
+! scope="row" | Incorrect: in-place sweep, top left to bottom right
+| <code>011</code> || <code>101</code> || <code>000</code>
+|-
+! scope="row" | Incorrect: in-place sweep, bottom right to top left
+| <code>000</code> || <code>101</code> || <code>110</code>
+|}
+
+The correct update turns the middle row into the middle column; another correct update restores the initial row. In the forward sweep (left to right within each row, top to bottom), the top-middle cell is born before the top-right cell is checked. The top-right cell then sees that newborn cell and two live neighbors in the old middle row. Three neighbors incorrectly trigger a birth there; reading the original board gives only two neighbors, so the top-right cell should stay dead. The reverse sweep visits the cells in exactly the opposite order and produces a different wrong board. These boards are calculated from the stated rule, not copied from Gardner's illustration.
 
 == Pattern catalogs ==
 
@@ -356,6 +382,8 @@ Each stronger claim requires separate definitions and evidence.
 * [[Related to::Turing completeness]]
 * [[Related to::Emergence]]
 * [[Related to::Self-organization]]
+
+{{#knowledgegraph:nodes=Conway's Game of Life|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
 

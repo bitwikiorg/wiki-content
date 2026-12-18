@@ -7,8 +7,52 @@
 
 '''Cross-correlation''' compares two signals as one is shifted relative to the other. It can quantify linear association at different lags or locate an aligned pattern in two records. [[Related to::Autocorrelation]] is the special comparison of a signal with itself. Always state which series is shifted, the sign of the lag, and any centering or normalization: conventions differ.<ref name="ps">[https://online.stat.psu.edu/stat510/Lesson08 Penn State STAT 510, ''Lesson 8: Regression with ARIMA Errors, Cross Correlation Functions, and Relationships between 2 Time Series''].</ref>
 
+== Worked example: score and overlap at each lag ==
+
+Use real, finite records ''x'' = [1, 2, 0] and ''y'' = [0, 1, 2], indexed from zero and extended by zeros. Keep ''x'' fixed. At lag ''k'', multiply ''x''[''n''] by ''y''[''n'' + ''k''] and sum over ''n''. Positive lag here pairs a sample of ''x'' with a later sample of ''y''. This is an uncentered, unnormalized sum, not a Pearson correlation coefficient.
+
+The same real-valued sum can be obtained with <code>scipy.signal.correlate(y, x, mode="full")</code>, paired with the corresponding lags for that input order. The SciPy definition uses the second input at index ''n'' − ''k'', which is why the order matters.<ref>[https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.correlate.html SciPy documentation, <code>scipy.signal.correlate</code>], Notes (index convention and zero extension).</ref>
+
+The following plot is calculated from the two example records. Each dot marks one lag's raw score.
+
+{| class="wikitable" style="font-size:16px;text-align:center;"
+|+ Raw score by lag (samples)
+! scope="col" | Score / lag
+! style="width:2em;" scope="col" | −2
+! style="width:2em;" scope="col" | −1
+! style="width:2em;" scope="col" | 0
+! style="width:2em;" scope="col" | +1
+! style="width:2em;" scope="col" | +2
+|-
+! scope="row" | 5
+| &nbsp; || &nbsp; || &nbsp; || ● || &nbsp;
+|-
+! scope="row" | 4
+| &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|-
+! scope="row" | 3
+| &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|-
+! scope="row" | 2
+| &nbsp; || &nbsp; || ● || &nbsp; || ●
+|-
+! scope="row" | 1
+| &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|-
+! scope="row" | 0
+| ● || ● || &nbsp; || &nbsp; || &nbsp;
+|}
+
+At lags −2, −1, 0, +1 and +2, the raw scores are 0, 0, 2, 5 and 2, respectively. The counts of pairs with both samples inside the given records are 1, 2, 3, 2 and 1. At +1, the two overlapping products are 1 × 1 and 2 × 2, giving 5. At +2, just one product contributes, 1 × 2 = 2. If you instead try to compute Pearson correlation from just the overlapping pairs, it is undefined at +2: a single pair gives zero centered sum of squares in both variables. The raw score of 2 is still defined. Report the score convention and the overlap when comparing lags in short records.
+
 == A lead in one record is not a mechanism ==
 A peak can reveal timing useful for finding a repeated signal. It may also reflect a common driver, seasonal patterns, serial dependence within the input, or timing differences in the measurement system. The position of a peak alone does not identify a cause or prove the lag is constant. [[Related to::Granger causality]] asks a different question about added forecasting information after conditioning on a specified history.<ref name="ps" />
+
+== Related concepts ==
+
+[[Autocorrelation]] compares a record with shifted copies of itself. [[Granger causality]] concerns predictive information under a specified model, not which shift has the largest raw score.
+
+{{#knowledgegraph:nodes=Cross-correlation|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
 <references />

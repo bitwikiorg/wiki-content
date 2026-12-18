@@ -5,12 +5,52 @@
 }}
 {{Reading depth|base=Convolution}}
 
-'''Convolution''' combines two functions or sequences by adding products over all pairs of offsets that sum to the chosen output location. For a linear time-invariant system initially at rest, the output is the convolution of the input with the system's impulse response. A nonzero initial state can add a response even without an input. The same operation also describes the distribution of the sum of two independent random quantities when their densities or mass functions are known.<ref name="mit">Alan V. Oppenheim, [https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/lecture-4-convolution/ ''Signals and Systems'', Lecture 4: Convolution], MIT OpenCourseWare.</ref><ref>[https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/pages/lecture-notes/ MIT Probabilistic Systems Analysis and Applied Probability], Lecture 11: Derived Distributions, Convolution, Covariance and Correlation.</ref>
+'''Convolution''' combines two functions or sequences by adding products over all pairs of offsets that sum to the chosen output location. For a linear time-invariant system initially at rest, the output is the convolution of the input with the system's [[Impulse response|impulse response]]. A nonzero initial state can contribute a separate response even without an input. The same operation gives the distribution of the sum of two independent random quantities when their densities or mass functions are known.<ref name="mit">Alan V. Oppenheim, [https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/lecture-4-convolution/ ''Signals and Systems'', Lecture 4: Convolution], MIT OpenCourseWare, discrete-time sum and continuous-time integral.</ref><ref>John Tsitsiklis, [https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/73da95f719ea00b59e21ce4f62f27426_MIT6_041F10_L11.pdf#page=1 ''Probabilistic Systems Analysis and Applied Probability'', Lecture 11], MIT OpenCourseWare, p. 1, “The distribution of X + Y” and “The continuous case.”</ref>
 
 == Position, reversal and boundaries ==
-A discrete convolution can be computed by reversing one sequence, shifting it, multiplying overlapping entries and summing. [[Related to::Cross-correlation]] uses a related sum with a different lag orientation: two records can align with each other without representing the input and [[Related to::Impulse response|response to an impulse]] of a system. For complex records the common correlation convention also conjugates one series. State the convention and boundary conditions before comparing results.<ref name="mit" />
 
-An ordinary finite linear convolution treats entries outside the defined ranges as zero. A circular convolution instead wraps indices. These choices can disagree at the ends even when they agree at interior points.
+In discrete time, the term at input index ''k'' is multiplied by the term at index ''n'' − ''k'' of the other sequence. At a fixed output index ''n'', reading ''n'' − ''k'' while ''k'' increases reverses the second sequence. Changing ''n'' shifts that reversed sequence. Multiplying the aligned entries and summing gives one output value.<ref name="mit"/><ref>MIT OpenCourseWare, [https://live.ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/3c5d1ec5efbca4bcf46cdf5a1cca3518_MIT6_003F11_lec08.pdf#page=27 ''Signals and Systems'', Lecture 8: Convolution], “Structure of Convolution,” slides 27–29.</ref>
+
+=== Worked example: an asymmetric sequence ===
+
+Let ''x'' = [2, 1, 4] and ''h'' = [3, −1], both starting at index 0 and zero elsewhere. To compute output 1, reflect ''h'' about index 0 and then shift the reflection right by one. The following table shows which entries line up:
+
+{| class="wikitable" style="text-align:center;font-size:16px;"
+|+ Alignment for output index 1
+! scope="col" | Row / ''k''
+! scope="col" | −1
+! scope="col" | 0
+! scope="col" | 1
+! scope="col" | 2
+|-
+! scope="row" | Input ''x''[''k'']
+| 0 || 2 || 1 || 4
+|-
+! scope="row" | Original ''h''[''k'']
+| 0 || 3 || −1 || 0
+|-
+! scope="row" | Reflected ''h''[−''k'']
+| −1 || 3 || 0 || 0
+|-
+! scope="row" | Shifted ''h''[1 − ''k'']
+| 0 || −1 || 3 || 0
+|-
+! scope="row" | Products
+| 0 || −2 || 3 || 0
+|}
+
+Only the products at indices 0 and 1 are nonzero: 2 × (−1) + 1 × 3 = 1. Over output indices 0 through 3, the full linear result is [6, 1, 11, −4]. Only indices 1 and 2 use both entries of ''h'' against samples inside ''x''; retaining just those positions gives [1, 11]. This selection discards the endpoints. It does not change the boundary rule.
+
+[[Cross-correlation]] instead shifts the second sequence without the convolution reversal, using a stated lag convention. With real inputs, the zero-lag cross-correlation here pairs the same starting two entries in their original order: 2 × 3 + 1 × (−1) = 5. Convolution at output index 1 and cross-correlation at lag 0 are thus ways of comparing the same two-entry overlap, not the same index convention. For complex inputs, a common cross-correlation convention also conjugates one sequence.<ref>MIT OpenCourseWare, [https://live.ocw.mit.edu/courses/9-29j-introduction-to-computational-neuroscience-spring-2004/de8f5ce7b83ee51bf8b9ab12ea92eb29_lecture02.pdf#page=5 Lecture 2: Convolution and Correlation], §5, equation (6).</ref><ref>SciPy, [https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.correlate.html ''scipy.signal.correlate''], Notes, convention for complex inputs.</ref>
+
+Finite linear convolution uses zero outside the supplied ranges. Circular convolution instead wraps the indices around a chosen length. With length 3 and ''h'' represented as [3, −1, 0], the contribution −4 at linear index 3 folds onto index 0. The circular result is [2, 1, 11], not the full linear result or the two-position interior selection. Here the two middle values agree, but the boundary value changes.<ref>Alan V. Oppenheim, [https://ocw.mit.edu/courses/res-6-008-digital-signal-processing-spring-2011/resources/lecture-10-circular-convolution/ ''Digital Signal Processing'', Lecture 10: Circular Convolution], MIT OpenCourseWare, circular convolution as linear convolution followed by aliasing.</ref>
+
+== Semantic relationships ==
+
+* [[Related to::Cross-correlation]]
+* [[Related to::Impulse response]]
+
+{{#knowledgegraph:nodes=Convolution|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
 <references />

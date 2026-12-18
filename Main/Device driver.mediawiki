@@ -8,11 +8,35 @@
 = Device driver =
 {{:Device driver/Simple}}
 
+== What did “sent” confirm? ==
+When a file transfer appears to stall, three different observations may look like evidence that it finished. A Linux hardware interface's <code>tx_packets</code> counter can report a successful handoff from the host to its device without establishing that the device transmitted the packet. The counter covers the interface, so an increase alone does not identify traffic from any one file.<ref name="network-counter">Linux kernel documentation, [https://docs.kernel.org/networking/statistics.html#struct-rtnl-link-stats64 ''Interface statistics'', documentation of <code>rtnl_link_stats64.tx_packets</code>].</ref>
+
+A TCP acknowledgment advances the sending peer's knowledge of which sequence numbers the receiving TCP endpoint has received. For data bytes, this is evidence that they reached the peer's transport stack, not that the receiving application read them, accepted a complete file, or saved it.<ref name="tcp-ack">W. Eddy (ed.), [https://www.rfc-editor.org/rfc/rfc9293.html RFC 9293, ''Transmission Control Protocol (TCP)''], §3.1 (Acknowledgment Number) and §3.4 (Sequence Numbers).</ref>
+
+{| class="wikitable" style="font-size:16px;"
+|+ What each signal can establish
+! scope="col" | Signal
+! scope="col" | What it confirms
+|-
+! scope="row" | Interface counter rises
+| Traffic handed to the local device
+|-
+! scope="row" | Peer TCP acknowledges data
+| The peer's TCP stack received the acknowledged bytes
+|-
+! scope="row" | Receiving app replies
+| Only the result its protocol promises
+|}
+
+For example, suppose the receiving application replies “read OK” after validating the file in memory. That reply does not promise it saved a copy. The signals answer different questions; they are not three readings of the same driver event.
+
 == Reading depths ==
 [[Device driver/Simple|Simple explanation]] · [[Device driver/Technical|Technical explanation]]
 
 == Semantic relationships ==
 The [[Related to::Operating system|operating system]], [[Related to::Computer architecture|computer architecture]] and [[Related to::Computer security|computer security]] are associated contexts, not identical concepts.
+
+{{#knowledgegraph:nodes=Device driver|properties=Related to|depth=1|width=100%|height=350px}}
 
 == Incoming semantic relationships ==
 {{#ask:

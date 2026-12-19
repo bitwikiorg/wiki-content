@@ -10,11 +10,38 @@
 == Overview ==
 {{:Computational lithography/Simple}}
 
-== Semantic relationships ==
+== Predicting and correcting a print ==
+A forward model predicts what a proposed mask will print under specified exposure conditions.<ref name="comp" /> A comparison must name the target stage: the contour in the developed resist is not necessarily the final contour after etching.<ref>[https://www.sciencedirect.com/science/article/abs/pii/S0167931707000287 “Etch modeling for model-based optical proximity correction for 65 nm node”], <i>Microelectronic Engineering</i> 84(5–8), 2007, pp. 770–773, section “Rule-based OPC etch correction”, DOI 10.1016/j.mee.2007.01.085.</ref>
+
+Calibration fits a model to measured test patterns. Validation checks whether that fitted model predicts measurements on patterns outside the fit. The two checks answer different questions; matching the calibration patterns does not establish accuracy on new patterns.<ref>[https://research.ibm.com/publications/the-feasibility-of-using-image-parameters-for-test-pattern-selection-during-opc-model-calibration “The feasibility of using image parameters for test pattern selection during OPC model calibration”], IBM Research, 2010.</ref><ref>[https://research.ibm.com/publications/using-custom-features-to-check-opc-model-performance “Using custom features to check OPC model performance”], IBM Research, 2011.</ref>
+
+== What is adjusted ==
+'''Optical proximity correction''' changes mask features to counter predictable differences between a target layout and the printed contour.<ref name="opc" /> '''Inverse lithography''' treats mask design as an inverse problem: given a target, search for a mask whose predicted print matches it under chosen objectives and constraints. An inverse method can serve the aim of proximity correction; the two terms do not describe mutually exclusive categories. In a 2009 paper, Shen, Wong and Lam illustrated a level-set method for mask synthesis with computed examples, not with wafer measurements.<ref>Yijiang Shen, Ngai Wong and Edmund Y. Lam, [https://www.eee.hku.hk/optima/pub/journal/0912_OE.pdf “Level-set-based inverse lithography for photomask synthesis”], ''Optics Express'' 17(26), 2009, pp. 23690–23701, §§1 and 3, DOI 10.1364/OE.17.023690.</ref>
+
+'''Source–mask optimization''' searches illumination and mask choices jointly. Lai and colleagues reported a study in which they installed a fabricated pixelated illumination source in an exposure tool and obtained wafer images of SRAM contact holes. They reported differences between simulated and measured images. That evidence concerns the patterns they tested, not production readiness for a full chip.<ref>[https://research.ibm.com/publications/experimental-result-and-simulation-analysis-for-the-use-of-pixelated-illumination-from-source-mask-optimization-for-22nm-logic-lithography-process “Experimental result and simulation analysis for the use of pixelated illumination from source mask optimization for 22nm logic lithography process”], IBM Research, 2009, authors’ abstract.</ref>
+
+== Example: two masks, one target ==
+Suppose two proposed masks are predicted to meet the same edge-placement tolerance at nominal settings. Across the modeled range of focus and dose, mask A is predicted to miss the tolerance at some settings, while mask B is predicted to stay within it. If both satisfy the mask-writing constraints, the model favors B for a physical test. That is a prediction, not a measured pass. A physical test compares measured contours with both the predictions and the stated tolerance. A discrepancy can invalidate the model’s recommendation even if its optimization converged.
+
+{{#mermaid:graph TD;
+  A["Model A and B"];
+  B["A: predicted miss"];
+  C["B: predicted fit"];
+  D["Test B on wafer"];
+  A --> B;
+  A --> C;
+  C --> D;
+}}
+
+== Related concepts ==
+In [[Photolithography]], the model helps explain the difference between the design and the printed contour. The same distinction applies in [[Deep ultraviolet lithography]] and [[Extreme ultraviolet lithography]], though each requires an appropriate model. [[Electronic design automation]] supplies the layout and can integrate correction and checking into design preparation.<ref name="comp" />
+
 [[Related to::Photolithography]]
 [[Related to::Deep ultraviolet lithography]]
 [[Related to::Extreme ultraviolet lithography]]
 [[Related to::Electronic design automation]]
+
+{{#knowledgegraph:nodes=Computational lithography|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
 <references />

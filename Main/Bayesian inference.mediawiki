@@ -1,78 +1,49 @@
-{{Source status|status=Wave 5 compiled article|note=Bayesian-inference concept grounded in probability, statistics, and Bayesian epistemology.}}
 {{Knowledge object
  |title=Bayesian inference
  |entity_type=Concept
  |domain=Mathematics, Philosophy
  |status=Established
- |provenance=V2 public corpus; Wave 5 compiled context
+ |provenance=Spiegelhalter and Rice (2009); Gelman et al., Bayesian Data Analysis, third edition; Gelman, Meng and Stern (1996)
 }}
-{{Reading depth|base=Bayesian inference|current=Core}}
+{{Reading depth|base=Bayesian inference}}
 
 = Bayesian inference =
 
 == Overview ==
-'''Bayesian inference''' is a framework for updating uncertainty about hypotheses, parameters, or models by combining prior information with a likelihood model to obtain a posterior distribution.
+'''Bayesian inference''' updates uncertainty about hypotheses or parameters by combining a prior distribution with a likelihood for the observed data and normalizing the result to obtain a posterior.<ref name="spiegelhalter">[https://doi.org/10.4249/scholarpedia.5230 David Spiegelhalter and Kenneth Rice (2009), Bayesian statistics, Scholarpedia 4(8):5230]</ref> Bayes' theorem is the identity behind the update; the prior, observation model and checks are choices that inference must make explicit.
 
-== Bayes' rule ==
-For hypothesis H and evidence E:
+Priors may draw on previous evidence or scientific knowledge; likelihoods describe the measurement and sampling process. A posterior can support estimation, prediction or comparison, but its numerical precision does not establish that those assumptions were sound.
 
-<pre>
-P(H | E)
-= P(E | H) P(H) / P(E)
-</pre>
+The [[Bayesian inference/Simple|Simple presentation]] shows how the same scanner signal changes two different starting probabilities. The [[Bayesian inference/Technical|Technical presentation]] covers prior sensitivity, prediction, multiple observations and missing data.
 
-where:
+See [[Related to::Conditional probability|conditional probability]] for the direction of the update and [[Related to::Measurement|measurement]] for how an observation is connected to the quantity of interest.
 
-* P(H) is the prior probability;
-* P(E|H) is the likelihood term;
-* P(H|E) is the posterior probability.
+== Posterior probability and prediction ==
+The posterior describes uncertainty about a hypothesis or parameter after observing data. A posterior prediction instead asks about a new observable outcome. It combines the predictions for each possible hypothesis or parameter value, weighted by the posterior.<ref name="bda3">Andrew Gelman et al., [https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=42 ''Bayesian Data Analysis'', third edition], §§1.3 and 2.1, equations 1.4 and 2.6.</ref>
 
-== Prior ==
-The prior represents uncertainty before the current evidence is incorporated.
+Suppose a toy spinner has one fixed but unknown type. After observing earlier spins, suppose the posterior probability of type A is 3/4 and that of type B is 1/4. A spin lands on blue with probability 3/4 for type A and 1/4 for type B. The probability the spinner is type A is 3/4, but the predicted chance of blue on the next spin is (3/4 × 3/4) + (1/4 × 1/4) = 5/8.
 
-Priors can be based on previous data, scientific knowledge, hierarchical structure, regularization goals, symmetry, or subjective judgment.
+{{#mermaid:graph TD;
+ A{Which question?};
+ A --> B[Spinner type];
+ A --> C[Next color];
+ B --> D["Type A: 3/4"];
+ C --> E["Blue: 5/8"];
+}}
 
-Therefore:
+The same observations support two different probabilities: one about the fixed spinner and one about a new spin.
 
-<pre>
-prior ≠ arbitrary guess by definition
-</pre>
+If the spins are independent given the type, the predicted chance of two blues in a row is (3/4 × (3/4)²) + (1/4 × (1/4)²) = 7/16. Squaring the single-spin prediction gives 25/64 instead. That would treat the two outcomes as independent even after averaging over types, but both spins share the same unknown type.
 
-== Likelihood ==
-The likelihood describes how compatible observed data are with parameter/model values under the assumed data-generating model.
-
-It is not the posterior probability of those values.
-
-== Posterior ==
-The posterior combines prior and likelihood information.
-
-It can be used to estimate parameters, make predictions, compare models, or support decisions.
-
-== Prediction ==
-Bayesian prediction averages over posterior uncertainty:
-
-<pre>
-P(new data | observed data)
-= ∫ P(new data | θ) P(θ | observed data) dθ
-</pre>
-
-== Bayes' theorem and Bayesian inference ==
-Bayes' theorem is a probability identity.
-
-Bayesian inference is a larger modeling framework requiring choices about model structure, likelihood, prior, computation, checking, and interpretation.
-
-== Limitations ==
-Bayesian results depend on the adequacy of the model and prior assumptions.
-
-A precise posterior from a poor model is not automatically reliable.
+The calculation follows from the chosen model; it does not show that the model fits the observations. For example, simulate sequences of the same length under the fitted model and compare their longest runs of blue with the longest observed run. This checks a feature of the data used to fit the model, not predictions on new data. A discrepancy can prompt a closer look at assumptions such as independence; it does not establish what caused the difference.<ref>Andrew Gelman, Xiao-Li Meng and Hal Stern (1996), [https://www3.stat.sinica.edu.tw/statistica/j6n4/j6n41/j6n41.htm “Posterior Predictive Assessment of Model Fitness via Realized Discrepancies”], ''Statistica Sinica'' 6: 733–760, §2.</ref>
 
 == Related concepts ==
-[[Inductive reasoning]], [[Evidence]], [[Uncertainty]], and [[Conditional probability]] provide the epistemic and probabilistic context for Bayesian updating.
+For two hypotheses, when the odds and [[Related to::Likelihood ratio|likelihood ratio]] are defined, the likelihood ratio multiplies the prior odds to give the posterior odds. This expresses the update as a comparison of hypotheses rather than a prediction of a new outcome.<ref>Andrew Gelman et al., [https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=18 ''Bayesian Data Analysis'', third edition], §1.3, p. 8, equation 1.5.</ref>
+
+{{#knowledgegraph:nodes=Bayesian inference|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
-* Stanford Encyclopedia of Philosophy, “Bayesian Epistemology”.
-* standard Bayesian statistics texts.
-* Stanford Encyclopedia of Philosophy, “Inductive Logic”.
+<references />
 
 [[Category:Mathematics]]
 [[Category:Philosophy]]

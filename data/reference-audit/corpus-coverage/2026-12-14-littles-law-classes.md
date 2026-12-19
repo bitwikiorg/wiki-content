@@ -1,0 +1,2 @@
+# Little's law
+Compared Wikipedia and MathWorld as same-topic entries and Wikibooks as a narrower queueing chapter. The reviewed BITwiki pages already give a finite-window example. Wikibooks' distinction by job type prompted a separate worked example of pooled classes, grounded in Little's 2011 author text. The Simple and Technical examples agree and the arithmetic was independently recomputed. The comparison ledger does not claim exhaustive coverage; additional curated sources remain open. No runtime render or full review is claimed.

@@ -1,34 +1,47 @@
-{{Source status|status=Wave 13 compiled article|note=Public concept compiled from the Wave 13 Internet/Web/platform context.}}
 {{Knowledge object
  |title=Application programming interface
  |entity_type=Concept
  |domain=Computer science, Technology
  |status=Established
- |provenance=V2 public corpus; Wave 13 compiled context
+ |provenance=Parnas (1972), information hiding; IETF RFC 9110, HTTP semantics; OpenAPI 3.2.1, HTTP API description
 }}
-{{Reading depth|base=Application programming interface|current=Core}}
-
-= Application programming interface =
+{{Reading depth|base=Application programming interface}}
 
 == Overview ==
 An '''application programming interface''' (API) is a defined interface through which software components expose operations, data, or services to other software.
 
 APIs can be local library interfaces, operating-system interfaces, language/runtime interfaces, or remote service interfaces. A Web API is only one kind of API.
 
-An API describes how software can interact with a component; a protocol describes rules for communication between participants. The two can overlap in networked systems but are not identical concepts.
+An API describes how software can interact with a component; a [[Related to::Protocol (computing)|protocol]] defines rules for communication between participants. The two can overlap in networked systems but are not identical concepts.
 
 == Boundaries ==
 * API ≠ Web API only
 * API ≠ network protocol necessarily
 * interface ≠ implementation
 
+=== One contract, two implementations ===
+{{#mermaid:graph TD;
+ A[Calling program] --> B[Page count API];
+ B --> C[Read page list];
+ B --> D[Use stored count];
+ C --> E[Promised result];
+ D --> E;
+}}
+
+A local document library might promise to return the number of pages in a supported document and report an error for an unsupported format. One implementation can count the pages each time; another can maintain an up-to-date count. Either can satisfy the same interface if it returns the correct count and keeps the promised error behavior. The branches are alternative implementations, not two calls, and no network is required. The design follows the information-hiding principle: callers need not know the internal choice if they receive the promised behavior.<ref name="parnas">David Lorge Parnas (1972), [https://john.cs.olemiss.edu/~hcc/csci658/notes/localcopy/Parnas_Criteria_Decomposing.pdf#page=4 “On the Criteria To Be Used in Decomposing Systems into Modules”], ''Communications of the ACM'' 15(12): 1053–1058, pp. 1056–1057. DOI: 10.1145/361598.361623.</ref>
+
+== Web APIs and protocols ==
+In a Web API that uses [[Related to::Hypertext Transfer Protocol|HTTP]], the protocol supplies shared rules such as the meaning of GET: request a current selected representation of the target resource. But those rules do not say what a particular catalog operation is called or which book fields it returns. Those are choices of that API.<ref name="http">Roy T. Fielding, Mark Nottingham and Julian Reschke, eds. (2022), [https://datatracker.ietf.org/doc/html/rfc9110#section-9.3.1 ''HTTP Semantics''], RFC 9110, §§3.1–3.2 and 9.3.1.</ref> The OpenAPI Specification defines a format for describing particular HTTP APIs. A description can state operations and expected responses, but its validity does not demonstrate that a server follows those promises.<ref name="oas">OpenAPI Initiative, [https://spec.openapis.org/oas/v3.2.1#openapi-description-structure ''OpenAPI Specification'', version 3.2.1], introduction and §4.1.2.</ref>
+
+== Behavior and compatibility ==
+A program may still understand the format of a reply after an API change and yet no longer obtain the result it expects. For example, suppose an older catalog operation promised a complete list of books. A revised server might still return a readable list but stop after the first 25 books unless the caller requests more pages. Older callers that interpret any returned list as complete would miss books. The change is in the promised behavior, not just syntax. Google's API compatibility guidance discusses this kind of change as a break for existing clients. That is design guidance, not an HTTP protocol rule.<ref name="aip">Google, [https://google.aip.dev/180#adding-components “Backwards compatibility”], API Improvement Proposal 180, Guidance and Adding components.</ref>
+
 == Related concepts ==
-[[Software]], [[Protocol (computing)]], [[Hypertext Transfer Protocol]], [[Client-server model]], [[Interoperability]] provide neighboring concepts.
+Compatible contracts support [[Related to::Interoperability|interoperability]] between [[Software|software]] components, including those in a [[Client-server model|client–server architecture]].
+{{#knowledgegraph:nodes=Application programming interface|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
-* David L. Parnas, information-hiding and modular-interface literature.
-* OpenAPI Specification, current specification family, for HTTP API descriptions.
-* IETF RFC 9110, for HTTP semantics used by many Web APIs.
+<references />
 
 [[Category:Computer science]]
 [[Category:Technology]]

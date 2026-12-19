@@ -1,0 +1,29 @@
+{{Knowledge object
+ |title=Quantization
+ |entity_type=Method
+ |domain=Electronics, Mathematics
+ |provenance=Gray and Stockham (1993); Lipshitz, Wannamaker and Vanderkooy (1992); illustrative scalar calculations
+}}
+
+{{Reading depth|base=Quantization}}
+
+= Quantization =
+
+== Overview ==
+'''Quantization''' maps a range of input values to a smaller set of representable values. An analog-to-digital converter can take a [[Signal|signal]] at a chosen instant and report the nearest voltage level it can encode. The time at which it looks is a question of [[Sampling theorem|sampling]]; the level it can report is a question of quantization. Two different input values in the same quantization interval can produce the same code even if the converter's timing is exact.<ref name="lwv">Stanley P. Lipshitz, Robert A. Wannamaker and John Vanderkooy (1992), [https://aes.org/publications/elibrary/elibrary-page/?id=7047 Quantization and Dither: A Theoretical Survey], ''Journal of the Audio Engineering Society'' 40(5): 355–375.</ref>
+
+== Rounding, clipping and measurement resolution ==
+For a uniform quantizer with neighboring reconstruction levels separated by <math>\Delta</math>, rounding to the nearest level gives an error no larger than <math>\Delta/2</math> in magnitude as long as the input is not overloaded. A finite converter can saturate at either end of its range; that error is not bounded by half a step. The step is also not a bound on total [[Measurement|measurement]] error. Offset, drift, nonuniform thresholds and the conversion between the quantity of interest and the input voltage are separate parts of the measurement chain.
+
+If in-range rounding errors are uniformly distributed through one step, their variance is <math>\Delta^2/12</math>. That model is useful in some regimes, but it is not a consequence of rounding alone. An exactly constant input of <math>0.25\Delta</math>, rounded to levels at integer multiples of <math>\Delta</math>, always produces zero. Its error is a fixed offset, not a fresh random draw at each measurement. Averaging identical codes does not recover the discarded fraction.<ref name="lwv" />
+
+== What dither changes ==
+'''Dither''' is a controlled perturbation added before quantization. For the same ideal constant input, add an independent uniform perturbation between <math>-\Delta/2</math> and <math>+\Delta/2</math> at each reading. The perturbed input lies between <math>-0.25\Delta</math> and <math>0.75\Delta</math>. The code is <math>\Delta</math> in one quarter of the cases and zero otherwise, since only inputs above <math>0.5\Delta</math> round up. The expected code is now <math>0.25\Delta</math>. Individual readings became noisier, but their average can estimate the original constant more closely. That result assumes independent perturbations, an unchanged input and no clipping. It does not restore the exact discarded value of a single arbitrary sample.<ref>Robert M. Gray and Thomas G. Stockham Jr. (1993), [https://doi.org/10.1109/18.256489 Dithered Quantizers], ''IEEE Transactions on Information Theory'' 39(3): 805–812.</ref><ref name="lwv" />
+
+A nonuniform quantizer can choose finer intervals where errors are costly or likely and coarser ones elsewhere. That is a design choice tied to the input distribution and the intended use. A [[Rate-distortion theory|rate-distortion bound]] characterizes the best possible coding tradeoff for an explicit source and loss; it does not imply that independent scalar rounding achieves that bound.
+
+== References ==
+<references />
+
+[[Category:Electronics]]
+[[Category:Mathematics]]

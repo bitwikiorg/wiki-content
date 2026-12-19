@@ -1,0 +1,19 @@
+{{Reading depth|base=Observability (control theory)}}
+
+== Rank tests ideal uniqueness ==
+For a discrete-time linear time-invariant model <math>x_{t+1}=Ax_t+Bu_t</math>, <math>y_t=Cx_t</math>, assume the inputs <math>u_t</math> and model matrices are known. Subtract the contribution of known inputs from the first <math>n</math> output vectors. The resulting stack equals <math>\mathcal O x_0</math>, where <math>\mathcal O</math> stacks <math>C,CA,\ldots,CA^{n-1}</math> and <math>n</math> is the state dimension. Full column rank is necessary and sufficient to recover the initial state in this noiseless model. A nonzero null vector gives a state difference invisible to all outputs; by Cayley–Hamilton, higher powers of <math>A</math> cannot remove this nullspace.<ref>[https://ocw.mit.edu/courses/6-241j-dynamic-systems-and-control-spring-2011/2f03f88e1a714f3ccdb0b7b3f05a2c55_MIT6_241JS11_chap24.pdf MIT OpenCourseWare, ''Dynamic Systems and Control'', ch. 24: Observability].</ref>
+
+{{#mermaid:graph TD;
+ A[Known dynamics and measurements] --> B[Stack how each reading depends on initial state];
+ B --> C[Full rank: unique in noiseless model];
+ B --> D[Lost rank: some states indistinguishable];
+ C --> E[Still examine sensitivity to noise];
+}}
+
+'''Reading the diagram:''' rank decides uniqueness with exact data. It does not bound the accuracy with imperfect data.
+
+== An observable system can be hard to estimate ==
+For <math>A=\operatorname{diag}(1,1-\delta)</math> and <math>C=(1,1)</math>, the two observation rows are <math>(1,1)</math> and <math>(1,1-\delta)</math>. Their determinant is <math>-\delta</math>. In the no-input case <math>x_{0,2}=(y_0-y_1)/\delta</math>. A 0.01-unit error in the second reading alone changes the inferred second state by 10 units in magnitude when <math>\delta=0.001</math>. This is an illustrative calculation, not a noise or accuracy estimate for an instrument. An [[State estimation/Technical|estimator]] still needs assumptions about the measurements and dynamics.<ref>[https://ocw.mit.edu/courses/6-241j-dynamic-systems-and-control-spring-2011/2f03f88e1a714f3ccdb0b7b3f05a2c55_MIT6_241JS11_chap24.pdf MIT OpenCourseWare, ''Dynamic Systems and Control'', ch. 24: Observability].</ref>
+
+== References ==
+<references />

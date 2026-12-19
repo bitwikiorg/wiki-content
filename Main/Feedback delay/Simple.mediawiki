@@ -1,0 +1,30 @@
+{{Source status|status=Simple depth derivative|note=Plain-language presentation of [[Feedback delay]].}}
+{{Reading depth|base=Feedback delay}}
+
+= Feedback delay — Simple =
+
+A '''feedback delay''' is time lost on the path between a result and the correction based on that result. An old reading can say that more correction is needed even after the previous correction has already done its job. The direction of the rule may be right and the timing wrong.
+
+== A correction based on the past ==
+Imagine that a temperature reading takes time to reach a thermostat. The heater warms a cold room, but the thermostat still sees the earlier, colder reading. It can keep asking for heat after the room has reached its target. The example shows how a [[Feedback/Simple|feedback loop]] can overcorrect; it does not say that all delays cause unstable temperatures.<ref name="delay">Karl J. Åström and Richard M. Murray, [https://www.cds.caltech.edu/~murray/books/AM05/pdf/am08-analysis_04Mar10.pdf <i>Feedback Systems</i>, ch. 9], §9.3, on the phase effect of delay and delay margin.</ref>
+
+{{#mermaid:sequenceDiagram
+participant R as Room
+participant S as Sensor
+participant T as Thermostat
+R->>S: Cold room measured
+Note over R,S: Room continues warming
+S->>T: The earlier reading arrives
+T-->>R: Heat continues based on stale reading
+}}
+''The temperature measured first is not necessarily the temperature when the correction happens.''
+
+== Delay or slow response? ==
+A report can be late, a decision can take time, or the system can react slowly to an on-time command. The three problems can look alike if you only watch the eventual temperature. Record when the temperature was measured, when the command was sent and when the room began to respond. Those times help distinguish what's late.
+
+== Related reading ==
+* [[Feedback delay/Technical|Technical: how timing and gain change stability]]
+* [[Systems analysis/Simple|Systems analysis]]
+
+== References ==
+<references />

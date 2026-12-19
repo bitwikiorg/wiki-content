@@ -1,94 +1,94 @@
-{{Source status|status=Wave 0 compiled rewrite|note=Core article normalized against SEP, Pearl, Rubin, Hernán/Robins, and Wave 0 shared context.}}
 {{Knowledge object
  |title=Causality
  |entity_type=Concept
  |domain=Philosophy
  |status=Established
- |provenance=V2 public corpus; Wave 0 compiled context
+ |provenance=Philosophy of causation; causal-inference research; Waldinger and Schulz diary study
 }}
-{{Reading depth|base=Causality|current=Core}}
+{{Reading depth|base=Causality}}
 
-= Causality =
+'''Causality''' concerns cause-and-effect relations. A causal question can ask what brought about a particular event, or what would happen if a condition changed. A cause can change the chance of an outcome without guaranteeing it. There is no single accepted account of what makes these relations causal.<ref name="hall">N. Hall (2004). [https://fitelson.org/269/Hall_TCOC.pdf “Two Concepts of Causation”]. In J. Collins, N. Hall and L. A. Paul (eds.), ''Causation and Counterfactuals'', MIT Press, §§1, 3 and 6.</ref><ref name="pearl">J. Pearl (2009). [https://ftp.cs.ucla.edu/pub/stat_ser/r350.pdf “Causal inference in statistics: An overview”]. ''Statistics Surveys'' 3, 96–146, §§3.1–3.3 and §4. DOI: 10.1214/09-SS057.</ref>
 
-== Overview ==
-'''Causality''' concerns relations in which one event, condition, process, variable, or intervention makes a difference to another. Causal claims are stronger than statements of association: they say that changing, preventing, or otherwise varying something would matter to an outcome under relevant conditions.
+== Association and intervention ==
 
-Causality is central to scientific explanation, experiment, medicine, engineering, statistics, machine learning, law, policy, and everyday reasoning. It is also a major philosophical problem because there is no single uncontested analysis of what causation ultimately is.
+[[Related to::Correlation|Correlation]] describes a statistical pattern. Such a pattern can arise because either thing affects the other, because both have a common cause, because the records select or measure them in a particular way, or by chance. It can be useful for prediction without identifying what makes the outcome happen. An [[Causality/Technical#Structural causal models|intervention]] sets or changes a factor rather than merely selecting cases where it already had that value.<ref name="pearl" />
 
-== Causation and correlation ==
-A [[Correlation|correlation]] is a statistical association. A causal relation is a claim about how one factor contributes to or changes another.
+'''Granger causality''' is a forecasting notion: does the past of one series improve prediction of another relative to a specified information set? An omitted common driver can give a misleading result. Better prediction by itself does not tell us the effect of setting one of the variables.<ref>C. W. J. Granger (1969). [https://juanivazquez.github.io/uploads/papers/T5__-_1969-_Granger_-__Investigating_causal_relations_by_econometric_models_and_cross-spectral_methods.pdf#page=6 “Investigating causal relations by econometric models and cross-spectral methods”]. ''Econometrica'' 37(3), 424–438, §4, pp. 428–429.</ref>
 
-Two variables can be correlated because:
-* one causes the other;
-* the second causes the first;
-* both share one or more common causes;
-* selection or measurement creates the association;
-* the relationship is partly or entirely coincidental.
+=== Worked example: two commands, one caption ===
 
-For this reason, association alone normally does not identify a causal relation.
+Imagine a museum display with two caption commands, A and B. Each command is either off (0) or on (1). During ordinary operation, a schedule sets A and B together. The log shows a hidden caption when both are off, and a visible caption when both are on. Two rules could produce that whole log: '''either''' command is enough (OR), or '''both''' are needed (AND).
 
-== Token and type causation ==
-'''Token''' or '''actual causation''' concerns particular events: for example, whether a specific spark caused a specific fire.
+{| class="wikitable"
+|+ Caption visibility (0 = hidden, 1 = visible)
+! scope="col" | A !! scope="col" | B !! scope="col" | In log !! scope="col" | OR !! scope="col" | AND
+|-
+| 0 || 0 || 0 || 0 || 0
+|-
+| 0 || 1 || Not logged || 1 || 0
+|-
+| 1 || 0 || Not logged || 1 || 0
+|-
+| 1 || 1 || 1 || 1 || 1
+|}
 
-'''Type''' or population-level causation concerns more general relationships: for example, whether smoking increases the risk of lung cancer in a population.
+To distinguish the rules, hold B on and compare setting A off with setting it on, leaving the rest of the display unchanged. With OR, the caption is visible under both settings, so turning A on changes the result by 1 − 1 = '''0'''. With AND, it goes from hidden to visible, a change of 1 − 0 = '''+1'''. These are predictions under two models, not effects estimated from the log.
 
-The evidence and formal tools needed for these questions can differ.
+{{#mermaid:graph TD;
+ L["Commands move together"] --> M["Both rules fit"];
+ M --> T["Hold B on"];
+ T --> C["Compare A off and on"];
+ C -- OR --> O["Stays visible"];
+ C -- AND --> D["Becomes visible"];
+}}
 
-== Major approaches ==
-Several major traditions analyze causation from different directions.
+''The original log cannot distinguish the rules. One comparison can: with B on, only AND predicts that changing A makes the caption appear.''
 
-'''Regularity accounts''' connect causes with patterns or laws of succession.
+== Different kinds of causal explanation ==
 
-'''Counterfactual accounts''' ask whether the effect would have differed had the cause been absent or different.
+Whether A brought about the caption on one particular occasion is a question of '''actual causation'''. Whether enabling A changes caption visibility across comparable displays or runs is a '''type-level''' question. A general claim can say that a change has a predictable effect under specified conditions or that it changes how likely an outcome is. It need not be an average, and it does not explain every individual case.<ref name="hall" /><ref name="pearl" />
 
-'''Probabilistic accounts''' examine how a cause changes the probability of an effect.
+Answering why something happened can involve several kinds of explanation. Aristotle distinguished what something is made from, its form, what brought it about, and the purpose for which it exists.<ref>Aristotle. [https://classics.mit.edu/Aristotle/physics.2.ii.html ''Physics''], trans. R. P. Hardie and R. K. Gaye, book II, ch. 3 (194b23–35).</ref> Modern accounts also differ in what they take a cause to explain. '''Regularity''' approaches look to patterns or laws; David Hume discussed how repeated pairings lead us to expect one event after another.<ref>D. Hume (1748). [https://www.gutenberg.org/files/9662/9662-h/9662-h.htm ''An Enquiry Concerning Human Understanding''], §VII, part II, paragraphs 59–61.</ref> '''Probabilistic''' approaches allow a cause to change the chance of an effect without producing it on every occasion.<ref>P. Suppes (1975). [https://suppescorpus.stanford.edu/sites/g/files/sbiybj32751/files/media/file/a_probabilistic_analysis_of_causality_155_0.pdf “A probabilistic analysis of causality”]. In ''Quantitative Sociology'', Academic Press, §§1–2.</ref>
 
-'''Process and mechanistic accounts''' look for physical, biological, or organized processes connecting cause and effect.
+'''Counterfactual''' accounts ask what would have happened otherwise. In the display's OR model, with both commands on, removing either alone leaves the caption visible. This is a case of '''overdetermination''': two conditions are each sufficient. A simple “but for this command” test cannot settle whether either command actually brought about the caption. Ned Hall distinguished this kind of dependence question from asking which events helped produce an outcome.<ref name="hall" /><ref>J. Y. Halpern (2016). [https://www.cs.cornell.edu/home/halpern/papers/causalitybook-ch1-3.html ''Actual Causality'']. MIT Press, §2.3, examples 2.3.1–2.3.2.</ref>
 
-'''Interventionist accounts''' characterize causal relationships partly through what would happen under suitable interventions.
+'''Mechanistic''' accounts ask what parts and activities link a cause to an outcome. For the display, this might mean tracing how the two commands pass through a control rule before the caption changes.<ref>P. Machamer, L. Darden and C. F. Craver (2000). [https://doi.org/10.1086/392759 “Thinking about mechanisms”]. ''Philosophy of Science'' 67(1), 1–25, §§2 and 5.1.</ref> '''Interventionist''' accounts emphasize how an outcome would respond to an appropriate change of a proposed cause.<ref>J. Woodward. [https://academic.oup.com/book/4324 ''Making Things Happen: A Theory of Causal Explanation'']. Oxford University Press, abstract.</ref> Finding one kind of evidence does not necessarily answer the other questions.
 
-These approaches overlap but should not be treated as identical.
+== From a causal question to a numerical result ==
 
-== Causal inference ==
-Modern causal inference develops formal tools for estimating causal effects from experiments and observational data.
+Three steps in causal inference are easy to confuse:<ref name="pearl" />
 
-Two influential families are:
+# '''Define the estimand.''' Specify the quantity to learn. Which intervention and comparison, for which units or population, under which conditions, and over what time? Here the target is the change in caption visibility when A is set from off to on on this display, with B held on.
+# '''Check identification.''' Ask whether models with the same distribution of observed variables must give the same answer under the stated assumptions. The two display rules agree on every logged combination and disagree about the target. More records of the same two settings cannot resolve that disagreement.
+# '''Estimate a number.''' Once the target is tied to quantities that can be learned from the data, use the available sample to estimate it and assess uncertainty. A precise estimate of an association does not overcome the identification problem.
 
-* '''potential-outcomes frameworks''', associated with Neyman and Rubin, which define causal effects by comparing possible outcomes under different treatments or exposures;
-* '''structural causal models''', associated especially with Judea Pearl, which represent causal assumptions using structural equations and graphs and distinguish ordinary observation from intervention.
+The '''potential-outcomes''' framework, developed in work by Jerzy Neyman and Donald Rubin, defines effects by comparing a unit's possible outcomes under different conditions. Only one applies to the same unit and occasion in the observed data.<ref>J. Splawa-Neyman (1923; English translation 1990). [https://ics.uci.edu/~sternh/courses/265/neyman_statsci1990.pdf “On the application of probability theory to agricultural experiments: Essay on principles, Section 9”]. ''Statistical Science'' 5(4), 465–472, §9.</ref><ref name="rubin">D. B. Rubin (1974). [https://github.com/edrubin/EC607S21/blob/master/papers/rubin-1974.pdf “Estimating causal effects of treatments in randomized and nonrandomized studies”]. ''Journal of Educational Psychology'' 66(5), 688–701, pp. 689–693. DOI: 10.1037/h0037350.</ref> '''Structural causal models''' represent assumptions about how outcomes and other variables are generated. They distinguish describing existing values from replacing the rule for a variable with a new setting.<ref name="pearl" /> Both approaches depend on assumptions about the comparison. A [[Related to::System boundary|system boundary]] marks which processes enter the model and which conditions are left outside it or held fixed.
 
-Neither framework removes the need for assumptions. Causal conclusions depend on what is measured, which variables are controlled, how treatment or exposure is assigned, and whether the assumed causal structure is adequate.
+== What the study design can establish ==
 
-== Confounding and intervention ==
-A '''confounder''' is a variable or structure that can create or distort an observed association between a putative cause and outcome.
+In a simple randomized experiment, assignment does not systematically follow pre-existing differences. Randomization does not guarantee balance in the realized sample, that participants receive what they were assigned, or that every outcome is measured. In an observational study, a common cause may affect both the factor being studied and the outcome. Observational studies can support causal estimates when their design and assumptions justify the comparison. Controlling for a common cause can help, but conditioning on a shared effect can introduce bias. A [[Hypothesis|causal hypothesis]] needs evidence about how the data arose, not just a statistically significant association.<ref name="rubin" /><ref name="pearl" /><ref>M. A. Hernán, S. Hernández-Díaz and J. M. Robins (2004). [https://pubmed.ncbi.nlm.nih.gov/15308962/ “A structural approach to selection bias”]. ''Epidemiology'' 15(5), 615–625.</ref> See [[Causality/Technical#Confounding and identification|confounding and identification]] for worked cases.
 
-Randomized experiments can help break some confounding relationships by making treatment assignment independent of pre-treatment causes. Observational studies instead rely on design, measurement, statistical adjustment, natural experiments, instrumental variables, or other assumptions.
+=== Daily measures in a long-running cohort ===
 
-An '''[[Intervention]]''' is conceptually different from merely observing that a variable happens to take a value. This distinction is central to interventionist and structural causal approaches.
+Waldinger and Schulz studied 47 older couples, 43 married and four cohabiting, with the men drawn from the Harvard Study of Adult Development. The study used interviews on eight consecutive evenings. The association between daily pain and lower reported happiness was stronger among people who reported lower marital satisfaction. Comparing days within a person limits the influence of stable differences between people. It does not rule out factors that change day to day. The authors cautioned that mood might bias pain ratings, making their association with happiness harder to interpret.<ref name="diary">R. J. Waldinger and M. S. Schulz (2010). [https://pmc.ncbi.nlm.nih.gov/articles/PMC2896234/ “What's love got to do with it? Social functioning, perceived health, and daily happiness in married octogenarians”]. ''Psychology and Aging'' 25(2), 422–431, Method, Results (marital satisfaction as a moderator), and Discussion. DOI: 10.1037/a0019087.</ref>
 
-== Causal explanation and prediction ==
-A system can predict well without representing the correct causes. Conversely, a correct causal model can be useful for intervention even when prediction is difficult.
+The study measured relationship satisfaction rather than assigning or changing it. The observed association does not establish how a change in relationship satisfaction would affect anyone's response to pain. The parent cohort followed participants for decades, but these results refer to eight days in a selected sample.<ref name="diary" />
 
-This distinction matters in machine learning and policy: predictive association answers "what tends to happen?", while causal analysis asks questions such as "what would happen if we changed X?"
+== Related concepts ==
 
-== Boundaries and background conditions ==
-Causal claims depend partly on how a problem is framed. A [[System boundary]] determines which variables, mechanisms, actors, and background conditions are treated as part of the system being analyzed.
+The graph connects causality to two different questions: what patterns [[Correlation|correlation]] describes, and what conditions a [[System boundary|system boundary]] puts inside a model. Its links are associations between topics, not claims that one topic causes the other.
 
-Calling one factor "the cause" can therefore hide enabling conditions or upstream causes that were placed outside the chosen boundary.
-
-== Causality and hypothesis testing ==
-A [[Hypothesis]] may propose a causal mechanism or causal relationship. Evidence can support or undermine that hypothesis, but statistical significance by itself does not establish the causal interpretation. Study design and causal assumptions matter.
-
-== Epistemic notes ==
-Causal reasoning is well established across science and statistics, but philosophical theories of causation remain contested. BITwiki should distinguish empirical causal inference, formal causal models, and metaphysical theories rather than presenting any one of them as the definition of causation itself.
+{{#knowledgegraph:nodes=Causality|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
-* [https://plato.stanford.edu/entries/causation-metaphysics/ Stanford Encyclopedia of Philosophy — The Metaphysics of Causation]
-* [https://plato.stanford.edu/entries/causation-counterfactual/ Stanford Encyclopedia of Philosophy — Counterfactual Theories of Causation]
-* [https://plato.stanford.edu/entries/causation-mani/ Stanford Encyclopedia of Philosophy — Causation and Manipulability]
-* Judea Pearl, ''Causality: Models, Reasoning, and Inference'', 2nd ed., Cambridge University Press (2009). DOI: 10.1017/CBO9780511803161.
-* Donald B. Rubin, "Estimating Causal Effects of Treatments in Randomized and Nonrandomized Studies", ''Journal of Educational Psychology'' 66(5), 688–701 (1974). DOI: 10.1037/h0037350.
-* Miguel A. Hernán and James M. Robins, ''Causal Inference: What If'' (2020).
+<references />
+
+== Further reading ==
+* [https://plato.stanford.edu/entries/causation-metaphysics/ ''The Metaphysics of Causation''], Stanford Encyclopedia of Philosophy.
+* [https://plato.stanford.edu/entries/causation-counterfactual/ ''Counterfactual Theories of Causation''], Stanford Encyclopedia of Philosophy.
+* [https://plato.stanford.edu/entries/causation-mani/ ''Causation and Manipulability''], Stanford Encyclopedia of Philosophy.
+* J. Pearl (2009). [https://doi.org/10.1017/CBO9780511803161 ''Causality: Models, Reasoning, and Inference''], 2nd ed., Cambridge University Press.
+* M. A. Hernán and J. M. Robins (2020). [https://miguelhernan.org/whatifbook ''Causal Inference: What If'']. Chapman &amp; Hall/CRC.
 
 [[Category:Philosophy]]
 [[Category:Domain exemplars]]

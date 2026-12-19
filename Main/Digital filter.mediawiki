@@ -1,0 +1,49 @@
+{{Knowledge object
+ |title=Digital filter
+ |entity_type=Concept
+ |domain=Mathematics, Engineering
+ |status=Established
+ |provenance=MIT OpenCourseWare, Digital Filters chapter 2 and Discrete-Time Signal Processing chapter 4
+}}
+{{Reading depth|base=Digital filter}}
+
+= Digital filter =
+
+== Overview ==
+A '''digital filter''' transforms numerical [[Signal|signal]] samples into a new sequence. For a linear, time-invariant filter, its [[Impulse response|impulse response]] determines the zero-state output through [[Convolution|convolution]]. Its frequency response describes how the filter scales and shifts sinusoids; it is not an estimate of the input's [[Power spectral density|power spectral density]]. Some digital filters are nonlinear or time-varying and are not fully described by a single impulse response.<ref name="mit">[https://ocw.mit.edu/courses/hst-582j-biomedical-signal-and-image-processing-spring-2007/resources/ch2_dfilt/ MIT OpenCourseWare, Chapter 2: Digital Filters, §§2.1–2.2]</ref>
+
+A finite impulse response (FIR) ends after finitely many samples, while an infinite impulse response (IIR) has no finite end. The [[Digital filter/Simple|Simple presentation]] compares simple smoothers. The [[Digital filter/Technical|Technical presentation]] distinguishes a response's duration from whether its implementation uses feedback.<ref name="mit"/><ref name="opp">[https://ocw.mit.edu/courses/res-6-dtsp-discrete-time-signal-processing/mitres_6-dtsp_s26_dsp.pdf#page=176 MIT Discrete-Time Signal Processing, §4.5, pp. 156 and 160–161]</ref>
+
+== Same gain, different timing ==
+Suppose a signal has two nonzero samples: 2 at index 0 and −1 at index 1. All other input samples are zero. Compare an identity filter, which returns <code>x[n]</code>, with a one-sample delay, which returns <code>x[n−1]</code>. The delay moves both samples one step later without averaging or changing their values.
+
+{| class="wikitable" style="font-size:16px;"
+|+ The same two samples with and without a delay
+! scope="col" | Index
+! scope="col" | No delay
+! scope="col" | One-sample delay
+|-
+! scope="row" | −1
+| 0 || 0
+|-
+! scope="row" | 0
+| 2 || 0
+|-
+! scope="row" | 1
+| −1 || 2
+|-
+! scope="row" | 2
+| 0 || −1
+|}
+
+For a complex sinusoid <math>x[n]=e^{j\omega n}</math>, where <math>\omega</math> is angular frequency in radians per sample, the delay multiplies the input by <math>e^{-j\omega}</math>. This factor has magnitude 1, just like the identity filter's gain, but contributes phase <math>-\omega</math> modulo a full turn. A magnitude-only response cannot distinguish the two filters. Both are FIR: each impulse response has exactly one nonzero sample.<ref name="delay-mit">Alan V. Oppenheim and George C. Verghese, [https://ocw.mit.edu/courses/6-011-introduction-to-communication-control-and-signal-processing-spring-2010/a6bddaee5966f6e73450e6fe79ab0566_MIT6_011S10_notes.pdf ''Signals, Systems and Inference''], MIT OpenCourseWare 6.011 (2010), chapter 2, p. 44, opening paragraph of Example 2.4 on integer-sample delays.</ref>
+
+== Semantic relationships ==
+[[Related to::Impulse response| ]]
+[[Related to::Convolution| ]]
+{{#knowledgegraph:nodes=Digital filter|properties=Related to|depth=1|width=100%|height=350px}}
+
+== References ==
+<references />
+[[Category:Mathematics]]
+[[Category:Engineering]]

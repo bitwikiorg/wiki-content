@@ -2,15 +2,30 @@
 {{Reading depth|base=Reproducible computational research|current=Technical}}
 = Reproducible computational research — Technical =
 
-A computational result can be modeled as R=F(D,C,P,E), where D is identified input data, C code/workflow version, P parameters/seeds and E execution environment/dependencies. Reproducibility requires enough provenance to reconstruct these inputs and transformations, plus a declared criterion for what counts as the same result.
+== Record a runnable lineage ==
+Start with one named target, for example the result behind Figure 2. A run manifest records which input snapshots were used (persistent locator, version and checksum where available), the program and configuration revisions, the resolved dependency or image identity, the command and working directory, relevant runtime constraints, random state or stream policy, and the outputs with their validation rules. Record locale, binary libraries, external services and hardware only where they can materially change the result. A version-control commit identifies part of this state; it does not identify an externally downloaded dataset or a mutable image tag.<ref name="sandve">[https://doi.org/10.1371/journal.pcbi.1003285 Sandve et al. (2013), Ten Simple Rules for Reproducible Computational Research, rules 1–6]</ref>
 
-== Modeling / evidence cautions ==
-* reproducible computational research ≠ general reproducibility by identity
-* reproducibility ≠ replication
-* open code alone ≠ reproducible workflow
+Record entities such as input snapshots and results separately from the transformation activities that used and generated them. This lets a reviewer trace a plotted value through preprocessing instead of equating research provenance with Git history.<ref name="prov">[https://www.w3.org/TR/prov-o/ W3C PROV-O recommendation, starting-point terms and examples]</ref>
+
+{{#mermaid:graph LR;
+  D["Dataset snapshot and digest"] --> P["Preprocessing activity"];
+  S["Pinned settings and dependencies"] --> P;
+  P --> T["Intermediate table"];
+  T --> A["Analysis activity"];
+  A --> F["Figure data and declared check"];
+  F --> R["Rerun receipt"];
+}}
+
+== Locate the first material discrepancy ==
+# Check that the study’s artifacts, permissions and expected output are known. For restricted inputs, record the authorized access route and what independent parties can check. A synthetic substitute can exercise code paths but does not verify the original output.
+# Execute from a fresh workspace instead of silently reusing cached intermediates or notebook state. Check input identity, then compare intermediate records in dependency order and note the first material divergence.
+# Separate content differences from serialization differences. For example, two compressed files can store the same table bytes but differ because their headers contain different timestamps. If the contract is identical table bytes, test decompressed content. If the contract is an identical archive, control archive metadata as well. SOURCE_DATE_EPOCH is a convention for compatible build tools, not a guarantee that every encoder honors it or that the dataset and code match.<ref name="epoch">[https://reproducible-builds.org/specs/source-date-epoch/ Reproducible Builds project, SOURCE_DATE_EPOCH specification]</ref>
+# Record the observed result, pass criterion, material difference and limits. Publish neither private data nor credentials in a manifest. Distinguish unavailable artifacts, inability to execute, disagreement, and a match from the independent scientific check described under [[Reproducibility/Technical|Reproducibility]].
+
+A build that succeeds, a rerun that yields the same figure and a figure that supports the scientific inference are three different observations. Keep those distinctions when recording artifact assessments.<ref name="acm">[https://www.acm.org/publications/policies/artifact-review-and-badging-current ACM, Artifact Review and Badging v1.1: definitions and evidence requirements]</ref>
+
+== What a build survey can tell us ==
+In their computer systems study, Collberg and Proebsting examined 402 papers judged to have results backed by code. The authors reported obtaining and building code within 30 minutes for 32.3% of this sample. Their short-window criterion concerned acquisition and building, not agreement with every reported result; it is neither a field-wide failure rate nor a direct estimate of how many scientific findings replicate.<ref name="collberg">[https://www-dyliss.irisa.fr/files/2023/09/Repeatability_Computer_Science_Research.pdf Collberg and Proebsting, Repeatability and Benefaction in Computer Systems Research, manuscript abstract]</ref>
 
 == References ==
-* Geir K. Sandve et al., “Ten Simple Rules for Reproducible Computational Research”, ''PLOS Computational Biology'' 9(10):e1003285 (2013), DOI 10.1371/journal.pcbi.1003285.
-* Stephen R. Piccolo & Michael B. Frampton, “Tools and techniques for computational reproducibility”, ''GigaScience'' 5:30 (2016), DOI 10.1186/s13742-016-0135-4.
-* Mark D. Wilkinson et al., “The FAIR Guiding Principles for scientific data management and stewardship”, ''Scientific Data'' 3:160018 (2016), DOI 10.1038/sdata.2016.18.
-* Nature Methods, “Reproducibility standards for machine learning in the life sciences” (2021).
+<references />

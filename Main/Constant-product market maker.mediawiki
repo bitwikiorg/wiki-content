@@ -1,36 +1,51 @@
-{{Source status|status=Wave 11 compiled article|note=Public concept compiled from the Wave 11 decentralized-systems context.}}
 {{Knowledge object
  |title=Constant-product market maker
  |entity_type=Concept
  |domain=Technology, Mathematics
  |status=Established
- |provenance=V2 public corpus; Wave 11 compiled context
 }}
 {{Reading depth|base=Constant-product market maker|current=Core}}
 
 = Constant-product market maker =
 
-== Overview ==
-'''Constant-product market maker''' is an automated market maker whose basic two-asset reserve rule maintains a product relation of the form x·y=k, subject to fees and implementation details.
+A '''constant-product market maker''' is an [[Automated market maker|automated market maker]] that uses the product of two asset reserves to determine exchange amounts. In the simplest model, a [[Liquidity pool|liquidity pool]] with positive reserves ''x'' and ''y'' moves along the curve ''xy'' = ''k'' during an exchange. The product stays fixed in that model, but the reserve ratio and the exchange rate change. Other automated market makers use different functions.<ref name="ac">Guillermo Angeris and Tarun Chitra (2020). [https://arxiv.org/html/2003.10001v4 “Improved Price Oracles: Constant Function Market Makers”], §§2.1, 2.3.2 and 2.4.</ref>
 
-If a trader removes some amount of one reserve, the mechanism requires enough of the other reserve to move the state along the constant-product curve. This produces a continuously changing marginal price as reserve ratios change.
+== The no-fee reserve curve ==
 
-The formula supplies liquidity over a very broad price range but causes larger trades to move farther along the curve, creating greater price impact when reserves are shallow relative to trade size.
+Take ''x'' to be the reserve of asset X in units of X and ''y'' the reserve of asset Y in units of Y. Assume continuous amounts, no fees, and no separate addition or withdrawal of liquidity. When ''u'' units of X enter the pool in an exchange, the X reserve rises to ''x'' + ''u'' and the Y reserve falls to ''y′'' = ''k''/(''x'' + ''u''). The amount of Y leaving the pool is ''y'' − ''y′''. The signed slope of the curve is d''y''/d''x'' = −''y''/''x''; the positive marginal rate for X entering and Y leaving is ''y''/''x'', in Y per X. The average rate over a finite exchange is (''y'' − ''y′'')/''u'', not the starting marginal rate.<ref name="ac"/><ref name="lo">Yuen C. Lo and Francesca Medda (2020). [https://discovery.ucl.ac.uk/id/eprint/10121380/1/uniswap_D02V01_2020no02.pdf#page=7 “Uniswap and the Rise of the Decentralized Exchange”], UCL Discovery working-paper copy, §2.2, Figure 2 and equation (1), no-fee curve and tangent-versus-secant geometry.</ref>
 
-Real implementations include fees, discrete arithmetic, protocol constraints, and sometimes time-weighted or concentrated-liquidity extensions, so the simple equation is a model of the core mechanism rather than every accounting detail.
+== Worked example ==
 
-== Boundaries ==
-* constant-product market maker ≠ every AMM
-* x·y=k model ≠ zero price impact
-* invariant ≠ fixed market price
+A fictional pool starts with 100 X and 60 Y, so ''k'' = 6,000 X·Y. With 20 X entering, the ending Y reserve is 6,000/120 = 50 Y: 10 Y leaves, and 120 × 50 = 100 × 60. The starting marginal rate is 0.60 Y per X, the average rate is 0.50 Y per X, and the ending marginal rate is 50/120 ≈ 0.417 Y per X. The product is unchanged; the three rates are not equal.
 
-== Related concepts ==
-[[Automated market maker]], [[Liquidity pool]], [[Price impact]], [[Slippage]], [[Arbitrage]], and [[Concentrated liquidity]] provide the trading context.
+{{#mermaid:%%{init: { "themeVariables": { "fontSize": "16px" } } }%%
+graph TD;
+    A["Start: 100 X, 60 Y"];
+    B["20 X in, 10 Y out"];
+    C["End: 120 X, 50 Y"];
+    A --> B;
+    B --> C;
+}}
+
+The difference between the starting marginal rate and the average rate illustrates [[Price impact|price impact]] from moving along the curve. At the same starting ratio, a larger pool has less curve movement for the same input. This effect exists even without fees or any change in the pool between quoting and execution. Here [[Slippage|slippage]] means a difference between an expected and an executed rate, not just the finite-exchange effect illustrated above.<ref name="ac"/><ref name="bis">Bank for International Settlements (2021). [https://www.bis.org/publications/trading-defi-era-automated-market-maker “Trading in the DeFi era: automated market-maker”], ''BIS Quarterly Review'', Box A, Graph A and the discussion of liquidity ranges.</ref><ref>Uniswap Labs. [https://support.uniswap.org/hc/en-us/articles/8643794102669-Price-Impact-vs-Price-Slippage “Price Impact vs Price Slippage”], terminology used for expected and executed prices.</ref>
+
+== Implementations and limits ==
+
+Uniswap, publicly launched in November 2018, is an example of a protocol that used this rule.<ref>Hayden Adams (2019). [https://blog.uniswap.org/uniswap-history “A Short History of Uniswap”], “V0: Uniswap is Born.”</ref><ref name="uv2">Hayden Adams, Noah Zinsmeister, and Dan Robinson (2020). [https://app.uniswap.org/whitepaper.pdf “Uniswap v2 Core”], introduction and §3.2.1, equations (10)–(11).</ref> The v2 white paper specifies a fee-adjusted product that must be at least the prior product, not an equality between the raw starting and ending reserve products. If part of the input remains in the pool as a fee, the raw product can rise. Implementations can also round amounts to discrete units; liquidity additions and withdrawals need not stay on the same curve.<ref name="uv2"/>
+
+The ideal full-range curve allows positive reserve combinations over a broad range of ratios; it does not guarantee depth at those ratios. [[Concentrated liquidity]] instead limits where particular liquidity positions are active. The reserve curve alone does not set an external market price or guarantee that the pool rate matches it; [[Arbitrage|arbitrage]] concerns price differences across markets.<ref name="bis"/><ref name="ac"/>
+
+== Semantic relationships ==
+
+* [[Related to::Automated market maker]]
+* [[Related to::Liquidity pool]]
+* [[Related to::Price impact]]
+
+{{#knowledgegraph:nodes=Constant-product market maker|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
-* BIS, “Trading in the DeFi era: automated market-maker” (2021).
-* Guillermo Angeris & Tarun Chitra, “Improved Price Oracles: Constant Function Market Makers” (2020).
-* Uniswap v2 Core whitepaper (2020), as a canonical deployed constant-product design.
+
+<references />
 
 [[Category:Technology]]
 [[Category:Mathematics]]

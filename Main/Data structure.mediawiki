@@ -4,14 +4,14 @@
  |entity_type=Concept
  |domain=Computer science
  |status=Established
- |provenance=V2 public corpus; Wave 0 compiled context
+ |provenance=NIST Dictionary of Algorithms and Data Structures; Liskov and Zilles on abstract data types; Hoare on representations
 }}
-{{Reading depth|base=Data structure|current=Core}}
+{{Reading depth|base=Data structure}}
 
 = Data structure =
 
 == Overview ==
-A '''data structure''' is an organization and representation of data designed to support particular operations. Arrays, linked lists, stacks, queues, hash tables, trees, heaps, and graphs are familiar examples.
+A '''data structure''' is an organization and representation of data designed to support particular operations. Arrays, linked lists, hash tables, and trees are familiar representations. A stack or queue describes a behavior that more than one representation can implement.
 
 Data structures matter because the way information is represented changes what a [[Program (computing)|program]] or [[Algorithm|algorithm]] can do efficiently. The same logical information can often be represented in several ways, each with different trade-offs.
 
@@ -65,12 +65,51 @@ Correct operations preserve the required invariants as the structure changes.
 == Relationship to algorithms ==
 Algorithms and data structures are often designed together. A representation determines which operations are cheap, what information is immediately available, and which invariants can be exploited.
 
-For example, graph traversal has different memory and access behavior depending on whether a graph is represented by adjacency lists, matrices, edge lists, compressed structures, or distributed partitions.
+For example, a graph can store one cell per possible pair of vertices or a list of each vertex's neighbors. The first supports a direct edge check; the second can avoid scanning empty cells when listing neighbors. Compare the [[Data structure/Simple#One graph, two ways to store it|same four-vertex example in Simple]] and the [[Data structure/Technical#Examples of representation trade-offs|cost analysis in Technical]].<ref name="mit">[https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/6d8aaabf67d391877f978172b293d7be_MIT6_006F11_rec13.pdf MIT 6.006, recitation 13, “Representations of Graphs,” pp. 1–2.]</ref>
 
 == Complexity and cost models ==
 The cost of operations may be analyzed as worst-case, average-case, expected, or amortized complexity.
 
 But asymptotic operation counts are not the only relevant costs. Real systems may be dominated by cache locality, disk access, memory bandwidth, synchronization, network communication, persistence, or energy. Performance claims should identify the relevant cost model and assumptions.
+
+=== Why a costly append can still be cheap in a sequence ===
+
+Start with an empty dynamic array that can hold one item. When it is full, double its capacity, copy the existing items, and then write the new one. In this example, copying one item or writing the new item costs one unit; allocation overhead and actual elapsed time are not measured. The doubling rule and the distinction between a single costly append and the cost over many appends are covered in MIT's dynamic-array recitation.<ref name="mit-doubling">MIT OpenCourseWare, [https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/c08a3b63dfe5f6f6b32257d35f86ae63_MIT6_006S20_r02.pdf#page=6 ''6.006 Introduction to Algorithms, Recitation 2''] (Spring 2020), p. 6, “Dynamic Array Sequence”.</ref>
+
+{| class="wikitable" style="font-size:16px;"
+|+ Cost of each append (one block per unit)
+! scope="col" | Append
+! scope="col" | Cost in units
+|-
+! scope="row" | 1
+| <span style="font-family:monospace;" aria-hidden="true">█</span> 1
+|-
+! scope="row" | 2
+| <span style="font-family:monospace;" aria-hidden="true">██</span> 2
+|-
+! scope="row" | 3
+| <span style="font-family:monospace;" aria-hidden="true">███</span> 3
+|-
+! scope="row" | 4
+| <span style="font-family:monospace;" aria-hidden="true">█</span> 1
+|-
+! scope="row" | 5
+| <span style="font-family:monospace;" aria-hidden="true">█████</span> 5
+|-
+! scope="row" | 6
+| <span style="font-family:monospace;" aria-hidden="true">█</span> 1
+|-
+! scope="row" | 7
+| <span style="font-family:monospace;" aria-hidden="true">█</span> 1
+|-
+! scope="row" | 8
+| <span style="font-family:monospace;" aria-hidden="true">█</span> 1
+|-
+! scope="row" | 9
+| <span style="font-family:monospace;" aria-hidden="true">█████████</span> 9
+|}
+
+The ninth append costs nine units because the array copies eight existing items and writes one new item. The nine appends together cost only 24 units: nine writes and 15 copies. For any prefix of ''n'' appends, the number of copies is the sum of powers of two up to the last capacity that filled and was copied. That sum is less than twice ''n'', so the total cost of the sequence is less than 3''n'' units. This is constant '''amortized''' cost per append, not a claim that every append is equally cheap or that an average was taken over random inputs.
 
 == Advanced forms ==
 Important families include:
@@ -88,10 +127,15 @@ These extend the same central idea: choose an organization that supports the req
 == Epistemic notes ==
 "Data structure" is established terminology, but theoretical computer science, programming languages, databases, and systems engineering emphasize different aspects. Avoid declaring a structure universally "fast" without naming the operation, input assumptions, representation, and resource model.
 
+== Semantic relationships ==
+[[Related to::Abstract data type| ]]
+{{#knowledgegraph:nodes=Data structure|properties=Related to|depth=1|width=100%|height=350px}}
+
 == References ==
 * [https://www.nist.gov/dads/HTML/dataStructure.html NIST DADS — Data structure]
 * Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein, ''Introduction to Algorithms'', 4th ed., MIT Press (2022). ISBN 9780262046305.
 * Barbara H. Liskov and Stephen N. Zilles, "Programming with Abstract Data Types" (1974). DOI: 10.1145/800233.807045.
 * C. A. R. Hoare, "Proof of Correctness of Data Representations", ''Acta Informatica'' 1(4), 271–281 (1972).
+<references />
 
 [[Category:Computer science]]

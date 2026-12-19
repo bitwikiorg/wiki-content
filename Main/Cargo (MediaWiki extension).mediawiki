@@ -2,39 +2,93 @@
  |entity_type=Technology
  |domain=Computer science
  |status=Established
- |provenance=MediaWiki Cargo documentation and BITwiki runtime inventory
+ |provenance=Cargo documentation and source code; Wikimedia Australia meeting records; BITwiki data model
 }}
 
-= Cargo (MediaWiki extension) =
+'''Cargo''' is a [[Depends on::MediaWiki|MediaWiki]] extension that stores data from wiki templates in database tables. Editors can keep each record beside the text it describes. A single query can then select rows from many pages, combine tables or group records to calculate totals.<ref name="cargo">[https://www.mediawiki.org/wiki/Extension:Cargo ''Cargo'']. MediaWiki extension documentation, overview and examples.</ref><ref name="query">[https://www.mediawiki.org/wiki/Extension:Cargo/Querying_data ''Cargo: Querying data'']. MediaWiki, parameters of <code>#cargo_query</code>.</ref>
 
-'''Cargo''' is a MediaWiki extension for storing and querying structured data associated with templates. Templates can declare table schemas, store repeated records, and query those records through Cargo parser functions, APIs, drilldown interfaces, or Scribunto/Lua.
+'''One page can supply several rows.''' Wikimedia Australia's meeting minutes for 21 October 2024 record separate decisions on the previous minutes and the treasurer's report. The organisation's decisions table lists both under the same source page. Counting those rows counts decisions, not meetings.<ref>[https://wikimedia.org.au/wiki/Meeting:Board_(2024-10-21) Wikimedia Australia, Board meeting, 21 October 2024], “Previous minutes” and “Treasurer's report”; [https://wikimedia.org.au/wiki/Template:Decision decision template] and [https://wikimedia.org.au/wiki/Special:CargoTables/decisions decisions table].</ref>
 
-Cargo is useful when a wiki contains repeated operational or record-like data that benefits from explicit fields, tabular queries, filtering, grouping, or drilldown.
+== From a template to a table ==
 
-== Structured relationships ==
+A template declares a '''schema''': the table name, field names and types of values the table accepts. Saving the declaration and creating the database table are separate steps. If pages already use the template, Cargo can process them in background jobs to populate the table.<ref name="store">[https://www.mediawiki.org/wiki/Extension:Cargo/Storing_data ''Cargo: Storing data'']. MediaWiki, declaring, creating and populating a table, field types and database storage details.</ref>
 
-* Depends on: [[Depends on::MediaWiki]]
+A fictional ferry service keeps one row per crossing. Its ''Demo crossing'' template declares a text code and an integer passenger count. The template places the declaration inside <code>&lt;noinclude&gt;</code> so it applies to the template itself.<ref name="store" />
 
-The relation identifies MediaWiki as Cargo's host platform.
+<pre>{{#cargo_declare:_table=DemoCrossings
+|TripCode=String
+|Riders=Integer
+}}</pre>
 
-== Relationship to Semantic MediaWiki ==
+The storage instruction maps template parameters to the fields. It sits inside <code>&lt;includeonly&gt;</code> so it runs on the pages that use the template.<ref name="store" />
 
-Cargo and [[Semantic MediaWiki]] overlap in being queryable structured-data extensions, but they need not represent the same semantics.
+<pre>{{#cargo_store:_table=DemoCrossings
+|TripCode={{{TripCode|}}}
+|Riders={{{Riders|}}}
+}}</pre>
 
-In BITwiki, SMW is the primary page/property/relationship knowledge-graph layer. Cargo is reserved for repeated structured operational records where a table-shaped model is clearer than page-level semantic identity.
+Each log calls the template once per crossing. The first entry on ''North log'' looks like this:
 
-== Cargo in BITwiki ==
+<pre>{{Demo crossing
+|TripCode=N1
+|Riders=12
+}}</pre>
 
-BITwiki formerly used Cargo for its knowledge-request queue. Requests are operational records rather than canonical knowledge objects. BITwiki keeps those records outside its published wiki content and no longer stores them in a Cargo table.
+{| class="wikitable"
+|+ Three crossings recorded on two pages
+! scope="col" | TripCode !! scope="col" | Riders !! scope="col" | Source page
+|-
+| N1 || 12 || North log
+|-
+| N2 || 4 || North log
+|-
+| S1 || 8 || South log
+|}
 
-Cargo provides the `mw.ext.cargo` Lua interface. A module can [https://www.mediawiki.org/wiki/Extension:Cargo/Other_features#Lua_support query Cargo records] and render the resulting tables without changing the stored records.
+'''The row, page and crossing have different identities.''' Cargo assigns <code>_ID</code> to the stored row. The fields <code>_pageID</code> and <code>_pageName</code> identify the contributing page, which N1 and N2 share. The ferry service assigns <code>TripCode</code> to the crossing. By convention, each code identifies one crossing. A <code>String</code> field alone does not enforce that rule.<ref name="store" /> If a third log reuses N1 with a count of 5, it can add another row rather than correct the first.<ref>[https://github.com/wikimedia/mediawiki-extensions-Cargo/blob/3.9.4/includes/parserfunctions/CargoStore.php#L234-L250 Cargo 3.9.4, ''CargoStore.php''], uniqueness checks and <code>doesRowAlreadyExist</code>.</ref>
+
+== Which crossings carried at least eight passengers? ==
+
+For the original three rows, this query selects the qualifying trips, puts the largest count first and includes the page where a reader can check each value.<ref name="query" /><ref>[https://www.mediawiki.org/wiki/Extension:Cargo/Display_formats#table ''Cargo: Display formats'']. MediaWiki, table format.</ref>
+
+<pre>{{#cargo_query:tables=DemoCrossings
+|fields=TripCode,Riders,_pageName
+|where=Riders>=8
+|order by=Riders DESC
+|format=table
+}}</pre>
+
+The result is '''N1, 12, North log''' followed by '''S1, 8, South log'''. S1 qualifies because the test includes eight. The two crossings account for 20 boardings; the logs cannot say how many distinct people travelled. N2 remains in the table even though the report leaves it out.
+
+Suppose the clerk corrects N1 from 12 to 7 on ''North log''. On an ordinary wikitext save, Cargo 3.9.4 removes that page's previous rows and stores the records again from the revised page.<ref>[https://github.com/wikimedia/mediawiki-extensions-Cargo/blob/3.9.4/CargoHooks.php#L271-L303 Cargo 3.9.4, ''CargoHooks.php''], <code>onPageSaveComplete</code>.</ref> The table still has three rows, but a fresh query now returns only S1. If the clerk also removes the S1 entry, the query returns no matches. The other two crossings still have 7 and 4 riders. An empty result is not a count of zero passengers.
+
+=== Tracing a missing result ===
+
+For a trip absent from the report, first test whether its row exists. Then apply the eight-passenger rule to that row.
+
+{{#mermaid:graph TD;
+ A{"Row stored?"} -- No --> B["Check log"];
+ A -- Yes --> C{"8 or more?"};
+ C -- No --> D["Filtered out"];
+ C -- Yes --> E["Check report"];
+}}
+
+* '''No row:''' Compare the source entry and the template's field mapping with the schema and data in <code>Special:CargoTables</code>. After a schema change, the table may need rebuilding. Cargo can populate a replacement while queries still use the original, then switch to the replacement after inspection.<ref name="store" /><ref name="browse">[https://www.mediawiki.org/wiki/Extension:Cargo/Browsing_data ''Cargo: Browsing data'']. MediaWiki, table contents, queries and drilldown.</ref>
+* '''Row present:''' A count below eight explains the omission. For a qualifying row, compare a fresh query in <code>Special:CargoQuery</code> with the report. Long lists can hit a result limit. A cached page may show an earlier result.<ref name="browse" /><ref name="query" /><ref name="extra">[https://www.mediawiki.org/wiki/Extension:Cargo/Other_features ''Cargo: Other features'']. MediaWiki, cache handling and Lua support.</ref>
+
+== Tables, relationships and computation ==
+
+Cargo's <code>Special:Drilldown</code> lets readers narrow a set of records by field.<ref name="browse" /> Programs can retrieve records through the <code>cargoquery</code> API.<ref>[https://github.com/wikimedia/mediawiki-extensions-Cargo/blob/3.9.4/includes/api/CargoQueryAPI.php#L104-L114 Cargo 3.9.4, ''CargoQueryAPI.php''], query example.</ref> Where Scribunto and the Cargo integration are available, a [[Related to::Lua|Lua]] module can use <code>mw.ext.cargo.query</code> to read and format results without changing the records.<ref name="extra" />
+
+[[Related to::Semantic MediaWiki|Semantic MediaWiki]] can express a relationship such as “Cargo depends on MediaWiki”. It can also group the properties of a single event in a subobject, so repeated events do not by themselves require Cargo.<ref>[https://doc.semantic-mediawiki.org/md_content_extensions_SemanticMediaWiki_docs_releasenotes_RELEASE-NOTES-1_89.html Semantic MediaWiki release notes], subobjects, change e4a2035.</ref>
+
+In this graph, '''Depends on''' identifies the host, MediaWiki. The two '''Related to''' links lead to an alternative way to represent records and a language for processing them. The associations do not imply a dependency.<ref name="cargo" />
+
+{{#knowledgegraph:nodes=Cargo (MediaWiki extension)|properties=Depends on,Related to|depth=1|width=100%|height=350px}}
+
+BITwiki uses semantic properties for relationships between articles. Its [[BITwiki:MediaWiki substrate#Cargo: general-purpose structured records|data model]] also allows Cargo tables for observations, inventories and other records. BITwiki once used Cargo for its knowledge-request queue. The request records now sit outside the wiki content prepared for publication.
 
 == References ==
-
-* [https://www.mediawiki.org/wiki/Extension:Cargo MediaWiki — Cargo]
-* [https://www.mediawiki.org/wiki/Extension:Cargo/Other_features#Lua_support MediaWiki — Cargo Lua support]
-* [[MediaWiki]]
-* [[Semantic MediaWiki]]
-* [[Lua]]
+<references />
 
 [[Category:Computer science]]

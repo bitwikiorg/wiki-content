@@ -1,0 +1,100 @@
+{{Knowledge object
+ |title=Control chart
+ |entity_type=Method
+ |domain=Engineering, Mathematics
+ |provenance=NIST/SEMATECH e-Handbook of Statistical Methods; illustrative measurement example
+}}
+
+{{Reading depth|base=Control chart}}
+
+= Control chart =
+
+A '''control chart''' plots a process statistic in time order against limits derived from a reference for how the process varies. It answers a different question from an acceptance test. A process can produce parts within specification while showing an unusual shift from its previous behavior; it can also behave consistently while producing unacceptable parts. A control-chart signal warrants investigation rather than identifying a cause on its own.<ref name="monitoring">NIST/SEMATECH, ''e-Handbook of Statistical Methods'', [https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc31.htm §6.3.1 What are Control Charts?].</ref><ref name="limits">NIST/SEMATECH, ''e-Handbook of Statistical Methods'', [https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc32.htm §6.3.2 What are Variables Control Charts?], control limits versus specifications, changes to limits, and supplementary rules.</ref>
+
+== What the chart measures ==
+
+The center line and control limits refer to the statistic being plotted. A chart of subgroup means compares means with their expected variation, which can be much smaller than the variation of individual measurements. Charts may monitor the spread within subgroups separately from the mean. Charts for counts or proportions require limits appropriate to their outcomes and sampling; limits for subgroup means should not be copied to a defect count.<ref name="subgroups">NIST/SEMATECH, ''e-Handbook of Statistical Methods'', [https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc321.htm §6.3.2.1 Shewhart X-bar and R and S Control Charts].</ref><ref name="monitoring"/>
+
+== Worked example: a signal without a rejected part ==
+
+Suppose the fixed reference model has independent normal measurements with known mean 100 and standard deviation 2. Each subgroup has four distinct items, and subgroups do not overlap. The standard deviation of a mean is <math>2/\sqrt{4}=1</math>, so the center line is 100 and the three-standard-deviation limits are 97 and 103. These limits apply to subgroup means.<ref name="limits"/>
+
+These five fictional subgroups, in collection order, have means '''100, 99.5, 101, 103.5, and 100.5'''. Their individual measurements are respectively (97, 100, 101, 102), (97, 99, 100, 102), (98, 100, 102, 104), (103, 103, 104, 104), and (98, 100, 101, 103).
+
+{| class="wikitable" style="text-align:center;font-size:16px;"
+|+ Subgroup means in time order. ● = plotted mean; ▲ = mean outside a control limit. UCL and LCL are the upper and lower control limits.
+! scope="col" | Mean
+! scope="col" | 1
+! scope="col" | 2
+! scope="col" | 3
+! scope="col" | 4
+! scope="col" | 5
+|-
+! scope="row" | 104
+| &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|-
+! scope="row" | 103.5
+| &nbsp; || &nbsp; || &nbsp; || ▲ || &nbsp;
+|- style="border-top:2px solid;"
+! scope="row" | 103 UCL
+| &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|-
+! scope="row" | 102.5
+| &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|-
+! scope="row" | 102
+| &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|-
+! scope="row" | 101.5
+| &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|-
+! scope="row" | 101
+| &nbsp; || &nbsp; || ● || &nbsp; || &nbsp;
+|-
+! scope="row" | 100.5
+| &nbsp; || &nbsp; || &nbsp; || &nbsp; || ●
+|- style="border-top:2px solid;"
+! scope="row" | 100 Center
+| ● || &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|-
+! scope="row" | 99.5
+| &nbsp; || ● || &nbsp; || &nbsp; || &nbsp;
+|-
+! scope="row" | 99
+| &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|-
+! scope="row" | 98.5
+| &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|-
+! scope="row" | 98
+| &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|-
+! scope="row" | 97.5
+| &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|- style="border-top:2px solid;"
+! scope="row" | 97 LCL
+| &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|}
+
+Under the prespecified rule to signal when a point lies outside either limit, only subgroup 4 signals: 103.5 is above 103. If individual-part specifications allow 94 through 106, all 20 items, including the four in subgroup 4, meet specification. The reason to investigate is the mean’s position relative to the reference, not a rejected part. The limits for individuals are not plotted on the chart of means.<ref name="limits"/>
+
+== Signals, assumptions and diagnosis ==
+
+For the prespecified single outside-limit rule with the stable normal model and known parameters, the chance of a signal at any one point is about 0.0027. Looking repeatedly creates more opportunities for a false signal. With 100 independent in-control subgroup means, the chance of at least one is about 24%, calculated as <math>1-(1-p)^{100}</math> for <math>p\approx0.0027</math>. This is a probability under the reference model, not the probability that the process was stable given a signal. Correlation, overlapping subgroups, estimated limits, and additional run rules can change the calculation. Conversely, points inside the limits do not prove stability: a prespecified run rule can signal even when no single point is extreme.<ref name="monitoring"/><ref name="limits"/>
+
+A change in the instrument, product mix, sampling schedule, or operating conditions can alter the statistic without the same underlying cause. The plot helps locate when to investigate; process records and independent [[Measurement|measurement]] checks help establish what changed. Frequently recomputing limits from the latest data can absorb the shift the chart was intended to detect. A justified new baseline after an intentional process change is different from silently resetting the old one.<ref name="limits"/>
+
+== Related concepts ==
+
+A [[Process capability index]] compares stable process variation with specifications rather than testing stability. [[Systems analysis]] concerns the wider process, and [[Simpson's paradox]] illustrates why comparisons across pooled and separate groups can differ.<ref>NIST/SEMATECH, ''e-Handbook of Statistical Methods'', [https://www.itl.nist.gov/div898/handbook/pmc/section1/pmc16.htm §6.1.6 What is Process Capability?].</ref>
+
+* [[Related to::Measurement]]
+* [[Related to::Process capability index]]
+
+{{#knowledgegraph:nodes=Control chart|properties=Related to|depth=1|width=100%|height=350px}}
+
+== References ==
+<references />
+
+[[Category:Engineering]]
+[[Category:Mathematics]]

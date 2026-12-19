@@ -3,42 +3,36 @@
 = Bias–variance tradeoff — Technical =
 
 == Squared-error decomposition ==
-For response:
+Fix a test input ''x''. Let ''S'' be a random training sample, ''f(x)'' the conditional mean of the test response, and ''f̂_S(x)'' the prediction from training on ''S''. Suppose the test response is independent of ''S'' conditional on ''x'', and the relevant second moments exist. Then:<ref name="Geman">Stuart Geman, Elie Bienenstock, and René Doursat (1992). [https://www.dna.caltech.edu/courses/cns187/references/geman_etal.pdf Neural Networks and the Bias/Variance Dilemma], §3.1. ''Neural Computation'' 4(1): 1–58. [https://doi.org/10.1162/neco.1992.4.1.1 DOI].</ref>
 
 <pre>
-Y = f(X) + ε
-E[ε|X] = 0
-Var(ε|X) = σ²
+E[(Y − f̂_S(x))² | X=x]
+  = (E_S[f̂_S(x)] − f(x))²
+    + Var_S(f̂_S(x))
+    + Var(Y | X=x).
 </pre>
 
-and estimator f_hat trained on random sample S, pointwise expected squared error can be decomposed as:
+The first two terms average over ''new training samples'' for the same input. The last term varies across ''test responses'' at that input and need not be constant across inputs. To get average test error for a target population, average the entire expression over that population's input distribution. In particular, averaging the squared bias across inputs is not the same as squaring the average bias.
 
-<pre>
-E_S,ε[(Y - f_hat(X))²]
-= bias² + variance + σ²
-</pre>
+== Worked example: shrinking a prediction ==
+Suppose the test response has mean 2 and variance 4 at a fixed input. Predict from one independent training response from the same distribution. Compare using that observation as-is with shrinking it halfway toward zero:
 
-under the usual setup.
+{| class="wikitable"
+|+ Expected squared test error, in squared response units
+! Predictor !! Mean prediction !! Squared bias !! Prediction variance !! Test noise !! Total
+|-
+| Training response || 2 || 0 || 4 || 4 || 8
+|-
+| Half the training response || 1 || 1 || 1 || 4 || 6
+|}
+
+The second predictor is biased, but loses less to variance than it gains in squared bias. If the true mean were 4 with variance still 4, the same shrinkage would instead raise test error from 8 to 9. The benefit depends on the data-generating process, not on shrinkage alone.
 
 == Scope ==
-The exact decomposition depends on loss and statistical assumptions.
-
-Classification, non-squared losses, adaptive pipelines, and structured prediction require related but different analyses.
+The identity is for squared-error prediction with independent test responses at fixed inputs. It does not directly apply to zero-one classification loss or imply that model flexibility must move the two components in opposite directions. See [[Overfitting]] and [[Cross-validation]] for why flexibility can hurt and how to compare the resulting predictors.
 
 == Double descent ==
-Interpolation-era models can show:
-
-<pre>
-classical descent
-→ interpolation peak
-→ second descent
-</pre>
-
-as capacity increases.
-
-This does not invalidate bias/variance concepts; it invalidates treating one monotonic capacity-to-variance story as universal.
+Belkin et al. documented settings in which test error rose near the point of exact training fit and then fell as model capacity increased further.<ref name="Belkin">Mikhail Belkin, Daniel Hsu, Siyuan Ma, and Soumik Mandal (2019). [https://doi.org/10.1073/pnas.1903070116 Reconciling modern machine-learning practice and the classical bias–variance trade-off]. ''PNAS'' 116(32): 15849–15854. [https://arxiv.org/abs/1812.11118 Author manuscript].</ref> This qualifies the familiar U-shaped '''test-error curve'''; it does not invalidate the pointwise algebra above.
 
 == References ==
-* Hastie et al.
-* Belkin et al. (2019).
-* statistical-learning theory texts.
+<references />

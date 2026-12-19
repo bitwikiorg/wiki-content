@@ -6,35 +6,66 @@
  |provenance=Papamarcos and Patel (1984); Nagarajan, Sorin, Hill and Wood (2020); gem5 Ruby documentation
 }}
 
-= Cache coherence =
+'''Cache coherence''' is the property that lets processor cores agree on the values of a shared memory location even when each core has its own copy in [[Related to::Cache memory|cache memory]]. The cores must agree on the order of writes to that location, though a reader can miss intermediate values. The copies need not be identical at every instant. A cache can retain the bits of an old copy as long as it cannot use that copy to answer a read.<ref name="patterson">David A. Patterson (1996). [https://people.eecs.berkeley.edu/~pattrsn/252F96/Lecture18.pdf#page=14 “Snooping vs. Directory Based Coherency”], Computer Science 252, University of California, Berkeley, lecture 18, slides 14, 16–18 and 33–35.</ref><ref name="primer">Vijay Nagarajan, Daniel J. Sorin, Mark D. Hill and David A. Wood (2020). [https://pages.cs.wisc.edu/~markhill/papers/primer2020_2nd_edition.pdf#page=35 ''A Primer on Memory Consistency and Cache Coherence''], second edition, §2.4, pp. 13–15.</ref>
 
-'''Cache coherence''' is the property that keeps reads and writes to a shared memory location consistent when several hardware caches hold copies of it. Coherence requires observers to agree on the order of writes to the same location and constrains reads to return the value allowed by that order. It does not require all caches to contain identical data at every instant; an old copy can be marked unusable, and a newer copy can reside in a cache before it reaches main memory.<ref name="primer">Vijay Nagarajan, Daniel J. Sorin, Mark D. Hill, and David A. Wood (2020). [https://pages.cs.wisc.edu/~markhill/papers/primer2020_2nd_edition.pdf ''A Primer on Memory Consistency and Cache Coherence''], second edition, chapters 2 and 6–8.</ref>
+== What can two reads of one location show? ==
+Consider a location ''x'' that starts at 0. Core A writes 1 to it once. Core B reads ''x'' twice in program order. Assume each read or write is indivisible and there are no other writes. A useful check is to put all accesses to ''x'' in a single order that respects each core's order for that location. Each read must return the value of the last write before it in that order, or the initial value if no write precedes it.<ref name="formal">Robert C. Steinke and Gary J. Nutt (2002). [https://arxiv.org/pdf/cs/0208027#page=11 “A Unified Theory of Shared Memory Consistency”], preprint, definition 2.3 and theorem 3.3 on per-variable serial views.</ref><ref name="single">Nagarajan et al. (2020), [https://pages.cs.wisc.edu/~markhill/papers/primer2020_2nd_edition.pdf#page=277 pp. 255–256] and [https://pages.cs.wisc.edu/~markhill/papers/primer2020_2nd_edition.pdf#page=282 §11.2.1, pp. 260–261, table 11.4].</ref>
 
-== Why a protocol is needed ==
+* '''0 then 0''', '''0 then 1''' and '''1 then 1''' all fit. Put the write after both reads, between them or before both, respectively.
+* '''1 then 0''' cannot fit. The first read puts the write before it, but the second would require that same write to come later. If a core writes 0 again, this conclusion no longer follows.
 
-Consider two processor cores that have both cached a line containing a counter. If the first core could change the counter while the second silently kept using an old copy, the caches would disagree about that location. A typical write-invalidation protocol gives the writer exclusive permission for the line and invalidates other cached copies. If the second core later reads it again, the system obtains the current data from the owning cache or another valid level in the hierarchy. Main memory need not be updated first on a write-back system.<ref name="primer" />
+Two reads can expose an ordering violation, but they cannot establish '''propagation'''. That is a separate requirement: if writes stop and another core keeps reading, it must eventually see the final value.<ref name="patterson" /><ref name="single" />
 
-== Protocols and interconnects ==
+== How a cache hands over a value ==
+A common '''write-invalidate''' protocol allows either a single core with read and write permission or any number of cores with read-only permission. Hardware usually manages these permissions for a whole '''cache line''' or block, which can contain several locations. Permission alone is not enough: when the line passes from a writer to readers, they must get the writer's final values.<ref name="primer" />
 
-The '''MESI''' protocol describes four stable states: '''Modified''' (one cache holds a changed copy), '''Exclusive''' (a sole clean copy), '''Shared''' (a clean copy that other caches may also hold), and '''Invalid''' (the cache cannot use the entry). A core with an exclusive clean copy can usually make it modified without first requesting ownership from other caches. A write to a shared copy requires a permission change. The Illinois protocol described by Papamarcos and Patel is an early example of this approach.<ref name="illinois">Mark S. Papamarcos and Janak H. Patel (1984). [https://doi.org/10.1145/800015.808204 “A low-overhead coherence solution for multiprocessors with private cache memories.”] ''Proceedings of the 11th Annual International Symposium on Computer Architecture'', pp. 348–354.</ref><ref name="primer" />
+The four stable '''MESI''' states describe a private cache's copy of a line. '''Modified''' (M) means the cache has the sole valid private copy and has written it. '''Exclusive''' (E) means it has the sole clean private copy, one it has not modified. '''Shared''' (S) means the copy is clean and readable, but other caches may also have it. '''Invalid''' (I) means the cache cannot use the entry. A store can change E to M without first contacting other caches. A cache in S must obtain write permission even if every other cache has quietly discarded its copy. The state records permission, not a count of readers.<ref name="illinois">Mark S. Papamarcos and Janak H. Patel (1984). [https://www.csl.cornell.edu/courses/ece5750/papamarcos.isca84.pdf#page=2 “A low-overhead coherence solution for multiprocessors with private cache memories”]. ''Proceedings of the 11th Annual International Symposium on Computer Architecture'', pp. 348–354, §II, pp. 349–350, figures 2–3.</ref><ref name="gem5">gem5 project. [https://www.gem5.org/documentation/general_docs/ruby/MESI_Two_Level/ “MESI two level”]. Ruby memory-system documentation, L1 and L2 controller state tables.</ref>
 
-A '''snooping''' design lets participating caches observe shared coherence requests. A '''directory''' design records information about which caches may hold a line and uses it to direct requests. The second approach can avoid notifying every cache about every transaction, but needs tracking storage and additional control logic. The gem5 simulator's two-level MESI model is a documented example of directory-based coherence, not a description of every MESI implementation.<ref name="primer" /><ref name="gem5">gem5 project. [https://www.gem5.org/documentation/general_docs/ruby/MESI_Two_Level/ “MESI two level.”] Ruby memory-system documentation.</ref>
+A '''write-through''' cache passes each write to the next level of memory. A '''write-back''' cache can defer that transfer, so main memory can hold an older value than the cache.<ref name="copyback">C. V. Ravishankar and James R. Goodman (1983). [https://www.cs.ucr.edu/~ravi/Papers/NWConf/ravishankar_83.pdf#page=2 “Cache Implementation for Multiple-Microprocessor Systems”]. ''Proceedings of IEEE COMPCON'', pp. 346–350, §2.2, pp. 346–347.</ref><ref name="illinois" />
 
-== Performance and limits ==
+Suppose cores A and B both cache a counter at 7. In the Illinois write-back protocol described by Papamarcos and Patel, A invalidates B's copy before changing the counter to 8. When B reads again, A supplies 8 and writes the line back to main memory during the transfer. Both copies are now clean. B does not have to wait for a write-back and then fetch 8 from main memory.<ref name="illinois" />
 
-Coherence normally moves ownership at the granularity of a cache line. Threads that repeatedly write to different variables within one line can therefore interfere with one another even though neither reads the other's variable. This is called '''false sharing'''. It increases coherence traffic rather than causing incorrect values.<ref>Intel. [https://www.intel.com/content/www/us/en/docs/vtune-profiler/cookbook/2025-4/false-sharing.html “False Sharing.”] ''Intel VTune Profiler Performance Analysis Cookbook''.</ref>
+{{#mermaid:graph TD;
+ S["A: S (7) · B: S (7)"] -- A stores 8 --> M["A: M (8) · B: I"];
+ M -- B reads 8 --> R["A: S (8) · B: S (8)"];
+}}
+''One possible handoff. Each box gives the two stable states, with usable counter values in parentheses. The invalid entry supplies no value.''
 
-Cache coherence concerns accesses to a single location. A '''memory consistency model''' governs what software may observe across memory operations, including operations at different addresses. A coherent machine can still permit ordering that programs must handle with synchronization; coherence alone does not make a group of ordinary writes atomic or imply sequential consistency.<ref name="primer" />
+== Two choices in protocol design ==
+'''What happens to other copies?''' Invalidation makes them unusable, so a later reader must request a fresh copy. A '''write-update''' protocol sends the new value to the other copies instead. This can save a subsequent read request, but repeated writes can send data that no other core will use.<ref name="design">Nagarajan et al. (2020), [https://pages.cs.wisc.edu/~markhill/papers/primer2020_2nd_edition.pdf#page=125 §6.4.3, pp. 103–105] and [https://pages.cs.wisc.edu/~markhill/papers/primer2020_2nd_edition.pdf#page=173 §8.1, pp. 151–152].</ref>
+
+'''How are requests routed and ordered?''' In traditional '''snooping''', caches observe requests broadcast in a common order. A '''directory''' tracks a line's owner or possible sharers and can order competing requests for that line. It can contact selected caches rather than broadcast to everyone, at the cost of tracking storage and sometimes an extra message. The directory can be distributed among several nodes. The choice of how to route requests is independent of whether writes invalidate or update other copies.<ref name="design" /><ref name="patterson" />
+
+The gem5 simulator's two-level MESI model uses a directory at the shared second-level cache. In the model's MT state, the second-level copy may be stale. The directory forwards a request from another core to the private cache it records as owner. This is one way to locate current data in the [[Related to::Computer memory|memory hierarchy]], not a rule that every MESI implementation follows.<ref name="gem5" />
+
+== False sharing ==
+Two cores that change the same counter share data. If they write to ''separate'' counters in the same line instead, each can still invalidate the other's copy. This '''false sharing''' can repeatedly move write permission between cores without either core needing the other's result. The cost is extra traffic and waiting, not incorrect counter values. Even if each element of an array is exactly one line long, two neighbors can share a line when the array starts partway through a line.<ref name="false">Nagarajan et al. (2020), [https://pages.cs.wisc.edu/~markhill/papers/primer2020_2nd_edition.pdf#page=221 §9.2.2, p. 199].</ref><ref name="intel">Intel. [https://www.intel.com/content/www/us/en/docs/vtune-profiler/cookbook/2025-4/false-sharing.html “False Sharing”]. ''Intel VTune Profiler Performance Analysis Cookbook'', “Find a Contended Data Structure”.</ref>
+
+== Why two addresses change the question ==
+In [[Related to::Computer architecture|computer architecture]], a '''memory consistency model''' specifies what results programs can observe across memory operations. '''Sequential consistency''' (SC) requires that the results can be explained by one order of all the operations that preserves each core's program order. Agreement about each location separately does not guarantee such an order.<ref name="lamport">Leslie Lamport (1979). [https://lamport.azurewebsites.net/pubs/multi.pdf “How to Make a Multiprocessor Computer That Correctly Executes Multiprocess Programs”]. ''IEEE Transactions on Computers'' C-28 (9), pp. 690–691, definition on p. 690.</ref><ref name="single" />
+
+Suppose two distinct locations, ''x'' and ''y'', both start at 0. All accesses are indivisible. There are no other writes or synchronization operations.<ref name="pair">Nagarajan et al. (2020), [https://pages.cs.wisc.edu/~markhill/papers/primer2020_2nd_edition.pdf#page=41 table 3.3, pp. 19–20] and [https://pages.cs.wisc.edu/~markhill/papers/primer2020_2nd_edition.pdf#page=45 §3.4, pp. 23–24, figure 3.3].</ref>
+
+* A writes 1 to ''x'', then reads ''y''.
+* B writes 1 to ''y'', then reads ''x''.
+
+Could both reads return 0? For ''x'' alone, B's read can come before A's write. For ''y'' alone, A's read can come before B's write. Both orders pass the single-location check. Now add the two program orders that SC requires.<ref name="pair" />
+
+{{#mermaid:graph TD;
+ A["A writes 1 to x"] -- program order --> B["A reads 0 from y"];
+ B -- y still 0 --> C["B writes 1 to y"];
+ C -- program order --> D["B reads 0 from x"];
+ D -- x still 0 --> A;
+}}
+''If both reads return 0, each arrow means “must come before under SC”. The cycle shows contradictory requirements, not an execution.''
+
+A's write must precede A's read, which must precede B's write. B's write must precede B's read, which must precede A's write. That puts A's write before itself. No single order can do that, so SC rules out two zeros. '''Total store order''' (TSO) permits them: each core can still have its write buffered when it reads the other location. Coherence alone neither makes separate writes one atomic operation nor supplies the ordering a program may need from synchronization.<ref name="pair" /><ref name="tso">Nagarajan et al. (2020), [https://pages.cs.wisc.edu/~markhill/papers/primer2020_2nd_edition.pdf#page=62 table 4.1 and figure 4.2(d), pp. 40–43].</ref>
 
 == Related concepts ==
-* [[Cache memory]]
-* [[Computer architecture]]
-* [[Computer memory]]
+{{#knowledgegraph:nodes=Cache coherence|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
 <references />
 
 [[Category:Computer science]]
 [[Category:Engineering]]
-[[Related to::Cache memory]]
-

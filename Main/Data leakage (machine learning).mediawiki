@@ -55,10 +55,32 @@ Suppose all examples are standardized using the mean and variance of the entire 
 == Information available at prediction time ==
 Leakage must be assessed relative to the actual deployment question. A hospital record created after an outcome cannot legitimately predict that outcome at an earlier time; a patient identifier might link training and test records even when their rows are distinct. [[Related to::Test set|Test-set independence]] is therefore about subjects, time and data provenance as well as row IDs.
 
+=== Recorded time is not availability time ===
+
+Suppose a model predicts demand for shared bicycles at noon using station records. An observation can describe a time before noon and still be unavailable to the model at noon. In this fictional example, two observations were made at 11:40, but one reached the system after the forecast was issued.
+
+{| class="wikitable" style="font-size:16px;"
+|+ Which count could the forecast use?
+! scope="col" | Time the count became available
+! scope="col" | Eligible at noon?
+|-
+! scope="row" | 11:42
+| Yes, if otherwise allowed
+|-
+! scope="row" | 12:10
+| No, not yet available
+|}
+
+Both records may appear in the historical database when the evaluation is run. Selecting them by observation time alone would let the retrospective test use the second count even though the real forecast could not. A replay should use the information available to the forecasting system at each prediction time. This illustrates the distinction between the information present in a historical dataset and the information legitimate for a specific prediction.<ref name="kaufman-availability">Shachar Kaufman, Saharon Rosset and Claudia Perlich (2011), [https://www.cs.umb.edu/~ding/history/470_670_fall_2011/papers/cs670_Tran_PreferredPaper_LeakingInDataMining.pdf#page=6 “Leakage in Data Mining: Formulation, Detection, and Avoidance”], ''Proceedings of the 17th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining'', pp. 556–563, section 4.1 and figure 1.</ref>
+
 == Detection and limits ==
 Audits can look for duplicate records, entity overlap, target-derived fields, implausibly high performance and leakage through feature selection. Absence of exact duplicate strings does not prove clean separation. Cross-validation pipelines can reduce procedural leakage, but they cannot repair an invalid study design or unknown source-data lineage.
 
+{{#knowledgegraph:nodes=Data leakage (machine learning)|properties=Related to|depth=1|width=100%|height=350px}}
+
 == References ==
+<references />
+
 * [https://doi.org/10.1145/2382577.2382579 Kaufman, Rosset, Perlich & Stitelman (2012), “Leakage in Data Mining: Formulation, Detection, and Avoidance”, ''ACM TKDD'' 6(4).]
 * [https://scikit-learn.org/stable/common_pitfalls.html scikit-learn documentation — Common Pitfalls and Recommended Practices, §Data leakage.]
 

@@ -1,0 +1,23 @@
+{{Source status|status=Technical depth derivative|note=Reading of [[Time-weighted return]].}}
+{{Reading depth|base=Time-weighted return|current=Technical}}
+= Time-weighted return — Technical =
+
+== Partition the valuation history ==
+Let <math>V_j^+</math> denote the value immediately after boundary flow <math>j</math>, and <math>V_{j+1}^-</math> the value immediately before the next boundary flow. If <math>V_j^+>0</math> and there are no external flows inside the interval, its gross return is <math>G_j=V_{j+1}^-/V_j^+</math>. A signed contribution <math>C_j</math> changes the next base according to <math>V_j^+=V_j^-+C_j</math>, not the preceding numerator. Geometric linking gives <math>R=\prod_jG_j-1</math>. If no valuation is available at an external flow, an approximation can require assumptions about capital present during the interval; subtracting aggregate flows from the final balance and dividing by the starting balance generally does not recover this quantity.<ref name="gips">[https://www.gipsstandards.org/standards/gips-standards-for-firms/gips-standards-handbook-for-firms/ CFA Institute, GIPS Standards Handbook for Firms, §2, provisions 2.A.24–25 and 2.A.28–29]</ref>
+
+== The product and the average answer different questions ==
+For positive factors and equally long intervals, the constant per-interval growth rate preserving total growth is <math>(\prod_{j=1}^nG_j)^{1/n}-1</math>. Apply the geometric mean to growth factors, not signed net rates. Unequal-length subperiods still link by multiplication, but taking the root of the number of subperiods then describes an artificial average interval, not a fixed calendar-period rate. To express constant growth per calendar year algebraically, use the stated elapsed time in years as the root denominator. A zero initial value leaves the interval return undefined; a zero gross factor does not have a finite log return.<ref name="nist">[https://itl.nist.gov/div898/software/dataplot/refman2/auxillar/geommean.htm NIST Dataplot Reference Manual, Geometric Mean]</ref>
+
+{{#mermaid:graph TD;
+ A["Valuations just before and after each external flow"] --> B["Compute each interval's gross growth factor"];
+ B --> C["Multiply factors for cumulative time-weighted return"];
+ C --> D["If needed, convert using the actual elapsed time"];
+}}
+
+== Compare against a money-weighted rate ==
+Place 100 units at time zero and 100 at time one, with equal periods. With +25% then −20%, terminal value is 180; reverse those rates and it is 225. In both cases the time-weighted return is zero. For these two contributions and one terminal value, a constant per-period money-weighted net rate <math>r</math> solves <math>100(1+r)^2+100(1+r)=V_2</math>. The positive gross root yields about −6.82% per period for terminal 180 and +8.11% for terminal 225. This is one internal-rate-of-return convention with equally timed periods; general cash flow patterns need not admit one unique economically meaningful root.<ref name="gips"/>
+
+No forecast or preference follows from which of the two numbers is larger. They summarize different things: the linked proportional path and the return on amounts contributed at their actual times.
+
+== References ==
+<references />

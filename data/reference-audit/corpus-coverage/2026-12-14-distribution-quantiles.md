@@ -1,0 +1,3 @@
+# Probability distribution: quantiles at jumps (2026-12-14)
+
+Five comparison treatments are recorded in the equivalence ledger. Wikipedia covers the general law; MathWorld and DataFranca distinguish it from particular representations; the other two focus on distribution functions. BITwiki already illustrated a mixed waiting-time model but did not show what its discontinuity does to a percentile. Both depths now explain the cutoff; Technical derives inverse sampling and reuses the existing model. Checked the numbers independently. A full pass over bibliography and curated sources and runtime rendering are still pending; no full review claimed.

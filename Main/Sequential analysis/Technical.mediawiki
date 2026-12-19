@@ -1,0 +1,30 @@
+{{Reading depth|base=Sequential analysis|current=Technical}}
+= Sequential analysis — Technical =
+
+For a sequential decision, specify the filtration (the information available at each time), the model, the decision boundary, and the family of permitted look times. A stopping time can depend on past and current observations but not on information available only in the future. Calibrating the chance of crossing a boundary is distinct from estimating an effect upon stopping.<ref>Howard et al., [https://arxiv.org/pdf/1810.08240#page=20 ''Time-uniform, nonparametric, nonasymptotic confidence sequences''], §7.1, group sequential and terminal intervals.</ref>
+
+== Exact finite-horizon crossings ==
+Let <math>S_t</math> count heads in <math>t</math> independent Bernoulli trials. Under the simple null <math>p=1/2</math>, all 64 six-flip strings are equally probable. The late event is <math>B=\{S_6\ge5\}</math>. Counts for the designs in the [[Sequential analysis#A fair coin with two looks|canonical example]] are:
+
+{| class="wikitable"
+! Early event A !! Count A !! Count B !! Count both !! Count any
+|-
+| No early look || 0 || 7 || 0 || 7
+|-
+| First three heads || 8 || 7 || 4 || 11
+|-
+| First four heads || 4 || 7 || 3 || 8
+|}
+
+The early and late events share observations. The late-only count for the calibrated design is four, not seven: three of its seven late-qualifying strings already cross the early boundary. Group-sequential design controls the union of crossing events, not each marginal probability in isolation.<ref>Lan and DeMets, [https://eclass.uoa.gr/modules/document/file.php/MATH301/PracticalSession3/Lan_DeMets_1983.pdf#page=2 ''Discrete Sequential Boundaries for Clinical Trials''], §2, spending and discrete crossing probabilities.</ref>
+
+== A time-uniform likelihood-ratio rule ==
+For the same simple null and a specific independent alternative <math>p=3/4</math>, the running [[Likelihood ratio|likelihood ratio]] is
+:<math>L_t=(3/2)^{S_t}(1/2)^{t-S_t}</math>.
+Under the fair null, the next multiplier is either <math>3/2</math> or <math>1/2</math> with equal chances even after conditioning on the past. Its conditional mean is one, so <math>L_t</math> is a nonnegative martingale starting at one. Ville's inequality gives <math>\Pr_{1/2}(\exists t\ge1:L_t\ge8)\le1/8</math>. This is an upper bound, not an exact crossing probability. The rule can examine every flip without reusing a fixed-time threshold as if it were time uniform. Its power depends on the alternative; it is not presented as optimum or as a two-sided test.<ref>Howard et al., [https://arxiv.org/pdf/1810.08240#page=3 §1, sequential likelihood ratios and their limits], and [https://arxiv.org/pdf/1810.08240#page=28 appendix, Ville's inequality]. Their historical discussion cites Abraham Wald, [https://doi.org/10.1214/aoms/1177731118 ''Sequential Tests of Statistical Hypotheses''] (1945).</ref>
+
+== Confidence at a selected time ==
+A confidence sequence for a fixed parameter <math>\theta</math> satisfies <math>\Pr(\forall t\ge1:\theta\in C_t)\ge1-\alpha</math> under the specified model. On the simultaneous coverage event, it also covers at any finite data-selected stopping time. In contrast, <math>\Pr(\theta\in C_t)\ge1-\alpha</math> separately at fixed times does not imply simultaneous coverage. Neither statement removes the need to specify the parameter, outcome, or model before choosing how to interpret the result.<ref>Howard et al., [https://arxiv.org/pdf/1810.08240#page=1 §1, eq. (1)].</ref>
+
+== References ==
+<references />

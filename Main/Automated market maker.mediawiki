@@ -1,36 +1,49 @@
-{{Source status|status=Wave 11 compiled article|note=Public concept compiled from the Wave 11 decentralized-systems context.}}
 {{Knowledge object
  |title=Automated market maker
  |entity_type=Concept
  |domain=Technology, Mathematics
  |status=Established
- |provenance=V2 public corpus; Wave 11 compiled context
+ |provenance=Angeris and Chitra (2020) on constant-function market makers; Aramonte, Huang and Schrimpf (2021) on pool-based markets; Aquilina et al. (2024) on liquidity provision
 }}
 {{Reading depth|base=Automated market maker|current=Core}}
 
 = Automated market maker =
 
 == Overview ==
-'''Automated market maker''' is a rule-based market mechanism that quotes or executes trades algorithmically against on-chain or otherwise pooled liquidity rather than requiring each trade to match a contemporaneous opposing order.
+An '''automated market maker''' ('''AMM''') uses a rule to determine exchange terms rather than requiring a contemporaneous opposing order for each exchange. In many decentralized finance systems an AMM uses a [[Related to::Liquidity pool|liquidity pool]]: providers supply the reserves, while the market-making rule determines how reserve amounts and exchange rates relate. The pool holds assets; it is not the rule that determines the terms of exchange.<ref name="bis">Sirio Aramonte, Wenqian Huang and Andreas Schrimpf (2021), [https://www.bis.org/publications/trading-defi-era-automated-market-maker “Trading in the DeFi era: automated market-maker”], Box A, ''BIS Quarterly Review'', December 2021.</ref>
 
-In many DeFi AMMs, liquidity providers supply asset reserves to a pool and traders swap against those reserves. A pricing or invariant function determines how reserves and marginal prices change as trades occur.
+Pool-based AMMs are one part of a broad design family. A [[Related to::Constant-product market maker|constant-product market maker]] is one pool-based design. Examples of different curve designs include stable-swap curves and differently weighted reserves. A design can also limit where liquidity is available to specified price ranges; bounded liquidity does not, by itself, imply a different underlying curve.<ref>Hayden Adams, Noah Zinsmeister, Moody Salem, River Keefer and Dan Robinson (2021), [https://app.uniswap.org/whitepaper-v3.pdf#page=2 ''Uniswap v3 Core''], §2, Concentrated Liquidity.</ref> These choices affect how reserves are used, how the quoted rate responds to changes and which risks liquidity providers bear.<ref name="bis" /><ref name="angeris">Guillermo Angeris and Tarun Chitra (2020), [https://angeris.github.io/papers/constant_function_amms_old.pdf “Improved Price Oracles: Constant Function Market Makers”], authors' March 2020 manuscript, Fig. 2, §2.3.2 equation (5) and §2.4.1; published paper DOI: 10.1145/3419614.3423251.</ref>
 
-AMM is a broad design family. Constant-product, stable-swap, weighted, concentrated-liquidity, and other mechanisms differ in invariants, capital efficiency, risk exposure, and price behavior.
+== Same local rate, different reserves ==
+In an idealized two-reserve constant-product model with no fees, positive reserve amounts ''x'' and ''y'' lie on the curve <math>xy=k</math>. For fixed ''k'', the slope is <math>dy/dx=-y/x</math>; its magnitude is the model's local rate in units of Y per unit of X. It describes the curve at one point, not the average change over a finite interval.<ref name="angeris" />
 
-Arbitrage commonly links AMM prices to external markets. This does not make the AMM itself an oracle of fundamental value; its observed price is produced by reserves, trades, fees, and arbitrage under market conditions.
+Consider two fictional reserve states. One has 10 X and 20 Y, giving a product of 200. The other has 100 X and 200 Y, giving a product of 20,000. In both states the ratio ''y''/''x'' is 2 Y per X. The second has ten times as much of each reserve, but that does not change the slope at the two indicated points. The curve can change slope away from either point, so identical local rates do not establish identical responses over a finite interval.<ref name="angeris" />
+
+{{#mermaid:graph TD;
+ A["10 X, 20 Y"] --> R[2 Y per X];
+ B["100 X, 200 Y"] --> R;
+ R --> M[Same local rate];
+}}
+
+The arrows compare two starting states in the mathematical model. The numbers are invented reserve amounts, not observed market prices or the terms of an actual exchange.
+
+== Relationship to prices outside the pool ==
+[[Related to::Arbitrage|Arbitrage]] can link the price implied by an AMM to prices elsewhere, because exchanges against the pool can change the reserves on which its quote depends. Fees and other frictions can allow differences to persist. A model's ability to track a reference price under specified assumptions does not make an AMM a source of fundamental value or make every quoted rate equal to an outside price.<ref name="bis" /><ref name="angeris" />
+
+Who provides liquidity is a separate empirical question. In a working paper examining one decentralized exchange, Aquilina and colleagues found that liquidity provision was concentrated among a relatively small group of sophisticated participants. That result concerns the market and sample they studied, not all AMM designs or markets.<ref>Matteo Aquilina, Sean Foley, Leonardo Gambacorta and William Krekel (2024), [https://www.bis.org/publications/working-paper-1227-decentralised-dealers-examining-liquidity-provision-decentralised-exchanges “Decentralised dealers? Examining liquidity provision in decentralised exchanges”], BIS Working Papers No. 1227, abstract.</ref>
 
 == Boundaries ==
-* AMM ≠ constant-product market maker only
-* AMM ≠ liquidity pool by identity
-* algorithmic quote ≠ externally correct price
+* An AMM need not use a constant-product rule.
+* A pool's reserves and the AMM's pricing rule are different things.
+* An algorithmic quote is not necessarily an externally correct price.
 
 == Related concepts ==
-[[Liquidity pool]], [[Liquidity provider]], [[Constant-product market maker]], [[Concentrated liquidity]], [[Arbitrage]], [[Price impact]], and [[Decentralized finance]] provide the market structure.
+[[Liquidity provider]], [[Concentrated liquidity]], [[Price impact]], and [[Decentralized finance]] provide further context.
+
+{{#knowledgegraph:nodes=Automated market maker|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
-* Bank for International Settlements, “Trading in the DeFi era: automated market-maker” (2021).
-* Guillermo Angeris & Tarun Chitra, “Improved Price Oracles: Constant Function Market Makers” (2020).
-* BIS Working Paper 1227, “Decentralised dealers? Examining liquidity provision in decentralised exchanges” (2024).
+<references />
 
 [[Category:Technology]]
 [[Category:Mathematics]]

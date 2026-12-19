@@ -1,16 +1,98 @@
-{{Source status|status=Canonical knowledge object|note=Hardware cache design; distinct from the broad computer-memory hierarchy.}}
 {{Knowledge object
  |title=Cache memory
  |entity_type=Concept
  |domain=Computer science, Engineering
  |provenance=Hill and Smith (1989), cache-associativity research
 }}
-= Cache memory =
+
+A processor's '''cache memory''' holds blocks of instructions or data close to the processor. Hardware manages these copies without requiring the application to keep a cache of its own. A miss at one level of the [[Related to::Computer memory|memory hierarchy]] can still be a hit at the next.<ref name="cornell">Cornell University (2026). [https://www.cs.cornell.edu/courses/cs3410/2026sp/notes/caches.html “Caches”], CS 3410, “The Idea”, “A Hierarchy of Caches”, “Locality”, “Larger Blocks”, “Handling Stores”, “Three Categories of Misses” and “Understanding Cache Performance”.</ref>
+
 {{:Cache memory/Simple}}
+
+== Why the first read of a byte can hit ==
+Suppose each read requests one byte and a miss brings in just one '''cache line''', a block of four consecutive bytes starting at a multiple of four. Start each pair of reads with an empty cache.
+
+* '''Addresses 4 and 5:''' the first read brings in bytes 4 through 7. The second read hits on the very first request for byte 5.
+* '''Addresses 3 and 4:''' the first read brings in bytes 0 through 3. The next byte is just as close, but it falls in another block. Both reads miss.<ref name="cornell" />
+
+Using nearby addresses close together in time is '''spatial locality'''. Returning soon to the same address is '''temporal locality'''. Neither guarantees a hit: the block must still be present and valid.<ref name="cornell" />
+
+== Two caches, seven reads ==
+'''Placement''' determines where a block can go. '''Replacement''' determines which block gives up its place when all the allowed slots are full. Compare two empty caches with the same data capacity: two slots of four bytes each, eight bytes in total.<ref name="design">University of California, San Diego. [https://cseweb.ucsd.edu/classes/fa10/cse240a/pdf/08/CSE240A-MBT-L15-Cache.ppt.pdf#page=10 “Cache Design”], CSE 240A, slides 10–15 and 19.</ref><ref name="mapping">Mark D. Hill and Alan Jay Smith (1989). [https://pages.cs.wisc.edu/~markhill/papers/toc89_cpu_cache_associativity.pdf#page=2 “Evaluating Associativity in CPU Caches”], ''IEEE Transactions on Computers'' 38 (12), pp. 1612–1630, §II.A, figure 1 and [https://pages.cs.wisc.edu/~markhill/papers/toc89_cpu_cache_associativity.pdf#page=13 §V.A, table III, pp. 1624–1625].</ref>
+
+* '''Direct-mapped:''' in this design, even-numbered blocks use slot 0 and odd-numbered blocks use slot 1. A miss in an occupied slot leaves no choice about which block to replace.
+* '''Fully associative:''' either slot can hold any block. On a miss with both slots full, this cache replaces the '''least recently used''' (LRU) block, the one it has gone longest without using.
+
+Read one byte at a time in the order below. Divide each byte address by four and discard the remainder to get the block number. Check for a hit ''before'' changing the contents. On a miss, load the whole block into an allowed slot, using an empty one if possible. In the fully associative cache, mark the requested block as most recently used after ''every'' read, including a hit. Only these reads change the cache contents: there are no writes, prefetches or invalidations.<ref name="mapping" />
+
+{| class="wikitable"
+|+ Results for the same seven reads
+! scope="col" | Read
+! scope="col" | Byte
+! scope="col" | Block
+! scope="col" | Direct
+! scope="col" | LRU
+|-
+! scope="row" | 1
+| 4 || 1 || Miss || Miss
+|-
+! scope="row" | 2
+| 5 || 1 || Hit || Hit
+|-
+! scope="row" | 3
+| 0 || 0 || Miss || Miss
+|-
+! scope="row" | 4
+| 8 || 2 || Miss || Miss
+|-
+! scope="row" | 5
+| 0 || 0 || Miss || Hit
+|-
+! scope="row" | 6
+| 4 || 1 || Hit || Miss
+|-
+! scope="row" | 7
+| 8 || 2 || Miss || Miss
+|}
+
+After three reads both caches hold blocks 0 and 1. On the fourth read, block 2 has to replace block 0 in the direct-mapped cache because both need slot 0. The fully associative cache replaces block 1 instead, because it last used block 1 on read 2 and block 0 on read 3. That leaves different blocks available for the next two reads.
+
+{{#mermaid:graph TD;
+ A["4th read: block 2"] -- Direct --> B["1, 2"];
+ A -- LRU --> C["0, 2"];
+ B -- block 0 --> D["Miss: 0, 1"];
+ C -- block 0 --> E["Hit: 0, 2"];
+ D -- block 1 --> F["Hit: 0, 1"];
+ E -- block 1 --> G["Miss: 0, 1"];
+}}
+''Each pair lists the blocks present after a read, in numerical order. The fifth read finds block 0 only in the fully associative cache. The sixth finds block 1 only in the direct-mapped cache. Both now hold blocks 0 and 1, so both miss on the final read of block 2.''
+
+== Why the same miss rate can hide a conflict ==
+'''Which reads missed?''' To classify each direct-mapped miss, compare it with the same read in the equal-capacity, fully associative LRU cache used as a reference. Run both caches through the ''whole'' sequence, not just the misses.<ref name="cornell" /><ref name="events">Claudio A. Carballal, José Luis Hamkalo and Bruno Cernuschi-Frías (2011). [https://40jaiio.sadio.org.ar/sites/default/files/T2011/HPC/842.pdf#page=4 “Cache Sharing Administration for Performance Fairness using D3C Miss Classification in Chip Multi-Processors”], 40 JAIIO, HPC, §3.1, p. 28.</ref>
+
+* Reads 1, 3 and 4 are '''compulsory''' or '''cold''' misses: each is the first request for its block.
+* Read 5 is a '''conflict''' miss: the block has appeared before and the reference cache still holds it.
+* Read 7 is a '''capacity''' miss under this rule: the block has appeared before but even the reference cache no longer holds it. Capacity here concerns the whole cache, not how many bytes fit in one line.
+
+'''How many extra misses did placement cost overall?''' Hill and Smith compared miss rates rather than labeling individual reads. In this example, an unlimited cache would miss just once per distinct block, on reads 1, 3 and 4. The fully associative cache misses twice more, so the capacity component is 5/7 − 3/7 = 2/7. Subtract the fully associative miss rate from the direct-mapped rate and the net conflict component is 5/7 − 5/7 = 0. The direct-mapped miss on read 5 is offset by its hit on read 6.<ref name="mapping" /><ref name="hill">Mark D. Hill (1987). [https://www2.eecs.berkeley.edu/Pubs/TechRpts/1987/Archive/CSD-87-381.pdf#page=87 ''Aspects of Cache Memory and Instruction Buffer Performance''], University of California, Berkeley, UCB/CSD-87-381, §3.1, pp. 73–74.</ref>
+
+Both caches miss on five of seven reads. Equal miss rates do not imply equal access times. In the direct-mapped cache, one '''tag''' identifies which block occupies the selected slot. The fully associative cache may have to compare both tags and select the matching data. The miss count measures neither the time for those checks nor the extra delay of fetching a missing block.<ref name="design" /><ref name="cornell" /><ref name="cacti">Naveen Muralimanohar, Rajeev Balasubramonian and Norman P. Jouppi. [https://users.cs.utah.edu/~rajeev/cacti6/cacti6-tr.pdf#page=3 ''CACTI 6.0: A Tool to Understand Large Caches''], §1, p. 3, figure 1.</ref>
+
+== Instructions, data and writes ==
+One choice in [[Related to::Computer architecture|computer architecture]] is whether instructions and data share space. Separate caches can serve an instruction fetch and a data read in parallel. A unified cache can devote more of its space to whichever kind the program needs most.<ref name="split">Alan Jay Smith (1987). [https://www2.eecs.berkeley.edu/Pubs/TechRpts/1987/Archive/CSD-87-357.pdf#page=5 ''Design of CPU Cache Memories''], University of California, Berkeley, UCB/CSD-87-357, §§3.4–3.5, p. 4.</ref>
+
+Choosing a [[Cache memory/Technical#Write policies|write policy]] involves two separate decisions. On a hit, '''write-through''' passes the write to the next level while '''write-back''' can defer that transfer. On a miss, '''write-allocate''' gives the block a place in this cache, while '''no-write-allocate''' sends the write on without installing the block.<ref name="cornell" /><ref name="smith">Alan Jay Smith (1982). [https://courses.grainger.illinois.edu/ece511/fa2005/papers/Smith.1982.CSUR.pdf#page=29 “Cache Memories”], ''ACM Computing Surveys'' 14 (3), §2.5, item 4, p. 501.</ref>
+
+If two cores hold copies of the same block, a write by one can make the other's copy stale. A [[Related to::Cache coherence|cache coherence]] protocol can invalidate that copy or update it. Invalidation can cause a later read to miss even when the cache has room to spare, a possibility the seven-read model excludes.<ref name="sharing">Vijay Nagarajan, Daniel J. Sorin, Mark D. Hill and David A. Wood (2020). [https://pages.cs.wisc.edu/~markhill/papers/primer2020_2nd_edition.pdf#page=126 ''A Primer on Memory Consistency and Cache Coherence''], second edition, “Invalidate vs. Update”, pp. 104–105.</ref>
+
 == Reading depth ==
 [[Cache memory/Simple|Simple]] · [[Cache memory/Technical|Technical]]
+
 == Related concepts ==
-[[Computer architecture]] · [[Computer memory]]
+{{#knowledgegraph:nodes=Cache memory|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Notes and sources ==
+<references />
 
 [[Category:Computer science]]
 [[Category:Engineering]]

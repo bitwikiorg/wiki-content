@@ -1,0 +1,20 @@
+{{Reading depth|base=State estimation}}
+
+== The data horizon defines the estimate ==
+In a discrete-time state-space model, let <math>x_t</math> be the latent state and let <math>y_{1:s}</math> denote observations through time <math>s</math>. A filtering distribution is <math>p(x_t\mid y_{1:t})</math>. With <math>s<t</math>, the same target gives a predictive distribution <math>p(x_t\mid y_{1:s})</math>; with <math>s>t</math>, it gives a smoothing distribution. Some evaluations use a fixed lag to trade a short reporting delay for more information. State whether a score is for immediate or delayed reporting before comparing it.<ref name="ss">Simo Särkkä and Lennart Svensson (2023), [https://doi.org/10.1017/9781108917407 ''Bayesian Filtering and Smoothing''], 2nd ed., chapters 1 and 3.</ref>
+
+{{#mermaid:graph LR;
+ L[Measurements before target time] --> P[Predict target state];
+ L --> F[Filter target state];
+ C[Measurement at target time] --> F;
+ F --> S[Revisit the same target];
+ M[Measurements after target time] --> S;
+}}
+
+'''Reading the diagram:''' the target is held constant while the information cutoff changes. Delaying a report is not the same as changing the time of the state being estimated.
+
+== A hidden component need not be identifiable ==
+Suppose an instrument reads only the sum of two noiseless components, <math>y_t=u_t+v_t</math>. If both components are constant, every pair with the same sum gives the same sequence. No estimator can distinguish those pairs using that instrument alone. But if the model specifies <math>u_{t+1}=u_t</math> and <math>v_{t+1}=v_t/2</math>, two exact readings <math>y_0=5</math> and <math>y_1=4</math> give <math>v_0=2</math> and <math>u_0=3</math>. Distinct dynamics made the two measurements informative about both components. Noise, unknown parameters, or incorrect dynamics change the strength of this conclusion.<ref name="ss" />
+
+== References ==
+<references />

@@ -1,0 +1,30 @@
+{{Reading depth|base=Method of moments|current=Technical}}
+
+= Method of moments =
+
+== Moment equations and identification ==
+For independent observations with common model distribution indexed by <math>\theta</math>, choose functions <math>g_j</math> with finite expectations in the model, and solve
+:<math>\frac1n\sum_{i=1}^n g_j(X_i)=\mathbb{E}_{\theta}[g_j(X)],\qquad j=1,\ldots,q.</math>
+Classical raw moments use <math>g_j(x)=x^j</math>. Even if the full probability model is identifiable, the chosen moment map may not be one-to-one. Having as many equations as parameters does not ensure that a root exists or is unique. Under an appropriate law of large numbers and continuous inversion near a uniquely identifying set of moments, sample convergence can imply consistency of the resulting estimator.<ref name="mit">[https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/mit18_650f16_method_of_moments.pdf Philippe Rigollet, MIT 18.650, Lecture 6: The Method of Moments, slides 8–12]</ref>
+
+== Same data, different criterion ==
+For independent uniform draws on <math>[0,\theta]</math>, the first moment is <math>\theta/2</math>, so
+:<math>\widehat\theta_{\mathrm{mom}}=2\bar X,\qquad
+\mathbb{E}_{\theta}[\widehat\theta_{\mathrm{mom}}]=\theta.</math>
+The moment estimate is unbiased under this model. On the sample <math>(1,2,8)</math> it is <math>22/3</math>, excluding 8 from the fitted support. The [[Maximum likelihood estimation/Technical|maximum likelihood estimate]] for the upper-inclusive density is instead the maximum of the sample. This estimate has mean <math>n\theta/(n+1)</math> in the uniform model, as follows from <math>\Pr_\theta(X_{(n)}\leq x)=(x/\theta)^n</math> for <math>0\leq x\leq\theta</math>. Here finite-sample unbiasedness and assigning nonzero density to every observation are different criteria.<ref name="mit"/><ref name="psu">[https://online.stat.psu.edu/stat415/Lesson04 Penn State STAT 415, Lesson 4, Example 4.11: uniform endpoint]</ref>
+
+== When the chosen moment loses the parameter ==
+In a normal family with unknown mean <math>\mu</math> and known variance 1, the second raw moment is <math>1+\mu^2</math>. For observations <math>(-2,2)</math> its sample counterpart is 4, so the equation has two solutions <math>\mu=\pm\sqrt{3}</math>. The second moment does not distinguish signs even in the population. With observations <math>(-1/2,1/2)</math> the second sample moment is 1/4 and the equation has no real root. Using the first moment instead gives the sample mean and a unique root in both cases; changing the moment is a change in estimator, not a fix to the solver.<ref name="mit"/>
+
+{{#mermaid:
+stateDiagram-v2
+ [*] --> MomentEquations
+ MomentEquations --> NoRoot: sample moment outside model range
+ MomentEquations --> MultipleRoots: moment does not distinguish candidates
+ MomentEquations --> OneRoot: unique admissible solution
+}}
+
+The three outcomes concern the chosen equations and their domain. A uniquely identified model does not prevent a finite-sample moment equation from having no solution. Reporting the chosen moments, parameter constraints and root-selection rule makes the estimator reproducible.<ref name="mit"/>
+
+== References ==
+<references />

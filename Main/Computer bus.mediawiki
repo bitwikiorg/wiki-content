@@ -1,14 +1,37 @@
-{{Source status|status=New article draft|note=Two reader localizations; editorial review pending shared V2 validation.}}
 {{Knowledge object
  |title=Computer bus
  |entity_type=Concept
  |domain=Computer science, Computer engineering
  |status=Established
- |provenance=PCI-SIG PCI Express architecture; USB-IF USB4 specification
+ |provenance=PCI-SIG PCI Express architecture; USB-IF USB4 overview; NXP I²C specification; UEFI ACPI specification
 }}
 = Computer bus =
 {{:Computer bus/Simple}}
 <p>'''Reading depth:''' [[Computer bus/Simple|Simple]] · [[Computer bus/Technical|Technical]]</p>
+== Shared medium, dedicated links, and logical buses ==
+A '''shared electrical bus''' connects several devices to a common signaling medium. Protocol rules govern when a device may transmit. If multiple controllers try to transmit, arbitration decides which can continue. A shared bus need not be parallel: I²C uses one serial data line and one clock line, and its specification defines arbitration when more than one controller attempts a transfer.<ref>NXP Semiconductors. [https://www.nxp.com/docs/en/user-guide/UM10204.pdf ''I²C-bus specification and user manual''], UM10204, rev. 7.0, §§3.1.1 and 3.1.8.</ref>
+
+A '''point-to-point link''' instead joins two endpoints. A switched interconnect can forward traffic between such links. PCI Express uses point-to-point serial links, not a single shared parallel medium.<ref>Texas Instruments. [https://www.ti.com/lit/ug/sprugs6d/sprugs6d.pdf#page=28 ''PCI Express (PCIe) for KeyStone Devices User’s Guide''], SPRUGS6D, §§2.1.1–2.1.2, p. 2-2.</ref>
+
+In software, ''bus'' may also name a group in an enumeration hierarchy rather than a shared electrical path. For example, on an ACPI-described system, firmware can expose a PCI host bridge’s base bus number and, on a multi-segment platform, its segment group. These identifiers locate devices in a hierarchy; they do not say which devices share wires.<ref>UEFI Forum. [https://uefi.org/sites/default/files/resources/ACPI_Spec_6_5_Aug29.pdf#page=505 ''Advanced Configuration and Power Interface Specification'', version 6.5], §§6.5.5 (_BBN) and 6.5.6 (_SEG).</ref>
+
+== Example: two transfers ready at once ==
+Suppose two senders each have one transfer ready and each transfer needs one time slot. On a shared medium that permits one transfer at a time, one request goes first and the other waits: the pair needs two slots. With two independent links that share no port or endpoint, the transfers can occupy the same slot. If the paths converge on a shared output port, the transfers may have to queue again. The slot counts are illustrative, not measured throughput.
+
+{{#mermaid:graph TD;
+    A["Two transfers"] -->|Shared path| B["2 slots"];
+    A -->|Independent paths| C["1 slot"];
+}}
+
+== Related concepts ==
+[[Computer architecture]] describes how the system organizes its components and their communication. A [[Central processing unit|processor]] can request data held in [[Computer memory]] over the system’s interconnect; the type of interconnect depends on the design.
+
+[[Related to::Computer architecture]]
+[[Related to::Central processing unit]]
+[[Related to::Computer memory]]
+
+{{#knowledgegraph:nodes=Computer bus|properties=Related to|depth=1|width=100%|height=350px}}
+
 == References ==
 <references/>
 [[Category:Computer science]]

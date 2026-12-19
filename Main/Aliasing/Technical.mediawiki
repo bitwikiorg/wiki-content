@@ -1,0 +1,19 @@
+{{Reading depth|base=Aliasing}}
+
+== Derive frequency equivalence from the grid ==
+At sample time <math>t=n/f_s</math>, a complex tone with frequency <math>f</math> has value <math>e^{2\pi i f n/f_s}</math>. Replacing <math>f</math> by <math>f+jf_s</math> for any integer <math>j</math> multiplies the sample by <math>e^{2\pi i jn}=1</math>. The sampled frequency thus lives modulo <math>f_s</math>. Real cosines with zero initial phase have a further equality under sign reversal because cosine is even. More generally reflection reverses the phase angle of a real tone; it does not preserve every fixed phase convention without adjustment.<ref name="mit">Alan V. Oppenheim, [https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/lecture-16-sampling/ ''Signals and Systems'', Lecture 16: Sampling], MIT OpenCourseWare.</ref>
+
+{{#mermaid:graph TD;
+ A[Continuous frequency f] --> C[Sample at fixed rate];
+ B[Frequency shifted by whole sample-rate multiples] --> C;
+ C --> D[Identical complex samples];
+ D --> E[Increasing record length cannot separate them];
+}}
+
+'''Reading the diagram:''' ambiguity exists before any estimation, transform, or display. It is a many-to-one observation map.
+
+== What extra information can restore identification? ==
+A band-limit below half the sample rate can rule out the high-frequency candidate in advance. A physical low-pass filter can enforce that restriction approximately before sampling, but filtering after acquisition cannot separate exact aliases from the recorded sequence alone. Observations on a different grid can provide new distinctions; that is a new measurement, not recovery from the original grid in isolation.<ref name="mit" /> A corresponding phenomenon occurs in images: patterns in space can create false stripes when sampled by a coarse pixel grid.<ref>[https://visionbook.mit.edu/sampling_and_aliasing.html ''Foundations of Computer Vision'', chapter 20: Image Sampling and Aliasing], MIT.</ref>
+
+== References ==
+<references />

@@ -1,10 +1,9 @@
-{{Source status|status=Wave 6 compiled article|note=Computer-architecture concept grounded in systems and computer-organization literature.}}
 {{Knowledge object
  |title=Computer architecture
  |entity_type=Concept
  |domain=Computer science, Engineering
  |status=Established
- |provenance=V2 public corpus; Wave 6 compiled context
+ |provenance=Amdahl, Blaauw and Brooks (1964); RISC-V Unprivileged ISA; ACM/IEEE-CS/AAAI Computer Science Curricula 2023
 }}
 {{Reading depth|base=Computer architecture|current=Core}}
 
@@ -13,10 +12,10 @@
 == Overview ==
 '''Computer architecture''' concerns the organization and programmer-visible structure of computer systems.
 
-It includes instruction-set design, processors, memory systems, input/output, storage interfaces, parallelism, and system organization.
+It includes instruction-set design, processors, memory systems, input/output, storage interfaces, parallelism, and system organization.<ref name="cs2023">ACM, IEEE Computer Society and AAAI. [https://doi.org/10.1145/3664191 ''Computer Science Curricula 2023''], §3, Architecture and Organization: AR-Logic, AR-Memory, AR-IO, AR-Organization and AR-Heterogeneity, pp. 102–107; see also Parallel and Distributed Computing.</ref>
 
 == Instruction set architecture ==
-An instruction set architecture (ISA) defines the interface visible to machine-code software, such as:
+An [[Instruction set architecture|instruction set architecture]] (ISA) defines the interface visible to machine-code software, such as:
 
 * instructions;
 * registers;
@@ -26,12 +25,12 @@ An instruction set architecture (ISA) defines the interface visible to machine-c
 * privilege mechanisms;
 * exception behavior.
 
-Different processors can implement the same ISA.
+Different processors can implement the same ISA. The ISA specifies architectural effects, not the latency of a particular processor.
 
 == Architecture and microarchitecture ==
-'''Architecture''' describes externally significant structure and behavior.
+'''Architecture''' describes externally significant structure and behavior. In their description of System/360, Amdahl, Blaauw and Brooks distinguished the architecture seen by the programmer from the organization and physical design of particular implementations.<ref name="system360">Gene M. Amdahl, Gerrit A. Blaauw and Frederick P. Brooks Jr. (1964). [https://doi.org/10.1147/rd.82.0087 “Architecture of the IBM System/360.”] ''IBM Journal of Research and Development'', 8(2), opening page (p. 87).</ref>
 
-'''Microarchitecture''' describes an implementation of that architecture, such as pipelines, caches, execution units, branch prediction, and internal scheduling.
+'''[[Microarchitecture]]''' describes an implementation of that architecture, such as pipelines, caches, execution units, branch prediction, and internal scheduling.
 
 Therefore:
 
@@ -39,28 +38,43 @@ Therefore:
 architecture ≠ microarchitecture
 </pre>
 
+== Example: one instruction, two implementations ==
+Consider the RISC-V RV32I instruction <code>add x3, x1, x2</code> with 7 in register <code>x1</code> and 5 in <code>x2</code>. The ISA specifies that <code>x3</code> receives the low 32 bits of the sum, here 12.<ref name="rv32i">RISC-V International. [https://docs.riscv.org/reference/isa/v20240411/unpriv/rv32.html “RV32I Base Integer Instruction Set, Version 2.1.”] ''The RISC-V Instruction Set Manual, Volume I'', 2024-04-11 snapshot, §§1.1 and 1.4.2.</ref> One hypothetical [[Central processing unit|CPU]] completes all stages of an instruction before starting the next. Another overlaps stages of different instructions. For this addition both must produce the same architectural result, even though their internal schedules can differ. The arrangement of the pipeline and execution units is microarchitecture; the logic gates realizing the adder are circuit implementation.
+
+{{#mermaid:graph TD;
+    A["ADD 7 + 5"] --> B["No overlap"];
+    A --> C["Overlap work"];
+    B --> D["x3 = 12"];
+    C --> D;
+}}
+
 == Memory hierarchy ==
 Registers, caches, main memory, and storage have different latency, bandwidth, capacity, persistence, and cost.
 
-Computer design exploits locality to bridge these gaps.
+Computer design exploits locality to bridge these gaps.<ref name="cs2023" />
 
 == Parallelism ==
 Architectures can exploit instruction-level, data-level, thread-level, multicore, vector, GPU, or distributed forms of parallel execution.
 
-Parallel hardware does not automatically make software parallel.
+Parallel hardware does not automatically make software parallel.<ref name="cs2023" />
 
 == Architecture and operating systems ==
 [[Operating system|Operating systems]] manage and virtualize architectural resources.
 
-The architecture provides mechanisms; the operating system establishes policies and abstractions over them.
+The architecture exposes mechanisms such as privilege levels; the operating system uses them to implement abstractions and chooses policies such as which runnable task to schedule next.<ref>ACM, IEEE Computer Society and AAAI. [https://doi.org/10.1145/3664191 ''Computer Science Curricula 2023''], §3, Operating Systems: OS Overview and OS-Scheduling (p. 209).</ref>
 
 == Related concepts ==
 [[Program (computing)]], [[Software]], [[Data structure]], and [[Operating system]] connect machine-visible structure to software and resource management.
 
+== Knowledge graph ==
+[[Related to::Instruction set architecture]]
+[[Related to::Microarchitecture]]
+[[Related to::Operating system]]
+
+{{#knowledgegraph:nodes=Computer architecture|properties=Related to|depth=1|width=100%|height=350px}}
+
 == References ==
-* Hennessy & Patterson, computer architecture texts.
-* ACM CS2023.
-* standard computer organization literature.
+<references />
 
 [[Category:Computer science]]
 [[Category:Engineering]]

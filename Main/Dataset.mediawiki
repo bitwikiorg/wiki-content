@@ -22,10 +22,38 @@ A dataset is not necessarily a database. It may be a static file set, a versione
 * dataset ≠ raw data necessarily
 * dataset ≠ verified truth
 
+== Dataset and its distributions ==
+
+In the World Wide Web Consortium's Data Catalog Vocabulary (DCAT), the dataset is the collection being described. A '''distribution''' is a form in which that collection can be accessed. A publisher might make the same version available as both CSV and JSON: those can be two distributions of one dataset, not two separately collected datasets. Describing both files as distributions of the same dataset does not guarantee that conversion between them preserves every detail.<ref name="w3c-dcat">World Wide Web Consortium, ''Data Catalog Vocabulary (DCAT), Version 3'', [https://www.w3.org/TR/vocab-dcat-3/#Class:Dataset §6.6, “Class: Dataset”], and [https://www.w3.org/TR/vocab-dcat-3/#Class:Distribution §6.8, “Class: Distribution”].</ref>
+
+== Example: zero is not a missing value ==
+
+Suppose a dataset lists the number of bicycles counted at a station on three days: 0 on Monday, 10 on Tuesday, and <code>NA</code> on Wednesday. Its metadata define <code>NA</code> as “no count recorded.” Monday's zero is a recorded count; Wednesday's entry does not tell us how many bicycles passed. For tabular data, the W3C metadata standard allows a column to declare which text strings represent null values.<ref name="w3c-null">World Wide Web Consortium, [https://www.w3.org/TR/tabular-metadata/#inherited-properties ''Metadata Vocabulary for Tabular Data''], §5.7, “Inherited Properties”, definition of <code>null</code>.</ref>
+
+{| class="wikitable" style="font-size:16px;"
+|+ Same entries, different denominators
+! scope="col" | Treatment of Wednesday
+! scope="col" | Mean count
+|-
+! scope="row" | Omit the missing count
+| (0 + 10) ÷ 2 = 5
+|-
+! scope="row" | Replace it with zero
+| (0 + 10 + 0) ÷ 3 ≈ 3.33
+|}
+
+Five is the mean of the two recorded counts, not necessarily the mean over all three days. The second result assumes Wednesday's count was zero, which the dataset does not establish. The example is fictional; it shows why the values alone are not enough to decide how to analyze a dataset.
+
 == Related concepts ==
 [[Data structure]], [[Database]], [[Metadata]], [[Provenance]], [[Research data management]], [[Data repository]] provide neighboring concepts.
 
+== Semantic relationships ==
+[[Related to::Metadata| ]]
+{{#knowledgegraph:nodes=Dataset|properties=Related to|depth=1|width=100%|height=350px}}
+
 == References ==
+<references />
+
 * NIH Data Management and Sharing Policy (effective 2023), definitions and scientific-data management guidance.
 * DataCite Metadata Schema, current dataset metadata practice.
 * Wilkinson et al. (2016), FAIR Guiding Principles for scientific data management and stewardship.

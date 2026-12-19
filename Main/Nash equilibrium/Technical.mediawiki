@@ -1,0 +1,30 @@
+{{Reading depth|base=Nash equilibrium|current=Technical}}
+
+A '''Nash equilibrium''' is a profile of mutually optimal strategies, with each player evaluated against the others' fixed strategies. The criterion tests expected payoff against deviations; it does not evaluate collective welfare or by itself specify a learning rule.<ref name="nash">John F. Nash Jr. (1950), [https://doi.org/10.1073/pnas.36.1.48 “Equilibrium Points in N-Person Games”], pp. 48–49, definition and existence argument.</ref>
+
+== Check all pure alternatives ==
+For a finite game, write <math>\sigma</math> for a profile of independent mixtures, <math>S_i</math> for player <math>i</math>'s pure strategies, and <math>u_i</math> for expected payoff. Compute each player's maximal unilateral gain:
+:<math>g_i(\sigma)=\max_{a_i\in S_i}u_i(a_i,\sigma_{-i})-u_i(\sigma).</math>
+Then <math>g_i(\sigma)\ge0</math>, and the profile is an equilibrium exactly when every gain is zero. A mixed deviation cannot outperform the best pure alternative; it is a weighted average over them. Every strategy in a player's support must be a best response, and an unused option may tie but not exceed it. Equalizing just the used options without checking the unused ones is insufficient.<ref name="nash" /><ref name="nash51">John Nash (1951), [https://doi.org/10.2307/1969529 “Non-Cooperative Games”], definitions and Theorem 1, pp. 287–288.</ref>
+
+In the shared-format example, the pure responses against a rival choosing A with probability <math>q</math> earn <math>4q</math> and <math>2(1-q)</math>. Both pure responses tie at <math>q=1/3</math>. At <math>q=1/2</math>, they instead earn 2 and 1. If both randomize equally, either player's expected payoff is 1.5, so switching to A gains 0.5. Both choosing A with probability one-third is an equilibrium; both tossing a fair coin is not. The example has two pure equilibria as well. The finite-game existence theorem does not say that equilibrium is unique or that repeated adjustment will find it.<ref name="nash51" />
+
+== A plan can fail after an unexpected move ==
+Suppose a project maintainer can keep the current tool or propose a migration. Keeping it yields payoffs <math>(1,1)</math> for maintainer and reviewer. If the maintainer proposes, the reviewer can approve, yielding <math>(3,2)</math>, or decline, yielding <math>(0,0)</math>. These are invented payoffs with complete information.
+
+{{#mermaid:
+stateDiagram-v2
+    [*] --> Maintainer
+    Maintainer --> Current: Keep
+    Maintainer --> Reviewer: Propose
+    Reviewer --> Migrated: Approve
+    Reviewer --> Rejected: Decline
+    state "Current tool: 1, 1" as Current
+    state "Migrate: 3, 2" as Migrated
+    state "No migration: 0, 0" as Rejected
+}}
+
+The profile “keep; decline if asked” is a Nash equilibrium of the strategic form: a maintainer who expects decline would earn 0 rather than 1 by proposing, and the reviewer changing an unused response does not alter the payoff. But decline is not optimal in the subgame reached after proposing; approve gives the reviewer 2 rather than 0. The profile therefore fails subgame perfection, which requires equilibrium in every subgame, including those not reached. Backward reasoning in this game yields “propose; approve.” This distinguishes a weaker equilibrium check from credibility in this particular game; it does not mean every unreached history is the start of a subgame.<ref>Reinhard Selten (1975), [https://doi.org/10.1007/BF01766400 “Reexamination of the Perfectness Concept for Equilibrium Points in Extensive Games”], introduction and §5, pp. 32–33.</ref>
+
+== References ==
+<references />

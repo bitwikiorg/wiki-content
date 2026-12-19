@@ -2,24 +2,22 @@
  |entity_type=Project
  |domain=Computer science
  |status=Established
- |provenance=BITwiki V2 repository and public project documentation
+ |provenance=BITwiki public repository documentation and Programmable knowledge substrate
 }}
 
 = BITwiki =
 
-'''BITwiki''' is a semantic knowledge project built on [[MediaWiki]]. It combines authored pages and Book Matter, revision history, semantic properties and relationships, structured operational records, transclusion, queries, and programmable views into a durable knowledge substrate for humans and agents.
+'''BITwiki''' is a knowledge project built on [[MediaWiki]]. It combines revisioned articles and Book Matter with semantic relationships, structured records, and views derived from those sources. Its editorial scope spans multiple disciplines. Information and computation are areas of interest, not requirements for a topic to qualify.<ref name="scope">BITwiki, [https://github.com/bitwikiorg/wiki-content/blob/0a03f5fa25ca7a2ef9d4e76c7e37096f004ca2fd/README.md#L3-L7 repository README], editorial scope.</ref>
 
 == Substrate ==
 
-BITwiki's current technical stack separates responsibilities:
+The documented architecture separates several kinds of work:<ref name="substrate">BITwiki, [[BITwiki:Programmable knowledge substrate#Knowledge representation|Programmable knowledge substrate]], sections on [[BITwiki:Programmable knowledge substrate#Semantic knowledge|semantic knowledge]], [[BITwiki:Programmable knowledge substrate#Structured data|structured data]], and [[BITwiki:Programmable knowledge substrate#Architectural boundaries|architectural boundaries]].</ref>
 
-* MediaWiki provides pages, revisions, parsing, templates, transclusion, namespaces, permissions, and APIs;
-* [[Semantic MediaWiki]] provides the durable semantic property/relationship graph;
-* [[Cargo (MediaWiki extension)|Cargo]] provides repeated structured operational records where table-shaped state is appropriate;
-* [[Scribunto]]/[[Lua]] provides deterministic normalization, type checking, bounded inference, transformation, and semantic presentation;
-* [[BIThub]], built on [[Discourse]], provides the conversational and workflow interaction plane around the durable wiki.
-
-The goal is not to collapse these systems into one mechanism. Each layer keeps a clear authority boundary while sharing canonical state through explicit interfaces.
+* MediaWiki holds authored pages and revisions, with templates and transclusion for reusing content.
+* [[Semantic MediaWiki]] stores properties and relationships that can be queried. An assertion records a specific connection; it does not establish that related subjects are equivalent.<ref>BITwiki, [[BITwiki:Semantic properties#Decide what to represent|Semantic properties]], on deciding what to represent.</ref>
+* [[Cargo (MediaWiki extension)|Cargo]] can hold repeated records where rows and fields are appropriate. A structured record and an authored explanation can describe complementary parts of the same subject.
+* [[Scribunto]] and [[Lua]] support deterministic normalization, validation, diagnostics, and presentation. The current metadata compiler is documented as not inferring relationships or returning derived facts; a calculated display is not a new stored assertion.<ref>BITwiki, [https://github.com/bitwikiorg/wiki-content/blob/0a03f5fa25ca7a2ef9d4e76c7e37096f004ca2fd/README.md#L79-L91 repository README], compiler and rendering boundary; [https://github.com/bitwikiorg/wiki-content/blob/0a03f5fa25ca7a2ef9d4e76c7e37096f004ca2fd/BITwiki/MediaWiki%20substrate.mediawiki#L194-L198 MediaWiki substrate], present compiler and proposed extensions. See also [[BITwiki:Lua architecture]].</ref>
+* [[BIThub]], built on [[Discourse]], is the documented discussion and collaboration layer around the wiki.<ref name="ecosystem">BITwiki, [https://github.com/bitwikiorg/wiki-content/blob/0a03f5fa25ca7a2ef9d4e76c7e37096f004ca2fd/BITwiki/Ecosystem.mediawiki#L57-L65 Ecosystem], example workflow and publication boundary. See also [[BITwiki:Interoperability#Internal system boundaries|Interoperability: internal system boundaries]].</ref>
 
 == Structured relationships ==
 
@@ -29,31 +27,38 @@ The goal is not to collapse these systems into one mechanism. Each layer keeps a
 * Depends on: [[Depends on::Cargo (MediaWiki extension)]]
 * Related to: [[Related to::BIThub]]
 
-These assertions describe current V2 architectural dependencies/association. They are graph state, not a claim that every historical BITwiki revision required the same stack.
+These relationships describe the documented V2 architecture, not every historical version or an inventory of live integrations.<ref name="substrate" />
+
+{{#knowledgegraph:nodes=BITwiki|properties=Depends on,Related to|depth=1|width=100%|height=350px|show-property-type=true}}
 
 == Programmable knowledge ==
 
-A BITwiki page can combine canonical authored matter with structured identity, graph relationships, provenance/epistemic state, dynamic queries, and Lua-produced projections.
+A revisioned article can explain a claim and cite its source. A semantic assertion can express a qualified relationship, and table-shaped records can preserve separately identified observations. Queries and derived views can help readers compare records and navigate between them. They do not establish a claim independently of the records they use.<ref name="substrate" /><ref name="interop">BITwiki, [[BITwiki:Interoperability#Read paths, derived views and caching|Interoperability: read paths, derived views and caching]] and [[BITwiki:Interoperability#Write paths and editorial authority|write paths and editorial authority]].</ref>
 
-This allows pages to function as coherent reading surfaces while also supporting relationship panels, contextual navigation, comparisons, graph views, diagnostics, contribution tasks, and machine-facing representations without copying the underlying knowledge into separate systems.
+=== Worked example: checking a comparison ===
 
-See [[BITwiki:Programmable knowledge substrate]] and [[BITwiki:Lua architecture]].
+Suppose a fictional display compares the reported lengths of a named tram route in two years. The table rows give each reported length, unit, date, and source. A typed relationship can show that both surveys concern the same named route without establishing that they used the same endpoints. The article explains how the historical maps define the route. Before interpreting a change in length, a reader can check the two map sources for the starting and ending stops.
+
+{{#mermaid:graph TD;
+ V[Comparison view] --> R[Survey rows];
+ V --> L[Typed relationship];
+ R --> A[Article and sources];
+ L --> A;
+}}
+
+The arrows mean “follow to check.” They do not show one form of data creating another. If a reported length needs correction, an authorized revision changes the maintained record; a display of the corrected value is not a separate publication.<ref name="interop" />
+
+A link to an older MediaWiki revision identifies that version of the page source, not necessarily everything a reader originally saw. A change to an included template or image can affect how that older revision appears.<ref>MediaWiki, [https://www.mediawiki.org/w/index.php?title=Help:History/en&oldid=8094976#Linking_to_a_particular_version_of_a_page “Help:History”], linking to a particular version of a page.</ref>
 
 == Relationship to BIThub ==
 
-BIThub is where active discussion, research, coordination, and agent workflows can occur. BITwiki is where stable knowledge can become revisioned, linked, semantically typed, and reusable.
-
-The systems connect through explicit APIs/plugins/services/workflows rather than by making Scribunto responsible for cross-service networking. BIThub should consume canonical BITwiki state; it should not need an independent competing ontology merely to provide a richer user interface.
+BIThub is the discussion and coordination space, while BITwiki is the maintained reference record. The documented architecture envisages BIThub presenting context from identified BITwiki sources rather than maintaining a competing record of their meaning. It places authorized exchanges between services outside the wiki's Scribunto layer. This describes the design boundary, not a claim that a particular integration or view is running.<ref name="ecosystem" /><ref name="interop" />
 
 == References ==
+<references />
 
+== External links ==
 * [https://bitwiki.org/ BITwiki]
 * [https://github.com/bitwikiorg/wiki-content wiki-content repository]
-* [[BIThub]]
-* [[MediaWiki]]
-* [[Semantic MediaWiki]]
-* [[Cargo (MediaWiki extension)]]
-* [[Scribunto]]
-* [[Lua]]
 
 [[Category:Computer science]]

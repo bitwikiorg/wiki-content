@@ -1,24 +1,23 @@
-{{Source status|status=Wave 0 compiled rewrite|note=Core article normalized against NIST, CLRS, Gurevich, and Wave 0 shared context.}}
 {{Knowledge object
  |title=Algorithm
  |entity_type=Concept
  |domain=Computer science
  |status=Established
- |provenance=V2 public corpus; Wave 0 compiled context
+ |provenance=NIST Dictionary of Algorithms and Data Structures; Gurevich (2000), postulates for sequential algorithms
 }}
-{{Reading depth|base=Algorithm|current=Core}}
+{{Reading depth|base=Algorithm}}
 
 = Algorithm =
 
 == Overview ==
-An '''algorithm''' is a well-specified procedure for transforming an input or state toward a result. Algorithms are fundamental to [[Computation|computation]] because they describe ''how'' a task is to be carried out independently of any one [[Programming language|programming language]] or machine.
+An '''algorithm''' is a well-specified procedure for transforming an input or state toward a result. Algorithms are fundamental to [[Related to::Computation|computation]] because they describe ''how'' a task is to be carried out independently of any one [[Programming language|programming language]] or machine.
 
-An algorithm may later be expressed as a [[Program (computing)|program]], but the two are not identical. The same algorithm can have many implementations, and a program can contain many algorithms together with input/output handling, interfaces, error handling, and other behavior.
+An algorithm may later be expressed as a [[Related to::Program (computing)|program]], but the two are not identical. The same algorithm can have many implementations, and a program can contain many algorithms together with input/output handling, interfaces, error handling, and other behavior.
 
 == Definition and scope ==
-NIST describes an algorithm as a computable set of steps for achieving a desired result. Classical mathematical accounts usually add that an algorithm has a finite description, follows effective rules, and terminates after finitely many steps when it is intended to produce a completed result.
+NIST defines an algorithm in terms of computable steps for obtaining a result.<ref name="nist">Paul E. Black, [https://xlinux.nist.gov/dads/HTML/algorithm.html Algorithm], NIST ''Dictionary of Algorithms and Data Structures''.</ref> Classical mathematical accounts usually add that an algorithm has a finite description, follows effective rules, and terminates after finitely many steps when it is intended to produce a completed result.
 
-Modern computing complicates a rigid termination rule. Interactive services, online algorithms, controllers, randomized procedures, and distributed systems may continue operating indefinitely while still containing algorithmic procedures. For that reason, precise claims should state the relevant [[Model|model]] of computation and whether termination, responsiveness, or continuing interaction is being required.
+Modern computing complicates a rigid termination rule. A continuously running service or controller may contain procedures that terminate on each request without the entire service ever halting. Online algorithms act without knowing the whole input in advance, but can still stop at the end of a finite stream. Randomness, by itself, does not determine whether a procedure terminates. For that reason, precise claims should state the relevant [[Model|model]] of computation and whether termination, responsiveness, or continuing interaction is being required.
 
 == Algorithm, computation, program, and heuristic ==
 These nearby ideas should remain separate.
@@ -38,7 +37,7 @@ Useful questions about an algorithm include:
 * '''Correctness''' — does the algorithm satisfy that specification?
 * '''Termination or progress''' — under what conditions does it finish or continue making useful progress?
 * '''[[Computational complexity|Complexity]]''' — how do time, memory, communication, or other resource requirements scale?
-* '''[[Data structure|Data structures]]''' — how is information organized for the operations the algorithm performs?
+* '''[[Related to::Data structure|Data structures]]''' — how is information organized for the operations the algorithm performs?
 * '''Determinism''' — are transitions fixed by the current state and input, or can randomness or nondeterminism affect execution?
 * '''Approximation''' — is an exact result required, or is a bounded/heuristic result acceptable?
 
@@ -46,14 +45,29 @@ Useful questions about an algorithm include:
 Algorithms can be described in mathematical notation, pseudocode, flowcharts, natural language, control tables, or a programming language. A representation should not be confused with the algorithm itself: representations can differ while preserving the relevant procedure.
 
 == Historical development ==
-Algorithmic procedures long predate electronic computers. Arithmetic and geometric procedures were used in ancient mathematics. The modern word derives through Latin forms of the name of the ninth-century mathematician al-Khwarizmi.
+Algorithmic procedures long predate electronic computers. Arithmetic and geometric procedures were used in ancient mathematics. Euclid's ''Elements'', book VII, treats the greatest common measure by successive subtraction. The remainder-based example below is a modern presentation, not a transcription of Euclid's instructions.<ref>Euclid, [https://mathcs.clarku.edu/~djoyce/java/elements/bookVII/propVII2.html ''Elements'', Book VII, Proposition 2], text and commentary edited by David E. Joyce, Clark University.</ref> The modern word derives through Latin forms of the name of the ninth-century mathematician al-Khwarizmi.
 
-In the 1930s, work by Church, Turing, Post, Kleene, and others formalized effective calculability through models such as lambda calculus, recursive functions, and Turing machines. These results clarified which functions are computable, but the mathematical characterization of an ''algorithm itself'' remains a richer question than merely identifying the function it computes. Gurevich's abstract-state-machine program is one influential attempt to characterize sequential algorithms through explicit postulates.
+In the 1930s, work by Church, Turing, Post, Kleene, and others formalized effective calculability through models such as lambda calculus, recursive functions, and Turing machines. These results clarified which functions are computable, but the mathematical characterization of an ''algorithm itself'' remains a richer question than merely identifying the function it computes. Gurevich's abstract-state-machine treatment makes the scope explicit: sequential time, abstract states, and bounded exploration characterize the kind of step-by-step behavior the model is meant to capture, not every possible model of computation.<ref name="gurevich">Yuri Gurevich (2000), [https://www.microsoft.com/en-us/research/publication/sequential-abstract-state-machines-capture-sequential-algorithms/ Sequential Abstract State Machines Capture Sequential Algorithms], ''ACM Transactions on Computational Logic'' 1(1), 77–111. DOI: 10.1145/343369.343384.</ref>
 
 == Correctness and efficiency ==
 Correctness and efficiency are different properties. An algorithm can be correct but impractically expensive, or efficient on common inputs without being correct for all inputs.
 
 Correctness is often established by a combination of specification, invariants, proofs, tests, and assumptions about the computational model. Efficiency is commonly analyzed asymptotically, but the relevant resource may be time, memory, communication, storage access, energy, or another constrained quantity.
+
+Correctness also depends on what the specification says about ties. Suppose three records appear in the order 2:A, 1:B, 2:C, where the number is the sort key. Both 1:B, 2:A, 2:C and 1:B, 2:C, 2:A contain the same records in ascending key order. Only the first output preserves the input order of the two equal-key records, as a stable sort requires.<ref>[https://xlinux.nist.gov/dads/HTML/stable.html Stable], ''Algorithms and Theory of Computation Handbook'' (CRC Press, 1999), reproduced in NIST ''Dictionary of Algorithms and Data Structures'', Paul E. Black (ed.).</ref>
+
+=== Worked example: one rule, a sequence of states ===
+Given two positive integers, the remainder form of Euclid's algorithm replaces a pair (a, b) with (b, r), where r is the remainder of a divided by b. If b is zero, it returns a.<ref>Paul E. Black, [https://xlinux.nist.gov/dads/HTML/euclidalgo.html Euclid's algorithm], NIST ''Dictionary of Algorithms and Data Structures''.</ref> For (119, 34), the first remainder is 17 and the second is 0.
+
+{{#mermaid:graph TD;
+ A["(119, 34)"] -- Remainder 17 --> B["(34, 17)"];
+ B -- Remainder 0 --> C["(17, 0)"];
+ C --> D[Return 17];
+}}
+
+'''Reading the diagram:''' the paired numbers show successive states of one execution, followed by its result. The algorithm is the rule that works for any allowed input, not this particular list of states. A number divides both a and b exactly when it divides both b and r, since a equals a multiple of b plus r. This preserves the common divisors. The second number decreases until it reaches zero, so the procedure terminates. These are separate reasons for trusting the result and knowing it finishes.
+
+A quantity that strictly decreases at each continuing step can prove termination when it takes values in a well-founded order, one that admits no infinite descending chain. In the remainder algorithm, the nonnegative integer in the second position strictly decreases on each step until it reaches zero. In contrast, starting from 1 and repeatedly halving a positive rational number never reaches zero in exact arithmetic, even though the number decreases at every step. The kind of value that decreases matters to the proof.<ref>Robert W. Floyd (1967), [https://pageperso.lis-lab.fr/~shantanu.das/imdseminar/papers/Floyd-AssigningMeanings1967.pdf#page=14 Assigning Meanings to Programs], ''Proceedings of Symposia in Applied Mathematics'' 19:19–32, p. 31.</ref>
 
 == Major families ==
 Common families include deterministic, randomized, online, parallel, distributed, approximation, numerical, cryptographic, graph, search, sorting, optimization, and learning algorithms. These classifications overlap: one algorithm can belong to several families.
@@ -64,7 +78,12 @@ Algorithms and [[Data structure|data structures]] are tightly coupled. A represe
 == Epistemic notes ==
 "Algorithm" is an established concept, but its exact boundary varies between mathematics, theoretical computer science, software practice, and popular usage. In particular, popular discussions often call any automated decision process an "algorithm" even when it is better described as a heuristic, model, policy, or large software system.
 
+== Related concepts ==
+{{#knowledgegraph:nodes=Algorithm|properties=Related to|depth=1|width=100%|height=350px}}
+
 == References ==
+<references />
+
 * [https://www.nist.gov/dads/HTML/algorithm.html NIST Dictionary of Algorithms and Data Structures — Algorithm]
 * Paul E. Black, ''DADS: The On-Line Dictionary of Algorithms and Data Structures'', NISTIR 8318 (2020). DOI: 10.6028/NIST.IR.8318.
 * Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein, ''Introduction to Algorithms'', 4th ed., MIT Press (2022). ISBN 9780262046305.

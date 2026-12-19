@@ -1,0 +1,31 @@
+{{Reading depth|base=Winner's curse|current=Technical}}
+= Winner's curse — Technical =
+
+A bidder with private evidence <math>S</math> about a common payoff <math>V</math> can distinguish <math>E[V\mid S]</math> from <math>E[V\mid S,W]</math>, where <math>W</math> is the event of winning under a specified bidding and tie-breaking rule. A valuation update is not yet an equilibrium bid, expected profit, or empirical estimate of a behavioral error.<ref>Robert Wilson (1969), [https://www.cs.princeton.edu/courses/archive/spr09/cos444/papers/wilson69.pdf#page=2 ''Competitive Bidding with Disparate Information''], p. 446; John Kagel and Dan Levin (1986), [https://kylewoodward.com/blog-data/pdfs/references/kagel%2Blevin-the-american-economic-review-1986A.pdf#page=2 ''The Winner's Curse and Public Information in Common Value Auctions''], pp. 894–895.</ref>
+
+== Add rivals without changing the signal ==
+Extend the [[Winner's curse#Worked example: two bidders|canonical two-bidder model]] to <math>n</math> bidders. The two equally probable values are 60 and 120. Conditional on <math>V</math>, each bidder gets an independent high signal with probability <math>q</math>, with <math>q=1/4</math> for value 60 and <math>q=3/4</math> for value 120. The same bid is used for each high signal, above the bid for a low signal, and ties are settled uniformly. This is a selected-event calculation under a fixed bid ordering, not an equilibrium model.
+
+If exactly <math>K</math> rivals also signal high, a high-signal bidder wins with probability <math>1/(K+1)</math>. Conditional on the value, <math>K\sim\mathrm{Binomial}(n-1,q)</math>. Averaging over possible ties gives
+:<math>P(W\mid H,V)=\sum_{k=0}^{n-1}\binom{n-1}{k}\frac{q^k(1-q)^{n-1-k}}{k+1}=\frac{1-(1-q)^n}{nq}.</math>
+The last expression also follows from exchangeability: the probability that at least one bidder signals high is <math>1-(1-q)^n</math>. Whenever that happens exactly one high-signal bidder wins; each bidder has the same unconditional chance to be that bidder given the value. Divide that chance by <math>q</math> to condition on this bidder's high signal.
+
+== From a tie probability to a new estimate ==
+Multiply the win likelihood in each world by the posterior probability of that world from the high signal alone, then normalize. The posterior high-value probability from the high signal alone is <math>3/4</math>, giving expected value 105.
+
+{| class="wikitable"
+! Bidders !! Win if high value and high signal !! Win if low value and high signal !! Probability of value 120 after high signal and win !! Expected value after high signal and win
+|-
+| 2 || 5/8 || 7/8 || 15/22 || 100.91
+|-
+| 3 || 7/16 || 37/48 || 63/100 || 97.80
+|-
+| 5 || 341/1280 || 781/1280 || 93/164 || 94.02
+|}
+''All three rows retain the same information from one's own signal. What changes is how selectively a win filters the rival signals under these rules.''
+
+== What laboratory evidence tests ==
+Wilson modeled bidders with differing private information about an uncertain prize.<ref>Robert Wilson (1969), [https://www.cs.princeton.edu/courses/archive/spr09/cos444/papers/wilson69.pdf#page=2 p. 446].</ref> Kagel and Levin studied first-price auctions with a realized common value and private signals. Their results compared observed bids and profits with a model benchmark; in their experiments, larger groups could bid more aggressively and record negative profits. Neither the laboratory group sizes nor the table above makes “more rivals always cause losses” a theorem. Changing the information, tie rule, or strategy can change the conditioning event. See [[Auction/Technical|the different private-value benchmark]] for why changes in payment rules are not themselves evidence of a winner's curse.<ref>Kagel and Levin (1986), [https://kylewoodward.com/blog-data/pdfs/references/kagel%2Blevin-the-american-economic-review-1986A.pdf#page=1 pp. 894–895 and the private-information experiments].</ref>
+
+== References ==
+<references />

@@ -1,0 +1,34 @@
+{{Knowledge object
+ |title=Gray code
+ |domain=Mathematics, Electronics
+ |provenance=Frank Gray, US 2,632,058 (1953); illustrative three-bit ordering
+}}
+
+{{Reading depth|base=Gray code}}
+
+= Gray code =
+
+== Overview ==
+A '''Gray code''' is an ordering of code words in which consecutive words differ in only one position. In ordinary binary counting, going from three to four changes 011 to 100: all three bits flip. A Gray code assigns different labels to the consecutive values so just one bit needs to change at that boundary. This can make transitions easier to read when different positions cannot be observed at exactly the same instant.<ref name="gray">Frank Gray, [https://patents.google.com/patent/US2632058A/en Pulse code communication], US patent 2,632,058, issued 1953, description of reflected binary coding and figure 2.</ref>
+
+== Reflecting a list ==
+Start with the one-bit list 0, 1. Make a second copy in reverse order, prepend 0 to the first copy and 1 to the second. The two-bit result is 00, 01, 11, 10. Repeat the operation to obtain the three-bit list:
+
+:<code>000 → 001 → 011 → 010 → 110 → 111 → 101 → 100</code>
+
+Within each half, adjacent entries still differ in one of the original positions. At the join, the two labels have the same suffix and differ only in the new leading bit. The first and last words also differ only in that leading bit, so this particular ordering can wrap around. On a [[Hypercube|hypercube]] it traces a cycle visiting every vertex once. The order visits only certain edges: some one-bit changes are not steps to the next value in the list.<ref name="gray" />
+
+== Why the transition matters ==
+Consider reading the three tracks of a position encoder near a boundary between adjacent positions. If all three tracks need to change and their transitions are not perfectly aligned, the reader can sample a mixture of old and new bits. If only one bit changes at that boundary and the other bits stay fixed, a mixture across those tracks gives one of the two adjacent labels rather than an unrelated position. Gray's patent used the same one-position difference between adjacent rows of a mask for coding sampled amplitudes.<ref name="gray" />
+
+This constraint does not correct arbitrary errors. In the three-bit order above, a flip from 000 to 100 can turn value zero into value seven if those labels are used on a non-cyclic scale. The fact that one-bit changes are possible between neighbors does not make every one-bit error a small numerical error. Gray coding also does not remove a sampling circuit's [[Metastability (digital electronics)|metastability]] risk when a signal changes near a sampling edge.
+
+== See also ==
+* [[Quantization]]
+* [[Sampling theorem]]
+
+== References ==
+<references />
+
+[[Category:Mathematics]]
+[[Category:Electronics]]

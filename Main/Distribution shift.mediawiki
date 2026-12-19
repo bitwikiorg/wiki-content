@@ -11,73 +11,85 @@
 = Distribution shift =
 
 == Overview ==
-'''Distribution shift''' occurs when the data-generating distribution relevant at evaluation or deployment differs from the distribution represented by training data.
-
-A model can generalize well within the training distribution and still fail after shift.
+'''Distribution shift''' occurs when the data-generating distribution at evaluation or deployment differs from the distribution represented by training data. A model can generalize well on fresh data from the training population and still perform poorly in a different one. Different counts in two finite samples do not by themselves establish that the underlying populations differ.
 
 == Joint-distribution view ==
-For inputs X and targets Y, training and target distributions can differ:
+Let ''X'' be the input and ''Y'' the outcome. The joint distribution can be factored in two ways:
 
 <pre>
-P_train(X,Y) ≠ P_target(X,Y)
+P(X,Y) = P(X) P(Y|X)
+       = P(Y) P(X|Y)
 </pre>
 
-Different assumptions about which parts change define different shift types.
+The same identity holds in the training population (the ''source'') and the deployment population (the ''target''). A shift model says which factor changes and which is assumed to stay fixed. Seeing a change in one marginal distribution alone does not establish that a particular factor stayed fixed.<ref name="lipton2018">Zachary C. Lipton, Yu-Xiang Wang, and Alexander J. Smola. [https://proceedings.mlr.press/v80/lipton18a/lipton18a.pdf#page=2 ''Detecting and Correcting for Label Shift with Black Box Predictors''], §§1, 3–4. ''Proceedings of Machine Learning Research'' 80, 3122–3130 (2018).</ref>
 
-== Covariate shift ==
-Under covariate shift:
+* '''Covariate shift''': the mix of inputs, ''P''(''X''), changes but the outcome distribution at a given input, ''P''(''Y''|''X''), stays fixed. Covariate shift is one special case, not another name for all distribution shift.<ref name="sugiyama2007">Masashi Sugiyama, Matthias Krauledat, and Klaus-Robert Müller. [https://www.jmlr.org/papers/volume8/sugiyama07a/sugiyama07a.pdf#page=2 ''Covariate Shift Adaptation by Importance Weighted Cross Validation''], §§2.1–2.3. ''Journal of Machine Learning Research'' 8, 985–1005 (2007).</ref>
+* '''Label shift''' (also called '''prior probability shift'''): the class proportions, ''P''(''Y''), change, while the distribution of inputs within each class, ''P''(''X''|''Y''), stays fixed. This can change both the input mix and the probability of an outcome for a particular input.<ref name="lipton2018"/>
+* '''Conditional change''': the relationship ''P''(''Y''|''X'') changes. It may do so with or without a change in the input mix. A changed conditional is a description, not necessarily a mechanism distinct from label shift. Terminology for ''concept shift'' or ''concept drift'' varies; some classifications reserve a separate case for conditional change with an unchanged input distribution.<ref name="moreno2012">Jose G. Moreno-Torres, Troy Raeder, Rocío Alaiz-Rodríguez, Nitesh V. Chawla, and Francisco Herrera. [https://doi.org/10.1016/j.patcog.2011.06.019 ''A unifying view on dataset shift in classification''], §§4.1–4.4, pp. 523–525; [https://sci2s.ugr.es/keel/pdf/keel/articulo/DatasetShift_TerminologyReview_PR_3rdRD_11_paper_JournalVersion.pdf#page=3 full text]. ''Pattern Recognition'' 45(1), 521–530 (2012).</ref>
 
-<pre>
-P_train(X) ≠ P_target(X)
-P_train(Y|X) = P_target(Y|X)
-</pre>
+== Worked example: the same inputs, different error rates ==
+A classifier flags every rough item for repair and no smooth item. Whether an item actually needs repair is established by the same inspection in every population. The table gives fictional counts per 200 items. In each surface column, the first number is the count that needs repair; the second is the count that does not.
 
-Covariate shift is one special case, not the definition of all distribution shift.
+{| class="wikitable shift-worlds" style="width:100%; max-width:36em; font-size:16px;"
+|+ The same visible mix can hide different outcomes
+! scope="col" | Population
+! scope="col" | Rough items
+! scope="col" | Smooth items
+|-
+! scope="row" | Source
+| 75 / 25
+| 25 / 75
+|-
+! scope="row" | Target A: covariate shift
+| 90 / 30
+| 20 / 60
+|-
+! scope="row" | Target B: label shift
+| 105 / 15
+| 35 / 45
+|-
+! scope="row" | Target C: combined change
+| 30 / 90
+| 60 / 20
+|}
 
-== Other shifts ==
-Related cases include label/prior shift, conditional/concept shift, domain shift, temporal drift, subgroup composition change, and changes in measurement processes.
+The ''source'' has 100 rough and 100 smooth items. Every target has 120 rough and 80 smooth items, so counting surfaces alone cannot tell A, B, and C apart. Inspection labels reveal different patterns:
 
-Terminology varies across fields.
+* In '''A''', 75% of rough items and 25% of smooth items still need repair, just as in the source.
+* In '''B''', 140 of 200 items need repair, up from 100. Within that class, 105 of 140 are rough (75%); within the other class, 15 of 60 are rough (25%). Both proportions match the source, even though the chance that a rough item needs repair has changed.
+* In '''C''', only 25% of rough items and 75% of smooth items need repair. Both conditional distributions differ from the source.
 
-== Generalization ==
-Ordinary iid test performance estimates performance under the sampled test distribution.
+An error is a rough item flagged unnecessarily or a smooth item missed. Adding those two counts gives 50 errors out of 200 (25%) in A and B, but 150 (75%) in C. A larger rough-item share therefore signals an input difference in all three cases without deciding whether this fixed rule's error rate has risen. Equal error in A and B is particular to these numbers, not a general property of either shift.
 
-It does not by itself establish robustness to distribution shift.
+== Causes and evaluation ==
+Shift can arise across time, geography or domains. Changes in population or subgroup composition, policy, sensors, data pipelines, annotation, interventions, strategic behavior, and deployment feedback can all change what is observed. A drop in a comparable evaluation score is evidence about performance, not a diagnosis of which of these changes caused it.
 
-== Causes ==
-Shift can arise from:
-
-* time;
-* geography;
-* policy changes;
-* population changes;
-* sensors or data pipelines;
-* strategic behavior;
-* intervention;
-* deployment feedback;
-* data-collection differences.
-
-== Related concepts ==
-[[Generalization (machine learning)]], [[Probability distribution]], [[Correlation]], [[Causality]], [[Spurious correlation]], and [[Shortcut learning]] help explain why shifted performance can fail.
-
-[[Robustness]] concerns maintaining specified performance under perturbation, while [[Adaptation (systems)]] concerns changing the system in response to altered conditions; both are relevant responses to distribution shift but are not synonyms for it.
-
-== A changed population is not necessarily model drift ==
-A shift can arise when the population being sampled changes, when measurement hardware or annotation practice changes, or when the target relationship itself changes. A lower test score after deployment is evidence of performance change, but it does not identify the cause without analysis of the population, outcome definition, sensors and deployment process.
-
-== Evaluation under shift ==
-Tests designed for one source population may not predict target-domain risk. A robust evaluation can separate sites, time periods or meaningful subgroups, preserve the target distribution definition and compare error and calibration under each condition. The same model may be stable for one metric and unreliable for another.
+# '''Define the comparison.''' Specify the source and target populations, outcome definition, evaluation window and frozen model. Ordinary independent and identically distributed testing estimates performance for the test population it sampled, not robustness to changes outside it.
+# '''Use unlabeled signals to investigate.''' Compare the same inputs or fixed model outputs across sites, time periods or subgroups. A difference in the monitored representation can flag a change; no detected difference does not guarantee stability. The test can miss changes outside that representation, and without labels it does not directly measure accuracy or calibration.<ref name="rabanser2019">Stephan Rabanser, Stephan Günnemann, and Zachary C. Lipton. [https://papers.neurips.cc/paper_files/paper/2019/file/846c260d715e5b854ffad5f70a516c88-Paper.pdf#page=3 ''Failing Loudly: An Empirical Study of Methods for Detecting Dataset Shift''], §§1 and 3. ''Advances in Neural Information Processing Systems'' 32 (2019).</ref>
+# '''Check outcomes where possible.''' Sample target items and obtain labels under the same outcome definition. Compare class proportions, conditional outcomes and the metrics that matter, with uncertainty and subgroup coverage reported. Check for changes in measurement or sampling before interpreting a gap as a changed predictive relationship. A model may be stable for one metric but unreliable for another.
 
 == Limits of correction ==
-Importance weighting can sometimes help under covariate-shift assumptions when the relevant distributions overlap and the conditional target relationship stays stable. It is not a universal correction for changed labels, concepts, unobserved confounders or unsupported regions. A model's [[Related to::Generalization (machine learning)|generalization]] must be assessed relative to the distribution for which a claim is being made.
+Under covariate shift, importance weighting gives more influence to source cases whose inputs are relatively common in the target. This relies on a stable outcome distribution given the input and on the source covering target inputs. If a target region has no source support, weighting existing source cases cannot supply evidence there.<ref name="sugiyama2007"/>
+
+Under label shift, methods can estimate class proportions from unlabeled target data and a fixed classifier subject to additional assumptions. For example, Black Box Shift Estimation requires a stable input distribution within each class, target classes represented in the source, and an invertible source confusion matrix. An estimate from that procedure is not proof that the assumptions hold.<ref name="lipton2018"/>
+
+== Related concepts ==
+<div class="shift-related-topics">
+* [[Related to::Generalization (machine learning)]]: asks how a fitted model performs on unseen data under specified sampling conditions.
+* [[Related to::Robustness]]: asks which performance is maintained under a specified perturbation, such as a specified distribution change.
+</div>
+{{#knowledgegraph:nodes=Distribution shift|properties=Related to|depth=1|width=100%|height=350px}}
+
+[[Probability distribution]], [[Correlation]], [[Causality]], [[Spurious correlation]], and [[Shortcut learning]] help explain why shifted performance can fail. [[Adaptation (systems)]] concerns changing a system in response to altered conditions, rather than stability under the change itself.
 
 == References ==
-* [https://developers.google.com/machine-learning/crash-course/overfitting/overfitting Google ML Crash Course — Generalization Conditions and Dataset Stationarity.]
-* [https://scikit-learn.org/stable/modules/cross_validation.html scikit-learn — Evaluating Models under Explicit Sampling/Split Assumptions.]
+<references />
 
-* Quiñonero-Candela et al. (eds.), ''Dataset Shift in Machine Learning''.
-* Sugiyama & Kawanabe, ''Machine Learning in Non-Stationary Environments''.
-* domain-adaptation and OOD-generalization literature.
+== Further reading ==
+* [https://developers.google.com/machine-learning/crash-course/overfitting/overfitting Google Machine Learning Crash Course: Overfitting and generalization conditions.]
+* [https://scikit-learn.org/stable/modules/cross_validation.html scikit-learn: Cross-validation and the choice of data splits.]
+* Quiñonero-Candela et al. (eds.), [https://academic.oup.com/mit-press-scholarship-online/book/13447 ''Dataset Shift in Machine Learning'']. MIT Press.
+* Sugiyama and Kawanabe, [https://mitpress.mit.edu/9780262017091/machine-learning-in-non-stationary-environments/ ''Machine Learning in Non-Stationary Environments'']. MIT Press (2012).
 
 [[Category:Computer science]]
 [[Category:Mathematics]]

@@ -7,6 +7,8 @@
  |provenance=V2 domain exemplar
 }}
 
+{{Reading depth|base=Energy efficiency}}
+
 = Energy efficiency =
 
 == Overview ==
@@ -39,6 +41,27 @@ efficiency = useful energy output / energy input
 
 For a device delivering 80 joules of useful energy from 100 joules supplied, the conversion efficiency is 0.8, or 80%, under the stated accounting boundary. However, a building's lighting service, computer workload or transport service need not be measured in joules; such applications may be compared in lumens per watt, work per kilowatt-hour, distance per fuel unit or another appropriately defined performance measure. Those ratios are not interchangeable with thermodynamic conversion efficiencies.
 
+=== Worked example: efficiency points are not energy savings ===
+Imagine lifting the same load through the same height in the same time with either of two devices. Both deliver 90 J of useful mechanical work over one lift and use the same accounting boundary. The baseline needs 150 J of input and the alternative needs 120 J, so their efficiencies are 90/150 = 60% and 90/120 = 75%. That is a gain of 15 percentage points. The input saving at this fixed service level is instead 30 J, or 30/150 = 20% relative to the baseline input. These are invented figures, not measured device results. For actual federal energy project savings, the U.S. Department of Energy's measurement and verification method uses a baseline and adjusts for relevant differences in conditions.<ref name="femp-savings">U.S. Department of Energy, Federal Energy Management Program (2015), [https://www.energy.gov/sites/prod/files/2016/01/f28/mv_guide_4_0.pdf#page=11 ''M&amp;V Guidelines: Measurement and Verification for Federal Energy Projects'', version 4.0], §2.1, equation 2-1.</ref>
+
+{{#mermaid:graph TD;
+ A["Same useful work: 90 J per lift"] --> B["Efficiency: divide by each device's input"];
+ A --> C["Input saving: divide 30 J by the baseline"];
+ B --> D["60% to 75%: gain of 15 percentage points"];
+ C --> E["30 J divided by 150 J: save 20%"];
+}}
+''At fixed useful work, an efficiency gain and a reduction in energy input answer different questions.''
+
+{{Energy efficiency service row|order=1|case=Baseline|input=150|useful=90|efficiency=60|saved=0|saving=0}}
+{{Energy efficiency service row|order=2|case=Alternative|input=120|useful=90|efficiency=75|saved=30|saving=20}}
+{{#cargo_query:tables=Energy_Efficiency_Service
+|fields=CaseLabel=Case,InputEnergy=Input (J),UsefulWork=Useful work (J),EfficiencyPercent=Efficiency (%),SavedEnergy=Input saved (J),SavingsPercent=Input saved (% of baseline)
+|where=_pageName='Energy efficiency'
+|order by=CaseOrder ASC
+|limit=2
+|format=table
+}}
+
 == The boundary of comparison ==
 [[Depends on::System boundary|System boundaries]] determine what is counted as input, output and loss. A site-energy comparison can differ from a source-energy comparison that includes upstream electricity generation, transmission and distribution. Comparison of two systems must state the service level, measurement conditions, time period and accounting convention.
 
@@ -54,7 +77,13 @@ The [[Related to::Energy|energy]] entering a defined physical system does not si
 == Whole-system effects ==
 An improvement at the component level does not necessarily have the same percentage effect on the whole system. Auxiliary loads, stand-by losses, waste-heat recovery, upstream production and rebound effects can change the apparent benefit. For lifecycle claims, distinguish measured operating efficiency from modeled environmental outcomes.
 
+== Knowledge graph ==
+[[Related to::Energy conversion]] explains how inputs can become useful outputs. [[Energy]] is the quantity counted; the [[System boundary]] determines which transfers enter the account.
+
+{{#knowledgegraph:nodes=Energy efficiency|properties=Related to,Depends on|depth=1|width=100%|height=350px}}
+
 == References ==
+<references/>
 * [https://openstax.org/books/university-physics-volume-1/pages/7-4-power OpenStax, ''University Physics Volume 1'', §7.4 — power as the rate of work and energy transfer.]
 * [https://openstax.org/books/university-physics-volume-1/pages/8-3-conservation-of-energy OpenStax, §8.3 — conservation of energy and system accounting.]
 

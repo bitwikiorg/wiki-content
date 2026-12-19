@@ -27,13 +27,44 @@ Electricity is often treated as an energy carrier: its supply may be generated u
 == Measurement and lifecycle boundaries ==
 A local converter may be efficient while upstream fuel extraction, generation, transmission or cooling introduces additional losses. The accounting boundary and definition of useful output determine which comparison is meaningful. A higher device efficiency does not automatically establish lower system-wide total energy use, expense or climate impacts.
 
+=== Worked example: which transfers cross the boundary? ===
+Imagine a bicycle dynamo driving a lamp. Over the same observation interval, 100 J enter the dynamo as mechanical work, 75 J transfer electrically to the lamp, and 30 J leave the lamp as visible light. Assume no net change in stored energy over the interval and no other inputs. Then the dynamo transfers the remaining 25 J to its surroundings, and the lamp transfers the remaining 45 J in ways other than the chosen visible-light output. These are invented values, not measurements or ratings.<ref name="energy-conservation">William Moebs, Samuel J. Ling and Jeff Sanny, [https://openstax.org/books/university-physics-volume-1/pages/8-3-conservation-of-energy ''University Physics Volume 1'', §8.3 “Conservation of Energy”], OpenStax.</ref>
+
+{{#mermaid:graph TD;
+ A["Mechanical input: 100 J"] --> B["Dynamo"];
+ B --> C["Lamp: 75 J of electrical input"];
+ B --> D["Dynamo's other transfers: 25 J"];
+ C --> E["Visible light: 30 J"];
+ C --> F["Lamp's other transfers: 45 J"];
+}}
+''The same transfer is the dynamo's electrical output and the lamp's electrical input. It does not cross the boundary drawn around both devices.''
+
+The dynamo alone delivers 75% of its input as electrical energy. The lamp alone delivers 40% of its input as visible light. For both together, the same 75 J flows inside the [[Related to::System boundary|system boundary]] and is neither an additional external input nor an additional useful output. The full account is 30 J visible light plus 70 J other transfers, or a 30% visible-light fraction. Energy is accounted for in all three views; what counts as useful depends on the stated output.
+
+{{Energy conversion budget row|order=1|boundary=Dynamo only|in=100|useful=75|other=25|service=Electrical energy|fraction=75}}
+{{Energy conversion budget row|order=2|boundary=Lamp only|in=75|useful=30|other=45|service=Visible light|fraction=40}}
+{{Energy conversion budget row|order=3|boundary=Dynamo and lamp|in=100|useful=30|other=70|service=Visible light|fraction=30}}
+{{#cargo_query:tables=Energy_Conversion_Budget
+|fields=BoundaryLabel=Bounded system,InputEnergy=Input (J),UsefulEnergy=Chosen output (J),OtherEnergy=Other transfers (J),OutputType=Chosen output type,UsefulPercent=Chosen output (%)
+|where=_pageName='Energy conversion'
+|order by=CaseOrder ASC
+|limit=3
+|format=table
+}}
+
 == Sources and limitations ==
 Conversion processes depend on thermodynamic, electrical, mechanical or chemical laws. “100% efficiency” can have different meanings depending on whether useful output counts electricity, work, heat or total recovered energy. An engineering comparison must state what is counted.
 
 == Conversion in living systems ==
 [[Related to::Photosynthesis|Photosynthesis]] captures light energy and converts it into forms that can drive chemical synthesis, including ATP production and carbon fixation in oxygenic organisms. The conversion requires physical and biochemical mechanisms; using sunlight does not mean all incoming radiant energy becomes stored biomass. Biological metabolism, reflection, heat transfer, respiration and environmental constraints matter to any efficiency comparison.
 
+== Knowledge graph ==
+[[Energy]] is the conserved quantity; [[Energy efficiency]] compares a chosen useful output with its input. The [[System boundary]] sets which transfers enter each account. [[Photosynthesis]] is an example of conversion in living systems.
+
+{{#knowledgegraph:nodes=Energy conversion|properties=Related to|depth=1|width=100%|height=350px}}
+
 == References ==
+<references/>
 * [https://www.ncbi.nlm.nih.gov/books/NBK26819/ NCBI Bookshelf, ''Molecular Biology of the Cell'' — Chloroplasts and Photosynthesis.]
 
 * [https://www.eia.gov/energyexplained/what-is-energy/forms-of-energy.php U.S. EIA — Forms of Energy.]

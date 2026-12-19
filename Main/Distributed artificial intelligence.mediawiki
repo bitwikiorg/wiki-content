@@ -128,6 +128,31 @@ Allocation can use:
 
 The best method depends on whether agents know their own capabilities, whether tasks arrive dynamically, and whether agents share objectives.
 
+=== Worked example: two deliveries, one slot per robot ===
+
+Two warehouse robots, A and B, each have one available delivery slot in the same round. Jobs X and Y both need a robot. Each robot estimates its own energy use for each job: A estimates 2 Wh for X and 3 Wh for Y; B estimates 4 Wh for X and 9 Wh for Y. Assume the costs add and neither route affects the other. The figures are illustrative, not measurements. The one-job-per-robot constraint makes this a one-to-one assignment rather than two independent rankings.<ref name="gerkey-mataric">Gerkey, B. P. and Matarić, M. J. (2004), “A Formal Analysis and Taxonomy of Task Allocation in Multi-Robot Systems,” ''The International Journal of Robotics Research'' 23(9), 939–954. [https://doi.org/10.1177/0278364904045564 DOI]; [https://ai.stanford.edu/~gerkey/research/final_papers/mrta-taxonomy.pdf#page=5 author copy, §5.1, eqs. (2)–(3)].</ref>
+
+{| class="wikitable" style="width:100%; max-width:34em; font-size:16px;"
+|+ Estimated energy by award rule. Bars are proportional to energy; the longest bar is 11 Wh.
+! scope="col" | Award rule
+! scope="col" | Assignment
+! scope="col" | Total
+|-
+! scope="row" | Cheapest robot per job, ignoring other awards
+| A takes X and Y
+| Infeasible: A has one slot
+|-
+! scope="row" | X first, cheapest available robot
+| A takes X; B takes Y
+| 11 Wh<div aria-hidden="true" style="width:100%; height:0.65em; background-color:#376a89;"></div>
+|-
+! scope="row" | Compare both feasible plans
+| B takes X; A takes Y
+| 7 Wh<div aria-hidden="true" style="width:63.64%; height:0.65em; background-color:#376a89;"></div>
+|}
+
+Check capacity before comparing totals. Giving X to B costs 2 Wh more for X but frees A for Y, saving 6 Wh there. The two feasible pairings therefore cost 11 Wh and 7 Wh. Robots can estimate costs locally even if one coordinator compares the pairings. This example illustrates assignment, not a run of the Contract Net Protocol. A lower total here does not show that a particular bidding protocol finds the best schedule or that the lowest-energy assignment is also the fastest.
+
 == Contract Net Protocol ==
 
 In the Contract Net Protocol, a manager announces a task.
@@ -139,6 +164,8 @@ The manager awards the task to a suitable contractor.
 The protocol distributes resource allocation through negotiation rather than requiring one node to know the capabilities and workload of every other node.<ref name="contract" />
 
 The mechanism inspired later agent communication and market-based coordination systems.
+
+The manager is a role for a particular task, not necessarily a permanent central scheduler. A potential contractor decides whether to bid; the task manager compares bids and makes the award. A contractor that splits its assignment can manage a subcontract in turn. Smith described these roles in the earlier framework and specified the announcement, bid and award messages in the protocol.<ref name="smith-framework">[https://ijcai.org/proceedings/1979/183 Smith, R. G. (1979), “A Framework for Distributed Problem Solving,” ''Proceedings of the Sixth International Joint Conference on Artificial Intelligence'', §2.1.1.]</ref><ref name="contract" />
 
 == Cooperation ==
 
@@ -247,7 +274,7 @@ A '''distributed constraint optimization problem''' (DCOP) distributes variables
 
 The agents coordinate assignments to optimize a global objective while preserving decentralized control and often local information.
 
-DCOPs have been applied to scheduling, sensor networks, smart grids, and multi-agent resource allocation.<ref name="dcop">[https://jair.org/index.php/jair/article/view/11146 Fioretto, F., Pontelli, E., and Yeoh, W. (2018), “Distributed Constraint Optimization Problems and Applications: A Survey,” ''Journal of Artificial Intelligence Research'' 61, 623–698.]</ref>
+DCOPs have been applied to scheduling, sensor networks, smart grids, and multi-agent resource allocation.<ref name="dcop">[https://doi.org/10.1613/jair.5565 Fioretto, F., Pontelli, E., and Yeoh, W. (2018), “Distributed Constraint Optimization Problems and Applications: A Survey,” ''Journal of Artificial Intelligence Research'' 61, 623–698.]</ref>
 
 == Partial observability ==
 
@@ -257,7 +284,7 @@ Decentralized partially observable decision problems model agents that act using
 
 This makes optimal coordination much harder because agents must reason about both environmental uncertainty and what other agents may know.
 
-For even small finite-horizon decentralized decision models, optimal planning can have extremely high worst-case computational complexity.<ref name="decpomdp">[https://doi.org/10.1287/moor.27.4.819.297 Bernstein, D. S., Givan, R., Immerman, N., and Zilberstein, S. (2002), “The Complexity of Decentralized Control of Markov Decision Processes,” ''Mathematics of Operations Research'' 27(4), 819–840.]</ref>
+Optimal planning in finite-horizon decentralized decision models can have extremely high worst-case computational complexity even with two cooperating agents.<ref name="decpomdp">[https://doi.org/10.1287/moor.27.4.819.297 Bernstein, D. S., Givan, R., Immerman, N., and Zilberstein, S. (2002), “The Complexity of Decentralized Control of Markov Decision Processes,” ''Mathematics of Operations Research'' 27(4), 819–840.]</ref>
 
 == Multi-agent learning ==
 
@@ -436,12 +463,16 @@ Only then can coordination performance be evaluated.
 
 == Semantic relationships ==
 
+Related topics:
+
 * [[Related to::Artificial intelligence]]
 * [[Related to::Multi-agent system]]
 * [[Related to::Distributed system]]
 * [[Related to::Intelligent agent]]
 * [[Related to::Dispersed knowledge]]
 * [[Related to::Collective intelligence]]
+
+{{#knowledgegraph:nodes=Distributed artificial intelligence|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
 

@@ -45,13 +45,50 @@ Emergence concerns the higher-level pattern/property itself.
 
 The concepts often overlap but are not synonyms.
 
+== Worked example: the same count can hide two futures ==
+In [[Conway's Game of Life]], cells update together on a square grid. Each uses its eight neighbors: a live cell survives with two or three live neighbors, and a dead one becomes live with exactly three. Take the grid to be infinite and all other cells initially dead. Start with three live cells in a vertical line at (0, −1), (0, 0), (0, 1). The center survives, the ends die, and two cells beside the center become live. The new horizontal line returns to the original vertical line on the next update. This is the period-two ''blinker'' described by Martin Gardner.<ref name="gardner-life">Martin Gardner (1970), [https://www.scientificamerican.com/article/mathematical-games-1970-10/ “The Fantastic Combinations of John Conway's New Solitaire Game ‘Life’”], ''Scientific American'' 223(4):120–123, rules and oscillators, [https://doi.org/10.1038/scientificamerican1070-120 DOI].</ref>
+
+Now place the live cells at (−3, 0), (0, 0), and (3, 0). None has enough neighbors to survive, and no dead cell has three live neighbors. The grid becomes empty after one update. The initial count of three was the same in both cases, but the count did not retain the arrangement needed to predict the next count.
+
+{{#mermaid:graph TD;
+ A["Both arrangements start with three live cells"] --> B["Adjacent vertical line"];
+ A --> C["Three widely separated cells"];
+ B --> D["Adjacent horizontal line"];
+ D --> B;
+ C --> E["Empty grid after one update"];
+}}
+''Each arrow after the two starting arrangements is one update. The adjacent cells alternate orientations; the separated cells disappear.''
+
+{{Emergence pattern trace row|seed=Adjacent|order=1|generation=0|population=3|pattern=Vertical line}}
+{{Emergence pattern trace row|seed=Adjacent|order=1|generation=1|population=3|pattern=Horizontal line}}
+{{Emergence pattern trace row|seed=Adjacent|order=1|generation=2|population=3|pattern=Vertical line}}
+{{Emergence pattern trace row|seed=Separated|order=2|generation=0|population=3|pattern=Three separated cells}}
+{{Emergence pattern trace row|seed=Separated|order=2|generation=1|population=0|pattern=Empty grid}}
+{{Emergence pattern trace row|seed=Separated|order=2|generation=2|population=0|pattern=Empty grid}}
+{{#cargo_query:tables=Emergence_Pattern_Trace
+|fields=SeedLabel=Initial arrangement,Generation,AliveCount=Live cells,PatternLabel=Pattern
+|where=_pageName='Emergence'
+|order by=SeedOrder ASC,Generation ASC
+|limit=6
+|format=table
+}}
+
+The recurring orientation describes the arrangement over time, not a behavior of an isolated cell. Counting neighbors explains the two updates, so this example does not establish strong emergence or that simulation is the only way to derive the pattern. That last requirement belongs to Mark Bedau's narrower definition of weak emergence, not every use of the term.<ref name="bedau-weak">Mark A. Bedau (1997), [https://people.reed.edu/~mab/publications/papers/weak-emergence.pdf “Weak Emergence”], §2, [https://doi.org/10.1111/0029-4624.31.s11.17 DOI].</ref>
+
 == Related concepts ==
 [[Complex system]], [[Self-organization]], [[Feedback]], [[Network]], [[System boundary]], and [[Distributed cognition]] provide the multiscale context.
+
+== Knowledge graph ==
+[[Related to::Complex system|Complex systems]] have interacting parts; [[Related to::Self-organization|self-organization]] concerns the process by which a pattern forms. [[Related to::Conway's Game of Life]] supplies the example above.
+
+{{#knowledgegraph:nodes=Emergence|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
 * Melanie Mitchell, ''Complexity: A Guided Tour''.
 * Santa Fe Institute literature on emergence and self-organization.
 * Stanford Encyclopedia of Philosophy, complex/emergence discussions.
+
+<references/>
 
 [[Category:Systems science]]
 [[Category:Philosophy]]

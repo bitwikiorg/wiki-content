@@ -33,6 +33,27 @@ A voltage source can establish an electric field that drives charge carriers in 
 == Example ==
 If 3 coulombs of net charge cross a surface in 2 seconds, the average current is 1.5 amperes. This calculation describes a rate of charge transfer; it does not directly give the energy consumed, which also depends on voltage and time.
 
+=== A zero average can hide a reversal ===
+Choose a positive crossing direction through a surface. In a hypothetical observation, the signed net charge transfer is +2 mC in the first second and −2 mC in the second. The interval averages are therefore +2 mA and −2 mA. Over both seconds the transfers sum to zero, so the two-second average is 0 mA. That does not mean the current stayed at zero: the two shorter windows have nonzero averages. These numbers specify only net transfers and averages, not how the current changed within either second.<ref name="current-average">Samuel J. Ling, Jeff Sanny and William Moebs, [https://openstax.org/books/university-physics-volume-2/pages/9-1-electrical-current ''University Physics Volume 2'', §9.1 “Electrical Current”], OpenStax, Eqs. 9.1–9.3.</ref>
+
+{{#mermaid:graph TD;
+ A["0 s: start counting"] --> B["First second adds +2 mC"];
+ B --> C["Second second adds −2 mC"];
+ C --> D["2 s: running net 0 mC"];
+}}
+''Equal and opposite signed transfers give a zero net transfer, even though the separate intervals have nonzero averages.''
+
+{{Electric current charge window|order=1|start=0|end=1|transfer=2|average=2}}
+{{Electric current charge window|order=2|start=1|end=2|transfer=-2|average=-2}}
+{{Electric current charge window|order=3|start=0|end=2|transfer=0|average=0}}
+{{#cargo_query:tables=Electric_Current_Charge_Windows
+|fields=WindowStart=Start (s),WindowEnd=End (s),NetTransfer=Net transfer (mC),AverageCurrent=Average current (mA)
+|where=_pageName='Electric current'
+|order by=CaseOrder ASC
+|limit=3
+|format=table
+}}
+
 == Physical and engineering limits ==
 Current is not identical to energy flow, voltage or the speed at which a signal propagates. A model may need to account for alternating current, material nonlinearity, thermal effects, capacitive behavior and geometry. The chosen cross-section and sign convention matter.
 
@@ -42,7 +63,13 @@ Current is not identical to energy flow, voltage or the speed at which a signal 
 == Current does not determine energy use alone ==
 A circuit carrying 1 ampere at a 2-volt potential difference transfers power at 2 watts under the stated direction convention. The same current at another voltage can have a different power. To infer energy over time, integrate the power over the observation interval; current by itself gives neither voltage nor energy.
 
+== Knowledge graph ==
+[[Resistor]] describes a component whose resistance affects current; [[Voltage]] describes a potential difference that can drive it. Both are related to current, not alternate names for it.
+
+{{#knowledgegraph:nodes=Electric current|properties=Related to|depth=1|width=100%|height=350px}}
+
 == References ==
+<references/>
 * [https://openstax.org/books/university-physics-volume-2/pages/7-2-electric-potential-and-potential-difference OpenStax, ''University Physics Volume 2'', §7.2 — electric potential difference as energy per charge.]
 * [https://openstax.org/books/university-physics-volume-2/pages/9-5-electrical-energy-and-power OpenStax, §9.5 — electrical power and energy.]
 

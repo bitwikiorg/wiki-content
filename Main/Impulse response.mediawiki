@@ -5,12 +5,42 @@
 }}
 {{Reading depth|base=Impulse response}}
 
-An '''impulse response''' is the output a system produces when its input is an ideal unit impulse and the system starts from its reference state. It shows how the effect of a brief input is distributed over later times in a causal system. For a linear time-invariant system, the impulse response determines how the system acts on other inputs by superposition and time shifting.<ref name="mit">Alan V. Oppenheim, [https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/lecture-4-convolution/ ''Signals and Systems'', Lecture 4: Convolution], MIT OpenCourseWare.</ref>
+An '''impulse response''' is the output a system produces in response to an ideal unit impulse, with no separate response due to a nonzero initial state. For a causal system, this response is zero before the impulse. For a linear time-invariant system, the impulse response determines how the system responds to other inputs under the same zero-state assumption: linearity allows scaled responses to be added, and time invariance allows the same response to be shifted in time.<ref name="mit">Alan V. Oppenheim, [https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/0400ba59406d52d94c079d99928156ee_MITRES_6_007S11_lec04.pdf#page=4 ''Signals and Systems'', Lecture 4: Convolution], MIT OpenCourseWare, notes and discrete-time convolution transparency.</ref>
 
 == The model, its measurements and its transform ==
-A unit sample is exact in a discrete model; a continuous ideal impulse is a mathematical distribution, not an ordinary very tall rectangular pulse. Laboratory approximations have finite width and bandwidth. If a system is nonlinear or time-varying, a single measured pulse response need not predict the effect of other inputs, other amplitudes or other start times.<ref name="mit" />
+In discrete time, a unit impulse is a sequence equal to one at one sample and zero at all other samples. In continuous time, the ideal unit impulse is a distribution of unit area, not an ordinary pulse of finite height and duration. A finite pulse used in a measurement is not exactly that ideal input.<ref name="mit-impulse">Alan V. Oppenheim, [https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/880cd9825ddfc25b7bf716011d3b2e67_jGk3w1b7UXQ.pdf#page=4 ''Signals and Systems'', Lecture 3: Signals and Systems, Part II], MIT OpenCourseWare, transcript on the discrete unit sample and continuous unit-area impulse.</ref> If a system is nonlinear or time-varying, one measured pulse response need not predict the effects of other input amplitudes or start times.
 
-[[Related to::Convolution]] assembles the response to other inputs, while [[Related to::Frequency response]] describes the magnitude and phase obtained by evaluating the applicable transform of the impulse response.<ref>[https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/lecture-11-discrete-time-fourier-transform/ MIT Signals and Systems, Lecture 11: Discrete-Time Fourier Transform].</ref>
+== Worked example: where two responses overlap ==
+Take a fictional discrete-time system with impulse response <code>h[0] = 1</code> and <code>h[1] = 0.5</code>, zero at all other samples. This is a separate illustrative filter from the one in the Technical reading. Assume the system is linear and time-invariant and has no initial response of its own.
+
+One unit input at sample 0 produces the values 1 and 0.5 at samples 0 and 1. An identical unit input at sample 1 produces the same pattern one sample later. When both inputs are present, their responses add at each sample.<ref name="mit" />
+
+{{Impulse response overlap case row|order=1|t=0|first=1|second=0|total=1}}
+{{Impulse response overlap case row|order=2|t=1|first=0.5|second=1|total=1.5}}
+{{Impulse response overlap case row|order=3|t=2|first=0|second=0.5|total=0.5}}
+{{#cargo_query:tables=Impulse_Response_Overlap_Cases
+ |fields=SampleIndex=Sample index,FirstValue=First input response,SecondValue=Second input response,TotalValue=Combined response
+ |where=_pageName='Impulse response'
+ |order by=CaseOrder ASC
+ |limit=3
+ |format=table
+}}
+
+{{#mermaid:graph TD;
+ A["Unit input at sample 0"] --> B["Response begins at sample 0"];
+ C["Unit input at sample 1"] --> D["Same response shifted by one sample"];
+ B --> E["At sample 1 add 0.5 and 1"];
+ D --> E;
+ E --> F["Combined output at sample 1: 1.5"];
+}}
+
+'''Reading the diagram:''' The first response contributes 0.5 at sample 1. The second contributes 1 at that same sample, giving 1.5. The larger value is an overlap of two responses; it does not mean that the response to either impulse has changed.
+
+== Related representations ==
+[[Related to::Convolution]] combines shifted and scaled copies of the impulse response to give the zero-state output. For an LTI model whose impulse response has the applicable Fourier transform, that transform gives the [[Related to::Frequency response|frequency response]]. It describes the model's gain and phase at different input frequencies, rather than its output at successive times after a single impulse.<ref name="mit-frequency">Alan V. Oppenheim, [https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/171a9e4a2c0b4465f3934065f335e85c_MITRES_6_007S11_lec11.pdf#page=1 ''Signals and Systems'', Lecture 11: Discrete-Time Fourier Transform], MIT OpenCourseWare, notes on LTI frequency response and the convolution property.</ref>
+
+== Knowledge graph ==
+{{#knowledgegraph:nodes=Impulse response|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
 <references />

@@ -9,7 +9,7 @@
 = Gray code =
 
 == Overview ==
-A '''Gray code''' is an ordering of code words in which consecutive words differ in only one position. In ordinary binary counting, going from three to four changes 011 to 100: all three bits flip. A Gray code assigns different labels to the consecutive values so just one bit needs to change at that boundary. This can make transitions easier to read when different positions cannot be observed at exactly the same instant.<ref name="gray">Frank Gray, [https://patents.google.com/patent/US2632058A/en Pulse code communication], US patent 2,632,058, issued 1953, description of reflected binary coding and figure 2.</ref>
+A '''Gray code''' is an ordering of code words in which consecutive words differ in only one position. In ordinary binary counting, going from three to four changes 011 to 100: all three bits flip. A Gray code assigns different labels to the consecutive values so just one bit needs to change at that boundary. The number of changing bit positions is the [[Related to::Hamming distance|Hamming distance]] between the two labels.<ref name="gray">Frank Gray, [https://patents.google.com/patent/US2632058A/en Pulse code communication], US patent 2,632,058, issued 1953, description of reflected binary coding and figure 2.</ref>
 
 == Reflecting a list ==
 Start with the one-bit list 0, 1. Make a second copy in reverse order, prepend 0 to the first copy and 1 to the second. The two-bit result is 00, 01, 11, 10. Repeat the operation to obtain the three-bit list:
@@ -19,13 +19,45 @@ Start with the one-bit list 0, 1. Make a second copy in reverse order, prepend 0
 Within each half, adjacent entries still differ in one of the original positions. At the join, the two labels have the same suffix and differ only in the new leading bit. The first and last words also differ only in that leading bit, so this particular ordering can wrap around. On a [[Hypercube|hypercube]] it traces a cycle visiting every vertex once. The order visits only certain edges: some one-bit changes are not steps to the next value in the list.<ref name="gray" />
 
 == Why the transition matters ==
-Consider reading the three tracks of a position encoder near a boundary between adjacent positions. If all three tracks need to change and their transitions are not perfectly aligned, the reader can sample a mixture of old and new bits. If only one bit changes at that boundary and the other bits stay fixed, a mixture across those tracks gives one of the two adjacent labels rather than an unrelated position. Gray's patent used the same one-position difference between adjacent rows of a mask for coding sampled amplitudes.<ref name="gray" />
+Some absolute position encoders use a Gray code to label adjacent positions.<ref name="encoder">OMRON Industrial Automation, [https://www.ia.omron.com/support/faq/answer/34/faq00948/ “What is ‘Absolute code’?”], Rotary Encoders FAQ 00948, sections 1–2.</ref> Gray's original patent described a different application: a coding mask whose adjacent rows encoded sampled amplitudes with a one-bit change.<ref name="gray" />
 
-This constraint does not correct arbitrary errors. In the three-bit order above, a flip from 000 to 100 can turn value zero into value seven if those labels are used on a non-cyclic scale. The fact that one-bit changes are possible between neighbors does not make every one-bit error a small numerical error. Gray coding also does not remove a sampling circuit's [[Metastability (digital electronics)|metastability]] risk when a signal changes near a sampling edge.
+=== Worked example: the boundary between positions 3 and 4 ===
+Imagine a three-track display crossing just one boundary. In this idealized read, each changing track can return either its old bit or its new bit, in any combination. A track whose bit does not change is read correctly. This is a model of mixed readings, not of all the electrical behavior of a real encoder.
+
+* '''Ordinary binary:''' position 3 is <code>011</code> and position 4 is <code>100</code>. All three bits differ. Allowing either value at each changing track admits eight labels, including the two endpoints. For example, <code>000</code> combines the old leading bit with the two new trailing bits and would label position 0.
+* '''Reflected Gray code:''' the same positions are <code>010</code> and <code>110</code> in the list above. Only the leading bit differs. Under the same assumptions, the unchanged suffix stays <code>10</code>, so the read gives <code>010</code> or <code>110</code>.
+
+{{#mermaid:graph TD;
+ A["Cross one boundary: position 3 to 4"] --> B["Binary: 011 to 100"];
+ A --> C["Reflected Gray: 010 to 110"];
+ B --> D["Three changing bits"];
+ C --> E["One changing bit"];
+ D --> F["Eight labels admitted by the model"];
+ E --> G["Only the two endpoints in the model"];
+}}
+
+'''Reading the diagram:''' With one changing bit and two stable bits, the mixed-read model allows only the two adjacent Gray labels.
+
+{{Gray code transition row|order=1|ordering=Ordinary binary|before=011|after=100|changes=3|possible=8}}
+{{Gray code transition row|order=2|ordering=Reflected Gray|before=010|after=110|changes=1|possible=2}}
+{{#cargo_query:tables=Gray_Code_Transition_Cases
+ |fields=OrderingLabel=Ordering,BeforeLabel=Position 3,AfterLabel=Position 4,ChangedTracks=Changing tracks,PossibleLabels=Possible labels in model
+ |where=_pageName='Gray code'
+ |order by=CaseOrder ASC
+ |limit=2
+ |format=table
+}}
+
+The counts are possibilities allowed by the assumptions, not probabilities or a prediction that every combination occurs in a particular device. They say nothing about a read that spans multiple position boundaries.
+
+This constraint does not correct arbitrary errors. In the three-bit order above, a flip from 000 to 100 can turn value zero into value seven if those labels are used on a non-cyclic scale. The fact that one-bit changes are possible between neighbors does not make every one-bit error a small numerical error. Gray coding also does not remove a sampling circuit's [[Metastability (digital electronics)|metastability]] risk when a signal changes near a sampling edge.<ref name="sampling">Altera, [https://docs.altera.com/r/docs/683475/19.4/quartus-prime-standard-edition-user-guide-getting-started/managing-metastability?contentId=NgjVyufSe_wppkIzcQ2jJw “Managing Metastability”], ''Quartus Prime Standard Edition User Guide: Getting Started'', §3.11.3, opening explanation of sampling time requirements.</ref>
 
 == See also ==
+* [[Related to::Information theory]] studies choices of representation for communicating information.
 * [[Quantization]]
 * [[Sampling theorem]]
+
+{{#knowledgegraph:nodes=Gray code|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
 <references />

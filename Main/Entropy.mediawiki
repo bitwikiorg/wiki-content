@@ -32,6 +32,29 @@ A Gibbs form is:
 S = -k_B Σ_i p_i ln p_i
 </pre>
 
+=== Worked example: count the arrangements compatible with a report ===
+Imagine four numbered slots, 1 and 2 on the left and 3 and 4 on the right. Fill them with exactly two red beads and two blue beads, treating beads of each color as identical. A detailed state says which two slots are red. A coarse report says only how many red beads are on the left. If the report is “one,” there are four compatible arrangements: either left slot can be red together with either right slot. “Zero” and “two” red beads on the left each leave just one arrangement.
+
+{{#mermaid:graph TD;
+ A["Six ways to place two red beads"] --> B["Zero red on left: one arrangement"];
+ A --> C["One red on left: four arrangements"];
+ A --> D["Two red on left: one arrangement"];
+}}
+''The report groups the six possible arrangements into groups of one, four and one.''
+
+{{Entropy bead multiplicity row|reds=0|slots=3 and 4|count=1|log=0}}
+{{Entropy bead multiplicity row|reds=1|slots=1 and 3; 1 and 4; 2 and 3; 2 and 4|count=4|log=1.3863}}
+{{Entropy bead multiplicity row|reds=2|slots=1 and 2|count=1|log=0}}
+{{#cargo_query:tables=Entropy_Bead_Multiplicity
+|fields=RedsLeft=Red beads on left,RedSlotPairs=Compatible red slot pairs,Multiplicity=Number of arrangements,LogMultiplicity=Natural log of count
+|where=_pageName='Entropy'
+|order by=RedsLeft ASC
+|limit=3
+|format=table
+}}
+
+If each of the six arrangements is equally probable, the three reports have probabilities 1/6, 4/6 and 1/6, not equal probabilities. The natural logarithm of the count is dimensionless: about 1.3863 for one red bead on the left and zero for either other report. This illustrates what the multiplicity term in the Boltzmann formula counts. In a physical microcanonical model, multiplying the natural logarithm of the allowed-state multiplicity by Boltzmann's constant gives entropy in joules per kelvin.<ref name="kardar-microcanonical">Mehran Kardar, [https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/0cb99318c2ed889316cdcff839759e8d_MIT8_333F13_Lec12.pdf#page=2 ''Statistical Mechanics I'', Lecture Note 12], MIT OpenCourseWare, §IV.B, equations IV.1–IV.2, pp. 72–73.</ref> The bead calculation describes only the chosen color arrangements. It does not measure the physical entropy of the beads or predict a physical process.
+
 == Shannon entropy ==
 For a discrete random variable X:
 
@@ -78,7 +101,13 @@ A numerical entropy value depends on the chosen states, probabilities, and logar
 == Entropy in thermodynamics ==
 The second law states that the total thermodynamic entropy of an isolated system cannot decrease during a spontaneous process. An individual open subsystem can lose entropy while exchanging energy or matter with its environment; the surroundings must be included before applying the isolated-system statement. [[Related to::Thermodynamics|Thermodynamic entropy]] is a state property with physical units. The popular phrase “disorder always increases everywhere” is not an accurate general form of this law.
 
+== Knowledge graph ==
+A [[Related to::Probability distribution|probability distribution]] specifies how the modeled states are weighted. [[Information theory]] and [[Thermodynamics]] apply related formulas to different kinds of states and quantities.
+
+{{#knowledgegraph:nodes=Entropy|properties=Related to|depth=1|width=100%|height=350px}}
+
 == References ==
+<references/>
 * [https://openstax.org/books/university-physics-volume-2/pages/4-6-entropy OpenStax, ''University Physics Volume 2'', §4.6 — Entropy and the second law.]
 
 * [https://doi.org/10.1002/j.1538-7305.1948.tb01338.x Shannon (1948), ''A Mathematical Theory of Communication'', part I.]

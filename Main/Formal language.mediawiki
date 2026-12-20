@@ -11,7 +11,7 @@
 = Formal language =
 
 == Overview ==
-A '''formal language''' is a mathematically specified set of finite strings over an alphabet.
+A '''formal language''' is a mathematically specified set of finite strings over an alphabet.<ref name="fl-cam">Paula Buttery, [https://www.cst.cam.ac.uk/teaching/2425/ForModLang/notes/Grammars_notes.pdf#page=1 ''Formal Models of Language: Grammars''], University of Cambridge course notes, §0, “Refresher of Discrete Maths.”</ref>
 
 Formal languages are central to automata theory, compiler construction, logic, and the formal description of programming-language syntax.
 
@@ -28,6 +28,33 @@ A formal language L over Σ is then:
 L ⊆ Σ*
 </pre>
 
+=== Membership is not meaning ===
+
+Take the alphabet {A, B}. Define a language that contains exactly the strings over that alphabet with one A. Both <code>AB</code> and <code>BA</code> are members because each contains one A. <code>B</code> and the empty string are not: neither contains an A. The notation <code>ε</code> represents the empty string; it is not a third symbol in this alphabet. Every individual string is finite, but the language is infinite because any number of Bs can surround the A.<ref name="fl-cam" />
+
+{{#mermaid:graph TD;
+ A["String over A and B"] --> B["Count the A symbols"];
+ B --> C["Exactly one A"];
+ B --> D["Zero or more than one A"];
+ C --> E["Member of the language"];
+ D --> F["Not a member of the language"];
+}}
+
+Changing the meaning of a symbol does not change this membership rule. If a sign maker uses A for “amber” and a piano teacher uses it for “play note A,” <code>AB</code> still has one A. Those are interpretations; membership is about the string itself under the stated rule.
+
+{{Formal language membership row|order=1|string=AB|as=1|member=Yes}}
+{{Formal language membership row|order=2|string=BA|as=1|member=Yes}}
+{{Formal language membership row|order=3|string=B|as=0|member=No}}
+{{Formal language membership row|order=4|string=ε|as=0|member=No}}
+
+{{#cargo_query:tables=Formal_Language_Membership
+|fields=InputWord=String,ACount=Count of A,Membership=In the language
+|where=_pageName='Formal language'
+|order by=CaseOrder ASC
+|limit=4
+|format=table
+}}
+
 == Defining languages ==
 A language can be specified by:
 
@@ -36,14 +63,14 @@ A language can be specified by:
 * a regular expression;
 * an automaton that recognizes it;
 * a logical or algebraic condition;
-* an algorithm deciding membership.
+* an algorithm deciding membership, when such an algorithm exists.
 
-Different descriptions can define the same language.
+Different descriptions can define the same language. For the A/B example, the regular expression <code>B*AB*</code> describes the same set: any finite number of Bs, one A, then any finite number of Bs.
 
 == Language and grammar ==
 A grammar is a system of production rules that generates strings.
 
-The language is the set of strings generated.
+The language is the set of strings generated.<ref name="fl-odsa">OpenDSA, [https://opendsax.cs.vt.edu/OpenDSA/Books/Catalog/html/MajorConcepts.html “Introduction to Formal Languages”], Complete Catalog, §33.3.</ref>
 
 Therefore:
 
@@ -62,12 +89,13 @@ Natural-language fragments can be modeled formally, but a formal language is not
 Programming languages have formal syntactic layers, but a programming language also includes semantics, implementation conventions, libraries, tooling, and often effects beyond a bare set of strings.
 
 == Related concepts ==
-[[Syntax]], [[Semantics]], [[Programming language]], and [[Logic]] distinguish formal-language structure from natural language, program semantics, and logical consequence.
+[[Related to::Syntax]] concerns formal structure; [[Related to::Semantics]] concerns interpretation. A [[Related to::Programming language|programming language]] has syntax and semantics, and [[Related to::Logic]] can use a formal language to state its formulas.
+
+{{#knowledgegraph:nodes=Formal language|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
-* OpenDSA, Formal Languages and Automata.
-* Hopcroft, Motwani & Ullman, ''Introduction to Automata Theory, Languages, and Computation''.
-* standard formal-language theory texts.
+<references />
+* John E. Hopcroft, Rajeev Motwani and Jeffrey D. Ullman, [https://www.informit.com/store/introduction-to-automata-theory-languages-and-computation-9780321462251 ''Introduction to Automata Theory, Languages, and Computation''], 3rd ed., Pearson.
 
 [[Category:Computer science]]
 [[Category:Mathematics]]

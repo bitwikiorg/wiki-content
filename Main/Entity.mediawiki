@@ -102,6 +102,30 @@ Entity resolution is uncertain when identifiers are missing or reused.
 
 A similarity score should not automatically be converted into an identity assertion.
 
+=== Worked example: three matches in a museum catalogue ===
+Suppose the North Museum's record 17 describes a bowl titled “Blue Bowl.” A South Museum record titled “Blue Bowl” is a candidate for comparison, not an identification. A South Museum record numbered 17 is also inconclusive: each museum assigns numbers in its own catalogue. In a third case, a checked transfer document explicitly links North Museum 17 to East Museum 63 as records of the same physical bowl. The document supports co-reference to that bowl, not a claim that the two catalogue records are themselves the same record. These are fictional records.
+
+{{#mermaid:graph TD;
+ A["Compare two records of a possible entity"] --> B["Shared title only: compare further"];
+ A --> C["Same local number in two catalogues: inconclusive"];
+ A --> D["Verified transfer links both records to one object"];
+ D --> E["Retain both records and link to the same bowl"];
+}}
+''The first two comparisons do not settle identity. The third supplies documentary evidence about the object both records describe.''
+
+{{Entity catalogue matching row|order=1|comparison=North 17 and South 42|evidence=Shared title only|outcome=Candidate only}}
+{{Entity catalogue matching row|order=2|comparison=North 17 and South 17|evidence=Same number in separate catalogues|outcome=Inconclusive}}
+{{Entity catalogue matching row|order=3|comparison=North 17 and East 63|evidence=Verified transfer document|outcome=Supported co-reference}}
+{{#cargo_query:tables=Entity_Catalogue_Matching
+|fields=RecordPair=Record pair,EvidenceBasis=Evidence,BasisOutcome=Conclusion
+|where=_pageName='Entity'
+|order by=CaseOrder ASC
+|limit=3
+|format=table
+}}
+
+A local catalogue number is scoped to its issuing catalogue. RDF, by contrast, designs IRIs to have global scope and distinguishes an identifier from the resource it denotes. An IRI may be assigned to a catalogue record rather than to the object it describes.<ref name="rdf-referent">W3C, [https://www.w3.org/TR/rdf11-concepts/#referent ''RDF 1.1 Concepts and Abstract Syntax'', §1.3 “The Referent of an IRI”], Recommendation, 25 February 2014.</ref> In OWL 2 direct semantics, an asserted individual equality requires the two names to denote the same individual. The assertion does not encode confidence in a proposed match. Different names alone do not establish different individuals.<ref name="owl-equality">W3C, [https://www.w3.org/TR/owl2-direct-semantics/#Assertions ''OWL 2 Web Ontology Language Direct Semantics'', §2.3.6], Table 10, Recommendation, 11 December 2012.</ref>
+
 == Named entities ==
 Natural-language processing uses the specialized term '''named entity''' for mentions of things such as people, organizations, locations, dates or products.
 
@@ -127,7 +151,13 @@ That vocabulary answers what kind of knowledge object BITwiki is primarily repre
 == Epistemic notes ==
 Representing something as an entity does not establish that it exists independently in reality. Models can contain hypothetical, fictional, disputed or useful abstract entities.
 
+== Knowledge graph ==
+[[Related to::Ontology]] examines what kinds of entities a theory recognizes. [[Related to::Identity]] concerns when two descriptions pick out the same entity. A [[Related to::Knowledge graph|knowledge graph]] represents identified entities and their relationships.
+
+{{#knowledgegraph:nodes=Entity|properties=Related to|depth=1|width=100%|height=350px}}
+
 == References ==
+<references/>
 * [https://plato.stanford.edu/entries/logic-ontology/ Stanford Encyclopedia of Philosophy — Logic and Ontology]
 * [https://plato.stanford.edu/entries/categories/ Stanford Encyclopedia of Philosophy — Categories]
 * ISO/IEC 21838-1:2021.

@@ -13,6 +13,34 @@
 
 [[Related to::Computer architecture|Architecture]] supplies the machine and interface context; [[Related to::Operating system|operating systems]] typically take over broad system management after boot. [[Related to::Computer security|Security]] is relevant because firmware may execute at privileged boundaries and can persist across ordinary OS reinstallations. The semantics of these links are deliberately general; this page does not invent a “boots” or “runs-on” property.
 
+== What stays with a device? ==
+
+Imagine a digital picture frame that can display photos while the computer used to select them is off. The frame’s device program advances the slideshow. The ten-second interval is a value the program reads, not the program that advances the slideshow. The computer’s photo application selects which photos to send; in this example, it does not run the frame’s display once the photos are there.
+
+{{#mermaid:graph TD;
+ A["Computer photo application"] --> B["Photos saved on the frame"];
+ B --> C["Device firmware reads photos"];
+ D["Saved ten second interval"] --> C;
+ C --> E["Frame advances the slideshow"];
+}}
+
+Remembering a setting is not the same as running the device. In this example both the program and the interval can survive a restart, but they play different roles. Changing the interval changes an input the program uses, not the instructions that implement the slideshow. This does not imply that firmware and settings must live in different chips, that firmware is always stored inside the device, or that a program stored on a device must be firmware. In a real platform, the UEFI specification gives a separate example: its firmware interfaces can provide access to variables containing persistent data, without treating variable data as executable simply because it persists.<ref name="fw-uefi-vars">UEFI Forum, [https://uefi.org/specs/UEFI/2.11/08_Services_Runtime_Services.html#variable-services ''UEFI Specification 2.11'', §8.2, Variable Services].</ref>
+
+{{Firmware role row|order=1|role=Firmware|example=Program that advances the frame’s slideshow|meaning=Implements behavior on the frame}}
+{{Firmware role row|order=2|role=Saved setting|example=Ten-second interval|meaning=Supplies a value used by that program}}
+{{Firmware role row|order=3|role=Host application|example=Photo selection program on the computer|meaning=Chooses the photos to send}}
+
+{{#cargo_query:tables=Firmware_Device_Roles
+|fields=SoftwareRole=Role,Example=Example,Responsibility=What it does
+|where=_pageName='Firmware'
+|order by=CaseOrder ASC
+|limit=3
+|format=table
+}}
+
+== Knowledge graph ==
+{{#knowledgegraph:nodes=Firmware|properties=Related to|depth=1|width=100%|height=350px}}
+
 == Related knowledge objects ==
 {{#ask:
  [[Related to::Firmware]]

@@ -10,8 +10,43 @@
 
 {{:Generalization/Simple}}
 
+== From examples to a rule ==
+An '''abstraction''' describes cases at a level that leaves out details not needed for the question. An '''inductive generalization''' goes further: it proposes that a pattern seen in particular cases also holds for cases not yet examined. The broader claim does not follow with certainty from those observations. Hume examined this gap between experience and conclusions about unobserved cases in his discussion of causal inference.<ref name="hume-treatise">David Hume, [https://www.gutenberg.org/files/4705/4705-h/4705-h.htm ''A Treatise of Human Nature''], book I, part III, section VI, “Of the inference from the impression to the idea.”</ref>
+
+'''Transfer''' is applying what was learned in one setting to another. It can involve using a rule without making a universal claim about the new setting. Gick and Holyoak's experiments found that the quality of a common pattern participants drew from analogous stories predicted transfer to a new problem in their experimental task.<ref name="gick-holyoak">Mary L. Gick and Keith J. Holyoak (1983), [https://gwern.net/doc/psychology/1983-gick.pdf#page=25 “Schema induction and analogical transfer”], ''Cognitive Psychology'' 15, pp. 1–38, Experiment 4 discussion, p. 25. DOI: 10.1016/0010-0285(83)90002-6.</ref> The National Research Council distinguishes learning in the original setting from assessing whether it carries over to a different one.<ref name="nrc-transfer">National Research Council (2000), [https://www.nationalacademies.org/read/9853/chapter/6 “Learning and Transfer”], chapter 3 of ''How People Learn: Brain, Mind, Experience, and School: Expanded Edition'', pp. 51–78. DOI: 10.17226/9853.</ref>
+
+== Worked example: what counts as an exception? ==
+In a fictional museum, two checked accession cards for objects in the permanent collection both carry a catalog number. Describing both as “numbered accession cards” abstracts away their ink and size. Proposing that ''every accession card in the permanent collection has a catalog number'' generalizes beyond those two cards. A newly checked accession card in that collection with no number refutes that exact universal claim, assuming it really is an accession card and the number is absent. A loan slip without a number does not refute it: loan slips are outside the stated domain. Using the same check in a separate collection is transfer of the procedure; it doesn't establish that the rule holds there.<ref name="nrc-transfer"/>
+
+{{#mermaid:graph TD;
+ A["Two checked cards have numbers"] --> B["Propose a rule for permanent collection accession cards"];
+ B --> C["Check the kind of record"];
+ C --> D["Accession card lacks a number"];
+ C --> E["Loan slip lacks a number"];
+ D --> F["Refutes the stated universal"];
+ E --> G["Outside the stated rule"];
+}}
+
+'''Reading the diagram:''' An exception refutes a universal rule only if it is inside the rule's stated scope.
+
+{{Generalization catalog row|order=1|case=Two checked cards|scope=In scope|result=Motivates rule}}
+{{Generalization catalog row|order=2|case=New card without number|scope=In scope|result=Refutes universal}}
+{{Generalization catalog row|order=3|case=Loan slip without number|scope=Outside scope|result=Does not refute}}
+{{Generalization catalog row|order=4|case=Separate collection|scope=New setting|result=Needs transfer check}}
+{{#cargo_query:tables=Generalization_Catalog_Cases
+ |fields=CaseLabel=Observation,ScopeStatus=Scope,LogicalResult=What it establishes
+ |where=_pageName='Generalization'
+ |order by=CaseOrder ASC
+ |limit=4
+ |format=table
+}}
+
 == Related knowledge ==
-[[Related to::Generalization (machine learning)|Generalization (machine learning)]]
+* [[Related to::Abstraction|Abstraction]] describes what details the description leaves out.
+* [[Related to::Inductive reasoning|Inductive reasoning]] concerns the move from particular observations to a broader conclusion.
+* [[Related to::Generalization (machine learning)|Generalization (machine learning)]]
+
+{{#knowledgegraph:nodes=Generalization|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
 <references/>

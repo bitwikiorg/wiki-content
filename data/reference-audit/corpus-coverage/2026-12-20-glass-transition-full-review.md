@@ -1,0 +1,10 @@
+# Glass transition: article-by-article review
+
+## Scope and sources
+The fictional examples illustrate why a glass-transition observation needs the stated conditions. The same material may show different behavior on different observation timescales. The examples are qualitative, not observations or operating guidance.
+
+## Comparison
+69 comparator rows (broader: 2; exact: 10; inaccessible: 9; narrower: 4; no confirmed match: 43; out of scope: 1). The register separates the subject from broader material behavior and narrower measurement contexts. A title, translation or redirect alone was not evidence of equivalence. Ten prior locked rows were preserved byte-for-byte without new requests. A bounded non-match is not a finding of absence. Source disposition evidence: Original standards and publications are kept distinct from comparator sightings. The time-based examples are hypothetical, not operating guidance or measured outcomes. There are 8 normalized works and 27 joined occurrences, including 18 comparative sightings. Discovery and orientation are distinct from support for article claims.
+
+## Post-reset acceptance: Glass transition
+Private revision 37, parent 35; frozen article SHA-256 26e55d51cbd1d8c74d4185460c1d3ba0dd6758adf1968a3160a42e19670aaded. Native Mermaid and plain prose show the importance of observation timescale. Native Cargo exposes scoped rows and excludes decoy ownership across two identical real rebuilds. Native Ask, RDF and separately interactive KnowledgeGraph agree on the typed destinations. Desktop, 390px mobile and no-JavaScript reader pathways, including 4 distinct notes and 9 citation jumps, were verified against the frozen article. The reader-only harness was corrected for English number grouping shown as 1,000; malformed groupings remained rejected. The initial reader-harness failure is not counted as a pass; the accepted proof reran all lanes on unchanged candidate and helper bytes. No subject-depth variants exist at the pinned parent or in the staging fixture; none were created. No production parity or deployment is claimed.

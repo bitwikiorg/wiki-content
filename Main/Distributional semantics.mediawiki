@@ -49,6 +49,28 @@ For ''increase'' and ''rise'', the dot product is 2 × 4 + 1 × 2 = 10. Divide b
 
 A reader checking a proposed rewrite can use the score to shortlist alternatives, then compare the claims in the actual sentence. If prices go from 10 to 15 in the same units, ''rise'' preserves the direction; ''decrease'' reverses it. No threshold on this toy score separates the two. In corpus research, Lin and colleagues found a related problem: distributional neighbors of a word included both synonyms and contrastive alternatives, and they tested additional evidence to distinguish them.<ref name="lin2003">Dekang Lin, Shaojun Zhao, Lijuan Qin, and Ming Zhou (2003). [https://ijcai.org/proceedings/2003/0247.pdf “Identifying Synonyms among Distributionally Similar Words”]. ''Proceedings of IJCAI 2003'', §§1–2. [https://ijcai.org/proceedings/2003/247 Proceedings record.]</ref>
 
+==== Two meanings of direction ====
+
+The toy vectors for ''rise'' and ''decrease'' point in the same direction as the vector for ''increase'': one is a positive multiple of it, the other is identical to it. Their shared cosine score does not tell us whether the verbs describe the same direction of change in the sentence.
+
+{{#mermaid:graph TD;
+ A["Same vector direction: cosine 1"] --> B["Check what each verb says happened"];
+ B --> C["Rise: keeps the change upward"];
+ B --> D["Decrease: describes a downward change"];
+}}
+
+'''Reading the diagram:''' Both alternatives get a cosine of 1. Only ''rise'' preserves the upward direction of change in the example. That check does not establish that ''rise'' and ''increase'' are interchangeable in every context.
+
+{{Distributional semantics rewrite case row|order=1|word=rise|score=1|direction=Up|verdict=Preserves direction}}
+{{Distributional semantics rewrite case row|order=2|word=decrease|score=1|direction=Down|verdict=Reverses direction}}
+{{#cargo_query:tables=Distributional_Semantics_Rewrite_Cases
+ |fields=WordLabel=Candidate,CosineScore=Cosine to increase,DirectionLabel=Direction in the example,VerdictLabel=Rewrite check
+ |where=_pageName='Distributional semantics' AND CosineScore = 1
+ |order by=CaseOrder ASC
+ |limit=2
+ |format=table
+}}
+
 == Learned embeddings ==
 Predictive methods learn dense vectors by optimizing a prediction task rather than taking a row of observed counts as the final representation. Skip-gram, for example, learns word representations useful for predicting surrounding words.<ref name="mikolov2013">Tomas Mikolov, Ilya Sutskever, Kai Chen, Greg S. Corrado, and Jeffrey Dean (2013). [https://proceedings.neurips.cc/paper_files/paper/2013/file/9aa42b31882ec039965f3c4923ce901b-Paper.pdf#page=2 “Distributed Representations of Words and Phrases and their Compositionality”]. ''Advances in Neural Information Processing Systems'' 26, §2, equation 1.</ref> Geometry in the resulting space supports similarity search, clustering, and other predictions, but the geometry still depends on which contexts are learned and what the objective rewards.<ref name="lenci2018"/>
 

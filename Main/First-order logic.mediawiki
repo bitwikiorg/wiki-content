@@ -35,6 +35,36 @@ First-order logic uses quantifiers such as:
 
 Quantifiers can be nested to represent complex relational structure.
 
+=== Quantifier order: one exhibit each or one for all? ===
+
+In a fictional museum, Ana saw the shell display and Ben saw the map display. Those are the only two visits in the example. Every visitor saw some display, but no display was seen by both visitors. The first claim allows a different choice for each visitor; the second needs one common choice. In logic the object that makes an existential claim true is called a ''witness''.<ref name="scope">P. D. Magnus and collaborators, [https://forallx.openlogicproject.org/html/Ch25.html ''forall x: Calgary'', chapter 25, Multiple generality], §25.3, “The order of quantifiers.”</ref>
+
+{{#mermaid:graph TD;
+ A["Ana saw shells"] --> C["Each visitor has a witness"];
+ B["Ben saw maps"] --> C;
+ A --> D["No shared display"];
+ B --> D;
+ C --> E["Every visitor saw some display"];
+ D --> F["No display was seen by every visitor"];
+}}
+
+A witness for each visitor is not necessarily a witness for all visitors. In a single domain containing the two visitors and the two displays, <code>Visitor</code> and <code>Display</code> restrict the roles of the variables. The order of the quantifiers specifies whether the display can depend on the visitor.
+
+* Each visitor saw some display: <code>∀x (Visitor(x) → ∃y (Display(y) ∧ Saw(x,y)))</code>.
+* Some display was seen by every visitor: <code>∃y (Display(y) ∧ ∀x (Visitor(x) → Saw(x,y)))</code>.
+
+{{First-order scope row|order=1|claim=Every visitor saw some display|truth=True|witness=Shells for Ana; maps for Ben}}
+{{First-order scope row|order=2|claim=Some display was seen by every visitor|truth=False|witness=Neither display was seen by both}}
+{{First-order scope row|order=3|claim=Some visitor saw some display|truth=True|witness=Ana and the shell display suffice}}
+
+{{#cargo_query:tables=First_Order_Scope_Cases
+|fields=Claim=Statement,TruthValue=Truth in example,Witness=Witness
+|where=_pageName='First-order logic'
+|order by=CaseOrder ASC
+|limit=3
+|format=table
+}}
+
 == First-order restriction ==
 First-order quantifiers range over individuals in the domain.
 
@@ -60,7 +90,7 @@ Classical first-order logic has major properties including:
 * compactness;
 * Löwenheim–Skolem theorems.
 
-Validity is not decidable in general, although it is recursively enumerable.
+Validity is not decidable in general, although it is recursively enumerable.<ref name="open-meta">Open Logic Project, [https://builds.openlogicproject.org/courses/phil379/ ''Sets, Logic, Computation: An Open Introduction to Logic''], course text on first-order completeness, compactness, Löwenheim–Skolem, and undecidability.</ref>
 
 == Naming ==
 “Predicate logic” and “predicate calculus” are common historical or informal terms.
@@ -68,12 +98,14 @@ Validity is not decidable in general, although it is recursively enumerable.
 The canonical BITwiki title is '''First-order logic''' because “predicate logic” can be used more broadly and does not cleanly mark the first-order boundary.
 
 == Related concepts ==
-[[Logic]], [[Formal language]], [[Propositional logic]], and [[Description logic]] connect first-order logic to simpler propositional systems and applied logical formalisms.
+First-order logic is a kind of [[Related to::Logic|logic]] expressed in a [[Related to::Formal language|formal language]]. Unlike [[Related to::Propositional logic|propositional logic]], it represents relations between objects and uses quantifiers over them. Standard [[Related to::Description logic|description logics]] restrict the expressions available for representing concepts and relationships.
+
+{{#knowledgegraph:nodes=First-order logic|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
-* Stanford Encyclopedia of Philosophy, “Classical Logic”.
-* Stanford Encyclopedia of Philosophy, “The Emergence of First-Order Logic”.
-* Open Logic Project.
+<references />
+* Stanford Encyclopedia of Philosophy, [https://plato.stanford.edu/entries/logic-classical/ “Classical Logic”].
+* Stanford Encyclopedia of Philosophy, [https://plato.stanford.edu/entries/logic-firstorder-emergence/ “The Emergence of First-Order Logic”].
 
 [[Category:Philosophy]]
 [[Category:Mathematics]]

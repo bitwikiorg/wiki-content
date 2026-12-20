@@ -1,0 +1,10 @@
+# Grain boundary: article-by-article review
+
+## Scope and sources
+A classroom geometry example separates a relative orientation of crystal grains from the plane that forms their boundary. It is a conceptual example, not a physical measurement or processing instruction.
+
+## Comparison
+69 comparator rows (adjacent: 1; exact: 11; inaccessible: 9; narrower: 3; no confirmed match: 44; out of scope: 1). The register separates the subject from broader and narrower topics and different adjacent concepts. A title, translation or redirect alone was not evidence of equivalence. Ten prior locked rows were preserved byte-for-byte without new requests. A bounded non-match is not a finding of absence. Source disposition evidence: Three directly read sources provide seven note uses. Read–Shockley remains a plain historical DOI, not a directly inspected primary text; the directly opened Concordia original chapter supports the historical model and separate classroom equation. NIST is the reading locator for the verified 2004 Saylor et al. work identity; it is not the authority for year or venue. There are 9 normalized works and 19 joined occurrences, including 11 comparative sightings. Discovery and orientation are distinct from support for article claims.
+
+## Post-reset acceptance: Grain boundary
+Private revision 38, parent 21; frozen article SHA-256 ef3e0fa78c0f92e3006a9f090ca3a6b4bb0d0d546481c5d268b4c39e621a4bbe. Native Mermaid and plain prose explain distinct descriptors of grain-boundary geometry. Native Cargo exposes scoped rows and excludes decoy ownership across two identical real rebuilds. Native Ask, RDF and separately interactive KnowledgeGraph agree on the typed destinations. Desktop, 390px mobile and no-JavaScript reader pathways, including 3 distinct notes and 7 citation jumps, were verified against the frozen article. No subject Simple or Technical variants exist in the pinned parent or private fixture and none were created or claimed. No production parity or deployment is claimed.

@@ -6,8 +6,41 @@
  |provenance=IEEE Std 1076-2019; IEEE Std 1800-2023
 }}
 = Hardware description language =
-'''Reading depth:''' [[Hardware description language/Simple|Simple]] · [[Hardware description language/Technical|Technical]] (current: Simple)
+'''Reading depth:''' [[Hardware description language/Simple|Simple]] · [[Hardware description language/Technical|Technical]]
 {{:Hardware description language/Simple}}
+
+== Worked example: one specification, two checks ==
+Imagine a classroom display with two abstract inputs, A and B. Its indicator should be on only when both inputs are on. The table specifies all four steady combinations in this two-state model. It does not record measurements or the output of a tool.
+
+{{Hardware description language indicator case row|order=1|a=Off|b=Off|expected=Off}}
+{{Hardware description language indicator case row|order=2|a=Off|b=On|expected=Off}}
+{{Hardware description language indicator case row|order=3|a=On|b=Off|expected=Off}}
+{{Hardware description language indicator case row|order=4|a=On|b=On|expected=On}}
+{{#cargo_query:tables=HDL_Indicator_Cases
+ |fields=InputA=Input A,InputB=Input B,ExpectedIndicator=Expected indicator
+ |where=_pageName='Hardware description language'
+ |order by=CaseOrder ASC
+ |limit=4
+ |format=table
+}}
+
+A behavioral simulation could apply each input pair to the HDL model and compare the model's output with the expected value. For example, A on and B off should give an off indicator. AMD's logic simulation guide describes this kind of check at the register-transfer level (RTL), before synthesis or implementation.<ref name="ug900">AMD, ''Vivado Design Suite User Guide: Logic Simulation'' (UG900), version 2025.2, [https://docs.amd.com/r/2025.2-English/ug900-vivado-logic-simulation/Behavioral-Simulation-at-the-Register-Transfer-Level Behavioral Simulation at the Register Transfer Level].</ref>
+
+Synthesis answers a different question: what lower-level logic represents the supported design? AMD's synthesis guide describes transforming RTL into a gate-level representation.<ref name="ug901">AMD, ''Vivado Design Suite User Guide: Synthesis'' (UG901), version 2025.1, [https://docs.amd.com/r/2025.1-English/ug901-vivado-synthesis/Introduction?contentId=IrzgEvtwJGCMFWX7KY23KQ Introduction].</ref> The same steady-state rule can be expressed as an AND gate, but the expected table does not establish what a particular tool will produce or when a physical output will settle.
+
+{{#mermaid:graph TD;
+ A["HDL model of the indicator"] --> B["Simulate the model"];
+ A --> C["Synthesize supported design logic"];
+ B --> D["Compare output with expected values"];
+ C --> E["Obtain a lower-level logic representation"];
+}}
+
+'''Reading the diagram:''' Simulation checks model outputs against expectations. Synthesis produces a representation of the logic. Neither the table nor a passing behavioral check measures physical timing.
+
+== Knowledge graph ==
+A [[Related to::Logic gate|logic gate]] expresses the indicator rule in this example. Simulation and synthesis are distinct tasks in [[Related to::Electronic design automation|electronic design automation]], and a [[Related to::Field-programmable gate array|field-programmable gate array]] is one possible implementation target.
+
+{{#knowledgegraph:nodes=Hardware description language|properties=Related to|depth=1|width=100%|height=350px}}
 
 == Technical treatment ==
 [[Hardware description language/Technical|Read the technical localization.]]

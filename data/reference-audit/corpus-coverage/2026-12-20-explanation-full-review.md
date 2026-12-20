@@ -1,0 +1,10 @@
+# Explanation: article-by-article review
+
+## Scope and sources
+The article distinguishes explanation from description and prediction without imposing one account across disciplines. A fictional manual-stamp example poses different why-questions about the same observation. Contact distinguishes a mark from no mark; ink choice distinguishes blue from orange; alignment distinguishes left from right. The same fictional result is explained relative to different alternatives, not by one unqualified cause. Its instructional alternatives are authored examples, not observed data; primary sources support the philosophical distinctions rather than the example's stipulated facts.
+
+## Comparison
+69 comparator rows (adjacent: 9; exact: 13; inaccessible: 9; narrower: 10; no confirmed match: 27; out of scope: 1). The thirteen exact records include one structured identity and one derivative mirror; neither independently corroborates article claims. The scoped scientific-explanation page is narrower than the general topic. Ten prior locked rows were preserved byte-for-byte without new requests. A bounded non-match is not a finding of absence. Source disposition evidence: Pinned full comparator register; original Main support, inherited orientation and observed comparative sightings preserved separately. There are 28 normalized works and 62 joined occurrences, including 50 comparative sightings. Discovery and orientation are distinct from support for article claims.
+
+## Post-reset acceptance: Explanation
+Private revision 43, parent 41; frozen article SHA-256 57e805199f9f027f33e30dd2f1861c1bda3cc90b68e9c5fef3259796b406a63f. Native Mermaid explains the choice of contrast; Cargo renders the three independently checked contrast cases with article ownership isolated from the decoy across two rebuilds. Ask, RDF and the separately interactive knowledge graph agree on the three scoped related destinations. Desktop, 390px mobile and no-JavaScript reader pathways, including 4 distinct notes and 4 citation jumps, were verified against the frozen article. Depth variants were preserved. No production parity or deployment is claimed.

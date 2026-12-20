@@ -1,16 +1,45 @@
 {{Knowledge object
  |title=Granger causality
  |domain=Mathematics, Systems science
- |provenance=Granger (1969), predictive definition relative to an information set; Seth (2007), multivariate formulations
+ |provenance=Granger (1969), prediction relative to an information set; Seth (2008), model comparison and common input
 }}
 {{Reading depth|base=Granger causality}}
 
-'''Granger causality''' is directional predictive dependence. A series is Granger-causal for another relative to a specified information set if its past adds predictive information about the latter's future, beyond the other included histories. The phrase does not by itself mean that an intervention on the first variable would change the second.<ref name="g">Clive W. J. Granger (1969), [https://doi.org/10.2307/1912791 ''Investigating Causal Relations by Econometric Models and Cross-Spectral Methods''], ''Econometrica'' 37(3):424–438.</ref><ref name="s">Anil Seth (2007), [https://doi.org/10.4249/scholarpedia.1667 ''Granger causality''], ''Scholarpedia'' 2(7):1667.</ref>
+'''Granger causality''' is directional predictive dependence. A series is Granger-causal for a target relative to a specified information set if its past helps predict the target beyond what the other included histories already tell us. The direction is from the predictor's past to the target later in time. This does not on its own mean that changing the predictor would change the target.<ref name="granger">Clive W. J. Granger (1969), [https://assets.cambridge.org/97805217/92073/sample/9780521792073ws.pdf#page=11 “Investigating Causal Relations by Econometric Models and Cross-Spectral Methods”], ''Econometrica'' 37(3), pp. 424–438, §III, original pp. 428–429; Cambridge reprint. DOI: 10.2307/1912791.</ref><ref name="seth">Anil K. Seth (2008), [https://users.sussex.ac.uk/~anils/Papers/seth_cogneuro2008.pdf#page=3 “Causal networks in simulated neural systems”], ''Cognitive Neurodynamics'' 2, pp. 49–64, “Granger causality,” p. 51. DOI: 10.1007/s11571-007-9031-z.</ref>
 
-== Report the comparison ==
-Choose the target, time ordering, past histories, lag range and forecasting criterion. In a common linear formulation, compare a model using the baseline histories with one that also includes past values of the candidate series. A detected improvement is relative to those choices and does not guarantee that the same result remains after changing the sampling interval or considering an omitted common driver.<ref name="s" />
+== What is compared ==
+In a common linear formulation, the baseline uses past values of the target and any other included histories. The extended model also uses past values of the candidate predictor. The comparison depends on the observation times, forecast horizon, history included, and model assumptions. A [[Related to::Cross-correlation|cross-correlation peak]] can show that two series line up at a lag, but it does not itself test what the candidate adds after accounting for the other histories.<ref name="granger"/><ref name="seth"/>
 
-Unlike a [[Related to::Cross-correlation|cross-correlation peak]] it uses a conditional comparison. Unlike an intervention claim in [[Related to::Causality]], it need not describe what happens when an experimenter changes the predictor.
+== Worked example: the timer you did not record ==
+Suppose a library wants to forecast whether its reading-room lights will be on at the next observation. A baseline forecast uses past light states. An extended forecast can also see whether a bell sounded in earlier observations. Imagine both rules were fixed using earlier records and scored on the same 12 later observations withheld from model building. Each forecast uses only information available before its target observation. Suppose the baseline is correct eight times and the extended forecast ten times. The difference is two more correct forecasts on those same 12 observations.
+
+{{#mermaid:graph TD;
+ A["Same 12 later light observations"] --> B["Past light states only"];
+ A --> C["Past light states plus past bell"];
+ B --> D["8 correct"];
+ C --> E["10 correct"];
+ D --> F["Compare prediction on the same cases"];
+ E --> F;
+}}
+
+'''Reading the diagram:''' Adding past bell information improves the toy score, but the score does not show what would happen if someone rang the bell.
+
+{{Granger forecast case row|order=1|model=Baseline|history=Past light states|correct=8|total=12}}
+{{Granger forecast case row|order=2|model=Extended|history=Past light states and past bell|correct=10|total=12}}
+{{#cargo_query:tables=Granger_Forecast_Cases
+ |fields=ModelLabel=Model,HistoryLabel=Available history,CorrectCount=Correct forecasts,ObservationCount=Held-out observations
+ |where=_pageName='Granger causality'
+ |order by=CaseOrder ASC
+ |limit=2
+ |format=table
+}}
+
+Now suppose one unrecorded timer controls both the bell and the lights. It can make the bell informative about the lights without there being a causal path from bell to lights. Ringing the bell independently of the timer would not change the lights in that story. This is one way omitted information can produce a [[Related to::Spurious correlation|misleading causal interpretation of a statistical association]]. The counts are fictional, not measurements or a formal Granger test; the same predictive improvement alone does not identify the timer or establish statistical significance.<ref name="granger"/>
+
+== What to report ==
+Report the target, horizon, time ordering, lag range, baseline histories, and comparison criterion. Distinguish forecasts scored on later observations from the statistical tests used with a particular fitted model. Omitting a common driver or changing the sampling interval can change what the comparison shows. An intervention claim in [[Related to::Causality]] requires evidence beyond the predictive comparison described here.<ref name="granger"/><ref name="seth"/>
+
+{{#knowledgegraph:nodes=Granger causality|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
 <references />

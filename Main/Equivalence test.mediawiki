@@ -8,6 +8,29 @@ Let ''d'' be the difference of interest, and let ''L'' and ''U'' be the lower an
 == Example: two instruments ==
 Suppose the intended use tolerates a difference in the instruments' average readings of less than 0.30 units in either direction. Set the bounds at −0.30 and +0.30 before evaluating the comparison. If the matching 90% interval for the mean difference is [−0.12, +0.22] units, it lies inside the bounds and supports equivalence for that mean, assuming the sampling and measurement model. With an interval of [−0.40, +0.50], evidence is insufficient, even if the estimated difference is unchanged and zero is still within the interval. The comparison says nothing on its own about agreement on individual readings or operation in other environments.
 
+=== Worked example: passing just one bound is not enough ===
+Imagine comparing two versions of instructions for a classroom puzzle. The outcome is the difference in mean score (second version minus first), in rubric points. Before seeing results the instructor decides that only differences strictly between −2 and +2 points count as practically small. Under an idealized normal model with known standard error, two hypothetical designs both estimate the difference as +0.5 points. Use a two-sided 90% interval for the matching two one-sided tests at 0.05 per test.<ref name="lakens" />
+
+With a standard error of 0.5 points, the interval is about [−0.3224, +1.3224] and lies inside both bounds. With a standard error of 1.0 point, the interval is about [−1.1449, +2.1449]. It clears the lower bound but crosses the upper bound, so only the lower-bound test passes. Both intervals contain zero, and a separate two-sided test of zero does not reject at 0.05 for either design. That non-rejection cannot tell the two equivalence results apart. The wider interval does not establish a practically important difference; it fails to rule one out on the positive side. Decisions use the unrounded numbers. These are calculated examples, not classroom measurements.
+
+{{#mermaid:graph TD;
+ A["Wider 90% interval: −1.1449 to +2.1449"] --> L["Lower endpoint clears −2: lower test passes"];
+ A --> U["Upper endpoint crosses +2: upper test fails"];
+ L --> R["Both must pass: equivalence not established"];
+ U --> R;
+}}
+''Failure at either bound is enough to leave equivalence unestablished.''
+
+{{Equivalence test puzzle row|order=1|case=Narrower interval|se=0.5|lower=-0.3224|upper=1.3224|pzero=0.3173|result=Both bounds pass}}
+{{Equivalence test puzzle row|order=2|case=Wider interval|se=1.0|lower=-1.1449|upper=2.1449|pzero=0.6171|result=Only lower bound passes}}
+{{#cargo_query:tables=Equivalence_Test_Puzzle
+|fields=CaseLabel=Case,StandardError=SE (points),Lower90=90% CI lower,Upper90=90% CI upper,PointNullP=Two-sided p for zero,BoundsDecision=Bound tests
+|where=_pageName='Equivalence test'
+|order by=CaseOrder ASC
+|limit=2
+|format=table
+}}
+
 == What must be justified ==
 Bounds should follow from the purpose of the comparison, not from the interval already observed. They need not be symmetric if deviations have different consequences in different directions. A test can detect a nonzero difference and still support equivalence if the difference is estimated precisely and is far enough inside the tolerances. If only one direction matters, a noninferiority analysis addresses a one-sided claim rather than two-sided equivalence. In all cases, say which quantity is being compared and why the proposed margin matters.<ref name="lakens" />
 
@@ -15,6 +38,11 @@ Bounds should follow from the purpose of the comparison, not from the interval a
 * [[P-value]]
 * [[Statistical power]]
 * [[Measurement]]
+
+== Knowledge graph ==
+A [[Related to::Confidence interval|confidence interval]] can display which practical bounds are excluded. A [[Related to::P-value|p-value]] addresses its own test; the [[Related to::Effect size|effect size]] says what is being compared, and the margin says which differences matter in context.
+
+{{#knowledgegraph:nodes=Equivalence test|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
 <references />

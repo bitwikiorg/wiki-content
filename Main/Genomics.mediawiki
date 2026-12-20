@@ -1,49 +1,57 @@
-{{Source status|status=Wave 12 compiled article|note=Public concept compiled from the Wave 12 biology/bioinformatics bridge context.}}
+{{Source status|status=Source-grounded synthesis|note=Distinguishes genome-scale scope, versioned records, and biological interpretation.}}
 {{Knowledge object
  |title=Genomics
  |entity_type=Concept
  |domain=Biology, Science
  |status=Established
- |provenance=V2 public corpus; Wave 12 compiled context
+ |provenance=NHGRI; NCBI assembly versioning; UCSC Genome Browser; Ensembl stable identifiers
 }}
 {{Reading depth|base=Genomics|current=Core}}
 
 = Genomics =
 
 == Overview ==
-'''Genomics''' is the field of biology that studies genomes as large-scale systems, including their sequences, genes, regulatory elements, variation, organization, and interactions.
+'''Genomics''' studies genomes: the genetic material of organisms or cells, considered as a whole. It asks how that material is organized, how features vary, and how they relate to one another. Where a study in [[Related to::Genetics|genetics]] might focus on how a variant at one location is inherited, a genomic study can ask how patterns of variation are distributed across the genome. The fields overlap; genetics is not limited to one location, and genomics is not merely compiling sequences.<ref name="genomics">National Human Genome Research Institute, [https://www.genome.gov/genetics-glossary/genomics “Genomics”], ''Talking Glossary of Genomic and Genetic Terms'', definition and narration.</ref><ref name="scope">National Human Genome Research Institute, [https://www.genome.gov/about-genomics/fact-sheets/Genetics-vs-Genomics “Genetics vs. Genomics Fact Sheet”], definitions and comparison.</ref>
 
-A genome is the complete genetic material of an organism or cell under a specified biological definition. Genomics often analyzes many genes or genome-wide features simultaneously rather than focusing on one locus at a time.
+== Reference frameworks and limits ==
+A reference assembly supplies a coordinate system for describing positions. Coordinates can change between versions, so a number is not necessarily comparable without its reference and version. A '''pangenome''' represents variation across genomes from multiple individuals of a species rather than treating one sequence as exhaustive.<ref name="coords">UCSC Genome Browser, [https://www.genome.ucsc.edu/FAQ/FAQreleases.html “Genome Browser FAQ: Assembly Releases and Versions”], “Coordinate changes between assemblies.”</ref><ref name="pan">National Human Genome Research Institute, [https://www.genome.gov/genetics-glossary/Pangenome “Pangenome”], ''Talking Glossary of Genomic and Genetic Terms'', definition.</ref>
 
-Genomic research includes genome sequencing and assembly, variant analysis, comparative genomics, functional genomics, epigenomics, population genomics, and integration with other molecular data.
+A reference and its annotations are records, not an inventory of everything known about an organism. An annotation describes an identified or proposed feature in a particular representation; its name alone does not show that it is unchanged between releases. An analysis can cover many locations without having reliable information about every location. It does not mean that every location is explained, that an unrecorded feature is absent, or that an association supplies a causal mechanism.<ref name="ens">Ensembl, [https://jun2026.archive.ensembl.org/info/genome/stable_ids/index.html “Ensembl Stable IDs”], “Versioning,” June 2026 archive.</ref><ref name="scope"/>
 
-Genomics depends heavily on bioinformatics because genome-scale datasets are too large and structured for manual analysis alone. It remains a biological field, not simply a synonym for sequence computation.
+== Worked example: a position needs its release ==
+Consider a fictional archive of numbered slots. Release R1 lists a feature labeled Amber at slot 120. Release R2 lists Blue at slot 120 and Amber at slot 135. So a request for “slot 120” alone has two different answers. The pair R1 and 120 identifies one row in this archive; the pair R2 and 120 identifies another. Finding the label Amber twice does not itself establish whether the two rows describe the same feature. In a real reference record, a position also needs its reference sequence and coordinate convention. The archive below is an analogy for versioned addresses, not a biological sequence or a way to translate coordinates.<ref name="coords"/><ref name="ens"/>
 
-== Boundaries ==
-* genomics ≠ genetics
-* genomics ≠ genome sequencing only
-* genome-scale data ≠ biological interpretation by itself
+{{#mermaid:graph TD;
+ A["Slot 120 alone"] --> B["Which release?"];
+ B --> C["R1 slot 120"];
+ B --> D["R2 slot 120"];
+ C --> E["Amber"];
+ D --> F["Blue"];
+}}
 
-== Related concepts ==
-[[Genetics]], [[Bioinformatics]], [[Biological sequence]], [[Sequence annotation]], [[Biological database]], and [[Systems biology]] define the genome-scale context.
+'''Reading the diagram:''' The same number returns different records in different releases. Start with the release as well as the position.
 
-== Genome-scale inference ==
-Genome assemblies, annotations and variant calls are model-mediated outputs, not exact observations of an organism's complete biology. A draft assembly can contain gaps and errors; an annotated gene model can reflect computational predictions. Comparing assemblies or variant calls requires attention to reference version, sequencing technology, read depth, mapping ambiguity and quality filters.
-
-== Genomic reference frameworks ==
-Reference genomes provide coordinates for comparing observations, while a '''pangenome''' represents variation across multiple individuals or lineages. Reference selection influences which variants are readily detectable and comparable. A sequence from one person or isolate is not the exhaustive genetic diversity of a species. Population genomics can estimate patterns of variation, but ancestry and phenotype should not be inferred deterministically from a single marker.
+{{Genomics reference example row|order=1|release=R1|slot=120|label=Amber}}
+{{Genomics reference example row|order=2|release=R2|slot=120|label=Blue}}
+{{Genomics reference example row|order=3|release=R2|slot=135|label=Amber}}
+{{#cargo_query:tables=Genomics_Reference_Examples
+ |fields=ReleaseLabel=Release,SlotNumber=Slot,FeatureLabel=Feature label
+ |where=_pageName='Genomics'
+ |order by=CaseOrder ASC
+ |limit=3
+ |format=table
+}}
 
 == Computation and biological interpretation ==
-[[Related to::Bioinformatics|Bioinformatics]] supplies alignment, assembly, annotation and statistical infrastructure. [[Related to::Biological database|Biological databases]] preserve accessions, versions, sequence annotations and provenance needed for reproducibility. Genome-scale associations may suggest mechanisms but still need appropriate validation; “omics” data quantity is not equivalent to causal explanation.
+[[Related to::Bioinformatics|Bioinformatics]] supports the organization and comparison of genome-scale records. A [[Related to::Biological database|biological database]] can preserve reference and annotation identifiers and their versions. For example, NCBI assigns an accession to an assembly and distinguishes versions of that record; Ensembl distinguishes stable feature identifiers from changes to the feature records they identify. Even a well-versioned record does not by itself explain a feature’s function.<ref name="ncbi">National Center for Biotechnology Information, [https://www.ncbi.nlm.nih.gov/datasets/docs/v2/data-processing/policies-annotation/genome-processing/version-status/ “Genome assembly versioning and status”], “Genome assembly accessions and versions.”</ref><ref name="ens"/>
+
+== Related concepts ==
+[[Biological sequence]], [[Sequence annotation]], and [[Systems biology]] provide neighboring contexts.
+
+{{#knowledgegraph:nodes=Genomics|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
-* [https://www.genome.gov/about-genomics/fact-sheets/Genetics-vs-Genomics NHGRI — Genetics vs. Genomics Fact Sheet.]
-* [https://www.genome.gov/genetics-glossary NHGRI — Glossary entries on genome, genomic variation and pangenome.]
-* [https://www.ncbi.nlm.nih.gov/genbank/submit/ NCBI — GenBank submissions, accession identifiers and update process.]
-
-* National Human Genome Research Institute, Talking Glossary, “Genomics”, current resource.
-* NIH Style Guide, “Genetics and genomics”.
-* National Human Genome Research Institute, NIH Almanac description of genome research.
+<references />
 
 [[Category:Biology]]
 [[Category:Science]]

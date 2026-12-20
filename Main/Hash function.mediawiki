@@ -19,15 +19,49 @@ Hashes are deterministic: the same input under the same function produces the sa
 
 In blockchain systems, cryptographic hashes are commonly used to link records, commit to data, identify content, and support integrity checks.
 
+== Worked example: finding a shelf in a catalog ==
+An ordinary hash table uses a hash function to narrow a dictionary lookup to a storage position or bucket. Two different keys can belong to the same bucket.<ref name="nist-dads-table">Paul E. Black, [https://xlinux.nist.gov/dads/HTML/hashtab.html hash table], ''Dictionary of Algorithms and Data Structures'', NIST, 20 April 2022, Definition and Note.</ref> A bucket label is not a record identifier.
+
+Imagine a small library catalog with the following assigned bucket tags. The tags are stipulated for the illustration, not calculated by a proposed hash function.
+
+{{Hash function shelf index case row|order=1|key=Cedar|bucket=B2|shelf=Shelf 4}}
+{{Hash function shelf index case row|order=2|key=Maple|bucket=B2|shelf=Shelf 9}}
+{{Hash function shelf index case row|order=3|key=Willow|bucket=B5|shelf=Shelf 2}}
+{{#cargo_query:tables=Hash_Function_Shelf_Index_Cases
+ |fields=EntryKey=Stored key,BucketLabel=Assigned bucket,ShelfLabel=Shelf
+ |where=_pageName='Hash function'
+ |order by=CaseOrder ASC
+ |limit=3
+ |format=table
+}}
+
+A request for Maple goes to B2. Both Cedar and Maple are listed there, but only Maple matches the requested key exactly. The catalog therefore returns Shelf 9, not Shelf 4. Bucket selection narrows the search in this example; the exact key determines which record answers it.
+
+{{#mermaid:graph TD;
+ A["Look up Maple"] --> B["Assigned bucket B2"];
+ B --> C["Cedar: a different key"];
+ B --> D["Maple: exact key match"];
+ D --> E["Return Shelf 9"];
+}}
+
+'''Reading the diagram:''' B2 contains both Cedar and Maple. Match the full key Maple before returning Shelf 9.
+
 == Boundaries ==
 * hash function ≠ encryption
 * ordinary hash function ≠ cryptographic hash function
 * collision resistance ≠ mathematical impossibility of collisions
 
 == Related concepts ==
-[[Cryptography]], [[Digital signature]], [[Blockchain]], [[Data structure]], and [[Computer security]] provide neighboring concepts.
+[[Cryptography]], [[Digital signature]], [[Blockchain]], [[Related to::Data structure|Data structure]], and [[Computer security]] provide neighboring concepts.
+
+== Knowledge graph ==
+The [[Related to::Algorithm|lookup algorithm]] uses the hash output to find a candidate bucket in the table data structure, then checks the stored key in the catalog example.
+
+{{#knowledgegraph:nodes=Hash function|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
+<references/>
+
 * NIST FIPS 180-4, ''Secure Hash Standard'' (updated 2015).
 * NIST FIPS 202, ''SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions'' (2015).
 * NIST IR 8202, ''Blockchain Technology Overview'' (2018).

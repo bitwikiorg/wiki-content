@@ -12,6 +12,38 @@ An ideal low-pass model behaves differently at a slow and at a fast input rhythm
 
 Linearity and time invariance are modeling assumptions. Large drive levels can produce harmonic distortion, and a changing device need not give the same response on repeated trials. In such cases one frequency-response curve may describe a specified local approximation, not every input or operating point.
 
+== Same magnitude, different timing ==
+
+Imagine a simulation in which an input dot oscillates sinusoidally twice per second. In case A, the output dot traces the same rhythm with half the amplitude, reaching its peaks at the same times as the input. In case B, the amplitude is still half, but each peak arrives one quarter of the input cycle later. A quarter-cycle lag corresponds to −90° when phase is measured relative to the input, with positive phase indicating a lead. In case C, the system rejects this frequency and the output dot does not oscillate at that rhythm. These are fictional outputs at one frequency, not measurements of a device.<ref name="mit-gain-phase">MIT OpenCourseWare, [https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/01f43faa006ba31278eb6e819c35a771_MIT18_03SCF11_s19_1text.pdf#page=2 “Sinusoidally Driven Systems: Second Order LTI DE’s”], 18.03SC Differential Equations, p. 2, gain and phase lag.</ref>
+
+{{#mermaid:graph TD;
+ A["Same 2 Hz sinusoidal input"] --> B["Case A: half amplitude"];
+ A --> C["Case B: half amplitude"];
+ A --> D["Case C: no output at 2 Hz"];
+ B --> E["Peaks line up"];
+ C --> F["Peaks lag by a quarter cycle"];
+ D --> G["No phase to report"];
+}}
+
+Equal gain does not imply equal phase. The output amplitude is half the input amplitude in both cases A and B. In case C the gain is zero, but the phase is undefined, not zero: there is no output sinusoid at the tested frequency to use for comparison.
+
+{{Frequency response example row|order=1|case=A: Peaks line up|gain=0.5|phase=0°|meaning=Weaker output with no phase shift}}
+{{Frequency response example row|order=2|case=B: Peaks arrive later|gain=0.5|phase=−90°|meaning=Same gain as A with a quarter-cycle lag}}
+{{Frequency response example row|order=3|case=C: Frequency rejected|gain=0|phase=Not defined|meaning=No output sinusoid at the tested frequency}}
+
+{{#cargo_query:tables=Frequency_Response_Cases
+|fields=CaseLabel=Case,AmplitudeRatio=Amplitude ratio,PhaseLabel=Phase,Interpretation=Interpretation
+|where=_pageName='Frequency response'
+|order by=CaseOrder ASC
+|limit=3
+|format=table
+}}
+
+== Knowledge graph ==
+A [[Related to::Feedback delay|delay in a feedback path]] is one setting in which a phase lag matters. [[Related to::Measurement]] distinguishes what a frequency-response estimate actually observed from what a model predicts. The Bode plot shows magnitude and phase separately.
+
+{{#knowledgegraph:nodes=Frequency response|properties=Related to|depth=1|width=100%|height=350px}}
+
 == References ==
 <references />
 

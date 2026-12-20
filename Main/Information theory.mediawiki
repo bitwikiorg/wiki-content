@@ -65,6 +65,35 @@ H(X) = - sum_x p(x) log_2 p(x)
 
 The standard convention assigns a zero contribution to outcomes of probability zero. With a base-2 logarithm, the result is measured in bits. A fair binary source has entropy of one bit per draw; a deterministic source has entropy zero. This formal notion of uncertainty is not a statement about whether a message is accurate, meaningful, or valuable to a reader.
 
+=== Worked example: uncertainty before a label draw ===
+Imagine three classroom trays. One has four cards printed A, B, C and D; another has two cards printed A and B; the last has one card printed A. A card is selected uniformly within the stated tray, so every possible label in that tray has the same chance. The quantity being measured is uncertainty about the printed label '''before''' the draw.
+
+For <code>n</code> equally probable labels, the entropy is <code>log₂(n)</code> bits. Four equally likely labels give two bits, two give one bit, and an already determined label gives zero bits.<ref name="shannon-uncertainty">C. E. Shannon, [https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=11 ''A Mathematical Theory of Communication'', Part I, §6, properties 1–2] (1948). The source gives the general equal-probability and deterministic cases; the trays here are illustrative.</ref>
+
+{{#mermaid:graph TD;
+ A["Which label will be drawn?"] --> B["Four equally likely labels"];
+ A --> C["Two equally likely labels"];
+ A --> D["One certain label"];
+ B --> E["2 bits"];
+ C --> F["1 bit"];
+ D --> G["0 bits"];
+}}
+
+'''Reading the diagram:''' Each branch is a different tray, not a step in one draw. The four-label tray, the two-label tray and the one-label tray give 2, 1 and 0 bits of uncertainty, respectively.
+
+{{Information theory label case row|order=1|case=Four labels|count=4|chance=1 in 4|bits=2}}
+{{Information theory label case row|order=2|case=Two labels|count=2|chance=1 in 2|bits=1}}
+{{Information theory label case row|order=3|case=One label|count=1|chance=1 in 1|bits=0}}
+{{#cargo_query:tables=Information_Theory_Label_Cases
+ |fields=CaseLabel=Tray,LabelCount=Possible labels,ChanceLabel=Chance of each label,EntropyBits=Entropy (bits)
+ |where=_pageName='Information theory'
+ |order by=CaseOrder ASC
+ |limit=3
+ |format=table
+}}
+
+These are model values, not observed frequencies. The count of possible labels alone determines these values only because the possibilities are equally probable. Zero bits for the last tray does not say the label lacks meaning; the outcome is already certain under the model.
+
 == Mutual information and conditions ==
 Mutual information I(X;Y) measures the statistical dependence between two random variables and can be expressed as H(X) - H(X|Y) when the relevant quantities are well-defined. It is zero for statistically independent variables, but does not by itself establish a causal influence or explain the mechanism underlying a correlation.
 
@@ -80,6 +109,9 @@ Shannon's channel-capacity results concern the limiting rates of communication w
 * [[Related to::Code]]
 * [[Related to::Information]]
 * [[Related to::Connectivity (graph theory)]]
+
+== Knowledge graph ==
+{{#knowledgegraph:nodes=Information theory|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
 <references />

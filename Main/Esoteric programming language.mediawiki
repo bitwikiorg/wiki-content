@@ -11,58 +11,58 @@
 = Esoteric programming language =
 
 == Overview ==
-An '''esoteric programming language''' ('''esolang''') is a programming language designed primarily for experimentation, conceptual exploration, artistic or playful expression, unusual constraints, or challenging assumptions about programming rather than ordinary production use.
+An '''esoteric programming language''' ('''esolang''') is a programming language designed primarily for experimentation, art, play, or to challenge assumptions about programming rather than to meet ordinary software-production needs. The name describes the designer's aims, not a particular syntax or level of computational power. A language can be esoteric because it makes a familiar task difficult on purpose, or because it makes an unfamiliar representation executable.<ref name="singer-draper">Jeremy Singer and Steve Draper (2025), [https://eprints.gla.ac.uk/362540/ ''Let's Take Esoteric Programming Languages Seriously''], Onward! '25, pp. 213–226, abstract and introduction. DOI: [https://doi.org/10.1145/3759429.3762632 10.1145/3759429.3762632].</ref>
 
-Esolangs are genuine objects of programming-language design even when practicality is intentionally rejected.
+== Design choices ==
+* '''Parody:''' INTERCAL intentionally departs from familiar language conventions. Its difficulty is part of the premise, not a limitation that the design sets out to remove.<ref name="singer-draper" />
+* '''Minimalism:''' Brainfuck uses eight commands. That small vocabulary limits the number of primitive operations, not the length or complexity of a program assembled from them.<ref name="muller">Urban Müller, [https://aminet.net/package/dev/lang/brainfuck-2 ''brainfuck-2''], original distribution, Aminet. See the [https://github.com/gmofishsauce/bf#the-language preserved original README], “The Language”, for the command list.</ref>
+* '''Spatial control flow:''' Befunge-93 uses a two-dimensional grid of characters. The instruction pointer starts at the upper-left cell facing right, but commands can change which direction it moves. The 1993 specification also permits the running program to change cells in its grid.<ref name="pressey">Chris Pressey, [https://git.catseye.tc/Befunge-93/blob/master/doc/Befunge-93.markdown ''Befunge-93 Documentation''], Cat's Eye Technologies; “The Basics of Befunge-93”, “The Stack”, “The Program Counter in Detail”, “Output”, “Self-Modification” and Appendix A. Originally 1993; updated 2018.</ref>
+* '''Visual representation:''' David Morgan-Mar's Piet encodes programs as images rather than lines of text. Operations typically depend on the change in hue and lightness between color blocks along the execution path, not on the color of an isolated block.<ref name="piet">David Morgan-Mar, [https://www.dangermouse.net/esoteric/piet.html ''Piet''], “Commands”; and [https://esoteric.codes/blog/david-morgan-mar interview by Daniel Temkin], ''Esoteric.Codes'', 10 February 2015, on the idea for encoding code as images.</ref>
 
-== Motivations ==
-Esolangs can explore:
+These are different design choices, not mutually exclusive classes. A language can combine a small instruction set with unusual control flow, or make an artistic point through an executable constraint.
 
-* minimal instruction sets;
-* unusual syntax or semantics;
-* alternative spatial or temporal execution;
-* computational universality;
-* self-modification;
-* visual or literary representation;
-* deliberate difficulty;
-* parody and programming culture.
-
-Different languages pursue different goals.
-
-== Examples ==
-INTERCAL is an early influential esolang designed against conventional language expectations.
-
-Brainfuck uses an extremely small instruction set.
-
-Befunge uses two-dimensional program layout.
-
-Piet represents programs as images.
-
-Other esolangs may be intentionally noncomputable, conceptual, or impossible to use conventionally.
-
-== Computational power ==
-An esolang can be Turing complete, weaker than Turing complete, or have uncertain computational power.
-
-Therefore:
+== Worked example: one cell changes the route ==
+Consider this two-row Befunge-93 fragment. The symbols make a small program that prints one integer and stops; no input is needed.
 
 <pre>
-esoteric programming language ≠ Turing-complete language by definition
+v9.@
+>1.@
 </pre>
 
-== Practicality ==
-Lack of production utility is often part of the design.
+Read the grid by following the instruction pointer, not by reading each row in order. The starting <code>v</code> sends it down to the <code>&gt;</code> in row 2. That command turns it right. The <code>1</code> places one on the stack, the dot prints it as a decimal integer followed by a space, and <code>@</code> stops execution. The <code>9</code> in row 1 is never executed. If you replace only the top-left <code>v</code> with <code>&gt;</code>, the pointer stays in row 1 and prints <code>9</code> followed by a space instead. These are constructed examples of the documented commands, not quotations from the manual.<ref name="pressey" />
 
-However, esolangs can still be useful for teaching, language-design research, proof-of-concept constructions, art, puzzles, and studying computation under unusual constraints.
+{{#mermaid:graph TD;
+ S["Start at the top-left cell"] --> V["Down command: enter row 2"];
+ V --> A["Turn right in row 2"];
+ A --> O1["Print 1 and stop"];
+ S --> R["Right command: stay in row 1"];
+ R --> O9["Print 9 and stop"];
+}}
 
-== Programming-language boundary ==
-Esolangs expose assumptions often hidden in conventional language design: readability, productivity, notation, control flow, memory, syntax, error handling, and the relationship between source code and human interpretation.
+The paths are alternatives for two versions of the grid, not two possible outcomes of the same run. For this pair, the first cell determines which row supplies the value. The following trace records make the distinction queryable.
 
-== Related concepts ==
-[[Programming language]], [[Turing completeness]], and [[Formal language]] connect esolangs to language design, computational universality, and formal syntax.
+{{Befunge grid route case row|order=1|variant=Original|first=Down|outputrow=2|value=1}}
+{{Befunge grid route case row|order=2|variant=Top-left cell replaced|first=Right|outputrow=1|value=9}}
+
+{{#cargo_query:tables=Befunge_Grid_Route_Cases
+|fields=Variant=Grid variant,FirstMove=First move,OutputRow=Row read,PrintedValue=Printed integer
+|where=_pageName='Esoteric programming language'
+|order by=CaseOrder ASC
+|limit=2
+|format=table
+}}
+
+== Computational power and practicality ==
+'''Esoteric''' and '''Turing complete''' answer different questions. One concerns why a language was designed; the other concerns what a specified computational model can express. A small vocabulary or unconventional notation does not settle whether the model is universal. Specify the version and resource assumptions before making that claim. The fixed-size source grid in Befunge-93, for example, is a rule of that version, not a description of every language in the same family.<ref name="pressey" />
+
+Esolangs can be useful in teaching, art, puzzles and language-design research without becoming practical general-purpose tools. Singer and Draper argue that building and reading unusual languages can reveal choices that familiar languages make easy to overlook; that is a pedagogical argument, not evidence that any particular esolang improves learning outcomes.<ref name="singer-draper" /> At the boundary, some conceptual esolangs are deliberately unusable or defined as thought experiments. Such projects can ask what counts as a programming language without supplying a conventional runnable model.<ref name="temkin">Daniel Temkin (2017), [https://2017.xcoax.org/pdf/xcoax2017-Temkin.pdf ''Unusable for Programming''], xCoAx 2017, abstract and introduction.</ref>
+
+== Knowledge graph ==
+[[Related to::Programming language]] places esolangs within language design. [[Related to::Formal language]] provides the distinction between rules for forming source expressions and rules for running them. [[Related to::Turing completeness]] describes a question about expressive power, not a test of whether a language is esoteric.
+
+{{#knowledgegraph:nodes=Esoteric programming language|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
-* Jeremy Singer & Steve Draper, “Let's Take Esoteric Programming Languages Seriously”, SPLASH 2025, pp. 213–226, DOI 10.1145/3759429.3762632.
-* Daniel Temkin, academic work on esoteric programming languages and computational culture.
-* primary specifications and community documentation for individual esolangs where language-specific claims require them.
+<references/>
 
 [[Category:Computer science]]

@@ -1,0 +1,8 @@
+# Infosphere: article-by-article review
+
+A fictional museum visitor can learn from a printed label, a spoken explanation or an online catalogue. The three routes explain why the infosphere in Floridi's account is not simply cyberspace. The example does not establish a metaphysical claim. The Cambridge citation points to PDF #page=5 (printed p. 6, §1.2).
+
+69 outcomes: eight exact, one adjacent, one narrower, one broader, 38 bounded, ten additional topical exclusions and ten inherited raw holds untouched. Bounded searches include grouped checks, not individual queries for every provider. English, HandWiki and German 1999 philosophy/computing leads do not validate any new assertions. The German reference 3 is a distinct Information Ethics work.
+
+## Post-reset acceptance: Infosphere
+Exact private r56/p55, SHA-256 0d635b31ea4545b914b7af6db4470913a5f27ca311fe7234c1ccf3f7162cf7cf. Independent editorial PASS. Desktop, mobile-width and no-JavaScript private reader tests passed. Three owned Cargo rows with decoy excluded, two identical rebuilds, one Cite note and jump, separate native Mermaid and fallback, six outbound Ask/RDF results and fixture-local incoming Information, Information ecology and Inforg. Native KnowledgeGraph selected Information in both scripted lanes: desktop required actual blank-canvas panning then a click; the final mobile-width run clicked directly, but an earlier run put the node outside the canvas. This is not a fixed-layout or physical-touch assurance. Both protected variants retain genuine sibling links and browser Back to the canonical oldid, not an invented canonical backlink. Native evidence SHA-256 988d2097671854c41a20723bc79a70d092bb88be2dba80d7f78a647d649c30c7. No production action.

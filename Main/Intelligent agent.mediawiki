@@ -37,6 +37,31 @@ Rationality is relative to information and objectives.
 
 It does not mean omniscience or guaranteed success.
 
+=== Worked example: when a catalogue match is not enough ===
+A fictional, read-only library assistant receives a request for ''Field Notes''. The catalogue shows two entries with that title, dated 2008 and 2015. Under this task's rules, the assistant asks for a year rather than guessing. If the patron replies “2015”, the assistant reports the 2015 entry as a candidate. If the patron replies “not sure”, the assistant lists both entries and says the request remains unresolved.
+
+Russell and Norvig distinguish the percepts an agent receives from the actions it takes.<ref name="aima-percepts-actions">Stuart Russell and Peter Norvig, [https://aima.cs.berkeley.edu/4th-ed/pdfs/newchap02.pdf#page=2 ''Artificial Intelligence: A Modern Approach'', 4th ed., chapter 2, p. 33, Fig. 2.1].</ref> Here the catalogue results and the patron's reply are observations. Asking a question and reporting an entry are actions. The reply changes what the assistant reports under the same rule; it does not change the catalogue, teach the assistant a new rule, or prove which book the patron meant. Asking rather than guessing is a rule chosen for this example, not a requirement for every intelligent agent.
+
+{{#mermaid:graph TD;
+ A["Two title matches"] --> D["Ask for year"];
+ D --> E{"One match now?"};
+ E -->|Yes| C["Report candidate"];
+ E -->|No| F["List both"];
+}}
+
+'''Reading the diagram:''' In this example, a reply that singles out one entry leads to a candidate. A reply of “not sure” leaves both entries possible.
+
+{{Intelligent agent catalogue case row|order=1|observation=Two entries with the requested title|response=Ask for the publication year|limit=Both entries remain possible}}
+{{Intelligent agent catalogue case row|order=2|observation=Reply identifies 2015|response=Report the 2015 entry as a candidate|limit=The intended book is not verified}}
+{{Intelligent agent catalogue case row|order=3|observation=Reply says the year is unknown|response=List both entries and report unresolved|limit=Both entries remain possible}}
+{{#cargo_query:tables=Intelligent_Agent_Catalogue_Cases
+ |fields=ObservationLabel=Observation,ResponseLabel=Response,LimitLabel=What remains uncertain
+ |where=_pageName='Intelligent agent'
+ |order by=CaseOrder ASC
+ |limit=3
+ |format=table
+}}
+
 == Autonomy ==
 Agents can differ in autonomy.
 
@@ -76,10 +101,15 @@ That modern usage should not replace the broader classical agent abstraction.
 * [[Related to::Behavior]]
 * [[Related to::Swarm intelligence]]
 
+== Knowledge graph ==
+{{#knowledgegraph:nodes=Intelligent agent|properties=Related to|depth=1|width=100%|height=350px}}
+
 == References ==
 * Stuart Russell & Peter Norvig, ''Artificial Intelligence: A Modern Approach'', agent chapters.
 * Michael Wooldridge, ''An Introduction to MultiAgent Systems'', 2nd ed. (2009).
 * Wooldridge & Jennings, foundational intelligent-agent literature.
+
+<references />
 
 [[Category:Computer science]]
 [[Category:Systems science]]

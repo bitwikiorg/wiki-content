@@ -1,9 +1,38 @@
 {{Reading depth|base=False discovery rate}}
 
-The '''false discovery rate''' (FDR) is the expected proportion of false rejections among the hypotheses a testing procedure rejects. If a run rejects ''R'' hypotheses and ''V'' of them are true null hypotheses, the false discovery proportion is ''V''/''R'' when ''R'' is positive and zero otherwise. FDR averages that proportion across repetitions. It is not the proportion realized in a particular list or the probability that a specified discovery in that list is false.<ref name="bh">Yoav Benjamini and Yosef Hochberg, [https://doi.org/10.1111/j.2517-6161.1995.tb02031.x ''Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing''], ''Journal of the Royal Statistical Society: Series B'' 57, 289–300 (1995).</ref>
+The '''false discovery rate''' (FDR) is the expected proportion of false rejections among the hypotheses a testing procedure rejects. If a run rejects ''R'' hypotheses and ''V'' of them are true null hypotheses, the '''false discovery proportion''' (FDP) is ''V''/''R'' when ''R'' is positive and zero otherwise. FDR averages that proportion across repetitions. It is not the proportion realized in a particular list or the probability that a specified discovery in that list is false.<ref name="bh">Yoav Benjamini and Yosef Hochberg, [https://www.math.tau.ac.il/~ybenja/MyPapers/benjamini_hochberg1995.pdf#page=6 ''Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing''], ''Journal of the Royal Statistical Society: Series B'' 57(1), pp. 289–300 (1995), §§2.1 and 3.1. DOI: 10.1111/j.2517-6161.1995.tb02031.x.</ref>
 
 == A different promise from familywise control ==
 If every null is true, each rejected list is entirely false, so FDR equals the probability of making at least one rejection. When some nulls are false, a method can have a high probability of making at least one false rejection while keeping the expected fraction of false rejections small. This difference makes FDR useful in screens where a shortlist will be evaluated further, but less suitable for a decision that requires avoiding even one false claim. In the latter case, see familywise error in [[Multiple testing|multiple testing]].
+
+== Worked example: average the runs, not the pooled list ==
+Imagine a classroom simulator that generates test problems with known ground truth. A fixed screening rule has four equally likely outcomes, shown below. The counts are stipulated for teaching; they are not results from the Benjamini–Hochberg procedure or an estimate for real data.
+
+{{FDR example run row|order=1|case=No selections|r=0|v=0|fdp=0}}
+{{FDR example run row|order=2|case=One selection|r=1|v=1|fdp=100}}
+{{FDR example run row|order=3|case=Four selections|r=4|v=1|fdp=25}}
+{{FDR example run row|order=4|case=Eight selections|r=8|v=0|fdp=0}}
+
+{{#cargo_query:tables=FDR_Example_Runs
+|fields=RunCase=Case,Rejected=Rejected,FalseRejected=False rejections,FDPercent=FDP (%)
+|where=_pageName='False discovery rate'
+|order by=CaseOrder ASC
+|limit=4
+|format=table
+}}
+
+The run with one rejection has a false discovery proportion of 100%, but it is only one of four equally probable runs. Include the zero for the empty list and average the four proportions: <code>(0 + 100 + 25 + 0) / 4 = 31.25%</code>. That is the FDR for this invented outcome distribution. The probability of at least one false rejection is 50%, because two of the four outcomes contain one.
+
+Pooling one list of each kind gives a different answer. There are two false rejections among 13 selections, or about 15.38%. This calculation weights individual selections equally, so larger lists count more. FDR in this example weights the four equally probable runs equally, not the individual selections.
+
+{{#mermaid:graph TD;
+ A["Each run gets one vote"] --> B["0%, 100%, 25%, 0%"];
+ B --> C["Mean FDP is 31.25%"];
+ D["Each selected item gets one vote"] --> E["2 false among 13 rejections"];
+ E --> F["Pooled share is 15.38%"];
+}}
+
+These are different questions about the same four outcomes. In practice, researchers can count their rejections but usually do not know which rejected nulls were true. An FDR guarantee is about how a procedure behaves under its assumptions, not a way to label the errors in a particular list.
 
 == A step-up example ==
 The Benjamini–Hochberg procedure orders the ''m'' [[P-value|p-values]] from smallest to largest. Select the largest rank ''k'' at which the p-value is no larger than (''k''/''m'') × ''q'', where ''q'' is the target FDR. Reject every null through that rank, or none if no rank qualifies.<ref name="bh" />
@@ -11,7 +40,12 @@ The Benjamini–Hochberg procedure orders the ''m'' [[P-value|p-values]] from sm
 For four ordered p-values (0.010, 0.026, 0.031, 0.110) and ''q'' = 0.05, the thresholds are (0.0125, 0.025, 0.0375, 0.05). Rank three is the last rank to qualify, so the first three hypotheses are rejected. Rank two is inside that rejection set even though its p-value exceeds the threshold at its own rank. Stopping at the first failed comparison would implement a different rule.
 
 == Limits of the guarantee ==
-The original procedure controls FDR with independent p-values under the stated test conditions. Later work established control for certain forms of positive dependence and supplied a more conservative adjustment for arbitrary dependence. The desired 5% applies to the stated procedure and test family under its assumptions. It does not show that at most 5% of any one selected list is false, and it does not repair invalid p-values caused by an undisclosed search.<ref name="by">Yoav Benjamini and Daniel Yekutieli, [https://doi.org/10.1214/aos/1013699998 ''The Control of the False Discovery Rate in Multiple Testing under Dependency''], ''Annals of Statistics'' 29, 1165–1188 (2001).</ref>
+The original guarantee applies to independent test statistics under the paper's conditions, with uniform p-values for true null hypotheses. If ''m₀'' of the ''m'' nulls are true, the proof gives a bound of (''m₀''/''m'') × ''q'', which is no larger than ''q''.<ref name="bh" /> Benjamini and Yekutieli extended the result to certain positive dependence structures, specifically positive regression dependence on the subset of test statistics for true null hypotheses. Their separate, more conservative adjustment divides the target by the sum 1 + 1/2 + … + 1/''m'' for arbitrary dependence under valid tests. The desired 5% applies to the stated procedure and test family under its assumptions. It does not show that at most 5% of any one selected list is false, and it does not repair invalid p-values caused by an undisclosed search.<ref name="by">Yoav Benjamini and Daniel Yekutieli, [https://www.math.tau.ac.il/~ybenja/MyPapers/benjamini_yekutieli_ANNSTAT2001.pdf#page=5 ''The Control of the False Discovery Rate in Multiple Testing under Dependency''], ''Annals of Statistics'' 29(4), pp. 1165–1188 (2001), Theorems 1.2, 1.3 and 5.1. DOI: 10.1214/aos/1013699998.</ref>
+
+== Knowledge graph ==
+[[Related to::Multiple testing]] compares procedures designed for a family of hypotheses. A [[Related to::P-value|p-value]] is an input to the step-up rule, not a probability that a particular discovery is false. A [[Related to::Probability distribution|probability distribution]] for the results of repeated runs determines how much weight each possible false discovery proportion receives.
+
+{{#knowledgegraph:nodes=False discovery rate|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
 <references />

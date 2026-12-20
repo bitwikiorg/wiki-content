@@ -5,10 +5,42 @@
 }}
 {{Reading depth|base=Genetic drift}}
 
-'''Genetic drift''' is fluctuation in allele frequencies caused by chance variation in which copies are passed to later generations. It can occur even when the different alleles have identical effects on expected reproductive success. A neutral allele can become common, disappear, or reach fixation by chance. The size of these fluctuations depends on the number of effectively sampled copies, not just whether the observed trajectory looks directional.<ref name="w">Sewall Wright (1931), [https://doi.org/10.1093/genetics/16.2.97 ''Evolution in Mendelian Populations''], ''Genetics'' 16(2):97–159.</ref>
+'''Genetic drift''' is fluctuation in allele frequencies caused by chance variation in which copies are passed to later generations. It can occur even when the different alleles have identical effects on expected reproductive success. A neutral allele can become common, disappear, or reach fixation by chance. The size of these fluctuations depends on the number of effectively sampled copies, not just whether the observed trajectory looks directional.<ref name="hst-drift">Harvard–MIT Division of Health Sciences and Technology (2005), [https://ocw.mit.edu/courses/hst-508-quantitative-genomics-fall-2005/aad420032640a927d69dc1a8b2a08750_hst508lecture1.pdf#page=1 “Notes on population genetics and evolution”], HST.508, sections 1 and 1.1, pp. 1–2.</ref> Wright's 1931 paper is a historical source for the population-genetic treatment of drift.<ref name="w">Sewall Wright (1931), [https://acteon.webs.upv.es/ARTICULOS/Wright.pdf#page=10 ''Evolution in Mendelian Populations''], ''Genetics'' 16(2):97–159, p. 106, “Random variation of gene frequency.” DOI: 10.1093/genetics/16.2.97.</ref>
 
 == Distinguish changing frequencies from changing proportions ==
-The [[Related to::Hardy–Weinberg principle]] describes expected genotype proportions under specified random union of gametes. A finite population can exhibit those conditional proportions approximately while still experiencing generation-to-generation drift in allele frequency. These are different statements. A single observed change does not establish whether drift, selection, migration, or another process caused it.<ref name="w" />
+The [[Related to::Hardy–Weinberg principle]] describes expected genotype proportions under specified random union of gametes. A finite population can exhibit those conditional proportions approximately while still experiencing generation-to-generation drift in allele frequency. The genotype expectation is conditional on the allele frequencies used in the model; those frequencies need not stay fixed between generations.<ref name="hst-proportions">Harvard–MIT Division of Health Sciences and Technology (2005), [https://ocw.mit.edu/courses/hst-508-quantitative-genomics-fall-2005/aad420032640a927d69dc1a8b2a08750_hst508lecture1.pdf#page=3 “Notes on population genetics and evolution”], HST.508, pp. 2–3, “The decay of heterozygosity.”</ref> A single observed change does not by itself distinguish chance sampling from alternatives such as selection or migration.
+
+== Worked example: equal odds, unequal spread ==
+Imagine a source that displays a blue or orange label independently on each draw, each with probability one half. The proportion of blue labels in the sample stands for a next-generation frequency in an idealized neutral sampling model. The probability for each draw stays the same, as in the Wright–Fisher model's sampling with replacement.<ref name="hst-drift"/>
+
+With two draws there are four equally likely ordered outcomes. Two contain only one color: blue–blue and orange–orange. With four draws there are sixteen outcomes, but still only two are single-color. So the chance that either label is absent drops from 2/4 (50%) to 2/16 (12.5%). The expected blue share is still 50% in both cases because each draw has the same blue probability. These are fictional one-step calculations, not measurements or estimates of time to fixation.
+
+{{#mermaid:graph TD;
+ A["Each draw is half blue, half orange"] --> B["Two draws"];
+ A --> C["Four draws"];
+ B --> D["One color absent: 50 percent"];
+ C --> E["One color absent: 12.5 percent"];
+ B --> F["Expected blue share: 50 percent"];
+ C --> F;
+}}
+
+'''Reading the diagram:''' A larger sample makes losing either color in one step less likely here, without changing the expected blue share.
+
+{{Genetic drift sample row|order=1|draws=2|absent=2|total=4|percent=50|expected=50}}
+{{Genetic drift sample row|order=2|draws=4|absent=2|total=16|percent=12.5|expected=50}}
+{{#cargo_query:tables=Genetic_Drift_Sampling_Cases
+ |fields=DrawCount=Draws,AbsentOutcomes=Single-color outcomes,TotalOutcomes=Possible ordered outcomes,AbsentPercent=Either color absent (%),ExpectedPercent=Expected blue share (%)
+ |where=_pageName='Genetic drift'
+ |order by=CaseOrder ASC
+ |limit=2
+ |format=table
+}}
+
+== Related knowledge ==
+* [[Related to::Genetics|Genetics]] provides the concepts of alleles and inheritance.
+* [[Related to::Probability|Probability]] describes which random samples are possible and how likely they are.
+
+{{#knowledgegraph:nodes=Genetic drift|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
 <references />

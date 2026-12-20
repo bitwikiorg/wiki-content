@@ -9,6 +9,42 @@
 
 ''Reading depth:'' [[Field-programmable gate array/Simple|Simple]] · [[Field-programmable gate array/Technical|Technical]]
 
+== What computes, what connects, and what remembers? ==
+
+Imagine a museum tabletop display that should show a welcome message when two conditions are true: the exhibit is open and the welcome card is present. One configured logic function combines the two signals. Routing carries the result. If the display is meant to update only at a clock edge, a clocked register can capture that result and hold its sampled value between updates. The register does not change which inputs make the rule true.
+
+{{#mermaid:graph TD;
+ A["Exhibit open"] --> C["Look up the result"];
+ B["Welcome card present"] --> C;
+ C --> D["Routing carries the result"];
+ D --> E["Register samples on the clock edge"];
+ E --> F["Display uses the held result"];
+}}
+
+Logic computes, routing connects, and a register remembers. If the welcome card is removed between updates, the newly computed result can change while the previously sampled result still controls the display. In the example, the display updates after the next sample. The example explains the difference between computing and retaining a value, not how to wire a physical exhibit.
+
+AMD's UltraScale documentation provides a concrete example of these roles: its look-up tables (LUTs) implement logic functions, its programmable interconnect carries signals between elements, and its storage elements can serve as flip-flops. These are documented features of that family; the exact organization of the fabric varies across devices.<ref name="fpga-lut">AMD, [https://docs.amd.com/r/en-US/ug574-ultrascale-clb/Look-Up-Table “Look-Up Table”], ''UltraScale Architecture Configurable Logic Block User Guide'' (UG574), rev. 1.6, 22 January 2025.</ref><ref name="fpga-route">AMD, [https://docs.amd.com/r/en-US/ug574-ultrascale-clb/Interconnect-Resources “Interconnect Resources”], UG574, rev. 1.6.</ref><ref name="fpga-storage">AMD, [https://docs.amd.com/r/en-US/ug574-ultrascale-clb/Storage-Elements “Storage Elements”], UG574, rev. 1.6.</ref>
+
+{{FPGA role row|order=1|role=Lookup table|question=What result do the inputs imply?|example=Output true only if the exhibit is open and the welcome card is present}}
+{{FPGA role row|order=2|role=Routing|question=Where does that result go?|example=Carries the computed result to the register}}
+{{FPGA role row|order=3|role=Register|question=Which result is retained between updates?|example=Holds the last sampled result for the display}}
+
+{{#cargo_query:tables=FPGA_Fabric_Roles
+|fields=FabricRole=Fabric role,ReaderQuestion=Question,Illustration=Illustration
+|where=_pageName='Field-programmable gate array'
+|order by=CaseOrder ASC
+|limit=3
+|format=table
+}}
+
+== Knowledge graph ==
+An FPGA is an [[Related to::Integrated circuit|integrated circuit]] whose programmable logic can implement functions associated with a [[Related to::Logic gate|logic gate]]. A conventional fixed-function [[Related to::Application-specific integrated circuit|application-specific integrated circuit]] is a useful contrast: both can implement a digital circuit, but the fixed-function logic is not intended to be rearranged in the field.
+
+{{#knowledgegraph:nodes=Field-programmable gate array|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Sources on programmable fabric ==
+<references />
+
 [[Category:Electronics]]
 [[Category:Engineering]]
 [[Category:Computer science]]

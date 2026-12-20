@@ -1,23 +1,23 @@
-{{Source status|status=Wave 12 compiled article|note=Public concept compiled from the Wave 12 biology/bioinformatics bridge context.}}
+{{Source status|status=Source-grounded synthesis|note=Distinguishes inherited variation, observed characteristics, and conclusions about their causes.}}
 {{Knowledge object
  |title=Genetics
  |entity_type=Concept
  |domain=Biology, Science
  |status=Established
- |provenance=V2 public corpus; Wave 12 compiled context
+ |provenance=NHGRI; OpenStax; MedlinePlus Genetics; Hernán and Robins
 }}
 {{Reading depth|base=Genetics|current=Core}}
 
 = Genetics =
 
 == Overview ==
-'''Genetics''' is the branch of biology concerned with heredity, genes, genetic variation, and how inherited information contributes to biological traits.
+'''Genetics''' is the branch of biology concerned with heredity, genes, genetic variation, and how inherited information contributes to biological traits.<ref name="genetics">National Human Genome Research Institute, [https://www.genome.gov/genetics-glossary/Genetics “Genetics”], Talking Glossary of Genomic and Genetic Terms, definition.</ref>
 
 Genetics studies how biological information is transmitted and varied across generations and cells. It includes inheritance patterns, gene function, mutation, recombination, genotype–phenotype relationships, and interactions between genetic variation and environment.
 
 Modern genetics spans molecular, population, quantitative, developmental, and medical approaches. A gene can influence a trait without being its sole cause; many traits arise from multiple genetic and environmental factors.
 
-Genetics overlaps with genomics but is not identical to it. Genomics emphasizes genome-scale organization and interaction across many genes and other genomic elements.
+Genetics overlaps with genomics but is not identical to it. Genomics emphasizes genome-scale organization and interaction across many genes and other genomic elements.<ref name="genomics">National Human Genome Research Institute, [https://www.genome.gov/about-genomics/fact-sheets/Genetics-vs-Genomics “Genetics vs. Genomics Fact Sheet”], definitions and comparison.</ref>
 
 == Boundaries ==
 * genetics ≠ genomics
@@ -25,24 +25,46 @@ Genetics overlaps with genomics but is not identical to it. Genomics emphasizes 
 * heritability ≠ immutability
 
 == Related concepts ==
-[[Genomics]], [[Biological sequence]], [[Phylogenetics]], [[Causality]], [[Probability]], and [[Measurement]] provide neighboring concepts.
+[[Genomics]], [[Biological sequence]], [[Phylogenetics]], [[Probability]], and [[Measurement]] provide neighboring concepts.
 
 == Mechanisms of inherited variation ==
-Inheritance of DNA sequence variants is a set of molecular and organismal processes, rather than a guarantee that each characteristic will be reproduced unchanged. Chromosome segregation, recombination and mutation affect the combinations that descendants receive. [[Related to::Genetic inheritance|Genetic inheritance]] addresses these mechanisms explicitly, including distinctions between sexual reproduction and horizontal genetic transfer in microbes.
+Inheritance of DNA sequence variants is a set of molecular and organismal processes, rather than a guarantee that each characteristic will be reproduced unchanged. Chromosome segregation and recombination affect the combinations that descendants receive.<ref name="inheritance">OpenStax, [https://openstax.org/books/biology-2e/pages/12-3-laws-of-inheritance “Laws of Inheritance”], Biology 2e, section 12.3, segregation and linkage.</ref> [[Related to::Genetic inheritance|Genetic inheritance]] explains sequence transmission and how it differs from predicting a descendant’s characteristics.
 
 == Genotype, phenotype and environmental context ==
-A '''genotype''' describes genetic variant state at a locus or set of loci. A '''phenotype''' is an observable or measurable characteristic under stated conditions. The mapping between them can involve gene regulation, developmental history, interactions among loci, and environment. An association between a variant and trait is not automatically a causal mechanism, and a measured heritability estimate is population- and environment-dependent rather than an individual's fixed percentage of genetic determination.
+A '''genotype''' describes genetic variant state at a locus or set of loci.<ref name="genotype">National Human Genome Research Institute, [https://www.genome.gov/genetics-glossary/genotype “Genotype”], Talking Glossary of Genomic and Genetic Terms, definition.</ref> A '''phenotype''' is an observable or measurable characteristic under stated conditions. The mapping between them can involve gene regulation, developmental history, interactions among loci, and environment.<ref name="phenotype">National Human Genome Research Institute, [https://www.genome.gov/genetics-glossary/Phenotype “Phenotype”], Talking Glossary of Genomic and Genetic Terms, definition and narration.</ref> An association between a variant and trait is not automatically a causal mechanism, and a measured heritability estimate is population- and environment-dependent rather than an individual's fixed percentage of genetic determination.<ref name="heritability">MedlinePlus Genetics, [https://medlineplus.gov/genetics/understanding/inheritance/heritability/ “What is heritability?”], U.S. National Library of Medicine.</ref>
 
 == Evidence and experimental design ==
-Family and segregation studies, crosses, genomic sequencing, population association studies and intervention experiments answer different questions. Co-segregation and association help localize candidate variants; functional experiments can test mechanisms, but experimental systems may not generalize to every population or environment. [[Related to::Genomics|Genomics]] extends many such questions to genome-wide organization and interactions.
+Family records can show whether variants are inherited together, and sequence records can indicate which variants are present. Observational records can establish a pattern of co-occurrence without identifying its cause.<ref name="inheritance"/> [[Related to::Causality|Causality]] asks a different question: whether changing one factor would change the outcome, rather than whether the two occur together.<ref name="causation">Miguel A. Hernán and James M. Robins, [https://www.popdata.bc.ca/sites/default/files/documents/events/etu/Hernan_Book.pdf#page=20 Causal Inference: What If], section 1.5, “Causation versus association” (2019 manuscript of the 2020 book).</ref> [[Related to::Genomics|Genomics]] extends many such questions to genome-wide organization and interactions.<ref name="genomics"/>
+
+== Worked example: what can two records tell you? ==
+Imagine a set of fictional museum records for a collection of shells. A variant record labels one position in each specimen A or B. A separate observation record says whether a faint stripe was visible and which lamp was used to look at it. In this made-up archive, all A records were observed under lamp 1 with no stripe recorded; all B records were observed under lamp 2 with a stripe recorded. The two records together show that the labels and the recorded stripes go together in the archive. But the lamp and the variant label also go together. The archive cannot tell whether a difference in stripe visibility came from the lighting, a difference in the shells, or both. It does not show that B caused a stripe.<ref name="causation"/>
+
+{{#mermaid:graph TD;
+ A["Variant record"] --> C["Join by specimen"];
+ B["Observation record"] --> C;
+ C --> D["Label and stripe record go together"];
+ C --> E["Lamp changes with label"];
+ D --> F["Association, not a causal conclusion"];
+ E --> F;
+}}
+
+'''Reading the diagram:''' The records show a pattern, but the lamp and the variant label vary together, so their roles cannot be separated.
+
+{{Genetics evidence row|order=1|record=Variant record|answer=Which label was recorded at the position|limit=Whether a stripe was visible}}
+{{Genetics evidence row|order=2|record=Observation record|answer=Whether a stripe was seen and under which lamp|limit=Which variant was recorded}}
+{{Genetics evidence row|order=3|record=Both records|answer=The label and recorded stripe go together here|limit=Whether the variant caused the stripe}}
+{{#cargo_query:tables=Genetics_Evidence_Cases
+ |fields=RecordLabel=Record,SupportedAnswer=What it answers,UnansweredQuestion=What it cannot answer
+ |where=_pageName='Genetics'
+ |order by=CaseOrder ASC
+ |limit=3
+ |format=table
+}}
+
+{{#knowledgegraph:nodes=Genetics|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
-* [https://www.genome.gov/genetics-glossary NHGRI, Talking Glossary of Genomic and Genetic Terms — genetics, genotype, inheritance and genomic variation.]
-* [https://www.genome.gov/about-genomics/fact-sheets/Genetics-vs-Genomics NHGRI — Genetics vs. Genomics Fact Sheet.]
-
-* National Human Genome Research Institute, Talking Glossary of Genetic Terms, “Genetics”, current resource.
-* NIH Style Guide, “Genetics and genomics”, current biomedical definitions.
-* National Institute of General Medical Sciences, “What Is Genetics?” (2024).
+<references />
 
 [[Category:Biology]]
 [[Category:Science]]

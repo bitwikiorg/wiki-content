@@ -5,15 +5,45 @@
  |status=Established
  |provenance=Source-grounded synthesis of Shannon (1938), MIT Computation Structures digital-abstraction and CMOS lectures
 }}
+{{Reading depth|base=Logic gate}}
 = Logic gate =
 
-''This canonical page identifies one concept and displays its Simple localization. For specialist research, see [[Logic gate/Technical|Technical]].''
+A '''logic gate''' maps one or more logical inputs to an output according to a fixed rule. A physical digital gate is built to implement that rule within specified electrical and timing conditions. A truth table describes settled values, not the response during a transition.<ref name="gate-abstraction">MIT 6.004, [https://computationstructures.org/notes/digitalabstraction/notes.html The Digital Abstraction], functional specification and digital signaling.</ref>
 
 {{:Logic gate/Simple}}
+
+== Worked example: two museum rooms ==
+In this model, each of two rooms is open (1) or closed (0). Decide when the display should light up:
+* '''Both rooms open''': use AND.
+* '''At least one room open''', including both: use OR.
+* '''Exactly one room open''': use XOR.
+
+{{#mermaid:graph TD;
+ A["Both open"] --> G["OR: on"];
+ A --> O["XOR: off"];
+}}
+'''Reading the diagram:''' for the same input with both rooms open, OR lights the display because at least one is open. XOR leaves it off because the rule requires exactly one open room.
+
+{{Logic gate museum truth row|order=1|a=0|b=0|and=0|or=0|xor=0}}
+{{Logic gate museum truth row|order=2|a=0|b=1|and=0|or=1|xor=1}}
+{{Logic gate museum truth row|order=3|a=1|b=0|and=0|or=1|xor=1}}
+{{Logic gate museum truth row|order=4|a=1|b=1|and=1|or=1|xor=0}}
+{{#cargo_query:tables=Logic_Gate_Museum_Truth
+ |fields=InputA=A,InputB=B,AndOut=AND output,OrOut=OR output,XorOut=XOR output
+ |where=_pageID={{PAGEID}}
+ |order by=PairOrder ASC
+ |format=table
+}}
+
+If you test only the cases where one room is open, OR and XOR look identical. The row with both open distinguishes them: OR gives 1 and XOR gives 0. These four rows fully specify each two-input Boolean rule.<ref name="gate-combinational">MIT 6.004, [https://computationstructures.org/notes/combinational_logic/notes.html Combinational Logic], truth tables and common logic gates.</ref> They do not tell you how long electronic signals take to settle or what happens in between.<ref name="gate-abstraction"/>
 
 == Semantic relationships ==
 
 [[Related to::Logic|logic]] · [[Related to::Computation|computation]] · [[Related to::Computer architecture|computer architecture]] · [[Related to::Integrated circuit|integrated-circuit engineering]]
+
+The [[Logic|logic article]] explains the abstract rules; a circuit is one way of realizing them.
+
+{{#knowledgegraph:nodes=Logic gate|properties=Related to|depth=1|width=100%|height=350px}}
 
 == Incoming semantic relationships ==
 
@@ -28,10 +58,6 @@ The following query retrieves only pages with an explicit incoming [[Property:Re
  |limit=30
  |default=''No incoming semantic links have yet been recorded.''
 }}
-
-== Reading localizations ==
-
-[[Logic gate/Simple|Simple]] · [[Logic gate/Technical|Technical]]
 
 == References ==
 

@@ -1,36 +1,64 @@
 {{Knowledge object
+ |title=MediaWiki
  |entity_type=Technology
  |domain=Computer science
  |status=Established
- |provenance=MediaWiki documentation and BITwiki runtime inventory
+ |provenance=MediaWiki project documentation
 }}
 
 = MediaWiki =
 
-'''MediaWiki''' is open-source wiki software designed for collaborative, revisioned hypertext publishing. It provides pages, namespaces, templates, transclusion, parser functions, revision history, permissions, APIs, content models, categories, files, and an extension architecture.
+== Overview ==
+'''MediaWiki''' is open-source wiki software for collaborative publishing. It organizes content into pages and namespaces, records revisions, and renders source into views for readers. Wikipedia is one deployment of MediaWiki, not the software itself.<ref name="platform">MediaWiki project, [https://www.mediawiki.org/wiki/Manual:What_is_MediaWiki%3F “What is MediaWiki?”], introduction; [https://www.mediawiki.org/wiki/Manual:MediaWiki_architecture “MediaWiki architecture”], “Content structure” and “Content processing: MediaWiki markup language &amp; Parser.”</ref>
 
-Wikipedia is the best-known MediaWiki deployment, but MediaWiki is a general platform rather than a Wikipedia-specific content model.
+A page is the item being edited. A revision is one saved version of that item. A rendered view is what a reader sees after MediaWiki processes the chosen revision. The three can change separately: an editor can update a shared caption and change what a reader sees without editing the page that shows it.<ref name="templates">MediaWiki project, [https://www.mediawiki.org/wiki/Help:Templates#Usage “Templates”], “Usage,” ordinary template calls and substitution.</ref>
+
+{{#mermaid:
+flowchart TD
+ A["Page"] -->|Select| B["Saved revision"]
+ B --> C["Render"]
+ D["Current template text"] --> C
+ C --> E["Reader view"]
+}}
+'''Reading the diagram:''' The renderer uses the selected page revision and, for an ordinary template call, included template text. Changing the template can change the regenerated view while leaving the selected page revision alone.
+
+== Worked example: one museum page ==
+Imagine a page called ''Museum visit''. Its source includes a call to a shared gallery caption. The museum corrects the caption from Gallery A to Gallery B without changing the page source. Later an editor saves a separate edit to the page's introduction. The identifiers below are fictional, not observed MediaWiki test results; the outputs describe regenerated views, not when every reader's cache refreshes.
+
+{{MediaWiki editorial revision row|order=1|change=Initial view|page=12|host=42|template=70|caption=Gallery A}}
+{{MediaWiki editorial revision row|order=2|change=Caption corrected|page=12|host=42|template=71|caption=Gallery B}}
+{{MediaWiki editorial revision row|order=3|change=Introduction edited|page=12|host=43|template=71|caption=Gallery B}}
+{{#cargo_query:tables=MediaWiki_Editorial_Revision
+ |fields=CaseOrder=Step,ChangeText=Scenario,HostPage=Page ID,HostRevision=Page revision,TemplateRevision=Template revision,CaptionText=Displayed caption
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+}}
+
+Between steps 1 and 2, page 12 stays on revision 42 even though the rendered caption changes. Between steps 2 and 3, the caption stays put while the introduction edit advances the page to revision 43. A reviewer checking the introduction should compare the page revisions. A reviewer checking where the caption changed should inspect the template's own history.<ref name="history">MediaWiki project, [https://www.mediawiki.org/wiki/Help:Page_history “Page history”], revision comparison and linking to a specific version, including the caveat about templates and images in old revisions.</ref>
+
+== What a revision link preserves ==
+Within one wiki, the page record has a page identifier and points to its latest revision. Each revision has its own identifier and refers to its owning page. An explicit revision identifier lets you request that saved source instead of whatever is current. It is not a promise of immutable historical HTML: current template or image content can affect the rendering of an old revision.<ref name="page">MediaWiki project, [https://www.mediawiki.org/wiki/Manual:Page_table “Page table”], fields <code>page_id</code> and <code>page_latest</code>.</ref><ref name="revision">MediaWiki project, [https://www.mediawiki.org/wiki/Manual:Revision_table “Revision table”], fields <code>rev_id</code> and <code>rev_page</code>.</ref><ref name="api">MediaWiki project, [https://www.mediawiki.org/wiki/API:Revisions “API:Revisions”], examples for the last revision and specific revisions.</ref><ref name="history" /> If the appearance itself is evidence, retain the observed view and note which dependencies it used, not just a link to the page revision.
 
 == Programmability ==
-
-MediaWiki can be extended at several layers. Templates and parser functions provide declarative/reusable wikitext behavior. Extensions add PHP-side capabilities, parser hooks, APIs, special pages, storage models, namespaces, and integrations. [[Scribunto]] embeds [[Lua]] modules for reusable procedural computation.
-
-MediaWiki's page and revision model also provides a durable substrate for systems that treat pages as more than static documents: pages can carry structured annotations, invoke computations, transclude canonical matter, and expose multiple dynamically computed views.
+[[Related to::BITwiki:Transclusion|Transclusion]] reuses source across pages. An ordinary template call keeps the dependency; substitution inserts a copy of template text into the saved source instead.<ref name="templates" /> Extensions add behaviors beyond the core platform. For example, [[Scribunto]] lets wikitext invoke [[Lua]] modules, [[Related to::Semantic MediaWiki]] represents and queries structured properties, and [[Cargo (MediaWiki extension)|Cargo]] stores and queries structured rows such as the worked example above. A query result is not itself a revision history.<ref name="scribunto">MediaWiki project, [https://www.mediawiki.org/wiki/Extension:Scribunto “Scribunto”], introduction and “Usage.”</ref><ref name="smw">MediaWiki project, [https://www.mediawiki.org/wiki/Extension:Semantic_MediaWiki “Semantic MediaWiki”], introduction.</ref><ref name="cargo">MediaWiki project, [https://www.mediawiki.org/wiki/Extension:Cargo “Cargo”], introduction and [https://www.mediawiki.org/wiki/Extension:Cargo/Storing_data “Storing data”].</ref>
 
 == MediaWiki in BITwiki ==
+The [[BITwiki:MediaWiki substrate|MediaWiki substrate]] and [[BITwiki:Programmable knowledge substrate|programmable knowledge substrate]] describe how BITwiki uses wiki pages, semantic relationships, and reusable computation to represent knowledge. [[BIThub]] provides a separate discussion and coordination space. A proposal there and a saved revision here are different records.
 
-BITwiki uses MediaWiki as its durable knowledge execution substrate. The wiki provides canonical pages and revisions; [[Semantic MediaWiki]] provides graph/property semantics; [[Cargo (MediaWiki extension)|Cargo]] provides repeated operational records; Scribunto/Lua provides deterministic transformation and semantic presentation.
+== Knowledge graph ==
+{{#knowledgegraph:nodes=MediaWiki|properties=Related to|depth=1|width=100%|height=350px}}
 
-The architecture is documented at [[BITwiki:MediaWiki substrate]] and [[BITwiki:Programmable knowledge substrate]].
-
-[[BIThub]] is the Discourse-based interaction/workflow plane around this durable layer. Humans and agents can research, discuss, coordinate, and propose changes through BIThub while stable knowledge is represented in MediaWiki. Cross-system transport belongs to explicit integration APIs/plugins/services rather than to page-level Lua code.
+== Incoming semantic relationships ==
+{{#ask:
+ [[Related to::MediaWiki]]
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic links are recorded in this index.''
+}}
 
 == References ==
-
-* [https://www.mediawiki.org/ MediaWiki]
-* [https://www.mediawiki.org/wiki/Manual:What_is_MediaWiki%3F MediaWiki — What is MediaWiki?]
-* [https://www.mediawiki.org/wiki/API:Main_page MediaWiki API]
-* [[Scribunto]]
-* [[Lua]]
+<references />
 
 [[Category:Computer science]]

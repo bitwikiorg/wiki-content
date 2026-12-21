@@ -1,4 +1,3 @@
-{{Source status|status=Wave 8 compiled article|note=Large-language-model concept grounded in language-model, foundation-model, and contemporary NLP literature.}}
 {{Knowledge object
  |title=Large language model
  |entity_type=Concept
@@ -13,7 +12,7 @@
 == Overview ==
 A '''large language model''' ('''LLM''') is a large-scale statistical or neural language model trained over very large corpora to model patterns in token sequences and commonly adapted to perform a wide range of language-related tasks.
 
-Most contemporary LLMs are deep neural networks trained with self-supervised objectives and later adapted through instruction tuning, preference optimization, retrieval, tools, or other methods.
+Modern LLMs are typically neural networks trained to predict text or recover missing parts of it. Some are further trained to follow instructions or reflect preferences. Retrieval and tool use can supply information to an application at answer time without retraining the model.
 
 == Language modeling ==
 A language model assigns probabilities to sequences or predicts portions of a sequence from context.
@@ -25,7 +24,7 @@ P(x_1, ..., x_n)
 = Π_t P(x_t | x_<t)
 </pre>
 
-Other language-model objectives can predict masked or corrupted tokens rather than only the next token.
+Other language-model objectives can predict masked or corrupted tokens rather than only the next token. For an autoregressive generator, a high next-token probability means the token is favored under the given context. It is not a probability that a completed sentence is true.
 
 == What “large” means ==
 There is no universal parameter-count threshold that makes a language model “large.”
@@ -85,12 +84,43 @@ LLM behavior depends on:
 * decoding;
 * system-level controls.
 
-Fluent output does not guarantee factual correctness, formal reasoning validity, grounded understanding, or reliable long-horizon action.
+Fluent output does not guarantee factual correctness, formal reasoning validity, grounded understanding, or reliable long-horizon action. To evaluate an answer, specify what the system was given and how success is judged. For instance, Liang and colleagues' evaluation framework distinguishes how a model receives a task from the scenario and metrics used to judge its responses.<ref name="liang-helm">Percy Liang et al., [https://arxiv.org/html/2211.09110#S2.SS2 “Holistic Evaluation of Language Models”], arXiv:2211.09110 (2022), fig. 1 and §§2.1–2.3.</ref>
+
+== Worked example: is the library open late? ==
+Suppose someone asks whether the fictional West Branch is open until 8 p.m. this Thursday. The same model could be used with no branch notice, with two retrieved notices, or with a notice whose date and branch have been checked. These are three different evidence situations. None is a measured model result. A generated answer can sound equally confident in all three.
+
+{{#mermaid:graph TD;
+ A["Answer says 8 p.m."] --> B{"Current notice?"};
+ B -->|No| C["Hours not verified"];
+ B -->|Yes| D{"Right branch and date?"};
+ D -->|No| C;
+ D -->|Yes| E["Report posted hours"];
+}}
+'''Reading the diagram:''' Treat a fluent time as unverified until a relevant source supports it. If there are competing notices, check which one applies before giving a time.
+
+{{LLM library hours case row|order=1|context=No notice supplied|evidence=The answer sounds plausible, but no branch schedule is available.|answer=Do not report 8 p.m. as verified.}}
+{{LLM library hours case row|order=2|context=Two notices supplied|evidence=One says 8 p.m. and one says 6 p.m.; the applicable date is unclear.|answer=Report the conflict; check the dates before choosing.}}
+{{LLM library hours case row|order=3|context=Current notice checked|evidence=A dated West Branch notice for that Thursday gives 6 p.m.|answer=Report 6 p.m. as the posted closing time.}}
+{{#cargo_query:tables=LLM_Library_Hours_Case
+ |fields=ContextLabel=Context,EvidenceLabel=Available evidence,AnswerLabel=What the evidence warrants
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+}}
+
+Checking the relevant notice supports a claim about what the library posted, not a guarantee that the doors will still be open. Retrieval can supply a document; the checker still has to compare the document's claim, date and scope with the answer. For example, in Lewis and colleagues' retrieval-augmented system, passages retrieved for the input can change the probabilities assigned to output tokens. That's a change to the information the generator uses for the answer, not a check of whether the source is current or the answer follows from it.<ref name="lewis-rag">Patrick Lewis et al., [https://proceedings.neurips.cc/paper_files/paper/2020/file/6b493230205f780e1bc26945df7481e5-Paper.pdf#page=3 “Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks”], ''Advances in Neural Information Processing Systems'' 33, 9459–9474 (2020), §2 and fig. 1.</ref>
 
 == Related concepts ==
-[[Related to::Machine learning|Machine learning]], [[Language]], [[Syntax]], [[Semantics]], [[Distributional semantics]], [[Related to::Artificial intelligence|Artificial intelligence]], [[AI agent]], and [[Tool use (artificial intelligence)]] provide the model/system boundary.
+* [[Related to::Language]]: the model learns patterns from linguistic data, not language as a whole social practice.
+* [[Related to::Machine learning]]: training estimates a model from data.
+* [[Related to::Artificial intelligence]]: an LLM may be one component of an AI application.
+
+[[Syntax]], [[Semantics]], [[Distributional semantics]], [[AI agent]], and [[Tool use (artificial intelligence)]] add context on linguistic structure, meaning, and applications.
+
+{{#knowledgegraph:nodes=Large language model|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
+<references />
 * Stanford HAI, “What is a Large Language Model (LLM)?”
 * Rishi Bommasani et al., ''On the Opportunities and Risks of Foundation Models'', Stanford CRFM report / arXiv:2108.07258 (2021).
 * Ashish Vaswani et al., “Attention Is All You Need” (2017), for the Transformer architecture.

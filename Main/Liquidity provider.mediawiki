@@ -11,25 +11,44 @@
 = Liquidity provider =
 
 == Overview ==
-'''Liquidity provider''' is a participant that commits assets or capital to a market or protocol so that other participants can trade, borrow, settle, or otherwise transact against available liquidity.
+A '''liquidity provider''' is a participant who makes assets or capital available so others can transact. In an exchange using an [[Related to::Automated market maker|automated market maker]] (AMM), the provider supplies assets, the [[Related to::Liquidity pool|liquidity pool]] holds them, and the AMM governs exchange against the reserves. Providing and taking liquidity are roles, not permanent labels for different people.<ref name="bis-amm">Sirio Aramonte, Wenqian Huang and Andreas Schrimpf (2021), [https://www.bis.org/publications/trading-defi-era-automated-market-maker “Trading in the DeFi era: automated market-maker”], Box A, ''BIS Quarterly Review'', December 2021.</ref>
 
-In DeFi AMMs, liquidity providers deposit assets into pools and commonly receive trading fees or another economic claim in exchange for bearing inventory, price, smart-contract, and market-structure risks.
+== What a provider receives ==
+In a pool-based AMM, a provider may hold a claim linked to reserves and accrue a share of fees under the pool's rules. The assets represented by that claim can differ from the assets originally supplied. Fee income can offset some of the difference in value relative to simply holding the original assets, but need not close the gap.<ref name="bis-amm" />
 
-Providing liquidity is not equivalent to passive custody. As relative asset prices change, the composition and value of the LP position can diverge from simply holding the original assets.
+{{#mermaid:graph TD;
+ A["Pool claim"] --> C["Position value"];
+ B["Fees"] --> C;
+ C --> D["Compare"];
+ E["Held assets"] --> D;
+}}
+'''Reading the diagram:''' Value the pool claim and any separately counted fees at the same time as the original assets would be valued if held separately. The comparison uses the total position value, not fees alone.
 
-Sophisticated and unsophisticated liquidity providers can use different range, timing, fee, and rebalancing strategies, especially in concentrated-liquidity markets.
+== Worked example: equal fees, unequal outcomes ==
+Two fictional cases use the same unit of account. At the end of each case, the original assets would be worth 100 units if held separately. The provider's claim is valued before separately counted fees. No other cash flows are assumed.
 
-== Boundaries ==
-* liquidity provider ≠ trader by identity
-* liquidity provision ≠ risk-free yield
-* fees ≠ guaranteed compensation for losses
+{{Liquidity provider valuation row|order=1|label=Case A|claim=90|fees=6|held=100}}
+{{Liquidity provider valuation row|order=2|label=Case B|claim=98|fees=6|held=100}}
+{{#cargo_query:tables=Liquidity_Provider_Valuation
+ |fields=CaseLabel=Case,ClaimUnits=Claim value,FeeUnits=Fees,HeldUnits=Value if held
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+}}
+
+Case A totals 96 units including fees, 4 below the holding comparison. Case B totals 104 units, 4 above. These are two hypothetical outcomes, not results measured in a market. The initial value is unspecified, so neither comparison establishes an absolute gain or loss.
+
+== When provision is active ==
+The published Uniswap v3 design distinguishes an existing position from liquidity currently available for exchange. A position can be outside its specified price range, remain in existence, and stop accruing new trading fees while inactive. This is a feature of that design, not a rule for every pool.<ref>Hayden Adams, Noah Zinsmeister, Moody Salem, River Keefer and Dan Robinson (2021), [https://app.uniswap.org/whitepaper-v3.pdf#page=2 ''Uniswap v3 Core''], §2, “Concentrated Liquidity”.</ref>
+
+A BIS working paper found that a relatively small group of participants accounted for much of the liquidity provision in the decentralized exchange it studied. That finding is about the authors' sample, not every venue or provider.<ref>Matteo Aquilina, Sean Foley, Leonardo Gambacorta and William Krekel (2024), [https://www.bis.org/publications/working-paper-1227-decentralised-dealers-examining-liquidity-provision-decentralised-exchanges ''Decentralised dealers? Examining liquidity provision in decentralised exchanges''], BIS Working Papers No. 1227, abstract.</ref>
 
 == Related concepts ==
-[[Liquidity pool]], [[Automated market maker]], [[Concentrated liquidity]], [[Arbitrage]], [[Price impact]], and [[Uncertainty]] provide the market-role context.
+The graph separates the provider's relationship to the reserve from the provider's relationship to the mechanism. The [[Liquidity pool|liquidity pool article]] explains the reserve itself. See also [[Concentrated liquidity]], [[Arbitrage]], [[Price impact]], and [[Uncertainty]].
+
+{{#knowledgegraph:nodes=Liquidity provider|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
-* BIS Working Paper 1227, “Decentralised dealers? Examining liquidity provision in decentralised exchanges” (2024).
-* BIS, “Trading in the DeFi era: automated market-maker” (2021).
-* Uniswap v3 Core whitepaper (2021), for concentrated-liquidity implementation mechanics.
+<references />
 
 [[Category:Technology]]

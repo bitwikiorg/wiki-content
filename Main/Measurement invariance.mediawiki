@@ -1,14 +1,65 @@
-{{Reading depth|base=Measurement invariance}}
+{{Knowledge object
+ |title=Measurement invariance
+ |entity_type=Concept
+ |domain=Statistics, Psychometrics
+ |status=Established
+ |provenance=Meredith (1993); Putnick and Bornstein (2016)
+}}
+{{Reading depth|base=Measurement invariance|current=Core}}
 
-'''Measurement invariance''' asks whether the relationship between the measurements and the underlying construct is comparable across groups, instruments, or occasions. A reading-test score can differ because the students differ in the skill the test targets, because the scoring behaves differently for comparable students, or because of both. Using the same form does not by itself distinguish the explanations.<ref name="meredith">William Meredith (1993), [https://doi.org/10.1007/BF02294825 “Measurement Invariance, Factor Analysis and Factorial Invariance”], ''Psychometrika'' 58:525–543.</ref>
+= Measurement invariance =
+
+== Overview ==
+'''Measurement invariance''' asks whether indicators measure an underlying construct in a comparable way across groups or occasions. The same form can yield different mean scores because the construct differs, because the indicators behave differently at the same construct level, or both. Invariance concerns how the indicators behave, not whether groups have identical underlying scores.<ref name="pb">Diane L. Putnick and Marc H. Bornstein (2016), [https://pmc.ncbi.nlm.nih.gov/articles/PMC5145197/ “Measurement Invariance Conventions and Reporting”], ''Developmental Review'' 41:71–90, “Measurement Invariance Tests” and “Partial Measurement Invariance”; [https://pubmed.ncbi.nlm.nih.gov/27942093/ abstract].</ref>
 
 == Match the check to the comparison ==
-In multi-group models for continuous indicators, a common factor pattern gives a shared account of which indicators measure which factors. Equal loadings give a common unit, and equal intercepts give a common origin under the model. Once the common factor scale is identified, equal loadings and intercepts support a comparison of latent means. Equal residual variances are a stronger constraint and are not generally needed for that comparison. These are distinct questions; a single reliability statistic is not a substitute for testing them.<ref name="pb">Diane L. Putnick and Marc H. Bornstein (2016), [https://doi.org/10.1016/j.dr.2016.06.004 “Measurement Invariance Conventions and Reporting”], ''Developmental Review'' 41:71–90, [https://pmc.ncbi.nlm.nih.gov/articles/PMC5145197/ full text], “Measurement Invariance Tests” and “Partial Measurement Invariance”.</ref>
+In a multi-group factor model with continuous indicators, '''configural''' invariance specifies the same pattern of loadings. '''Metric''' invariance imposes equal loadings on compatible factor scales, aligning the unit without aligning the starting point. '''Scalar''' invariance also imposes equal intercepts. With a common scale identified and those restrictions supported, latent means can be compared under the model. '''Strict''' invariance additionally equates residual variances; this stronger restriction is not generally needed just to compare latent means in this setting. A reliability estimate does not test these restrictions.<ref name="pb" /><ref name="tse">Winnie Wing-Yee Tse, Mark H. C. Lai and Yichi Zhang (2024), [https://link.springer.com/article/10.3758/s13428-023-02247-6 “Does strict invariance matter? Valid group mean comparisons with ordered-categorical items”], ''Behavior Research Methods'' 56:3117–3139, abstract and introduction.</ref><ref name="meredith">William Meredith (1993), [https://www.cambridge.org/core/journals/psychometrika/article/abs/measurement-invariance-factor-analysis-and-factorial-invariance/914A4C29515ACA7E0554B9E79F20D36C “Measurement Invariance, Factor Analysis and Factorial Invariance”], ''Psychometrika'' 58:525–543, abstract (historical framework).</ref>
 
-== What an apparent difference can support ==
-The groups need not have the same underlying scores for measurement to be invariant. Invariance concerns how measurements behave for equal underlying scores, not the distribution of those scores across groups. Compare [[Measurement]], [[Effect size]], and [[Statistical interaction]]. A conclusion should name the groups, times, indicators, restrictions and target comparison; it should not claim that one fitted model settles every question of construct validity or fairness.<ref name="pb" />
+{{#mermaid:
+flowchart TD
+ P["Check the factor pattern"]
+ P --> U["Check the common unit"]
+ U --> O["Check the common origin"]
+ O --> M["If supported: compare means"]
+}}
+'''Reading the diagram:''' Check the configuration first, then loadings (the unit), then intercepts (the origin). The final step is conditional on an identified common scale and supported constraints. It does not assume the means are equal or imply that residual variances match.<ref name="pb" />
+
+== Worked example: Where did the two points come from? ==
+Imagine one indicator from a continuous classroom scoring model. For this illustration, suppose the loading is 2 points per latent unit in both groups. The model-implied score gap (B minus A) is the intercept gap plus twice the latent mean gap. Intercept and score gaps are in points; latent mean gaps are in latent units. The rows are invented alternatives, not observed group results or four competing models fitted to data.
+
+{{Measurement invariance example row|order=1|scenario=Intercept shift only|intercept=2|latent=0|observed=2}}
+{{Measurement invariance example row|order=2|scenario=Latent shift only|intercept=0|latent=1|observed=2}}
+{{Measurement invariance example row|order=3|scenario=Both contribute|intercept=1|latent=0.5|observed=2}}
+{{Measurement invariance example row|order=4|scenario=Opposing shifts cancel|intercept=-2|latent=1|observed=0}}
+{{#cargo_query:tables=Measurement_Invariance_Example
+ |fields=CaseOrder=Case,Scenario=Explanation,InterceptGap=Intercept gap,LatentGap=Latent mean gap,ObservedGap=Score gap
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+}}
+
+The first three rows give the same two-point gap; the fourth shows that a zero gap can hide opposing changes. In this conditional mean model, hold the loading scale fixed and suppose every intercept in B is free. Adding one latent unit to B’s mean and subtracting each item’s loading from its own intercept leaves its model-implied mean unchanged. More observations from that same design cannot resolve the ambiguity. The [[Measurement invariance/Technical#Which parameter carries the two points?|Technical derivation]] shows the general transformation.
+
+== What to report ==
+Name the indicators, groups or occasions, target comparison, and constraints. Explain why any anchor items are defensible and how conclusions change with other plausible anchors. Partial invariance can retain enough justified constraints to identify a comparison without forcing every indicator to match.<ref name="bsm">Barbara M. Byrne, Richard J. Shavelson and Bengt Muthén (1989), [https://www.statmodel.com/bmuthen/articles/Article_027.pdf#page=7 “Testing for the Equivalence of Factor Covariance and Mean Structures: The Issue of Partial Measurement Invariance”], Psychological Bulletin 105(3):456–466, p. 462, “Testing for Differences in Factor Mean Structures”.</ref> Better fit alone does not establish that the retained anchors are sound. This is a conditional measurement result, not a verdict on construct validity or fairness.<ref name="pb" />
+
+Ordered categories use thresholds and different identification conditions. A condition for comparing latent means need not justify comparing observed ordinal score means. Tse and colleagues also distinguish binary from polytomous indicators in their simulation study.<ref name="tse" />
+
+== Relation to measurement ==
+[[Related to::Measurement]] assigns values under a stated procedure. Measurement invariance asks a narrower question: whether the indicators have sufficiently comparable relationships to a construct for the intended comparison. Using the same procedure, or describing a difference with an [[Effect size|effect size]], does not by itself answer that question.
+
+== Knowledge graph ==
+{{#knowledgegraph:nodes=Measurement invariance|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+{{#ask:
+ [[Related to::Measurement invariance]]
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic links are recorded in this index.''
+}}
 
 == References ==
 <references />
-
 [[Category:Mathematics]]

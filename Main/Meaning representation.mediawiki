@@ -1,107 +1,61 @@
-{{Source status|status=Wave 3 compiled article|note=Formal/computational meaning-representation concept grounded in semantics and computational-linguistics literature.}}
 {{Knowledge object
  |title=Meaning representation
  |entity_type=Concept
  |domain=Linguistics, Computer science
  |status=Established
- |provenance=V2 public corpus; Wave 3 compiled context
+ |provenance=Sadeddine, Opitz and Suchanek (2024); Banarescu et al. (2013)
 }}
 {{Reading depth|base=Meaning representation|current=Core}}
 
 = Meaning representation =
 
 == Overview ==
-A '''meaning representation''' is a formal or structured representation intended to encode aspects of the meaning or content of linguistic expressions.
+A '''meaning representation''' is a structured description of selected aspects of what language expresses. It can identify participants and their roles, distinguish an event from its negation, or show how a phrase takes scope over another. The distinctions depend on the representation scheme. A representation can make an interpretation explicit without establishing that the interpretation is correct or that the described event happened.<ref name="survey">Zacchary Sadeddine, Juri Opitz and Fabian M. Suchanek (2024), [https://aclanthology.org/2024.naacl-long.159/ ''A Survey of Meaning Representations – From Theory to Practical Utility''], §§4.3–4.4 and 5.</ref>
 
-Meaning representations make selected semantic information explicit so that it can be interpreted, compared, queried, reasoned over, or processed computationally.
+== Worked example: Same roles, different claim ==
+“Ada wrote the program” and “The program was written by Ada” place the participants in different positions. In the small teaching notation below, both keep Ada as the agent and the program as the theme. “Ada did not write the program” keeps those same slots but negates the event. The notation is illustrative, not an Abstract Meaning Representation (AMR) annotation or a record of what Ada actually did. AMR similarly records selected predicate–argument relations and has an explicit polarity marking, but its actual labels and conventions depend on its annotation scheme.<ref name="amr">Laura Banarescu et al. (2013), [https://aclanthology.org/W13-2322/ ''Abstract Meaning Representation for Sembanking''], §3, pp. 179–180; limitations in §4, p. 183.</ref>
 
-No representation is a neutral transcription of “the meaning itself.” Every formalism chooses what distinctions to encode and what to omit.
+{{Meaning representation example row|order=1|utterance=Ada wrote the program.|event=Write|agent=Ada|theme=The program|polarity=Affirmed}}
+{{Meaning representation example row|order=2|utterance=The program was written by Ada.|event=Write|agent=Ada|theme=The program|polarity=Affirmed}}
+{{Meaning representation example row|order=3|utterance=Ada did not write the program.|event=Write|agent=Ada|theme=The program|polarity=Negated}}
+{{Meaning representation example row|order=4|utterance=Bo wrote the program.|event=Write|agent=Bo|theme=The program|polarity=Affirmed}}
+{{#cargo_query:tables=Meaning_Representation_Example
+ |fields=CaseOrder=Example,Utterance=Utterance,EventType=Event,AgentRole=Agent,ThemeRole=Theme,EventPolarity=Polarity
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+}}
 
-== Why represent meaning? ==
-Natural-language strings can be ambiguous and structurally variable.
+{{#mermaid:
+flowchart TD
+ U["Read the utterance"]
+ U --> R["Record the event and roles"]
+ R --> P["Record whether it is negated"]
+ P --> C["Compare roles and polarity together"]
+}}
+'''Reading the diagram:''' Separate the event type and its roles from whether writing is affirmed or negated. In the table, examples 1 and 2 have different IDs and utterance text but match on event type, agent, theme, and polarity. Example 3 matches on the roles but not polarity; example 4 matches on the event type and polarity but not the agent. The Event column labels a type of action, not a verified occurrence. Counting affirmed rows naming Ada gives two utterances, but the table alone does not establish that any writing occurred.
 
-A meaning representation can normalize selected distinctions across surface forms.
+== What the notation leaves out ==
+A logical form can expose differences in scope. For example, “Not every visitor signed” denies that all visitors signed; “No visitor signed” rules out any visitor signing. The four rows above cannot encode that quantifier distinction. Discourse Representation Theory uses structures with referents and conditions, including embedded structures, to model dependencies such as which entity a later pronoun can refer to. AMR instead organizes selected semantic information as a labeled graph. A graph edge and a discourse accessibility condition need not express the same things.<ref name="drt">Hans Kamp, Josef van Genabith and Uwe Reyle (2011), [https://www.ims.uni-stuttgart.de/archiv/kamp/files/2011.kamp.van.genebith.reyle.discourse.representation.theory.handbook.pdf#page=11 Discourse Representation Theory], pp. 134–135.</ref><ref name="survey" /><ref name="amr" /> The [[Meaning representation/Technical#Design dimensions|Technical discussion of design dimensions]] explores what different schemes make explicit.
 
-For example:
-
-<blockquote>Ada wrote the program.</blockquote>
-
-and
-
-<blockquote>The program was written by Ada.</blockquote>
-
-differ syntactically but can share an underlying event relation in a semantic representation.
-
-== What can be represented? ==
-Depending on the formalism, a representation may encode:
-
-* entities and variables;
-* predicates and relations;
-* events and participants;
-* quantification;
-* negation;
-* tense and aspect;
-* modality;
-* reference;
-* semantic roles;
-* discourse relations;
-* scope;
-* presupposition or discourse state.
-
-No single system necessarily represents all of these.
-
-== Logical forms ==
-Formal semantics can translate linguistic expressions into logical representations.
-
-A simplified example:
-
-<pre>
-∃x (program(x) ∧ wrote(Ada,x))
-</pre>
-
-Logical forms support explicit inference when their semantics is defined, but they require decisions about ontology, scope, reference, and granularity.
-
-== Graph representations ==
-Some computational formalisms represent meaning as graphs.
-
-Nodes can represent entities, events, or concepts; edges can represent semantic roles or relations.
-
-Abstract Meaning Representation (AMR) is one prominent graph-based framework, but it is one representation scheme rather than a universal semantic standard.
-
-== Discourse representations ==
-Discourse Representation Theory and dynamic approaches represent discourse referents and conditions across multiple sentences, supporting phenomena such as anaphora and quantification.
-
-This differs from a sentence-level predicate graph.
-
-== Semantic parsing ==
-'''Semantic parsing''' maps language into a target meaning representation.
-
-Its evaluation therefore depends on the target formalism. A parser can score highly against annotations while the representation itself still omits pragmatic, contextual, or world knowledge.
+A semantic parser maps an utterance to a target representation.<ref name="slp">Daniel Jurafsky and James H. Martin (2026), [https://web.stanford.edu/~jurafsky/slp3/H.pdf#page=1 Speech and Language Processing, 3rd ed. draft, Appendix H], pp. 1–2.</ref> Agreement with a reference annotation measures performance relative to those annotation choices. It cannot establish that omitted details, such as a speaker’s implied intention, were recovered. A dense vector can carry information useful to a parser without itself exposing an explicit event, its participants, or its polarity.<ref name="survey" />
 
 == Relation to knowledge representation ==
-[[Knowledge representation]] models knowledge about a domain or world.
+[[Related to::Knowledge representation]] concerns how knowledge about a domain is modeled. The utterance representation might record that a sentence affirms Ada’s authorship; a domain model might record the author of a program after checking an independent source. The first is a record about an interpretation, not by itself evidence for adding that authorship as a verified fact.
 
-Meaning representation models the interpreted content of linguistic expressions.
+== Knowledge graph ==
+{{#knowledgegraph:nodes=Meaning representation|properties=Related to|depth=1|width=100%|height=350px}}
 
-The two can connect—for example, a semantic parser can map an utterance into a knowledge-base query—but they are not the same problem.
-
-== Relation to embeddings ==
-Learned vectors can encode semantic information, but a dense embedding is not automatically a symbolic meaning representation.
-
-A symbolic formalism usually exposes named structure and relations; an embedding distributes information across numeric dimensions.
-
-Hybrid systems can use both.
-
-== Epistemic notes ==
-Meaning representations are task- and theory-dependent.
-
-Different representations can preserve different aspects of the same utterance. Inter-annotator disagreement, parser error, underspecification, and ontology mismatch are normal engineering and scientific concerns.
+== Incoming semantic relationships ==
+{{#ask:
+ [[Related to::Meaning representation]]
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic links are recorded in this index.''
+}}
 
 == References ==
-* Rania Sadeddine, Juri Opitz & Fabian M. Suchanek, “A Survey of Meaning Representations – From Theory to Practical Utility”, NAACL 2024.
-* Daniel Jurafsky & James H. Martin, ''Speech and Language Processing'', semantic-representation chapters.
-* Hans Kamp & Uwe Reyle, ''From Discourse to Logic''.
-* Abstract Meaning Representation and semantic-parsing literature.
-
+<references />
 [[Category:Linguistics]]
 [[Category:Computer science]]

@@ -105,7 +105,7 @@ Codification emphasizes explicit capture in documents, databases, templates, or 
 
 Personalization emphasizes connecting people to people. Expert directories, mentoring, communities of practice, consultations, and collaborative problem solving are useful when context and tacit expertise dominate.
 
-Most real organizations require both.
+In their study of consulting firms, health care providers, and computer manufacturers, Hansen, Nohria, and Tierney reported different emphases: codification for relatively standardized offerings and person-to-person exchange for highly customized work. They recommended choosing a primary strategy to suit the business, not assuming both deserve equal emphasis.<ref name="hansen">[https://pubmed.ncbi.nlm.nih.gov/10387767/ Hansen, M. T., Nohria, N., and Tierney, T. (1999), “What's your strategy for managing knowledge?” Harvard Business Review 77(2), 106–116, 187; indexed abstract.]</ref>
 
 Over-codification can create large repositories of stale or low-value material. Over-reliance on personalization can create bottlenecks around experts and make knowledge disappear when people leave.
 
@@ -188,6 +188,33 @@ Task-centered measures can include:
 * user confidence calibrated against correctness.
 
 Evaluation should use representative tasks and independent outcome review.
+
+=== Worked example: finding a checklist is not applying it ===
+
+Suppose a library wants to know whether staff followed its current checklist for setting up a reading room. Alavi and Leidner distinguish retrieval from application (pp. 124–125, 129) and note that documented guidance can lose its applicability as circumstances change (p. 122).<ref name="alavi" /> The following example uses that distinction; the library and its records are fictional.
+
+Start with the checklist returned by search. Check its version against the maintained copy and confirm that its scope covers the room and the planned setup. If it is superseded or out of scope, find the applicable guidance instead. If it applies, check the setup log for an entry tied to this task and checklist version. An entry can document use without proving that the setup was correct; no entry means use was not documented, not that staff necessarily skipped the checklist.
+
+{{#mermaid:graph TD;
+ A["Record found"] --> B["Check scope/version"];
+ B --> C["Find guidance"];
+ B --> D["Fits this task"];
+ D --> E["Check for use"];
+ E --> F["Use recorded"];
+ E --> G["Use unknown"];
+}}
+
+'''Reading the diagram:''' Finding the record starts two different checks. Decide if it applies before using a log to decide whether its use was documented.
+
+{{Knowledge management reuse case row|order=1|record=Archived checklist|context=Superseded|evidence=Find the current version before reuse}}
+{{Knowledge management reuse case row|order=2|record=Current checklist|context=Fits this room and setup|evidence=No matching log entry; use unknown}}
+{{Knowledge management reuse case row|order=3|record=Current checklist|context=Fits this room and setup|evidence=Matching setup log documents use}}
+{{#cargo_query:tables=Knowledge_Management_Reuse_Case
+ |fields=RecordLabel=Record,ContextCheck=Applicability,UseEvidence=What the evidence tells you
+ |where=_pageName='Knowledge management'
+ |order by=CaseOrder ASC
+ |format=table
+}}
 
 == Security, privacy and intellectual property ==
 
@@ -272,6 +299,8 @@ Common failures include:
 * [[Related to::Information ecology]]
 * [[Related to::Research data management]]
 * [[Related to::Knowledge representation]]
+
+{{#knowledgegraph:nodes=Knowledge management|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
 

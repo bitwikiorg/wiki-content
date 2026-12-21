@@ -3,16 +3,53 @@
  |entity_type=Method
  |domain=Mathematics
  |status=Established
- |provenance=R. A. Fisher, On the Mathematical Foundations of Theoretical Statistics (1922); Penn State STAT 415, Lesson 4
+ |provenance=R. A. Fisher, On the Mathematical Foundations of Theoretical Statistics (1922); MIT 14.381, Lecture 7
 }}
 {{Reading depth|base=Maximum likelihood estimation}}
 
-= Maximum likelihood estimation =
-
 == Overview ==
-'''Maximum likelihood estimation''' selects a parameter of a stated probability model by maximizing the joint probability mass or density of the observed data, considered as a function of the parameter. The same probability model can be read in two directions: varying possible observations at a fixed parameter gives a distribution; varying the parameter at the observed data gives a likelihood. Likelihood is not a probability distribution over parameter values. Fisher's 1922 account called a maximizing value the ''optimum''.<ref name="fisher">[https://doi.org/10.1098/rsta.1922.0009 R. A. Fisher, “On the Mathematical Foundations of Theoretical Statistics”, definitions and §6 (1922)]</ref>
+'''Maximum likelihood estimation''' selects a parameter of a stated probability model that maximizes the joint probability mass or density of the observations. Keep the data fixed and vary the parameter. This reverses the direction of the question asked by a sampling distribution, which keeps the parameter fixed and varies what could be observed. Likelihood ranks parameter values by how well the model accounts for the same data; it is not a probability distribution over those values. Fisher called a maximizing value the ''optimum''.<ref name="fisher">R. A. Fisher (1922), [https://lies.mat.uc.cl/wp-content/uploads/2020/12/Fisher1922.pdf#page=20 ''On the Mathematical Foundations of Theoretical Statistics''], pp. 326–327. [https://doi.org/10.1098/rsta.1922.0009 DOI].</ref><ref name="mit">MIT 14.381, [https://ocw.mit.edu/courses/14-381-statistical-method-in-economics-fall-2018/2eb7af31864f5f340b0b62ec8d3368ab_MIT14_381F18_lec7.pdf Lecture 7: Maximum Likelihood Estimation], §1, p. 1.</ref>
 
-The [[Maximum likelihood estimation/Simple|Simple presentation]] shows how the parameter ranking depends on the allowed model outcomes. The [[Maximum likelihood estimation/Technical|Technical presentation]] compares a smooth interior maximum with an endpoint determined by sample support. [[Method of moments]] asks a different question: which model parameters reproduce selected sample summaries? [[Likelihood ratio]] instead compares likelihoods at specified or fitted alternatives.<ref name="psu">[https://online.stat.psu.edu/stat415/Lesson04 Penn State STAT 415, Lesson 4: Maximum Likelihood Estimation, especially Example 4.11]</ref>
+== Worked example: Which blue-token probability fits? ==
+Suppose five draws with replacement are independent and each has the same unknown probability ''p'' of returning a blue token. The observed sequence is blue, blue, blue, nonblue, nonblue. Its probability under a proposed ''p'' is <math>p^3(1-p)^2</math>. If we had recorded only the count of blue draws, the probability would be ten times as large at every ''p'', because ten orders have that count. The two likelihoods rank ''p'' the same way; the record of exactly which outcome was observed still matters for interpreting the numbers.<ref name="fisher" /><ref name="psu">Penn State STAT 415, [https://online.stat.psu.edu/stat415/Lesson04 Lesson 4: Maximum Likelihood Estimation], §4.3, Examples 4.10 and 4.11; [https://stats-web.quarto.pub/stat_415_q_dev/Lesson04.html#maximize-the-likelihood-directly-support-parameters course-text copy].</ref>
+
+{{Maximum likelihood estimation example row|order=1|pattern=Three blue, two nonblue|p=0.4|likelihood=0.02304}}
+{{Maximum likelihood estimation example row|order=2|pattern=Three blue, two nonblue|p=0.6|likelihood=0.03456}}
+{{Maximum likelihood estimation example row|order=3|pattern=Three blue, two nonblue|p=0.8|likelihood=0.02048}}
+{{Maximum likelihood estimation example row|order=4|pattern=All five blue|p=0.8|likelihood=0.32768}}
+{{Maximum likelihood estimation example row|order=5|pattern=All five blue|p=1|likelihood=1}}
+{{#cargo_query:tables=MLE_Token_Example
+ |fields=CaseOrder=Entry,ObservationPattern=Observed pattern,CandidateP=Candidate p,LikelihoodValue=Ordered likelihood
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+}}
+
+Compare values only within the same observed pattern. For three blues, 0.6 wins among the three listed candidates. It is also the unique maximum over the entire interval from 0 to 1, not merely the best of the entries: the log likelihood is strictly concave in the interior and its derivative vanishes at 0.6, while both endpoints give zero likelihood. For five blues the likelihood is <math>p^5</math>, which increases all the way to 1. If the model excludes exactly 1, there is no maximizing value: every permitted value can be improved by moving closer to 1. Neither result is a posterior probability or a guarantee about future draws.<ref name="psu" /><ref name="mit" />
+
+{{#mermaid:graph TD;
+ A["Fix the observed draws"] --> B["Check the interior"];
+ B --> C["Check the endpoints"];
+ C --> D["Compare the likelihoods"];
+}}
+'''Reading the diagram:''' Checking the interior finds the peak at 0.6 for three blues; checking the endpoints confirms both have zero likelihood. An all-blue record pushes the estimate to the endpoint, where the existence of a maximum depends on whether that endpoint is allowed.
+
+== When a maximum needs more than differentiation ==
+A maximum can occur at a support boundary. In the [[Maximum likelihood estimation/Simple|Simple explanation]], the uniform cutoff must include the largest observation for it to have positive density. The [[Maximum likelihood estimation/Technical#An interior maximum and an endpoint|Technical worked example]] spells out the role of the endpoint convention. For each fixed cutoff, including or excluding the endpoint in the density gives the same sampling distribution, because a single point has zero probability. With the data held fixed and the cutoff moved across the observed maximum, those density conventions can differ exactly at the candidate cutoff that matters. Including the endpoint gives an attained maximum in that example; excluding it leaves only a supremum. The distinction matters when reading Example 4.11, which displays a strict support inequality but places its estimate at equality.<ref name="psu" />
+
+For dependent observations, use the joint model rather than multiplying marginal probabilities. A [[Likelihood ratio|likelihood ratio]] compares two likelihood values for the same data; a Bayesian posterior instead combines the likelihood with a prior. The [[Related to::Method of moments]] estimates parameters by matching chosen sample summaries to model moments, so it can give a different answer. Even an attained maximum only identifies the best-fitting parameter under the chosen model and criterion. Under suitable conditions, an estimator based on a misspecified model can converge to the unique parameter that minimizes Kullback–Leibler divergence from the data distribution, without containing that distribution itself.<ref name="mit" /><ref>Halbert White (1982), [https://doi.org/10.2307/1912526 ''Maximum Likelihood Estimation of Misspecified Models''], §2, Theorem 2.2, p. 4; [https://faculty.utrgv.edu/diego.escobari/teaching/Econ8370/Papers/White%281982%29Econometrica-Corey.pdf#page=5 original article scan].</ref>
+
+== Knowledge graph ==
+{{#knowledgegraph:nodes=Maximum likelihood estimation|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+{{#ask:
+ [[Related to::Maximum likelihood estimation]]
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic links are recorded in this index.''
+}}
 
 == References ==
 <references />

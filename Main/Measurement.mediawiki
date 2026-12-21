@@ -32,12 +32,14 @@ A measurand needs sufficient specification.
 "The temperature" can be ambiguous unless location, time, physical system, and measurement conditions are clear.
 
 == Measurement process ==
-{{#mermaid:graph LR;
-M["Specified measurand"] --> O["Observations and indications"];
-R["References and calibration"] --> F["Measurement model"];
-O --> F;
-F --> Y["Measured value and uncertainty"];
+{{#mermaid:
+flowchart TD
+ M["Specify the quantity"]
+ M --> O["Observe the indication"]
+ O --> F["Apply the calibrated model"]
+ F --> Y["Report value and uncertainty"]
 }}
+'''Reading the diagram:''' Define the quantity first. Record the instrument indication, use the relation to reference values to interpret it, then report the measured value and its uncertainty.
 ''Calibration concerns the relation between reference values and indications. The report depends on what is measured, not just the reading.''<ref>JCGM, [https://jcgm.bipm.org/vim/en/2.39.html <i>International Vocabulary of Metrology</i>, §2.39: calibration] and [https://jcgm.bipm.org/vim/en/2.9.html §2.9: measurement result].</ref>
 
 Each stage can introduce uncertainty or bias.
@@ -80,7 +82,21 @@ Calibration is not identical to adjustment. An instrument can be calibrated with
 === One reference can hide a scale error ===
 Suppose a length gauge displays 10.020 mm on every reading of a reference with an assigned length of 10.000 mm. At that length, an additive offset of +0.020 mm and a scale error of +0.2% both fit the readings. Even a thousand identical repetitions at that point would not distinguish the two explanations. The gauge has shown no spread at its displayed resolution under these conditions, but agreement among its readings is not agreement with the reference.<ref>JCGM, [https://jcgm.bipm.org/vim/en/2.17.html ''International Vocabulary of Metrology'', §2.17: systematic measurement error] and [https://jcgm.bipm.org/vim/en/2.21.html §2.21: measurement repeatability].</ref>
 
-At an assigned length of 20.000 mm, the offset model predicts a display of 20.020 mm and the scale model predicts 20.040 mm. A reading of 20.040 mm favors the latter over the former if the comparison is precise enough to resolve the difference. An unknown that displays 15.030 mm would then be estimated at 15.000 mm by dividing by 1.002; subtracting the original offset instead would give 15.010 mm. Two reference lengths distinguish these two proposed corrections, but do not establish that the gauge is linear throughout its range. The corrected result still carries uncertainty from the references, the indications and the calibration model.<ref>JCGM, [https://jcgm.bipm.org/vim/en/2.39.html ''International Vocabulary of Metrology'', §2.39: calibration]. The numerical comparison is illustrative.</ref>
+At an assigned length of 20.000 mm, the offset model predicts a display of 20.020 mm and the scale model predicts 20.040 mm. A reading of 20.040 mm favors the latter over the former if the comparison is precise enough to resolve the difference. An unknown that displays 15.030 mm would then be estimated at 15.000 mm by dividing by 1.002; subtracting the original offset instead would give 15.010 mm. Two reference lengths can distinguish these proposed corrections when the measurement can resolve the prediction gap, but they do not establish that the gauge is linear throughout its range. The corrected result still carries uncertainty from the references, the indications and the calibration model.<ref>JCGM, [https://jcgm.bipm.org/vim/en/2.39.html ''International Vocabulary of Metrology'', §2.39: calibration]. The numerical comparison is illustrative.</ref>
+
+The table compares two different kinds of numbers: a predicted display for a known reference, or an estimated length from an unknown object's display. All values in the table are illustrative and in millimetres.
+
+{{Measurement gauge example row|order=1|scenario=Predicted display|given=10.000 reference|offset=10.020|scale=10.020}}
+{{Measurement gauge example row|order=2|scenario=Predicted display|given=20.000 reference|offset=20.020|scale=20.040}}
+{{Measurement gauge example row|order=3|scenario=Estimated length|given=15.030 display|offset=15.010|scale=15.000}}
+{{#cargo_query:tables=Measurement_Gauge_Example
+ |fields=CaseOrder=Case,Scenario=Result type,GivenValue=Given value,OffsetResult=Offset model,ScaleResult=Scale model
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+}}
+
+Before choosing a correction, ask whether the second measurement can distinguish the 0.020 mm difference between the predictions. On a hypothetical display that rounds to the nearest 0.1 mm, both predictions would read 20.0 mm. That display cannot tell those predictions apart. Even on a finer display, uncertainty in the reference and spread in the readings can leave the comparison unresolved. If a correction is justified and applied, it does not remove uncertainty about the correction itself.<ref name="tn-correction">National Institute of Standards and Technology, [https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-5-combined-standard-uncertainty ''NIST Technical Note 1297'', §5.2: combined standard uncertainty].</ref> See [[Measurement/Technical#Calibration|the Technical explanation of calibration]] for the two steps behind the distinction.
 
 == Accuracy and precision ==
 [[Related to::Accuracy and precision|Accuracy and precision]] describe different properties.
@@ -154,6 +170,18 @@ Reporting the pH of a solution as only “7.0” omits relevant temperature, cal
 
 == Model validity versus precision ==
 A low statistical spread in repeated readings may support repeatability, but does not establish correct calibration, absence of systematic bias or validity of the model that converts signals to the target quantity. When a measured quantity is used as an indirect proxy, the claim also needs evidence that the proxy represents what the study intends to infer.
+
+== Knowledge graph ==
+{{#knowledgegraph:nodes=Measurement|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+{{#ask:
+ [[Related to::Measurement]]
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic links are recorded in this index.''
+}}
 
 == References ==
 <references />

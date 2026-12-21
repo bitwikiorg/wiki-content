@@ -176,6 +176,30 @@ Property graphs use other graph-query languages.
 
 A query can retrieve a chain without claiming that it also holds as a direct edge. For example, the two stated Mars and Planet triples above entail the third under RDFS. A direct type pattern with simple matching need not return it unless the result has been materialized or the query is evaluated under an appropriate entailment regime. In another graph, edges merely named <code>instanceOf</code> and <code>subclassOf</code> do not activate that rule by name alone.<ref>W3C, [https://www.w3.org/TR/rdf-schema/#ch_subclassof RDF Schema 1.1, §§3.3–3.4] and [https://www.w3.org/TR/sparql11-entailment/#RDFSEntRegime SPARQL 1.1 Entailment Regimes, §4].</ref>
 
+=== Worked example: a missing link is not a negative claim ===
+
+Suppose a museum checks whether a particular vase is displayed in Room A. These are three alternative datasets about the same vase and room, not successive observations. One explicitly records the positive relationship. In another, an exact lookup for a stored positive assertion returns no match. Under OWL's open-world semantics, missing information is not automatically false; the relationship might still follow from other axioms.<ref name="owl-open-world">W3C, [https://www.w3.org/TR/owl2-primer/#What_is_OWL_2.3F ''OWL 2 Web Ontology Language Primer'', §2].</ref> A third dataset explicitly makes a negative object-property assertion. Under OWL 2 Direct Semantics, that assertion excludes this vase–room pair from the interpretation of the display relationship; it says nothing by itself about other rooms.<ref name="owl-negative-pair">W3C, [https://www.w3.org/TR/owl2-direct-semantics/#Assertions ''OWL 2 Web Ontology Language Direct Semantics'', §2.3.6, Table 10].</ref>
+
+{{#mermaid:graph TD;
+ Q["Vase in Room A?"] --> P["Asserts yes"];
+ Q --> M["No match"];
+ Q --> N["Asserts no"];
+}}
+
+'''Reading the diagram:''' The three branches compare alternative datasets. A missing stored match is not an explicit negative assertion about the vase and Room A.
+
+{{Knowledge graph display claim row|order=1|dataset=A|status=Positive assertion|reading=Records the vase in Room A}}
+{{Knowledge graph display claim row|order=2|dataset=B|status=No stored match|reading=Lookup alone does not settle the claim}}
+{{Knowledge graph display claim row|order=3|dataset=C|status=Negative assertion|reading=Excludes that pair under OWL 2 Direct Semantics}}
+{{#cargo_query:tables=Knowledge_Graph_Display_Claim
+ |fields=DatasetLabel=Dataset,StoredStatus=Stored status,ScopedReading=What it tells you
+ |where=_pageName='Knowledge graph'
+ |order by=CaseOrder ASC
+ |format=table
+}}
+
+Cargo displays the illustrative outcomes; it does not perform OWL reasoning or verify the vase's real-world location.
+
 == Knowledge graph construction ==
 Construction can involve:
 
@@ -229,6 +253,10 @@ An RDF triple uses a subject, predicate and object, subject to the RDF data mode
 
 == Provenance and proposed edges ==
 An automatically extracted relation should carry its source and the method that produced it. A predicted link from an embedding model is a hypothesis or recommendation until checked, not a logically entailed fact. Semantic edges that are convenient for navigation must not be invented merely to increase graph density. For BITwiki, publication in MediaWiki and a source-controlled static graph projection remain distinct states until the deployed SMW assertions are actually verified.
+
+== Related concepts ==
+
+{{#knowledgegraph:nodes=Knowledge graph|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
 <references />

@@ -6,9 +6,9 @@
  |provenance=ASTM A340 terminology; Jiles and Atherton (1986); MIT electromagnetic energy balance
 }}
 
-= Magnetic hysteresis =
+== Overview ==
 
-'''Magnetic hysteresis''' is the dependence of a material's magnetic response on its previous exposure to a magnetic field. At the same field strength, magnetization can differ depending on whether the field was just increasing or decreasing. Cycling the field often traces a loop. A major loop reaches magnetic saturation in both directions; reversing the field before saturation can produce a smaller minor loop. The loop describes the chosen field history, not a single-valued relation between field and magnetization.<ref name="jiles">D. C. Jiles and D. L. Atherton (1986). [https://www.sciencedirect.com/science/article/pii/0304885386900661 “Theory of ferromagnetic hysteresis.”] ''Journal of Magnetism and Magnetic Materials'', 61, 48–60.</ref>
+'''Magnetic hysteresis''' is the dependence of a material's magnetic response on its previous exposure to a magnetic field. At the same field strength, the magnetic response can differ on different branches of a field cycle. Magnetic hysteresis is one case of the more general phenomenon of [[Hysteresis|hysteresis]]. Cycling the field often traces a loop. A major loop reaches magnetic saturation in both directions; reversing the field before saturation can produce a smaller minor loop. The loop describes the chosen field history, not a single-valued relation between field and magnetization.<ref name="jiles">D. C. Jiles and D. L. Atherton (1986). [https://www.sciencedirect.com/science/article/pii/0304885386900661 “Theory of ferromagnetic hysteresis.”] ''Journal of Magnetism and Magnetic Materials'', 61, 48–60.</ref>
 
 == Reading the axes ==
 
@@ -17,16 +17,55 @@ Magnetic field strength ''H'' and magnetization ''M'' are normally expressed in 
 * '''Remanence''' is the residual response at ''H'' = 0 on a specified return branch, commonly after saturation. The plotted quantity must be named, such as remanent flux density ''B''<sub>r</sub> or remanent magnetization ''M''<sub>r</sub>.
 * '''Coercivity''' characterizes the reverse field required to bring a specified quantity to zero after saturation. The field at which ''B'' = 0 need not equal the field at which ''M'' or ''J'' = 0. The convention should accompany any reported value.<ref name="astm" /><ref name="jiles" />
 
+== Reading two branches at the same field ==
+
+In a fictional rectangular ''B''–''H'' loop, let ''B'' be +0.25 T as ''H'' crosses zero after positive saturation and −0.25 T as ''H'' crosses zero after negative saturation. These two values are signed remanent flux densities in this ideal loop, not magnetic field strengths or measured material data. The example holds ''H'' fixed at zero in the comparison; it changes which branch of the cycle reaches that point.
+
+{{#mermaid:graph TD;
+ H["Same H: 0"] --> P["From positive side"];
+ H --> N["From negative side"];
+ P --> B["+0.25 T"];
+ N --> C["−0.25 T"];
+}}
+'''Reading the diagram:''' The field is zero in both cases, but the prior branch determines whether the flux density in this example is positive or negative.
+
+{{Magnetic hysteresis loop case|order=1|branch=After positive saturation|field=0|flux=0.25}}
+{{Magnetic hysteresis loop case|order=2|branch=After negative saturation|field=0|flux=-0.25}}
+{{#cargo_query:tables=Magnetic_Hysteresis_Loop_Case
+ |fields=CaseOrder=Case,Branch=Return branch,Field=H (A/m),Flux=B (T)
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+}}
+
+To read the horizontal crossing instead, use the point where the specified vertical response is zero. If an ideal rectangle jumps at a vertical edge, that edge is the schematic crossing; a real curve need not make such a jump. When ''H'' is nonzero, ''B'' = 0 implies ''J'' = −μ<sub>0</sub>''H'', not necessarily ''J'' = 0. A reported coercivity therefore needs the vertical quantity named.
+
 == Mechanisms and energy loss ==
 
-In a multidomain material, obstacles can pin [[Magnetic domain|domain walls]] and delay their movement until the field changes enough to overcome the barrier. Magnetization rotation and other irreversible changes can also contribute. A hysteresis loop does not uniquely identify which reversal mechanism produced it.<ref name="jiles" /><ref>National Institute of Standards and Technology. [https://www.nist.gov/programs-projects/magnetic-imaging “Magnetic Imaging.”]</ref>
+In a multidomain material, obstacles can pin [[Magnetic domain|domain walls]] and delay their movement until the field changes enough to overcome the barrier. Magnetization rotation and other irreversible changes can also contribute. A hysteresis loop does not uniquely identify which reversal mechanism produced it.<ref name="jiles" /><ref name="imaging">National Institute of Standards and Technology. [https://www.nist.gov/programs-projects/magnetic-imaging “Magnetic Imaging.”]</ref>
 
-In the scalar, quasi-static case, the magnitude of the area enclosed by a closed ''B''–''H'' loop is the [[Energy|energy]] dissipated per unit material volume per cycle. It is the magnitude of ∮ ''H'' d''B'', in joules per cubic metre. An ideal rectangular loop extending from −100 to +100 A/m and from −0.25 to +0.25 T has area (200 A/m)(0.50 T) = 100 J/m³. This is a geometric example, not an estimate from remanence and coercivity alone for a real loop. At finite rates, measured loss can also include contributions such as eddy currents; report the frequency and field excursion when comparing measurements.<ref name="mit" />
+In the scalar, quasi-static case, the magnitude of the area enclosed by a closed ''B''–''H'' loop is the [[Energy|energy]] dissipated per unit material volume per cycle. It is the magnitude of ∮ ''H'' d''B'', in joules per cubic metre. The same ideal rectangular loop, with schematic bounds extending from −100 to +100 A/m and from −0.25 to +0.25 T, has area (200 A/m)(0.50 T) = 100 J/m³. This is a geometric example, not an estimate from remanence and coercivity alone for a real loop. At finite rates, measured loss can also include contributions such as eddy currents; report the frequency and field excursion when comparing measurements.<ref name="mit" />
+
+== Semantic relationships ==
+[[Related to::Magnetic domain]]
+[[Related to::Hysteresis]]
+
+The [[Magnetic domain|magnetic domain article]] explains how a redistribution of differently oriented regions can alter a bulk response, without making the loop a map of those regions.
+
+== Knowledge graph ==
+{{#knowledgegraph:nodes=Magnetic hysteresis|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+{{#ask:
+ [[Related to::Magnetic hysteresis]]
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic links are recorded in this index.''
+}}
 
 == References ==
 <references />
 
 [[Category:Physics]]
 [[Category:Engineering]]
-[[Related to::Magnetic domain]]
-

@@ -1,23 +1,166 @@
+{{Knowledge object
+ |title=P-value
+ |entity_type=Concept
+ |domain=Mathematics
+ |status=Established
+ |provenance=Wasserstein and Lazar (2016); Fisher (1925); statistical inference and exact discrete reference calculations
+}}
 {{Reading depth|base=P-value}}
 
-A '''p-value''' is the probability, calculated under a specified null model, of a test statistic at least as extreme as the observed one. What counts as extreme depends on the test, and the calculation depends on the design and model assumptions. A p-value is not the probability that the null hypothesis is true, the size of an effect, or the probability of reproducing the result.<ref name="asa">Ronald L. Wasserstein and Nicole A. Lazar, [https://doi.org/10.1080/00031305.2016.1154108 ''The ASA Statement on p-Values: Context, Process, and Purpose''], ''The American Statistician'' 70 (2016).</ref>
+= P-value =
 
-== The reference calculation ==
-Suppose ten independent coin flips give nine heads. The null is a fair coin. For a test specified in advance to detect too many heads, the extreme outcomes are nine or ten heads. Their probability under the null is (10 + 1)/1,024, about 0.0107. For a two-sided test that treats equally large deviations below and above five heads as equally extreme, zero and one head also count. The p-value is then 22/1,024, about 0.0215. The observed flips are identical; the question asked of the null model differs.
+== Overview ==
 
-This tail probability is conditional on fairness and the stated procedure. It does not invert the conditional into the probability of fairness given the observations. A claim about that latter probability requires additional modeling, such as a prior and an alternative in [[Bayesian inference]].
+A '''p-value''' is a probability calculated under a specified null model: it measures how often a test statistic would be at least as extreme as its observed value, according to the test's definition of extremeness. Both the distribution used for the calculation and the choice of what counts as extreme have to be specified. A p-value therefore describes a comparison between observations and a statistical model, not a probability that a scientific hypothesis is true.
 
-== What the number does not settle ==
-A small p-value can reflect a real effect, a failed model assumption, or a chance result. A practically negligible effect can produce a small p-value in precise data. A large value can arise when the test has little [[Statistical power|power]] to distinguish substantial effects from the null. It does not establish [[Equivalence test|equivalence]]. An effect estimate and a [[Confidence interval|confidence interval]] can make the plausible scale of the effect more intelligible, but neither repairs a flawed design.<ref name="asa" />
+A small p-value indicates that the statistic lies in a relatively uncommon part of the specified reference distribution. That interpretation depends on the assumed model, observation scheme, statistic and procedure. It does not identify a causal mechanism for the discrepancy; nor does the number quantify the importance of a difference. These distinctions are central to the American Statistical Association's 2016 statement on p-values.<ref name="pvasa">Ronald L. Wasserstein and Nicole A. Lazar (2016). [https://www.stat.berkeley.edu/~aldous/Real_World/ASA_statement.pdf “The ASA’s Statement on p-Values: Context, Process, and Purpose,” ''The American Statistician'' 70(2), 129–133], §2, p. 131; §3, principles 1–6, pp. 131–132. DOI: 10.1080/00031305.2016.1154108.</ref>
 
-If an investigator [[Multiple testing|tests many outcomes]], [[Sequential analysis|stops after seeing a favorable result]], or selects the tail after looking at the data, an unadjusted calculation for a single prespecified test can overstate the evidence. A p-value threshold can be part of a decision rule with a defined long-run false-rejection rate under its assumptions. Crossing the threshold alone does not decide whether a scientific claim is important, credible, or independently corroborated.<ref name="asa" />
+'''Reading depths:''' [[P-value/Simple|Simple explanation]] · [[P-value/Technical|Technical explanation]]
 
-== See also ==
-* [[Hypothesis]]
-* [[Permutation test]]
-* [[Probability distribution]]
+== Simple explanation ==
+
+Imagine a teacher prepares a hypothetical demonstration with ten independent flips of a fair coin. Before the demonstration, the class agrees to look for unusually many heads. Each particular ten-flip sequence has the same probability if the coin is fair. The students can count how many sequences would yield nine or ten heads. There are eleven, among 1,024 possible sequences.
+
+If the observed count is nine, the p-value for that upper-tail test is eleven divided by 1,024, about 0.011. This calculation asks how rarely the statistic would be at least as high as nine heads under the reference model. It does not tell us that only about 1.1% of coins with such a result are fair. That would require a different question and additional assumptions about how coins were chosen and what alternatives to fairness were possible.
+
+The result changes if, before the demonstration, the class instead agrees to look for unusually many ''or'' unusually few heads. Then outcomes such as zero and one head also belong in the set deemed at least as extreme as the observed nine. The observed flips have not changed; the reference question has. What counts as extreme must belong to the test rather than being improvised to favor the observed direction.
+
+== Technical explanation: the reference distribution ==
+
+Let ''X'' denote hypothetical data drawn under a specified statistical model, ''x'' denote observed data, and ''T'' denote a statistic computed from the data. For a simple null hypothesis specifying one distribution, write that distribution as ''P₀''. If the test declares larger values of the statistic more extreme, the ordinary exact upper-tail p-value is
+
+:<math>p(x)=\Pr_0\{T(X)\geq T(x)\}.</math>
+
+The statistic on the right is a fixed observed value of ''T''. The probability concerns hypothetical observations ''X'' and the statistic they would produce. It is not a probability assigned to the observed data after the fact, nor necessarily the probability of the exact observed statistic. Including the observed statistic in the tail is important in discrete examples.<ref name="pvapts">Simon Shaw (December 2018). [https://warwick.ac.uk/fac/sci/statistics/apts/students/resources/si-notes.pdf ''APTS Statistical Inference''], §§4.2–4.3, Definitions 20 and 22, pp. 41–42; Theorem 15, p. 44; §4.5.2, Theorem 19, p. 49; §4.6.2, p. 50.</ref>
+
+Other tests use smaller values, large absolute deviations from a reference, or another prespecified ordering of outcomes. In a symmetric fair-coin example with mean count five, the two-sided p-value can be defined using the statistic ''|T − 5|''. Its tail includes deviations on both sides at least as large as the observed deviation. This is a valid construction for that model and ordering; there is no universal two-sided construction obtained by simply doubling any arbitrary one-sided probability. For continuous symmetric signed statistics and an absolute-value two-sided ordering, halving the two-sided probability gives the directed one-sided probability only if the observed statistic is in that prespecified direction (or at the center). Fisher discusses this directional distinction in his explanation of the Student t tables.<ref name="pvfisher">Ronald A. Fisher (1925). [https://www.yorku.ca/pclassic/Fisher/Methods/chap5.htm ''Statistical Methods for Research Workers''], Chapter V, §24, p. 107, explanation of signed Student t.</ref>
+
+A statistic and its null reference distribution are both necessary. Different statistics can encode different questions about the same data, and distinct sampling schemes can yield different sampling distributions for the same statistic. A reference distribution may be known exactly, approximated mathematically, or derived under the assumptions of a randomization design. In an approximate calculation, accuracy depends on the assumptions controlling that approximation.
+
+The null hypothesis may specify a set of distributions rather than one parameter value. One valid construction for such a composite null takes the supremum of the corresponding tail probabilities over all null parameter values. This protects the relevant false-rejection bound over the stipulated null family, provided the constituent tests and the probability model satisfy the stated conditions.<ref name="pvapts"/> The details of this construction and its interpretation are considered in the [[P-value/Technical|technical presentation]].
+
+== Worked example: the same data, different tails ==
+
+For a fictional exercise, assume ten independent flips with probability one-half of heads on each flip. A given particular sequence of ten results has probability (1/2)<sup>10</sup> = 1/1,024. If ''K'' is the count of heads, the number of sequences with exactly ''k'' heads is the binomial coefficient
+
+:<math>\binom{10}{k}=\frac{10!}{k!(10-k)!}.</math>
+
+The probability of exactly nine heads is 10/1,024. The probability of ten heads is 1/1,024. For the upper-tail test specified before observing nine heads, both counts qualify, giving (10 + 1)/1,024 = 11/1,024, approximately 0.01074.
+
+For the two-sided statistic ''|K − 5|'', nine heads represents a deviation of four. Counts zero, one, nine and ten have deviations of at least four. Their combined probability is (1 + 10 + 10 + 1)/1,024 = 22/1,024, approximately 0.02148. In contrast, if the predeclared test were for unusually few heads, nine heads has lower-tail probability 1,023/1,024. The tails include the observed count in both directions, so the upper-tail and lower-tail probabilities need not add to one in this discrete model.
+
+{{#mermaid:
+graph TD
+ A[Nine heads] --> B[Upper 11]
+ A --> C[Lower 1023]
+ A --> D[Two-tail 22]
+}}
+
+'''Reading the diagram:''' the three branches represent different prespecified reference questions applied to the same hypothetical observation. Each count has denominator 1,024 under the fair independent model. They are not three independent observations. The arrows show choices of what to count, not effects of seeing nine heads.
+
+The table below records selected possible observations and the corresponding counts of sequences. Every number is calculated from the stipulated fair-coin model rather than taken from recorded experimental data. To obtain the probability associated with any of the three tails, divide its sequence count by 1,024. The rows intentionally include the center and both ends of the distribution to make differences between tail definitions visible.
+
+{{P-value coin reference case|order=1|heads=0|exact=1|upper=1024|lower=1|twosided=2}}
+{{P-value coin reference case|order=2|heads=1|exact=10|upper=1023|lower=11|twosided=22}}
+{{P-value coin reference case|order=3|heads=5|exact=252|upper=638|lower=638|twosided=1024}}
+{{P-value coin reference case|order=4|heads=8|exact=45|upper=56|lower=1013|twosided=112}}
+{{P-value coin reference case|order=5|heads=9|exact=10|upper=11|lower=1023|twosided=22}}
+{{P-value coin reference case|order=6|heads=10|exact=1|upper=1|lower=1024|twosided=2}}
+
+{{#cargo_query:
+ |tables=PValueCoinReferenceCases
+ |fields=Heads=Heads,ExactCount=Exact count,UpperCount=Upper tail,LowerCount=Lower tail,TwoSidedCount=Two-sided tail
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative reference calculations recorded.
+}}
+
+All three tail counts are 1,024 or less. At the center, five heads is not extreme according to the absolute-deviation statistic, and its two-sided tail contains every possible sequence. Its one-sided tails each contain 638 sequences because both include all 252 sequences having exactly five heads. Thus the one-sided tails overlap and the sum 1,276 exceeds 1,024. This also explains why twice the smaller one-sided tail is not automatically a valid probability without handling the discrete reference and chosen ordering. The explicitly specified absolute-deviation calculation avoids that ambiguity in this example.
+
+The observed proportion of heads in the nine-head exercise is 0.9. The difference from the null proportion is 0.4, or forty percentage points. This is a sample discrepancy on a proportion scale, distinct from the tail probability 0.01074. It would be incorrect to describe the discrepancy as 1.074 percentage points or to claim that the actual long-run probability of heads must equal 90%.
+
+== P-values and the probability of a hypothesis ==
+
+The reference calculation is conditional on the null model. If ''H₀'' denotes a specified null hypothesis, a p-value concerns the probability of a reference-tail event under ''H₀''. It is not the reverse conditional probability of ''H₀'' given the observations.
+
+In [[Bayesian inference]], one may assign probabilities to hypotheses and update those probabilities conditional on data using likelihoods and prior probabilities. Such a model needs assumptions about alternatives and their probabilities as well as the null. The observed tail probability alone does not supply those quantities. For example, the same nine-head result can be associated with different posterior probabilities of fairness depending on what alternatives and prior distributions are considered. No unique posterior probability follows from the upper-tail p-value of 11/1,024. The ASA statement explicitly distinguishes a model-based tail probability from a probability that the studied hypothesis is true.<ref name="pvasa"/>
+
+The probability of exactly nine heads under the fair model, 10/1,024, is also not the upper-tail p-value. The latter includes other outcomes declared at least as extreme, in this case ten heads. A likelihood comparison and a tail comparison therefore answer distinct questions. They should not be conflated by referring to both as the probability of the result.
+
+== Decision rules and calibration ==
+
+A p-value can be used in a decision procedure with a predetermined rejection level ''α''. A valid p-value obeys the calibration inequality
+
+:<math>\Pr_\theta\{p(X)\leq u\}\leq u</math>
+
+for every relevant null parameter ''θ'' and every ''u'' between zero and one. When a valid procedure rejects if the p-value is no greater than ''α'', the corresponding probability of false rejection is no larger than ''α'' under the stipulated null. This is an operating characteristic of the test over repetitions under the model, not a probability that a particular rejected null was true.<ref name="pvapts"/>
+
+The bound need not be achieved exactly. In the ten-flip upper-tail example, if a decision rule is specified to reject fairness at p ≤ 0.05, eight heads has upper-tail probability 56/1,024 = 0.0546875 and does not meet that threshold. Nine heads has probability 11/1,024 ≈ 0.01074 and does meet it. The only counts that lead to rejection are nine and ten. Under fairness the exact false-rejection probability is therefore 11/1,024, which is less than the nominal bound 0.05. The difference results from the discrete possible outcomes and the prescribed nonrandomized decision rule.
+
+If a null includes all head probabilities no greater than one-half, the same rule also controls the false-rejection probability across that null family. For a fixed threshold count, increasing the head probability cannot decrease the probability of reaching the threshold. One can see this by assigning each of ten independent hypothetical uniform random numbers to a head whenever it falls below the head probability: raising that probability cannot turn a head into a tail. Hence the greatest rejection probability in this null family occurs at one-half. The rejection rule's upper bound continues to be 11/1,024.
+
+A threshold does not turn the test into a general truth detector. Rejecting the null and estimating a magnitude of disagreement are different tasks. Not rejecting the null does not confirm that the underlying effect is absent. The threshold helps define the operating behavior of a test only when it is applied within the procedure under which it was calibrated.
+
+== Effect size, precision and scientific interpretation ==
+
+A small p-value can be associated with an effect that is quantitatively modest but measured very precisely. A larger p-value can arise with a much greater sample discrepancy in an imprecise experiment. To interpret a finding, an investigator needs to distinguish the statistical discrepancy from its magnitude and relevance.
+
+{| class="wikitable"
+! Quantity
+! Principal question
+|-
+| Effect estimate || How large is the observed difference according to a specified estimator?
+|-
+| P-value || How extreme is the observed test statistic under the declared null reference?
+|-
+| Confidence interval || What range is produced by the stated interval procedure, with its stated coverage behavior?
+|-
+| Statistical power || How often does the procedure reject under a specified alternative?
+|-
+| Decision threshold || Which observed results count as rejection in the defined procedure?
+|}
+
+A [[Confidence interval|confidence interval]] can describe precision under the modeling assumptions of its construction. [[Statistical power]] describes the rejection probability when a specified alternative distribution generates the observations; it is not the probability of a correct rejection conditional on one report. These quantities serve different roles. A large p-value is not by itself evidence that effects are negligible. An [[Equivalence test|equivalence test]] addresses a different question from failure to reject a point-null discrepancy. Assessing practical equivalence requires an explicitly defined notion of acceptable difference and evidence adequate to assess it.
+
+The American Statistical Association emphasizes that p-values must not replace the assessment of study design, effect size, scientific context and transparent reporting.<ref name="pvasa"/> Statistical compatibility with a reference model is only part of the question. A small value could reflect a genuine departure from the null, a violation of the reference assumptions, or an uncommon chance outcome even when the assumptions hold. It does not reveal which explanation is correct.
+
+== Selection, multiplicity and reporting ==
+
+The stated test defines the reference calculation. If the direction of a tail is chosen after observing the statistic, if the procedure stops when a desired threshold is crossed, or if many outcomes are evaluated and only the smallest p-value is reported, a nominal single-test interpretation may no longer describe the procedure that was actually used.
+
+For example, suppose a teacher plans to report either tail of the ten-flip demonstration, selecting whichever one has the smaller p-value after observing the count. Under fairness, counts zero, one, nine or ten satisfy a selected one-sided threshold of 0.05. The probability of that event is 22/1,024, rather than the 11/1,024 for the predeclared upper-tail procedure. In this particular discrete example both probabilities are below 0.05, but the two procedures have different operating characteristics. In general, the behavior must be calculated for the selection rule actually applied.
+
+A planned [[Sequential analysis|sequential analysis]] can account for the way observations accumulate and decisions are made at interim stages. The stopping rule belongs to its own design. [[Multiple testing]] addresses how the interpretation and error control change when multiple claims or comparisons enter a procedure. Simply reporting each individual tail probability with an unqualified threshold can obscure the chance of finding an apparently unusual result among many comparisons. Investigating a scientific [[Hypothesis|hypothesis]] requires the observer to identify the choices that generated the reported statistic.
+
+Useful [[Evidence|evidence]] includes the target question, sample design, null model, test statistic and ordering, analysis and stopping rules, observed statistic, magnitude estimate, uncertainty and relevant alternative analyses. The p-value becomes interpretable within that account. It is neither a measure of the worth of a finding nor a replacement for the underlying record.
+
+== Semantic relationships ==
+
+* [[Related to::Bayesian inference]]
+* [[Related to::Confidence interval]]
+* [[Related to::Hypothesis]]
+* [[Related to::Multiple testing]]
+* [[Related to::Statistical power]]
+
+{{#knowledgegraph:nodes=P-value|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+The table records links asserted elsewhere in the knowledge base. It does not establish causal connections or guarantee that every relevant relationship has already been recorded.
+
+{{#ask:
+ [[Related to::P-value]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
+
 <references />
 
 [[Category:Mathematics]]

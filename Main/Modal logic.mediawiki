@@ -6,74 +6,84 @@
  |status=Established
  |provenance=V2 public corpus; Wave 5 compiled context
 }}
-{{Reading depth|base=Modal logic|current=Core}}
+{{Reading depth|base=Modal logic}}
 
 = Modal logic =
 
 == Overview ==
-'''Modal logic''' extends logical languages with operators that express modes such as necessity and possibility.
+'''Modal logic''' extends the language of [[Related to::Logic|logic]] with operators for modes such as necessity and possibility. Instead of asking only whether a statement is true at the current state, a modal formula can ask whether it is true at all or at some of the states the model relates to that state. In other systems, the states and relation can represent knowledge, belief, time, obligation or action.<ref name="olp-intro">Open Logic Project, ''[https://builds.openlogicproject.org/content/normal-modal-logic/normal-modal-logic.pdf#page=3 Normal Modal Logics]'', §§1.1–1.2.</ref>
 
-Related modal systems formalize knowledge, belief, time, obligation, action, and other intensional notions.
+== Basic operators and possible-world semantics ==
+A Kripke frame consists of a nonempty set of worlds or states ''W'' and a directed accessibility relation ''R''. A model adds a valuation ''V'', which specifies where each propositional variable is true. Write ''wRv'' when ''v'' is directly accessible from ''w''. Some logics constrain ''R''; the definition of a frame alone does not require every state to access itself or have a successor.<ref name="olp-truth">Open Logic Project, ''[https://builds.openlogicproject.org/content/normal-modal-logic/normal-modal-logic.pdf#page=8 Normal Modal Logics]'', §§1.4–1.5, Definitions 1.5–1.6 and Proposition 1.7.</ref> Kripke's early treatment evaluates modal formulas using a binary relation; his 1963 normal model structures start with a reflexive relation, unlike the unrestricted frames used for basic K below.<ref name="kripke">Saul A. Kripke (1963), ''[https://www.filosoficas.unam.mx/~morado/Cursos/17Modal/Kripke1963I.pdf#page=2 Semantical Analysis of Modal Logic I: Normal Modal Propositional Calculi]'', ''Zeitschrift für mathematische Logik und Grundlagen der Mathematik'' 9, 67–96, §§2–2.2. [https://doi.org/10.1002/malq.19630090502 DOI: 10.1002/malq.19630090502].</ref>
 
-== Basic operators ==
-In alethic modal logic:
+* '''□P''' (necessarily ''P'') is true at ''w'' if ''P'' is true at '''every''' state ''v'' with ''wRv''.
+* '''◇P''' (possibly ''P'') is true at ''w'' if ''P'' is true at '''some''' state ''v'' with ''wRv''.
 
-<pre>
-□P  — necessarily P
-◇P  — possibly P
-</pre>
+In this classical relational semantics, ◇P is equivalent to ¬□¬P: there is a successor where ''P'' is true precisely when it is not true that every successor makes ''P'' false. These operators are not probability values. The two tests use the relation and valuation, not likelihoods.<ref name="olp-truth" />
 
-These operators are not probability values.
+== Worked example: the museum lamp ==
+In a fictional museum model, ''P'' means “the lamp is lit.” It is false at states A and C and true at B. The only accessibility arrows are A to B and B to C. In particular, A does not directly access C, and C has no successors. The arrows are stipulated relationships, not measurements of time, likelihood or physical feasibility.
 
-“Necessarily” does not mean “very likely”.
+{{#mermaid:
+graph TD
+  A["A: dark"] --> B["B: lit"]
+  B --> C["C: dark"]
+}}
 
-== Possible-world semantics ==
-Kripke semantics evaluates modal formulas across possible worlds or states connected by an accessibility relation.
+'''Reading the diagram:''' A points to B, B points to C, and C has no outgoing arrow. To evaluate one operator, follow only the outgoing arrows from the state you are testing. At A, B is the only successor and is lit, so □P and ◇P are both true even though ''P'' is false at A. At B, the only successor C is dark, so □P and ◇P are both false. At C, □P is '''vacuously true''': no accessible state makes ''P'' false. But ◇P is false: there is no accessible state that makes ''P'' true. Neither result changes the fact that the lamp is dark at C.<ref name="olp-truth" />
 
-A typical interpretation is:
+For □□P, apply the same rule to the inner □P rather than to ''P''. At A, □□P is false because B fails □P. At B, □□P is true because C passes □P; at C it is vacuously true. Thus A is a counterexample in this model to both □P → P and □P → □□P, for different reasons.<ref name="olp-truth" />
 
-<pre>
-□P is true at world w
-iff P is true at every world accessible from w
-</pre>
+{{Modal logic model row|order=1|state=A|atomic=False|box=True|diamond=True|nested=False}}
+{{Modal logic model row|order=2|state=B|atomic=True|box=False|diamond=False|nested=True}}
+{{Modal logic model row|order=3|state=C|atomic=False|box=True|diamond=False|nested=True}}
+{{#cargo_query:
+ |tables=ModalLogicModel
+ |fields=State=State,AtomicValue=P,BoxValue=□P,DiamondValue=◇P,NestedBoxValue=□□P
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+}}
 
-and:
+== Modal systems and frame validity ==
+Truth at one world uses a particular valuation. A formula is '''valid on a frame''' if it is true at every world for every valuation on that frame. The same frame can support valuations that give different answers to a particular formula at a particular world. In the example, A is not related to itself, and the two displayed arrows lack the direct A-to-C arrow that transitivity would require.<ref name="olp-frames">Open Logic Project, ''[https://builds.openlogicproject.org/content/normal-modal-logic/normal-modal-logic.pdf#page=20 Normal Modal Logics]'', §§2.3–2.4, Definition 2.4, Theorem 2.6 and Corollary 2.8.</ref>
 
-<pre>
-◇P is true at w
-iff P is true at some accessible world
-</pre>
+{| class="wikitable"
+! System !! Standard class of frames
+|-
+| K || No extra condition on ''R''
+|-
+| T || Reflexive: each world relates to itself
+|-
+| S4 || Reflexive and transitive: two successive arrows imply the corresponding direct arrow
+|-
+| S5 || Equivalence relation: reflexive, symmetric and transitive; different equivalence classes need not connect
+|}
+The schema □P → P corresponds to reflexivity; □P → □□P corresponds to transitivity. These are statements about frame validity, not conclusions drawn from one example. K, T, S4 and S5 are standard normal systems, not definitions of the field as a whole.<ref name="olp-frames" /><ref name="olp-systems">Open Logic Project, ''[https://builds.openlogicproject.org/content/normal-modal-logic/normal-modal-logic.pdf Normal Modal Logics]'', §§4.7–4.8, Corollary 4.15 and Theorem 4.17; see also §2.6 on S5 and equivalence relations.</ref>
 
-== Modal systems ==
-Different constraints on accessibility produce different modal logics.
+== Other modalities and ordinary language ==
+Epistemic logic uses modalities for knowledge, doxastic logic for belief, temporal logic for time, deontic logic for obligation and permission, and dynamic logic for action or changes of state. Similar notation need not mean the same interpretation or justify the same axioms.<ref name="olp-intro" />
 
-Well-known normal systems include K, T, S4, and S5.
-
-No single modal system is the definition of modal logic as a field.
-
-== Other modalities ==
-Modal techniques support:
-
-* epistemic logic — knowledge;
-* doxastic logic — belief;
-* temporal logic — time;
-* deontic logic — obligation/permission;
-* dynamic logic — action/program change.
-
-The same formal notation can have different interpretations.
-
-== Modal logic and ordinary language ==
-Natural-language modal expressions involve context, scope, modality type, and pragmatic effects.
-
-Formal modal systems idealize these phenomena rather than reproducing every feature of ordinary modal language.
+In ordinary language, what “must” or “can” means can depend on context: a rule can constrain one reading, while what the speaker knows can constrain another. The scope of a modal operator also matters. The lamp model isolates a formal distinction; it is not a full model of ordinary modal language.<ref name="kratzer">Angelika Kratzer (1977), ''[https://semantics.uchicago.edu/kennedy/classes/s08/semantics2/kratzer77.pdf#page=3 What ‘must’ and ‘can’ must and can mean]'', ''Linguistics and Philosophy'' 1, 337–355, §1, pp. 339–341. [https://doi.org/10.1007/BF00353453 DOI: 10.1007/BF00353453].</ref>
 
 == Related concepts ==
-[[Logic]], [[Formal language]], and [[Description logic]] connect modal systems to general formal syntax/semantics and knowledge representation.
+[[Formal language]] explains how formulas are built, apart from how a model interprets them. A connection to [[Related to::Description logic|description logic]] is more specific: concepts in the basic description logic ALC correspond to formulas in a multimodal version of K, with role names corresponding to distinct modalities. This comparison is about ALC concepts, not an identification of the two fields.<ref name="baader">Franz Baader, Ian Horrocks and Ulrike Sattler (2007), ''[https://www.cs.ox.ac.uk/people/ian.horrocks/Publications/download/2007/BaHS07a.pdf#page=11 Description Logics]'', §3.3.2, author manuscript p. 11.</ref>
+
+== Knowledge graph ==
+{{#knowledgegraph:nodes=Modal logic|properties=Related to|depth=1|width=100%|height=350px}}
+
+{{#ask:
+ [[Related to::Modal logic]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relations recorded.''
+}}
 
 == References ==
-* standard modal-logic texts.
-* Stanford Encyclopedia of Philosophy, modal and epistemic logic entries.
-* Open Logic Project modal-logic materials.
+<references />
 
 [[Category:Philosophy]]
 [[Category:Mathematics]]

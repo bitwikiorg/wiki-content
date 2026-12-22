@@ -1,18 +1,56 @@
 {{Knowledge object
  |title=Minimum spanning tree
  |domain=Mathematics, Computer science
- |provenance=Kruskal (1956), On the Shortest Spanning Subtree of a Graph; Dijkstra (1959), Problem 1
+ |provenance=Kruskal (1956), On the Shortest Spanning Subtree of a Graph; Prim (1957); Dijkstra (1959), Problems 1–2
 }}
 {{Reading depth|base=Minimum spanning tree}}
 
-A '''minimum spanning tree''' connects all vertices of a connected, undirected, weighted graph without a cycle, using the smallest possible sum of selected edge weights. The allowable edges and weights are given. A minimum spanning tree does not ask for the shortest route between a particular pair, and it does not preserve alternative routes if a selected link fails.<ref name="k">Joseph B. Kruskal Jr. (1956), [https://doi.org/10.1090/S0002-9939-1956-0078686-7 ''On the Shortest Spanning Subtree of a Graph and the Traveling Salesman Problem''], ''Proceedings of the American Mathematical Society'' 7(1):48–50.</ref>
+A '''minimum spanning tree''' is a set of edges that connects every vertex of a connected, undirected, edge-weighted graph without forming a cycle and has the smallest possible sum of edge weights among all such trees.<ref name="kruskal1956">Joseph B. Kruskal Jr. (1956). [https://www.cs.yale.edu/homes/lans/readings/routing/kruskal-1956.pdf#page=2 On the shortest spanning subtree of a graph and the traveling salesman problem]. ''Proceedings of the American Mathematical Society'' 7(1): 48–50. Construction A, pp. 49–50. doi:10.1090/S0002-9939-1956-0078686-7.</ref> It minimizes the cost of the selected links taken together, not the length of every route between vertices.<ref name="dijkstra1959">Edsger W. Dijkstra (1959). [https://www.cs.cornell.edu/courses/JavaAndDS/shortestPath/1959dijkstra.pdf A note on two problems in connexion with graphs]. ''Numerische Mathematik'' 1: 269–271. Problems 1 and 2, pp. 269–270. doi:10.1007/BF01386390.</ref> A tree also gives up redundancy: removing any selected edge disconnects it.
 
 == Choosing edges and counting alternatives ==
-Kruskal's method considers edges from lowest to highest weight and adds an edge when its endpoints are in distinct components. The method does not need a particular starting vertex. Ties can yield more than one optimal tree, though a tie alone does not imply more than one. A disconnected graph has no single spanning tree; a minimum spanning forest gives a tree separately for each component.<ref name="k" />
+Kruskal's algorithm starts with no selected edges. At each step it takes a least-weight edge joining two different components. This merges the two components without creating a cycle.<ref name="kruskal1956" /> A tie lets the algorithm choose among equal-weight eligible edges, but it does not guarantee a different optimal tree. For example, if the graph itself is a tree, there is only one spanning tree even when edge weights repeat. If the graph is disconnected, the same procedure produces a minimum spanning forest, with a minimum tree in each component.
 
-Prim's method solves the same objective by growing one connected tree from any starting vertex. At each step it adds a least-weight edge from the current tree to a vertex outside it. Kruskal's method instead grows a forest whose components can merge. The growing-tree rule compares individual edge weights across the boundary, not total routes from the starting vertex as in a [[Shortest path problem|shortest-path calculation]].<ref>Robert C. Prim (1957), [https://doi.org/10.1002/j.1538-7305.1957.tb01515.x ''Shortest Connection Networks and Some Generalizations''], ''Bell System Technical Journal'' 36(6), 1389–1401; see the basic symmetric case.</ref>
+Prim's algorithm starts at any vertex and grows one tree. It repeatedly selects a least-weight edge with one endpoint inside the growing tree and one outside it.<ref name="prim1957">Robert C. Prim (1957). [https://www.worldradiohistory.com/Archive-Bell-System-Technical-Journal/50s/Bell-1957-6.o.pdf#page=73 Shortest connection networks and some generalizations]. ''Bell System Technical Journal'' 36(6): 1389–1401. Construction steps P1–P2, pp. 1391–1392. doi:10.1002/j.1538-7305.1957.tb01515.x.</ref> Unlike a [[Shortest path problem|shortest-path calculation]] rooted at the same starting vertex, its objective is the total weight of the tree, not the distance from that vertex to each destination.<ref name="dijkstra1959" />
 
-In a triangle with edges of weight 2, 2, and 3, the tree of least total weight uses the two edges of weight 2. Yet the least-cost route between the endpoints of the remaining edge costs 3 in the full graph, not 4 as in the tree. Compare the [[Related to::Shortest path problem|shortest path problem]] and [[Related to::Connectivity (graph theory)|connectivity]].<ref>Edsger W. Dijkstra (1959), [https://doi.org/10.1007/BF01386390 ''A Note on Two Problems in Connexion with Graphs''], ''Numerische Mathematik'' 1:269–271, Problems 1–2.</ref>
+== Worked example: cheapest tree versus shortest routes ==
+In this fictional three-vertex graph, A–B and B–C each cost 2, and A–C costs 3. The solid links form the minimum spanning tree; the dashed link is the direct A–C alternative.
+
+{{#mermaid:
+graph TD
+  A((A)) ---|2| B((B))
+  B ---|2| C((C))
+  A ---|3| C
+  linkStyle 2 stroke-dasharray: 5 5
+}}
+
+'''Reading the diagram:''' The minimum spanning tree uses A–B and B–C: it pays 4 in total, and its only A-to-C route also costs 4. The shortest-path tree rooted at A uses A–B and A–C: it pays 5 in total, but the route from A to C costs only 3. The cheapest connected set of links need not contain the cheapest route between two vertices.
+
+{{Minimum spanning tree comparison row|order=1|tree=Minimum spanning tree|edges=A–B, B–C|total=4|route=4}}
+{{Minimum spanning tree comparison row|order=2|tree=Shortest-path tree rooted at A|edges=A–B, A–C|total=5|route=3}}
+{{#cargo_query:
+ |tables=MinimumSpanningTreeComparison
+ |fields=Tree=Tree,Edges=Selected edges,Total_weight=Total weight,A_to_C_cost=A-to-C cost
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+}}
+
+== Semantic relationships ==
+The [[Related to::Shortest path problem|shortest path problem]] sets a different optimization target. [[Related to::Connectivity (graph theory)|Connectivity]] describes whether vertices can be reached from one another, regardless of whether the selected links minimize weight.
+
+== Knowledge graph ==
+{{#knowledgegraph:nodes=Minimum spanning tree|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+{{#ask:
+ [[Related to::Minimum spanning tree]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relations recorded.''
+}}
 
 == References ==
 <references />

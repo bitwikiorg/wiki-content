@@ -1,21 +1,152 @@
-{{Source status|status=New article draft|note=Two-localization editorial correction; expert and CI validation pending.}}
 {{Knowledge object
  |title=Operating system kernel
  |entity_type=Concept
  |domain=Computer science
  |status=Established
- |provenance=Linux kernel documentation; Klein et al. (2009)
+ |provenance=Linux kernel documentation; Linux man-pages; Klein et al. (2009); QNX Neutrino 6.3 documentation
 }}
+{{Reading depth|base=Operating system kernel}}
 = Operating system kernel =
 {{:Operating system kernel/Simple}}
 
 == Reading depths ==
 [[Operating system kernel/Simple|Simple explanation]] · [[Operating system kernel/Technical|Technical explanation]]
 
-== Related knowledge ==
-[[Related to::Operating system|Operating system]] describes the broader software system; [[Related to::Computer architecture|Computer architecture]] provides hardware execution and privilege mechanisms; [[Related to::Computer security|Computer security]] addresses protection beyond the kernel boundary. These are contextual relationships, not identity or subclass assertions.
+== The kernel as a coordination boundary ==
+
+An operating system kernel is the privileged core of an operating system. It mediates resource allocation and operations requiring greater authority than ordinary applications. The boundary between what executes inside the kernel and what operates as an external service is a design choice. The kernel's responsibility for managing a resource is distinct from its supplying every service associated with that resource.
+
+A running application is not merely a file of program instructions. Its execution has state, including a context of execution and relationships to resources. Many applications rely on higher-level operating-system [[Software|software]] that does not itself belong to the kernel. The kernel coordinates the underlying execution and resource changes that those components require. A kernel is therefore neither the entire operating system nor a synonym for a processor.
+
+The Linux 6.12 documentation organizes core kernel interfaces into, among other topics, entry and exit handling, coordination of concurrent execution, hardware management and memory management.<ref name="linuxcore">Linux kernel project, [https://www.kernel.org/doc/html/v6.12/core-api/index.html Core API Documentation], Linux 6.12, sections “Low level entry and exit”, “Concurrency primitives”, “Low-level hardware management” and “Memory management”.</ref> These groupings describe one implementation rather than prescribe an arrangement for every kernel.
+
+It is useful to distinguish three related questions:
+
+* '''Mechanism''' concerns what the system is capable of doing, such as providing an address space or changing the executing task.
+* '''Policy''' concerns how choices among permitted actions are made, such as deciding which eligible execution context receives processor time.
+* '''Interface''' concerns the contract between components, including what requests and results mean.
+
+These are not necessarily separate physical modules. A single component may implement mechanisms and policy together, but their distinction allows changes in scheduling rules or system organization to be discussed without confusing them with the underlying capability.
+
+== Services and boundaries ==
+
+=== Execution and time sharing ===
+
+In a process-and-thread model, a process represents an execution environment; a thread is one context of execution within that environment. The IEEE/Open Group 2017 POSIX interface specification, for example, describes thread creation within a process.<ref name="posix2017">IEEE and The Open Group, IEEE Std 1003.1-2017, reproduced in the [https://man7.org/linux/man-pages/man3/pthread_create.3p.html POSIX Programmer's Manual], “Description”, opening paragraph (the reproduced 2017 edition; no implementation instruction or newer-edition claim).</ref> An operating system may coordinate many threads or other execution entities at once. On a computer with one processor execution context available, only one such entity can execute there at a given instant; scheduling can interleave the work over time. On multiple processor execution contexts, several may execute concurrently. Concurrent progress and simultaneous physical execution are therefore not interchangeable descriptions.
+
+The Linux scheduling manual describes scheduling as the kernel's choice among runnable threads, with policy and priority participating in the decision.<ref name="linuxsched">Linux man-pages project, [https://man7.org/linux/man-pages/man7/sched.7.html sched(7): overview of CPU scheduling], “Scheduling policies”, introductory paragraph.</ref> A runnable thread may be eligible to execute even when it is not currently executing. A blocked thread, by contrast, is awaiting a condition needed to resume. The detail of these states and how they are recorded varies between systems.
+
+Processor time, waiting time and elapsed time describe different quantities. A program may run briefly and then wait for an external operation for much longer; its elapsed duration does not equal the processor time attributed to it. Similarly, elapsed time spent in the kernel need not all be time charged to the application.
+
+=== Requests across the system interface ===
+
+The software interface through which a program requests a protected system service may be described independently of its implementation. A system call is an entry into the kernel's service interface, not a generic name for all functions supplied to an application. The Linux introductory system-call documentation distinguishes a system call from a library function that presents it to a caller.<ref name="linuxintro">Linux man-pages project, [https://man7.org/linux/man-pages/man2/intro.2.html intro(2): introduction to system calls], “Description”, opening paragraphs.</ref> Not all calls to library routines require kernel intervention, and an application can also use services delivered by other software components.
+
+The transfer of control across a protection boundary does not itself grant every request. The permitted result depends on the service contract, the requester's authority, the available resource and the system's state. Some requests return an immediate result, whereas others involve a wait or deferred activity. A requested action and a successful completed action must therefore be treated as different events.
+
+Software interfaces also differ between implementations. An application may rely on a standardized or documented interface while its implementation varies across kernels. This distinction supports portability without implying that every internal representation or system-call convention is identical.
+
+=== Memory and persistent state ===
+
+An address space describes the addresses available to an execution environment, rather than identifying a physically separate collection of memory chips. Virtual memory can provide a representation of memory whose arrangement differs from the underlying physical resource. For systems with suitable hardware, the kernel coordinates mappings, controlled sharing and protection.
+
+The Linux 6.12 virtual-memory overview explicitly assumes an available memory-management unit for its account; it describes virtual memory as an abstraction of physical memory supporting protection and controlled sharing.<ref name="linuxvm">Linux kernel project, [https://docs.kernel.org/6.12/admin-guide/mm/concepts.html Concepts overview], Linux 6.12, opening scope and “Virtual Memory Primer”.</ref> Sharing physical storage between address spaces under defined conditions is not the absence of protection. Conversely, nominally separate address spaces are not sufficient evidence of effective isolation if the relevant assumptions fail.
+
+Memory allocation, address translation, access permissions and the persistence of saved information are distinct concerns. An application may have addresses assigned to its use while some information is not currently resident in physical memory. Its saved files may persist after its execution ends, while volatile execution state ordinarily does not. Particular behavior depends on the platform's memory architecture, software interfaces and storage arrangements.
+
+=== Devices and asynchronous events ===
+
+A device may operate independently of the processor's current application work. The kernel and, depending on design, other operating-system services coordinate requests and reactions to events from these devices. The Linux core documentation includes entry and exit routines for system calls and interrupts and separate descriptions of low-level hardware management.<ref name="linuxcore" /> This separation reflects the difference between a program's request and the arrival of an event that may require system attention.
+
+The organization of an input/output service can include layers outside the privileged kernel, such as libraries or other processes. Device service, resource management, and presentation of data to an application are different functions; they need not be supplied by the same component.
+
+== Architecture and placement of services ==
+
+Kernel design places functionality on different sides of the privilege boundary. A monolithic design places a comparatively broad range of operating-system mechanisms and services within the kernel. A microkernel generally provides a smaller privileged foundation, while other components supply services that can execute outside it. Designs need not occupy only these two extremes: a system may combine different placements depending on its service and hardware requirements.
+
+The 2009 seL4 research paper explains its microkernel design in the context of reducing privileged code and placing services such as many device drivers outside the kernel.<ref name="klein2009">Gerwin Klein et al. (2009), [https://isabelle.in.tum.de/~kleing/papers/sosp09.pdf ''seL4: Formal Verification of an OS Kernel''], Proceedings of SOSP 2009, pp. 207–220, abstract and §§1, 2.1, 3.4, 4.5. DOI: 10.1145/1629575.1629596.</ref> A historical example of another arrangement is QNX Neutrino: its version 6.3 system-architecture documentation describes a microkernel foundation providing core POSIX and communication functions, with further services such as file and device input/output supplied by other processes and libraries.<ref name="qnx63">QNX Software Systems, [https://www.qnx.com/developers/docs/6.3.0SP3/neutrino/sys_arch/kernel.html The QNX Neutrino Microkernel], QNX Neutrino 6.3.0 SP3, “Introduction” (historical edition; no claim about present releases).</ref>
+
+The distinction is meaningful because the location of a service changes the interfaces between components and what each privileged component must be trusted to do. However, size and placement alone do not determine performance or correctness. Moving a service outside the kernel can change the amount of privileged code and introduce a different communication boundary. Whether those changes improve a particular system depends on the service behavior, implementation, workload and relevant constraints.
+
+{| class="wikitable"
+! Question
+! Kernel design distinction
+! Evidence needed to evaluate a particular system
+|-
+| What executes with elevated authority?
+| Which mechanisms and services belong to the privileged core?
+| Documented component boundaries for the specified version and configuration
+|-
+| What does a service request mean?
+| What interface contract is exposed independently of internal organization?
+| The applicable interface description and implementation behavior
+|-
+| How does concurrent work progress?
+| Which execution contexts are eligible and how are choices made?
+| The scheduling assumptions and an appropriate observation model
+|-
+| What is established by assurance evidence?
+| Which property has been tested or proved, for which components?
+| The exact property, implementation, system boundary and assumptions
+|}
+
+== Worked example: reading a processor-time record ==
+
+A hypothetical ordinary computer runs two tasks, A and B. Consider a single observed processor over a 10 millisecond interval. In this fictional record, time is partitioned into four disjoint intervals, and all intervals are already classified as execution of A, execution of B, or idle. Each interval starts at the displayed lower time and excludes the upper endpoint, so none is counted twice. For simplicity no separate overhead category is present. This is a record of elapsed processor time, not a specification of a scheduling algorithm.
+
+{{#mermaid:
+flowchart TD
+ A["A: 3 ms"] --> B["B: 2 ms"]
+ B --> C["A: 2 ms"]
+ C --> D["Idle: 3 ms"]
+}}
+
+'''Reading the diagram:''' the four consecutive intervals account for 10 milliseconds; task A appears twice, while the last interval records idle time. The arrows indicate observed temporal succession, not dependencies between tasks.
+
+{{Operating system kernel time case|order=1|interval=0 to 3 ms|activity=Task A|duration=3}}
+{{Operating system kernel time case|order=2|interval=3 to 5 ms|activity=Task B|duration=2}}
+{{Operating system kernel time case|order=3|interval=5 to 7 ms|activity=Task A|duration=2}}
+{{Operating system kernel time case|order=4|interval=7 to 10 ms|activity=Idle|duration=3}}
+
+{{#cargo_query:
+ |tables=OperatingSystemKernelTimeCases
+ |fields=IntervalText=Interval,ActivityText=Recorded activity,DurationMs=Duration (ms)
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+ |default=''No records have been entered for this example.''
+}}
+
+Within this intentionally complete accounting model, the times sum to 3 + 2 + 2 + 3 = 10 ms. Task A accounts for 5 ms (50% of the observation window), B accounts for 2 ms (20%), and idle accounts for 3 ms (30%). The two recorded tasks occupy 7 ms, or 70% of the observed processor time. Their percentages refer to this particular observation window and this definition of attributed time.
+
+The figure also shows why an aggregate utilization value cannot recover the temporal arrangement. A record with the same totals but arranged in a different order could have different first and subsequent execution times. Nor does a greater observed execution fraction establish that task A has higher priority, was favored unfairly, or completed more work. To assess waiting or response time one would require the tasks' readiness and request times. To assess fairness or deadline satisfaction one would additionally require their requirements and the applicable policy. The fictional idle interval does not tell us whether runnable work existed during that period.
+
+The example is an arithmetic demonstration about interpreting a trace. It is not a benchmark, a real scheduling policy, a prediction about a kernel, or a recommendation for the organization of computer resources. In real measurements a consistent clock, observation scope and explicit categories are necessary to distinguish attributed task execution, other activity and idle time.
+
+== Correctness, performance and evidence ==
+
+A kernel can be evaluated in relation to several kinds of property. Functionality is concerned with whether a defined service behaves as intended under stated conditions. Performance concerns measured quantities such as elapsed time or processing rate for a specified workload. Protection concerns constraints on the actions or interactions of components. Evidence of one class of property is not automatically evidence of the others.
+
+The seL4 work reported in 2009 establishes a specific functional-correctness result, relating the kernel's C implementation to an abstract specification under explicit assumptions. The research assumes the correctness of compiler, assembly and hardware; the paper also delimits excluded material such as boot code. Its result is relative to the modeled specification, which is not itself a proof that the specification captures every desirable property.<ref name="klein2009" /> A functional refinement proof is consequently different from an assessment of every deployment, a performance measurement, or a comprehensive proof about all interactions with external components.
+
+The scale of the privileged component may influence the scope of an assurance argument. The relevant boundary depends on the particular property: components outside the kernel may still matter to the correctness or reliability of a wider system. An application can also have defects even when a service faithfully implements its contract. Kernel correctness alone establishes neither universal security nor application-level reliability.
+
+Any performance comparison between kernels needs a specified workload, hardware, version, configuration and measurement definition. Without those details, differences in reported latency or processing rate cannot reliably be assigned to kernel architecture alone. In the same way, evidence about a single platform's interface cannot establish that every kernel implements that interface.
+
+== Semantic relationships ==
+
+These relationships identify related subjects rather than equivalent concepts. The operating system includes the kernel but is not exhausted by it; computer architecture concerns the hardware mechanisms on which execution depends; and computer security considers protection properties of the wider system.
+
+* [[Related to::Operating system]]
+* [[Related to::Computer architecture]]
+* [[Related to::Computer security]]
+
+{{#knowledgegraph:nodes=Operating system kernel|properties=Related to|depth=1|width=100%|height=350px}}
 
 == Incoming semantic relationships ==
+
+Annotations by other knowledge objects may supply recorded relationships toward the kernel. Their presence depends on the wiki's current records and is not an exhaustive map of software dependencies.
+
 {{#ask:
  [[Related to::Operating system kernel]]
  |?Entity type
@@ -25,5 +156,9 @@
  |limit=30
  |default=''No incoming relationships recorded.''
 }}
+
+== References ==
+
+<references/>
 
 [[Category:Computer science]]

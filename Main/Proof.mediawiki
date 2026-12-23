@@ -1,67 +1,185 @@
-{{Source status|status=Wave 5 compiled article|note=Mathematical proof concept grounded in proof theory and mathematical practice.}}
 {{Knowledge object
  |title=Proof
  |entity_type=Concept
  |domain=Mathematics, Philosophy
  |status=Established
- |provenance=V2 public corpus; Wave 5 compiled context
+ |provenance=Mathematical logic, proof theory and mathematical practice
 }}
 {{Reading depth|base=Proof|current=Core}}
 
 = Proof =
 
 == Overview ==
-A '''mathematical proof''' is a rigorous demonstration that a statement follows from accepted assumptions, definitions, previously established results, and permitted rules of inference.
 
-A proof establishes a result relative to its framework.
+A '''mathematical proof''' is a rigorous argument establishing that a stated conclusion follows from specified assumptions, definitions, earlier results and admissible rules of reasoning. Its force is not merely that a conclusion is plausible or that many observations agree with it. The argument establishes the conclusion within its stated scope and assumptions.
+
+A proof differs from a natural-language explanation of why a claim is likely to hold, and from empirical evidence supporting a generalization. An explanation can help a reader understand a proof, but it need not constitute the argument establishing the claim. Observations can suggest a theorem or reveal an error without themselves licensing a universal conclusion.
+
+The relationship between assumptions and conclusions is central to [[Logic|logic]] and [[Deductive reasoning|deductive reasoning]]. A mathematical proof makes this relationship rigorous, whether the argument is expressed in fully formal notation or in a mathematical exposition whose inferential steps can be reconstructed.
+
+== Assumptions, conclusions and rules ==
+
+A proof establishes a stated proposition relative to the assumptions and rules used. An axiom is a statement adopted as a starting point within a formal system. Definitions specify meanings of terms or constructions. Inference rules govern which steps from statements to other statements are permitted in that system.<ref name="pf_mit">Eric Lehman, F. Thomson Leighton and Albert R. Meyer (2015). [https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf ''Mathematics for Computer Science''], MIT course text, Chapter 1, §§1.1, 1.3–1.4, pp. 5–10, counterexamples, axioms and proof; §1.8, pp. 16–17, contradiction; §1.9, pp. 17–19, correctness and clarity; §5.1.1, p. 116, induction.</ref>
+
+{| class="wikitable"
+! Element !! Role in an argument
+|-
+| Assumptions || Starting propositions upon which the argument depends
+|-
+| Definitions || Specify meanings or conditions for the terms being used
+|-
+| Inference rules || License transitions from statements to statements in a specified system
+|-
+| Previously established results || Statements whose proofs or accepted status permit their use under relevant assumptions
+|-
+| Conclusion || The proposition the argument establishes within its scope
+|}
+
+A proof can establish a conclusion conditional on an assumption without establishing that assumption independently. If a proposition follows from an assumption, the existence of the argument does not imply that the assumption is true in every interpretation. That distinction matters particularly when mathematical models are compared with the world they are used to describe.
+
+== Formal derivation and semantic consequence ==
+
+In a formal proof calculus, the notation
+
+:<math>\Gamma\vdash\varphi</math>
+
+states that formula <math>\varphi</math> is derivable from a set of assumptions <math>\Gamma</math> in the specified system. A derivation has a formal structure whose steps are licensed by the rules of that system.<ref name="pf_olp17">Open Logic Project. [https://forallx.openlogicproject.org/bookml/Ch17.html ''forall x: Calgary'', Chapter 17], §17.1, formal proof structure.</ref>
+
+A different notation,
+
+:<math>\Gamma\models\varphi</math>,
+
+expresses semantic consequence in a specified semantics: every interpretation that makes all the assumptions in <math>\Gamma</math> true also makes <math>\varphi</math> true. The interpretation and the language of formulas are part of the meaning of this relation.
+
+Derivability asks whether a conclusion can be established by the rules of a proof system. Semantic consequence asks whether the conclusion must be true in interpretations that satisfy its assumptions. These notions are related but defined differently.
+
+A proof system is sound with respect to a semantics if derivability implies semantic consequence. It is complete with respect to that semantics if semantic consequence implies derivability. These are properties of particular systems and semantics, not claims that every proof calculus is sound or complete simply because it is a calculus. For example, the Calgary logic textbook distinguishes and establishes these two properties for its system of truth-functional logic (TFL).<ref name="pf_olp22">Open Logic Project. [https://forallx.openlogicproject.org/html/Ch22.html ''forall x: Calgary'', Chapter 22, “Soundness and completeness”], soundness and completeness in the TFL system and semantic counterexamples.</ref>
+
+Validity concerns whether a conclusion follows from premises, while truth concerns whether a statement holds in a given interpretation. A logically valid argument can contain a premise that is false in a given interpretation. To infer truth of its conclusion in that interpretation, truth of the premises matters as well as validity of the argument.<ref name="pf_olp2">Open Logic Project. [https://forallx.openlogicproject.org/html/Ch2.html ''forall x: Calgary'', Chapter 2], §§2.2–2.4, validity, interpretation and truth of premises.</ref>
+
+For instance, assume every item in a fictional catalogue is circular and that one particular item belongs to the catalogue. It follows that this item is circular, under those premises. The validity of the argument does not establish that every item in any real catalogue is circular.
+
+== Direct proof and related arguments ==
+
+Mathematical proofs can be organized in different ways. Direct arguments apply definitions and valid deductions to the given assumptions. Case analysis establishes a conclusion in several alternatives that jointly exhaust the relevant possibilities. A proof by contradiction considers an assumption and establishes a contradiction in a context where the permitted rules license the resulting conclusion.
+
+Mathematical induction establishes a proposition indexed by natural numbers using an initial basis and an inferential step connecting an arbitrary index to its successor. The precise form of the assumptions and the induction principle matter. Checking only the initial indices does not supply the induction step.<ref name="pf_mit" />
+
+These strategies are ways of organizing a proof relative to admissible rules; they are not independent definitions of mathematical truth. Logical systems can differ concerning which inference principles are permitted, so their applicability depends on the intended framework.
+
+A simple direct proof illustrates the relation between definition and conclusion. Suppose <math>a</math> and <math>b</math> are even integers. By definition, there are integers <math>m,n</math> such that <math>a=2m</math> and <math>b=2n</math>. Then
+
+:<math>a+b=2m+2n=2(m+n).</math>
+
+Because the sum of integers is an integer, <math>m+n</math> is an integer. By the definition of an even integer, <math>a+b</math> is even. The argument does not rely on a list of examples or on a bound for the sizes of the two integers. It establishes the result for arbitrary integers meeting the two stated assumptions.
+
+== A fictional finite catalogue ==
+
+Consider a purely mathematical illustration concerning four fictional sets of museum catalogue items. Each set has stipulated members, and some members have a mark. The claim for each set is that every member is marked. The counts are exact descriptions of the stipulated sets, not incomplete observational records.
+
+{{Proof catalogue case|order=1|record=A|members=3|marked=3|claim=True}}
+{{Proof catalogue case|order=2|record=B|members=3|marked=2|claim=False}}
+{{Proof catalogue case|order=3|record=C|members=1|marked=0|claim=False}}
+{{Proof catalogue case|order=4|record=D|members=0|marked=0|claim=True}}
+
+{{#cargo_query:
+ |tables=ProofCatalogueCases
+ |fields=CollectionLabel=Set,MemberCount=Members,MarkedCount=Marked,UniversalClaim=Universal claim
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative catalogue sets available.
+}}
+
+{{#mermaid:
+graph TD
+ A["Universal claim"] --> B["Counterexample"]
+ A --> C["Finite cases"]
+ B --> D["Refuted"]
+ C --> E["Coverage"]
+}}
+
+'''Reading the diagram:''' a counterexample refutes a universal claim about its stated domain. An exhaustive finite description can cover every case in a finite domain, but merely checking a nonexhaustive collection of examples does not justify a universal conclusion. The branch labelled coverage indicates coverage, not that every checked case necessarily satisfies the claim.
+
+In set A the count of marked members equals the total number of members, so the universal claim is true. In set B one of the three members is unmarked, which supplies a counterexample. In set C the only member is unmarked, so the claim is false there too.
+
+Set D is empty. Under the usual classical interpretation of universal quantification, the statement that every member is marked is true because there is no member for which it fails. This is called vacuous truth. It does not mean that marked members exist in the set; a statement asserting that at least one member is marked would be false. The analogous logical distinction is between a vacuous universal about an empty predicate within a domain and an existential claim that the predicate has an instance.<ref name="pf_olp23">Open Logic Project. [https://forallx.openlogicproject.org/forallxyyc.html ''forall x: Calgary''], Chapter 23, §23.2, empty predicates and vacuous universals in a nonempty domain.</ref>
+
+The arithmetic of the example depends on knowing the entire stipulated set and the exact marked count. If instead only some members had been examined, matching the count in those examined cases would not establish the claim about the entire set. The distinction is completeness of the covered domain, not simply the number of examined items.
+
+== Counterexamples and conjectures ==
+
+A [[Conjecture|conjecture]] is a proposed mathematical claim whose proof or refutation has not been established in the relevant context. Observed patterns may support a conjecture or suggest how an argument might be structured. They do not by themselves establish a theorem for every member of an unlimited domain.
+
+A counterexample to a universal claim is an object within its stated scope for which the claim fails. A semantic countermodel is an interpretation satisfying the premises of an argument while making the conclusion false. Finding a counterexample or countermodel depends on respecting the precise assumptions, domain and semantics of the assertion.
+
+For example, a number outside the stated domain of a theorem cannot refute a theorem restricted to that domain merely because an associated expression has a different value. A relevant counterexample must satisfy the required premises and contradict the appropriate conclusion.<ref name="pf_mit" />
+
+The existence of a countermodel rules out semantic consequence in the relevant semantics. If a proof system is sound for that semantics, there cannot be a valid derivation within that system of the conclusion from those same premises. This relationship depends on the soundness property and on the exact interpretation under discussion.<ref name="pf_olp22" />
+
+== Proof and empirical evidence ==
+
+Mathematical proof concerns a deductive relationship between assumptions and conclusions. Empirical reasoning concerns the relationship between observations and claims about the world. Both can be rigorous, but they establish different kinds of results.
+
+An observed pattern can increase support for a claim about a process or a mathematical conjecture. The [[Evidence|evidence]] may be strong without constituting a deductive argument that rules out every possible exception. A finite number of observations ordinarily does not establish an unrestricted universal claim.
+
+Conversely, a deductive proof within a model does not itself establish that the model describes reality. It shows what follows under its assumptions. Agreeing with observations and establishing a mathematical theorem about the model are separate questions.
+
+[[Falsifiability]] concerns susceptibility of an empirical claim to possible observations that count against it. Mathematical refutation by a counterexample is a different relation: an object within the theorem's mathematical domain establishes failure of a universal mathematical assertion. The two ideas can illuminate each other without being identical.<ref name="pf_popper">Karl Popper. [https://fenix.ciencias.ulisboa.pt/downloadFile/1688987299217625/Falsiability.pdf ''The Logic of Scientific Discovery''], Chapter 4, §§21–22, pp. 65–66, conceptual distinction between falsifiability and actual falsification; University of Lisbon-hosted extract.</ref>
 
 == Formal and informal proof ==
-A fully formal proof is a derivation in a formal system where each step is licensed by explicit rules.
 
-Ordinary mathematical proofs are usually less explicit.
+A fully formal derivation records expressions and inferences according to explicit rules of a formal system. Ordinary written mathematical proofs commonly use definitions, previously established results, compressed arguments and explanatory language rather than spelling out each elementary formal step.
 
-They omit routine derivations while remaining checkable by competent readers.
+This compression is not necessarily a failure of rigor. A rigorous mathematical argument can be presented at a level appropriate to its readers and subject, provided its reasoning can be reconstructed and justified within the relevant framework. A formalization may identify an ambiguous premise or a missing step in an informal argument, but the existence of additional formal detail does not by itself refute the informal proof.<ref name="pf_mit" />
 
-Therefore:
+Proof theory studies proofs and derivations as mathematical objects.<ref name="pf_bernays">Paul Bernays (1922). [https://www.phil.cmu.edu/projects/bernays/Pdf/BernaysEA.pdf#page=12 “Hilbert’s Significance for the Philosophy of Mathematics”], Carnegie Mellon University-hosted translation collection, compiled p. 13, proof objects as mathematical objects of study.</ref> Different formal calculi may establish the same class of consequences while representing their derivations differently. The structure of a formal derivation can itself become a subject of mathematical analysis.
 
-<pre>
-rigorous proof ≠ fully formal symbol-by-symbol derivation
-</pre>
+Proof checking concerns whether a proposed derivation meets the applicable rules and assumptions, not whether every possible interpretation of its intended subject is accurately represented.
 
-== Direct and indirect methods ==
-Common proof methods include:
+== Verification, validation and scope ==
 
-* direct proof;
-* proof by contradiction;
-* contrapositive proof;
-* mathematical induction;
-* construction;
-* case analysis.
+[[Verification]] can concern whether an argument satisfies a specified formal property or a proof calculus's conditions. Mechanically checked formal derivations provide evidence that the proof object satisfies the checker’s represented rules; the meaning of the result depends on the statement, formalization and assumptions being checked.<ref name="pf_lean">Jeremy Avigad, Leonardo de Moura, Soonho Kong, Sebastian Ullrich and the Lean Community. [https://lean-lang.org/theorem_proving_in_lean4/Introduction/ ''Theorem Proving in Lean 4''], §1.1, conceptual introduction, precise statements and independently checkable proof objects.</ref>
 
-These are strategies for organizing valid reasoning, not separate definitions of proof.
+[[Validation]] may ask a different question, such as whether a model or formal statement adequately represents the intended problem. A derivation verified under assumptions is not an independent validation of the assumptions as descriptions of actual circumstances.
 
-== Proof and evidence ==
-Mathematical proof differs from empirical confirmation.
+The scope of a mathematical proof determines what the proof does and does not establish. Relevant questions include:
 
-Experiments or computations can strongly support a mathematical claim, reveal patterns, or test cases, but finite evidence does not prove a universal theorem unless connected by a valid argument.
+* What exact proposition is being established?
+* Which assumptions, definitions and inferential framework are used?
+* Does each inferential step follow within the chosen framework?
+* Does a counterexample lie within the stated domain and satisfy the premises?
+* Is the claim deductive, empirical, or about the adequacy of a model?
 
-== Proof and verification ==
-Proof assistants can mechanically check formal derivations.
+These distinctions preserve the force of proof without extending it beyond the statement and assumptions for which its conclusion was established.
 
-Human mathematical proof also depends on definitions, abstraction, explanatory structure, and accepted standards of rigor.
+== Semantic relationships ==
 
-== Historical change ==
-Standards of acceptable proof have changed with notation, axiomatization, formalization, and mathematical practice.
+* [[Related to::Conjecture]]
+* [[Related to::Deductive reasoning]]
+* [[Related to::Falsifiability]]
+* [[Related to::Logic]]
+* [[Related to::Verification]]
 
-This does not make proof arbitrary; it means rigor is implemented through evolving explicit norms.
+{{#knowledgegraph:nodes=Proof|properties=Related to|depth=1|width=100%|height=350px}}
 
-== Related concepts ==
-[[Verification]], [[Validation]], [[Falsifiability]], and [[Conjecture]] help separate mathematical proof from empirical and procedural forms of checking.
+== Incoming semantic relationships ==
+
+These authored relationships identify connected topics. They do not establish the validity of a particular mathematical argument.
+
+{{#ask:
+ [[Related to::Proof]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* Encyclopedia of Mathematics, “Proof theory”.
-* Open Logic Project.
-* standard mathematical-proof texts.
+
+<references />
 
 [[Category:Mathematics]]
 [[Category:Philosophy]]

@@ -1,19 +1,134 @@
+{{Source status|status=Source-grounded synthesis|note=Single-qubit state descriptions, ideal basis measurements and theoretical probability examples.}}
 {{Knowledge object
  |title=Qubit
  |entity_type=Concept
  |domain=Physics, Computer science
  |status=Established
- |provenance=John Watrous, IBM Quantum Learning, Basics of Quantum Information, Single Systems
+ |provenance=Schumacher (1995); Watrous (2018); John Watrous, IBM Quantum Learning
 }}
+{{Reading depth|base=Qubit|current=Core}}
 
 = Qubit =
 
-{{:Qubit/Simple}}
+== Overview ==
 
-''Reader localizations:'' [[Qubit/Simple|Simple]] · [[Qubit/Technical|Technical]]
+A '''qubit''' (quantum bit) is an information system described by a two-dimensional complex Hilbert space. It is the quantum counterpart of a classical binary [[Bit|bit]], but specifying a quantum state requires more than selecting the classical value 0 or 1. Its two dimensions describe two orthogonal basis states, not a restriction to only two possible quantum states. A measurement in a specified orthonormal basis has two possible classical outcomes, but their probabilities depend on the quantum state and the basis being measured.<ref name="single">John Watrous, IBM Quantum Learning, ''Basics of quantum information'', Single systems, [https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/single-systems/quantum-information Quantum information], sections “Quantum state vectors”, “Examples of qubit states” and “Measuring quantum states”.</ref>
+
+The qubit is an abstract information-system model rather than a specification of a physical implementation. In Benjamin Schumacher's 1995 paper ''Quantum coding'', the two-level quantum system is identified as the elementary unit of quantum information. The analogy with a bit refers to the role of a two-dimensional state space; it does not mean the qubit consists of two simultaneously accessible classical values.<ref name="schumacher">Benjamin Schumacher (1995), [https://www.cpt.univ-mrs.fr/~verga/pdfs/Schumacher-1995uq.pdf Quantum coding], ''Physical Review A'' 51(4), 2738–2747, pp. 2738–2739 and 2744–2745, doi:10.1103/PhysRevA.51.2738 (original article, university-hosted copy).</ref>
+
+== Pure states and amplitudes ==
+
+For a qubit, the conventional standard basis consists of vectors <math>| 0\rangle</math> and <math>| 1\rangle</math>. They are orthogonal unit vectors. A pure state can be represented by a unit vector with complex coefficients:
+
+:<math>|\psi\rangle=\alpha|0\rangle+\beta|1\rangle</math>
+:<math>|\alpha|^2+|\beta|^2=1</math>
+
+The symbol on each basis vector is a label. The coefficients are amplitudes rather than probabilities. The normalization condition means the squared absolute amplitudes sum to one; it does not require either amplitude to be real or nonnegative. In the standard basis, the Born rule gives the probabilities of observing the respective classical labels:
+
+:<math>p(0)=|\alpha|^2</math>
+:<math>p(1)=|\beta|^2</math>
+
+The crucial distinction is that the amplitudes retain relative phase information. Classical probabilities alone cannot represent that information. A superposition is a linear combination of basis vectors, not a mixture of two pre-existing known classical values.<ref name="single"/>
+
+=== Global and relative phase ===
+
+Multiplying the entire state vector by the same complex number of magnitude one does not change the represented pure state. For example, a vector and its negative have equal outcome probabilities for every measurement on the qubit. This is a change of global phase, meaning an overall factor common to all terms rather than an alteration of their relationship. In contrast, changing the relative phase between the two amplitudes can change the quantum state even when their individual magnitudes are unchanged.<ref name="density">John Watrous, IBM Quantum Learning, ''General formulation of quantum information'', Density matrices, [https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/density-matrices/density-matrix-basics Density matrix basics], sections “Definition” and “Pure states”.</ref>
+
+Consider the two normalized vectors
+
+:<math>|+\rangle=\frac{|0\rangle+|1\rangle}{\sqrt2}</math>
+:<math>|-\rangle=\frac{|0\rangle-|1\rangle}{\sqrt2}</math>
+
+Both give probability one half for each standard-basis outcome, because the squared magnitude of either coefficient is one half. However, their inner product is zero: the two signed contributions cancel. The minus state negates just one coefficient of the plus state. It is not the same as multiplying both coefficients by minus one, which gives another vector representing the plus state.<ref name="single"/><ref name="density"/>
+
+== Measurement and probability ==
+
+The probabilities of a quantum [[Measurement|measurement]] must refer to the measurement specified in the model. For an ideal orthonormal-basis measurement with basis vectors <math>| b_0\rangle,| b_1\rangle</math>, the probability associated with basis label <math>j</math> is
+
+:<math>p(j)=|\langle b_j\mid\psi\rangle|^2</math>
+
+The squared overlap is nonnegative and the two probabilities sum to one. The same state may give a deterministic outcome in one basis and a probabilistic outcome in another. For example, the plus and minus vectors form another orthonormal basis. A plus state measured in that basis yields the plus label with certainty, while a minus state gives the minus label with certainty. They are distinct despite equal probabilities in the standard basis.<ref name="measure">John Watrous, IBM Quantum Learning, ''General formulation of quantum information'', General measurements, [https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/general-measurements/formulations-of-measurements Mathematical formulations of measurements], section “Projective measurements”.</ref>
+
+An outcome label is not a readout of the coefficients of the state vector. Each probability is an assertion within a specified model, and a single observation normally supplies only one label, not its underlying probability distribution. In this respect the distinction between [[Probability|probability]] and a realized outcome is important to the interpretation of quantum information. The two-dimensional mathematical description does not entail that infinitely many distinct classical messages can be read from one qubit.<ref name="single"/><ref name="schumacher"/>
+
+== Mixed states and density operators ==
+
+A normalized vector represents a pure state, but not all quantum states can be described by one such vector. A more general mathematical description uses a density operator <math>\rho</math>, a positive semidefinite matrix with trace one; for a qubit the matrix has two rows and two columns.<ref name="book">John Watrous (2018), [https://johnwatrous.com/wp-content/uploads/TQI.pdf The Theory of Quantum Information], Cambridge University Press, chapter 2, §2.1.2, Definition 2.5 and Eqs. 2.8, 2.12–2.13, and §2.3, Definition 2.34 and Eq. 2.201 (author-hosted original text).</ref>
+
+A pure state has density operator <math>\rho=|\psi\rangle\langle\psi|</math>. Its rank is one. Using the projector of a basis vector, <math>\Pi_j=| b_j\rangle\langle b_j|</math>, both pure and mixed states have the same probability rule in density-operator notation:
+
+:<math>p(j)=\operatorname{Tr}(\Pi_j\rho)</math>
+
+For the pure operator this reduces to the squared overlap above. For a mixture, the density operator is a weighted sum of the operators for the component states, with nonnegative weights summing to one. Because the trace is linear, the outcome probability is the corresponding weighted average of the component probabilities. This averaging is of density operators, not a sum of their state vectors.<ref name="measure"/><ref name="book"/>
+
+=== Why a superposition is not a mixture ===
+
+Suppose an observer is given a qubit that was prepared in the standard basis with equal probability of zero or one, and the choice label is unavailable. Its density operator is the completely mixed state. Compare it with the pure plus state:
+
+:<math>\rho_{\rm mix}=\frac12\begin{pmatrix}1&0\\0&1\end{pmatrix}</math>
+:<math>\rho_+=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}</math>
+
+The diagonal entries are identical; the off-diagonal entries differ. Both have the same probabilities for the standard-basis measurement, but the completely mixed state gives equal probabilities for the alternative plus/minus basis, whereas the plus state gives its own label with certainty. The pure plus matrix has eigenvalues one and zero; the mixture has two equal eigenvalues of one half. Thus a pure state need not have a deterministic outcome in an arbitrary basis, and a 50–50 outcome distribution does not necessarily indicate a mixed state.<ref name="density"/><ref name="measure"/>
+
+An equal mixture of the plus and minus states also gives the matrix <math>\rho_{\rm mix}</math>. Consequently the same density operator may admit distinct ensemble descriptions. Measurements on the qubit alone have the same predicted statistics for these equal mixtures, assuming the preparation label is not part of the available system. This does not assert equality of preparation records or of larger systems. The density operator describes the modeled qubit, not its entire physical history.<ref name="convex">John Watrous, IBM Quantum Learning, ''General formulation of quantum information'', Density matrices, [https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/density-matrices/convex-combinations Convex combinations of density matrices], section “The completely mixed state”.</ref>
+
+== Worked example: what can a measured label distinguish? ==
+
+Consider four hypothetical state descriptions on paper. Basis Z has labels zero and one, and basis X has labels plus and minus, using the vectors defined above. For each row the two measurement distributions are alternative ideal mathematical predictions for independently stipulated identical preparations, not successive measurements of one qubit. The entries are derived probabilities in percent, not experimental frequencies. The probability of the other outcome in each two-outcome basis is 100 minus the probability shown.
+
+{{Qubit basis illustration|order=1|state=Zero pure|zero=100|plus=50}}
+{{Qubit basis illustration|order=2|state=Plus pure|zero=50|plus=100}}
+{{Qubit basis illustration|order=3|state=Minus pure|zero=50|plus=0}}
+{{Qubit basis illustration|order=4|state=Equal mixture|zero=50|plus=50}}
+
+{{#cargo_query:
+ |tables=QubitBasisIllustration
+ |fields=RecordLabel=State,PZeroPercent=Z zero percent,PPlusPercent=X plus percent
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No theoretical basis records available.
+}}
+
+The zero pure state gives a certain zero outcome in Z, but its overlap with the plus vector is one over the square root of two, so the probability of plus in X is one half. For the plus and minus pure states, the squared overlaps with the zero vector are one half; their overlaps with the plus vector are respectively one and zero. The equal mixture gives one half for both tests because either orthonormal basis has two rank-one projectors and its density operator is half the identity. This explains all four rows without assumptions about hardware or empirical performance.<ref name="measure"/><ref name="convex"/>
+
+Rows two, three and four are indistinguishable by their Z probability distributions, whereas their X distributions are different. A fifth description, the negative of the plus vector, has exactly the same probabilities as the plus pure row in every basis because its change is only an overall phase. These distinctions illustrate why [[Information theory|information]] available from a fixed measurement is not equivalent to a full mathematical description of a quantum state.
+
+{{#mermaid:
+flowchart TD
+    A["State description"] --> C["Outcome distribution"]
+    B["Chosen basis"] --> C
+    C --> D["One outcome"]
+}}
+
+'''Reading the diagram:''' the state description and specified measurement basis jointly determine a probability distribution. A single outcome is one realization of that distribution, not an encoding of the complete state. Equal probabilities in one basis need not imply equal quantum states. The distinction matters when a recorded measurement is used as [[Evidence|evidence]] for a claim about the underlying state.
+
+== Semantic relationships ==
+
+* [[Related to::Bit]]
+* [[Related to::Information theory]]
+* [[Related to::Measurement]]
+* [[Related to::Probability]]
+
+{{#knowledgegraph:nodes=Qubit|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+The following links reflect recorded semantic annotations from other knowledge objects, not an exhaustive map of the subject.
+
+{{#ask:
+ [[Related to::Qubit]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
+
+== References ==
 
 <references />
 
 [[Category:Physics]]
 [[Category:Computer science]]
-[[Related to::Bit]]

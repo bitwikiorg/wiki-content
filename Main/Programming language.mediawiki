@@ -1,122 +1,189 @@
-{{Source status|status=Wave 0 compiled rewrite|note=Core article normalized against ACM/IEEE-CS CS2023, formal-semantics literature, language specifications, and Wave 0 shared context.}}
 {{Knowledge object
  |title=Programming language
  |entity_type=Concept
  |domain=Computer science
  |status=Established
- |provenance=V2 public corpus; Wave 0 compiled context
+ |provenance=Programming-language theory, language specifications and computing curricula
 }}
 {{Reading depth|base=Programming language|current=Core}}
 
 = Programming language =
 
 == Overview ==
-A '''programming language''' is a notation and rule system for expressing [[Program (computing)|programs]] and computations. It defines which expressions are well formed and what those expressions mean.
 
-Programming languages range from machine-oriented assembly languages to high-level general-purpose languages and narrow domain-specific languages. Their design affects how programmers represent data, control, abstraction, state, concurrency, and interaction.
+A '''programming language''' is a system of representation and rules for expressing computational behavior. A language describes the forms that can be used to express a program and the meaning associated with those forms under its rules. Allison’s introductory account distinguishes the legal forms of a language from their meanings.<ref name="pl_allison">L. Allison (1987). [https://www.cambridge.org/core/books/abs/practical-introduction-to-denotational-semantics/introduction/E8914861B3622643FC7B14B1978FEFB3 ''A Practical Introduction to Denotational Semantics'', Chapter 1, “Introduction”], pp. 1–5, Cambridge University Press chapter summary, distinction of syntax and meaning; DOI: 10.1017/CBO9781139171892.003.</ref>
 
-== Syntax and semantics ==
-Two foundational dimensions are:
+A [[Program (computing)|program]] is a particular expression or artifact written in a language or other executable representation. The language is the system of conventions by which such artifacts are understood. Different programs may be expressed in the same language, and an analogous behavior may be expressed in more than one language.
 
-* '''[[Syntax]]''' — which sequences or structures count as well-formed language expressions;
-* '''[[Semantics]]''' — what well-formed expressions mean or how they behave.
+A programming language should also be distinguished from the computing system that translates or interprets it. Its rules and conventions specify meanings; an implementation is a system that realizes behavior associated with those rules. The distinction is useful even when a language is described in part through a particular implementation.
 
-A language can have correct syntax while still containing a type error or another semantic violation. Formal language definitions therefore often separate lexical syntax, grammar, static semantics, and dynamic semantics.
+== Syntax, constraints and meaning ==
+
+[[Syntax]] concerns the forms and structural relationships recognized in expressions of a language. A lexical description may distinguish the elementary symbols or tokens, while grammar describes combinations that form larger expressions. Syntax does not itself establish every property of such an expression. The Python language reference, for example, distinguishes lexical and syntactic descriptions.<ref name="pl_python">Python Software Foundation. [https://docs.python.org/3.12/reference/introduction.html ''Python 3.12 Language Reference'', §1, Introduction], §§1.1–1.2, distinction among language and implementation, and lexical versus syntactic descriptions.</ref>
+
+[[Semantics]] concerns meaning. For a programming language, this can include what an expression denotes, what changes in computational state are described, or what behavior is associated with a larger program.
+
+Formal and practical language descriptions can also distinguish constraints on well-formed expressions from the rules describing their behavior. For instance, a syntactically recognizable expression may contain names or types that do not satisfy other requirements of the language. The conditions and terminology vary among languages. The ACM/IEEE-CS/AAAI computer science curriculum distinguishes syntax and static constraints in its coverage of programming languages.<ref name="pl_cs">ACM, IEEE Computer Society and AAAI. [https://csed.acm.org/wp-content/uploads/2025/11/CS2023-Report.htm ''Computer Science Curricula 2023''], Foundations of Programming Languages: FPL preamble and notes; FPL-Types, CS Core items 1–5 and distinctions in typing; FPL-Translation, CS Core items 1, 2, 4 and 7; FPL-Semantics, Non-core items 1 and 4; FPL-Abstraction, Non-core item 17.</ref>
+
+{| class="wikitable"
+! Aspect !! What it concerns
+|-
+| Lexical syntax || Elementary symbols or tokens recognized by the language
+|-
+| Grammar || How forms can be structured or combined
+|-
+| Static semantics || Contextual constraints and meaning-related properties specified independently of ordinary execution
+|-
+| Dynamic semantics || Meaning of behavior during computation, including evaluation or interaction
+|-
+| Implementation || A particular system or realization of the language
+|}
+
+These are related aspects, not universal names for separate stages in every system. A language may define some constraints through its grammar and others through contextual rules. A property that must hold does not always determine when a particular implementation checks or establishes it.
+
+== A fictional museum notation ==
+
+Imagine two fictional notation conventions for museum catalogue cards, labelled M and N. The example uses four invented records containing a notation label, the abstract form label appearing on the card, a stipulated statement about whether the form is recognized, and the declared catalogue meaning, when one is supplied. The form labels are arbitrary names for records, not executable expressions or grammar rules.
+
+{{Programming language notation case|order=1|notation=M|form=Shape A|recognized=Yes|meaning=Archive card}}
+{{Programming language notation case|order=2|notation=N|form=Shape A|recognized=Yes|meaning=Gallery card}}
+{{Programming language notation case|order=3|notation=N|form=Shape B|recognized=Yes|meaning=Archive card}}
+{{Programming language notation case|order=4|notation=M|form=Shape C|recognized=No|meaning=Not assigned}}
+
+{{#cargo_query:
+ |tables=ProgrammingLanguageNotationCases
+ |fields=NotationLabel=Notation,FormLabel=Form,RecognitionStatus=Recognized,MeaningLabel=Declared meaning
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative notation records available.
+}}
+
+The first two records use the same form label, Shape A, but under two different fictional conventions. The declared meanings are different. The first and third records have different form labels and notation labels, but share the declared meaning Archive card. The fourth record states that a form is not recognized under M and supplies no declared meaning.
+
+There are two distinctions in the four records. A form's identity is not sufficient to establish its meaning without the applicable convention. Agreement in a declared meaning does not imply that the forms themselves are identical. A missing declared meaning in the fourth record is not a statement about how a real language implementation handles an invalid expression.
+
+{{#mermaid:
+graph TD
+ A["Form"] --> C["Interpretation"]
+ B["Language rules"] --> C
+ C --> D["Meaning"]
+}}
+
+'''Reading the diagram:''' an interpretation concerns the form together with the language rules; the form alone does not determine the meaning independently of the applicable convention. The diagram describes conceptual relationships, not an interpreter implementation or a procedure for parsing a language.
+
+The catalogue example does not define a real programming language. Its purpose is to separate the representation of an expression from its stipulated interpretation.
 
 == Language and implementation ==
-A programming language is not identical to any one compiler, interpreter, runtime, or virtual machine.
 
-One language can have several implementations. Those implementations may differ in optimization, performance, memory management, supported platforms, extensions, and tooling while aiming to preserve the language's specified semantics.
+A language definition describes the forms, rules and meanings associated with its programs. A language may be represented by a standard, a language reference, a formal specification, or a combination of specifications and reference implementations. These materials express aspects of the language and must not all be confused with the actual system carrying out a computation.
 
-For this reason, labels such as "compiled language" and "interpreted language" can be misleading when treated as intrinsic classifications. Compilation and interpretation are implementation strategies.
+A language implementation realizes some or all of the described language. Different implementations may support the same language definition while using different internal representations and different execution approaches. They may also differ in the language version, permitted extensions or aspects that the language definition leaves to implementations. The Python language reference explicitly distinguishes the language from particular implementations.<ref name="pl_python" />
 
-== Core language concepts ==
-Programming languages commonly provide rules for:
+Compilation refers to translation of a program into another representation. Interpretation refers to carrying out behavior associated with a representation. Intermediate representations, including bytecode in some systems, can participate in these approaches. A single implementation can combine compilation and interpretation or interleave translation with execution.<ref name="pl_cs" />
 
-* names and binding;
-* scope;
-* values and [[Data structure|data structures]];
-* types;
-* expressions and statements;
-* functions/procedures;
-* modules and abstraction;
-* control flow;
-* state and mutation;
-* memory and resource management;
-* exceptions/effects;
-* concurrency or asynchronous behavior;
-* interaction with external systems.
+Labels such as ''compiled'' and ''interpreted'' are therefore more precise when applied to the approaches used by particular implementations, unless the relevant language definition specifically requires an execution strategy. The design of a language and the way a computing system realizes it are separate levels of description.
 
-Not every language exposes every concept explicitly.
+A programming language is also different from its broader [[Software|software]] ecosystem. Libraries, documentation, developer tools and other artifacts can be central to practical use without being identical to the language's own rules.
 
-== Type systems ==
-A type system classifies expressions or values and restricts which operations are permitted.
+== Values, names and types ==
 
-Important distinctions include:
+Languages provide different ways of expressing values, relationships and [[Computation|computation]]. A value is a represented quantity or object in a language model. A name can be associated with a construct, value or other entity according to the language's rules of binding and scope. These relationships have different meanings across language designs.
 
-* static versus dynamic checking;
-* explicit versus inferred types;
-* nominal versus structural typing;
-* subtyping;
-* polymorphism;
-* algebraic and compound types;
-* type safety and soundness.
+A type system describes classifications and constraints on constructs or values and the operations relevant to them. Types can describe what forms of expression are permitted under a language's rules, but do not by themselves establish every possible property of a program.<ref name="pl_cs" />
 
-Type systems can improve reasoning and tooling, but they differ substantially in expressiveness, guarantees, ergonomics, and runtime behavior.
+Static checking concerns properties determined independently of the ordinary execution being described. Dynamic checking concerns properties checked in connection with execution. A language can combine static and dynamic constraints, and the classifications should not be taken to mean that every property of a program is checked in one way or at one moment.<ref name="pl_cs" />
 
-== Programming paradigms ==
-A '''programming paradigm''' is a recurring style for organizing computation. Common labels include:
+An explicitly stated type and an inferred type concern how a type is expressed or determined. This distinction is separate from when its constraints apply. For example, a language can associate a type with an expression without requiring every type to be written explicitly by the author.
 
-* imperative;
-* procedural;
-* object-oriented;
-* functional;
-* logic;
-* declarative;
-* dataflow;
-* reactive;
-* concurrent;
-* actor-oriented.
+Type systems differ in the properties they express and what their formal guarantees mean. A guarantee established for a specified type system and model does not constitute proof that all behavior of a particular program is correct.
 
-These categories overlap. Many modern languages intentionally support several paradigms.
+== Paradigms and abstractions ==
 
-== Translation and execution ==
-A program written in a language may be:
+A programming paradigm is a broad style or emphasis in the way computational behavior is expressed. The term is useful for identifying recurring features of languages and programs, but it is not an exhaustive or mutually exclusive classification of programming languages.
 
-* compiled to native machine code;
-* translated to an intermediate representation or bytecode;
-* interpreted;
-* just-in-time compiled;
-* partially evaluated or transformed before/during execution.
+{| class="wikitable"
+! Descriptive paradigm !! Broad emphasis
+|-
+| Imperative || Expressing behavior through changes or actions
+|-
+| Functional || Expressing computation using functions and their relationships
+|-
+| Object-oriented || Organizing behavior and state through objects or related abstractions
+|-
+| Declarative || Describing relationships, constraints or desired results rather than an explicit sequence of changes
+|}
 
-The execution strategy belongs to the implementation stack, not necessarily to the language definition itself.
+Other labels describe additional relationships or computational patterns, including logic, concurrency, and dataflow. A language can support several approaches or combine features associated with different paradigms. Describing a language as functional, object-oriented, imperative or declarative therefore need not exclude its other features. The FPL curriculum preamble and notes explicitly recognize coexisting paradigms and their role in language study.<ref name="pl_cs" />
 
-== Formal semantics ==
-Programming-language semantics can be described formally.
+Abstraction concerns the information or details represented at a given level of description. Languages can provide constructs that express recurring relationships without specifying every detail of implementation. An abstraction's meaning and limitations depend on the language's rules and the observations relevant to a particular use.
 
-'''Operational semantics''' describes program behavior in terms of computational steps or transitions.
+== Formal semantic approaches ==
 
-'''Denotational semantics''' maps language constructs to mathematical meanings.
+Programming-language semantics can be described using several formal approaches.
 
-'''Axiomatic semantics''' characterizes program behavior through logical assertions, such as preconditions and postconditions.
+{| class="wikitable"
+! Approach !! What it describes
+|-
+| Operational semantics || Meaning in terms of a described computation, such as transitions or evaluations
+|-
+| Denotational semantics || Meaning in terms of a mathematical denotation associated with a construct
+|-
+| Axiomatic semantics || Properties of program behavior described through logical assertions
+|}
 
-These approaches support reasoning about correctness, equivalence, optimization, and language design.
+Winskel’s introductory text treats all three approaches, according to its publisher summary.<ref name="pl_win">Glynn Winskel (1993). [https://mitpress.mit.edu/9780262731034/the-formal-semantics-of-programming-languages/ ''The Formal Semantics of Programming Languages: An Introduction''], MIT Press publisher summary, operational, denotational and axiomatic semantics.</ref> These descriptions can coexist. They give different ways of stating and reasoning about meaning. The relevant notion of behavior depends on the language and semantic model under consideration, and the equivalence of descriptions concerns the properties specified in that model.
 
-== Language specification and ecosystem ==
-A language may be defined by an international standard, a formal specification, a prose language reference, a reference implementation, or a combination of these.
+A particular program can be analyzed relative to a specified mathematical semantics or a defined set of observations. Such analysis is different from the question of whether an actual execution system conforms to the language description. A claim of equivalence between expressions or implementations should specify the meaning or behavior that is being compared.
 
-Libraries, package repositories, build systems, editors, debuggers, and community conventions may be central to practical use while remaining outside the language proper.
+The fictional museum notation illustrates only a restricted form of agreement: equality of the declared label stored in two records. It does not constitute a formal semantics or a demonstration of equivalence between arbitrary expressions.
 
-== Relationship to computation and programs ==
-A programming language is a representational interface between abstract [[Computation|computation]] and executable [[Program (computing)|programs]]. Language constructs make particular computational patterns easier to express, but they do not change the underlying distinction among method, representation, execution, and environment.
+== Specification, interpretation and observed behavior ==
 
-== Epistemic notes ==
-Programming-language categories are useful but often fuzzy. "Scripting," "systems," "functional," "object-oriented," "compiled," and similar labels can describe dominant usage, implementation choices, or available features rather than exclusive natural kinds.
+A language definition may intentionally permit different behavior under certain conditions or leave some details to the implementation. The version of a definition, its applicable constraints and the meaning of any permitted variation are therefore relevant to interpreting claims about a program. Different observations do not by themselves establish a contradiction in the definition.
+
+A language reference expresses the rules and meanings of the language. A record of actual execution provides information about the behavior observed in the conditions represented by that record. Their roles are complementary but different. A recorded result does not establish every possible result of the associated program or imply that one implementation conforms in all respects.
+
+A claim of correctness about a program, or of semantic equivalence between two expressions, requires a stated property and assumptions. Agreement of one observed result is not enough to show agreement of every relevant behavior.<ref name="pl_dijkstra">Edsger W. Dijkstra. [https://www.cs.utexas.edu/~EWD/transcriptions/EWD02xx/EWD268.html “Structured programming”, EWD268], author archive, §2, paragraphs 2.0–2.2, limits of sampled observations for general correctness.</ref> A language's formal rules and the [[Evidence|evidence]] about the observed behavior of a program should therefore be distinguished.
+
+== Interpreting language claims ==
+
+Several questions help clarify what an assertion about a programming language concerns:
+
+* Does it concern a recognized form, a contextual constraint, or the meaning of a construct?
+* Does the claim concern the language definition itself or a particular version or implementation?
+* Is a paradigm label being used to characterize a feature, a style of expression, or an exclusive claim about a language?
+* Does a claim about equality concern representation, a mathematical meaning, or specific observed behavior?
+* What conditions define the bounds of any guarantee being asserted?
+
+The distinction among representation, computational meaning and observed behavior is central. A description of a language is not the same as a claim about every program expressed in it or every system that implements it.
+
+== Semantic relationships ==
+
+* [[Related to::Computation]]
+* [[Related to::Program (computing)]]
+* [[Related to::Semantics]]
+* [[Related to::Software]]
+* [[Related to::Syntax]]
+
+{{#knowledgegraph:nodes=Programming language|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+These authored relationships identify connected computational concepts. They do not establish the correctness or behavior of a particular language implementation or program.
+
+{{#ask:
+ [[Related to::Programming language]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* [https://csed.acm.org/programming-languages/ ACM/IEEE-CS CS2023 — Foundations of Programming Languages]
-* Glynn Winskel, ''The Formal Semantics of Programming Languages'', MIT Press (1993). DOI: 10.7551/mitpress/3054.001.0001.
-* Shriram Krishnamurthi, ''Programming Languages: Application and Interpretation''. https://www.plai.org/
-* [https://docs.python.org/3/reference/ Python Language Reference] — example of a language reference/specification surface.
+
+<references />
 
 [[Category:Computer science]]

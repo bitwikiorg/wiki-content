@@ -1,36 +1,156 @@
 {{Knowledge object
  |title=Poisson process
+ |entity_type=Concept
  |domain=Mathematics, Engineering
- |provenance=Robert G. Gallager, Discrete Stochastic Processes, chapter 2
+ |status=Established
+ |provenance=Published probability and stochastic-process theory
 }}
-{{Reading depth|base=Poisson process}}
+{{Reading depth|base=Poisson process|current=Core}}
 
-A '''homogeneous Poisson process''' counts random events in continuous time at a constant rate. The number of events in an interval has a [[Poisson distribution]] whose mean is rate times interval duration. Counts in disjoint intervals are independent, and waiting times between successive events are independent [[Exponential distribution|exponential]] variables under this model. These are stronger assumptions than merely knowing the average event rate.<ref name="g">Robert G. Gallager, [https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/3a19ce0e02d0008877351bfa24f3716a_MIT6_262S11_chap02.pdf Poisson Processes], MIT OpenCourseWare, ''Discrete Stochastic Processes'', chapter 2.</ref>
+= Poisson process =
 
-== Why the process assumption matters ==
-An automatic device reporting exactly twice per hour does not have Poisson timing. Neither does a device that always emits reports in simultaneous pairs. Both can have the same average rate as a Poisson model. Random variation between windows, changes in rate, and dependence between counts matter separately. A [[Related to::Queueing theory|queueing model]] may assume Poisson arrivals, but bursty, scheduled or retried arrivals can change the waiting times.
+== Overview ==
 
-== Independent streams and thinning ==
-Under the model, combining independent Poisson streams gives a new Poisson process at their summed rates. Independently keeping each event with a fixed probability gives another Poisson process at the original rate times that probability. This does not apply to a filter whose selection depends on earlier or neighboring events without further analysis.<ref name="g" />
+A '''Poisson process''' is a mathematical representation of random events and their counts over continuous time. In the homogeneous form, the process has a positive constant rate. The number of events during a specified interval has a [[Poisson distribution]], with an expected count given by rate multiplied by the interval duration. Counts in disjoint time intervals are independent, and successive interarrival times have independent [[Exponential distribution|exponential distributions]]. These properties are related, but knowing one average count does not establish all of them.<ref name="ppr_g_hom">Robert G. Gallager (2011). [https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/3a19ce0e02d0008877351bfa24f3716a_MIT6_262S11_chap02.pdf ''Discrete Stochastic Processes'', Chapter 2, “Poisson Processes”], MIT OpenCourseWare 6.262, §2.2, Definition 2.2.2, pp. 71–72; Theorem 2.2.1, p. 73; Definitions 2.2.4–2.2.5 and Theorem 2.2.2, p. 75; Theorem 2.2.3 and Eq. 2.16, p. 77.</ref>
 
-== Knowledge connections ==
-This view lists articles that explicitly relate their subject to the Poisson process. It is a view of authored links, not a list of every application.
+The word “process” matters: the model describes the joint behavior of counts in different intervals, not just the distribution of one count. An ordinary [[Probability distribution|probability distribution]] can describe the number of events in one hour, whereas a stochastic process also makes statements about how counts in multiple intervals are related.
+
+The model can also be generalized to a rate that changes deterministically over time. Such a process may retain independence of disjoint counts without assigning identical count distributions to intervals of equal duration.
+
+== Counts, increments and rate ==
+
+Let <math>N(t)</math> be the cumulative count of events after the starting time 0 and up through time <math>t</math>, with <math>N(0)=0</math>. For a positive constant rate <math>r</math>, the count of events in a time interval <math>(s,s+h]</math> of duration <math>h>0</math> is the increment <math>N(s+h)-N(s)</math>. Its probability law is
+
+:<math>\Pr\{N(s+h)-N(s)=k\}=e^{-rh}\frac{(rh)^k}{k!},\qquad k=0,1,2,\ldots.</math>
+
+The mean and variance of that increment are both <math>rh</math>. The process rate <math>r</math> is measured in expected events per unit time, whereas the parameter <math>rh</math> is the expected number of events in the given interval. Their numerical values and meaning need not be the same. Gallager develops the count law and the independent and stationary increment properties together.<ref name="ppr_g_hom" />
+
+Stationary increments means that the distribution of an increment depends on its duration, not on its starting time. Independent increments means that the counts in disjoint intervals are independent as random variables. These properties concern increments; they do not imply that the cumulative counts <math>N(s)</math> and <math>N(s+h)</math> are independent.
+
+{| class="wikitable"
+! Quantity or property !! Meaning under the homogeneous model
+|-
+| Rate <math>r</math> || Expected events per unit time
+|-
+| Increment <math>N(s+h)-N(s)</math> || Number of events in the specified interval
+|-
+| Count parameter <math>rh</math> || Mean and variance of the increment
+|-
+| Stationary increments || Equal-length intervals have the same count distribution
+|-
+| Independent increments || Counts in disjoint intervals are independent
+|-
+| Interarrival time || A continuous duration with an exponential distribution
+|}
+
+For example, for two disjoint adjacent half-hour windows, let the first count be <math>X</math> and the second be <math>Y</math>. Under the homogeneous process, <math>X</math> and <math>Y</math> are independent. But the full-hour count is <math>X+Y</math>, which includes the first count. Independence of the two increments should not be confused with independence of the first-half and full-hour cumulative totals.
+
+== Counts and waiting times ==
+
+The event count over a fixed interval is discrete. The waiting time to an event, by contrast, is a continuous random variable. In the positive-rate homogeneous Poisson process, independent exponential interarrival times have rate <math>r</math>. The probability of no event in an interval of duration <math>h</math> is <math>e^{-rh}</math>. Starting at a fixed time, the same expression is the probability of waiting longer than <math>h</math> for the next event.<ref name="ppr_g_hom" /> Bertsekas and Tsitsiklis list the count and waiting-time variables separately in their account of the Poisson process.<ref name="ppr_bt">Dimitri P. Bertsekas and John N. Tsitsiklis. [https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/d973b10c2587781f86ca4f2aff49098f_MITRES_6_012S18_Textbook.pdf#page=48 ''Introduction to Probability''], selected textbook material, MIT OpenCourseWare, printed p. 47 (PDF p. 48), §6.2, “Random Variables Associated with the Poisson Process and their Properties.”</ref>
+
+Consider a fictional library with a homogeneous Poisson model of rate 2 arrivals per hour. A half-hour count then has mean 1, not 2. The probability of zero arrivals in the next half-hour is <math>e^{-1}\approx0.367879</math>. The probability of exactly one is also <math>e^{-1}</math>, not one. The rate is an expectation per unit time, not a rule that exactly one arrival must occur every thirty minutes.
+
+For comparison, imagine a fictional schedule with one arrival exactly every thirty minutes. Using intervals open at the starting boundary and closed at the ending boundary, each full hour aligned to this schedule contains exactly two scheduled arrivals. This schedule has the same long-run rate as the example Poisson process, but its full-hour count does not have the same distribution: the count under the schedule is always two, while the Poisson model gives a positive probability of zero.
+
+Other departures from the process's assumptions can arise even when average counts agree. For example, arrivals occurring exclusively in simultaneous pairs are inconsistent with the ordinary simple Poisson process. Gallager discusses why independent and stationary increments alone need not imply the simple-event Poisson model if group arrivals are allowed.<ref name="ppr_g_pair">Robert G. Gallager (2011). [https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/3a19ce0e02d0008877351bfa24f3716a_MIT6_262S11_chap02.pdf ''Discrete Stochastic Processes'', Chapter 2], MIT OpenCourseWare 6.262, §2.2, p. 79, simultaneous pair-arrival counterexample.</ref>
+
+== Changing rates with independent increments ==
+
+In a homogeneous Poisson process, the expected count is proportional to the interval length. A nonhomogeneous Poisson process can instead describe a deterministic rate <math>r(u)</math> that varies with time. Under its defining assumptions, a count increment is Poisson with an expected count given by the integrated rate:
+
+:<math>\mu(s,t)=\int_s^t r(u)\,du,\qquad \Pr\{N(t)-N(s)=k\}=e^{-\mu(s,t)}\frac{\mu(s,t)^k}{k!},\qquad s<t.</math>
+
+Disjoint increments retain independence. Equal-length intervals, however, can have different expected counts, so their distributions need not be identical. Gallager's nonhomogeneous model states this interval law under stated regularity conditions on the rate, including a positive, right-continuous rate bounded away from zero.<ref name="ppr_g_nonhom">Robert G. Gallager (2011). [https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/3a19ce0e02d0008877351bfa24f3716a_MIT6_262S11_chap02.pdf ''Discrete Stochastic Processes'', Chapter 2], MIT OpenCourseWare 6.262, §2.4, Theorem 2.4.1 and Eq. 2.34, p. 87.</ref>
+
+The rate function is part of the stated model. A rate that changes according to a known deterministic pattern does not itself introduce dependence between the increments. A count whose distribution changes in response to previous random events is a different kind of assumption.
+
+== A fictional library with two half-hour intervals ==
+
+For an entirely fictional library, compare two models for an hour. In the first, the rate is a constant 4 arrivals per hour. In the second, each of the two half-hour intervals has its own rate: 2 arrivals per hour in the first and 6 arrivals per hour in the second. Both models assume independent disjoint increments. No real arrival measurements or predictions are represented.
+
+For the changing-rate model, the first half-hour has mean <math>2\times0.5=1</math> and the second has mean <math>6\times0.5=3</math>. The means add to 4 over the full hour. The constant-rate model also has mean 4 over the full hour, but assigns mean 2 to each half.
+
+{{#mermaid:
+graph TD
+ A[First half: mean 1] --> C[Full hour: mean 4]
+ B[Second half: mean 3] --> C
+}}
+
+'''Reading the diagram:''' the arrows show the addition of the expected counts of the two disjoint half-hour intervals in the fictional changing-rate model. They are not a sequence of event times or a direction of causation. The full-hour count includes both half-hour counts.
+
+The following records are theoretical examples. The probability of silence means the probability of zero events in the given interval. The probabilities are rounded to six decimal places, from the exact expression <math>e^{-\mu}</math> for mean count <math>\mu</math>.
+
+{{Poisson process library case|order=1|model=Constant rate 4|interval=First half|mean=2|silence=0.135335}}
+{{Poisson process library case|order=2|model=Constant rate 4|interval=Second half|mean=2|silence=0.135335}}
+{{Poisson process library case|order=3|model=Constant rate 4|interval=Full hour|mean=4|silence=0.018316}}
+{{Poisson process library case|order=4|model=Changing rate|interval=First half|mean=1|silence=0.367879}}
+{{Poisson process library case|order=5|model=Changing rate|interval=Second half|mean=3|silence=0.049787}}
+{{Poisson process library case|order=6|model=Changing rate|interval=Full hour|mean=4|silence=0.018316}}
+
+{{#cargo_query:
+ |tables=PoissonProcessLibraryCases
+ |fields=Model=Model,IntervalGroup=Interval,MeanCount=Mean count,SilenceRounded=Probability of zero
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative count records available.
+}}
+
+In the changing-rate model, silence is more probable in the first half than in the second. In the constant-rate model, the two half-hour probabilities are equal. Under both models the full-hour count has the same Poisson distribution with mean 4. The full-hour distribution therefore cannot distinguish these two model descriptions. Their joint statements about the separate half-hour counts differ.
+
+For the changing-rate model, independence of the two increments is consistent with the full-hour silence probability: zero events in the entire hour means no events in either half. Multiplying the exact half-hour silence probabilities gives <math>e^{-1}e^{-3}=e^{-4}</math>. Adding the means is distinct from adding the probabilities of zero events.
+
+== Combining and separating independent streams ==
+
+The ordinary homogeneous Poisson model has useful mathematical closure properties. Combining two independent homogeneous Poisson processes gives another homogeneous Poisson process with a rate equal to the sum of the original rates. If the streams are dependent, the assumptions of this result need not hold.<ref name="ppr_g_sum">Robert G. Gallager (2011). [https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/3a19ce0e02d0008877351bfa24f3716a_MIT6_262S11_chap02.pdf ''Discrete Stochastic Processes'', Chapter 2], MIT OpenCourseWare 6.262, §2.3, pp. 82–83; independent-stream superposition.</ref>
+
+Relatedly, if each event of a homogeneous Poisson process is given one of two labels independently of the other events and their occurrence times, with a fixed probability <math>p</math> of a particular label, the two labeled processes are independent Poisson processes of rates <math>pr</math> and <math>(1-p)r</math>. This property is known as splitting or thinning, for which Gallager discusses the assumptions of independent labels and a fixed selection probability.<ref name="ppr_g_split">Robert G. Gallager (2011). [https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/3a19ce0e02d0008877351bfa24f3716a_MIT6_262S11_chap02.pdf ''Discrete Stochastic Processes'', Chapter 2], MIT OpenCourseWare 6.262, §2.3.1, pp. 83–85; independent labeling and splitting.</ref> A label whose assignment depends on the time since the previous event, or on labels assigned to earlier events, does not meet those assumptions simply because its average frequency matches <math>p</math>.
+
+These are properties of stipulated mathematical models, not empirical guarantees about streams of events encountered in the world.
+
+== Use and interpretation ==
+
+A Poisson arrival assumption appears in some models of [[Queueing theory|queueing]]. It describes the arrival stream and does not alone describe durations of service, capacity or the resulting waiting-time distribution of the queue. That waiting time must be distinguished from the exponential interarrival time of the assumed arrival process.
+
+The cumulative count is a stochastic process with integer-valued states but continuous time. A [[Markov chain]] in discrete time describes transitions between states at discrete indices; the continuous-time Poisson counting process is not itself a discrete-time chain merely because its counts are integers. Sampling the homogeneous process at evenly spaced times gives a discrete-time Markov chain of cumulative counts under the model: the new count equals the old count plus an independent Poisson increment with parameter determined by the fixed spacing. This is a distinction between the process and a derived sequence of observations.
+
+When interpreting a claim about a Poisson process, useful distinctions include:
+
+* Is the model for a single interval count, or does it specify joint properties of counts across intervals?
+* Is the rate fixed or deterministically varied, and what time units are used?
+* Does independence concern disjoint increments, individual arrival intervals or cumulative counts?
+* Are events treated individually, or can they occur simultaneously in groups?
+* What [[Evidence|evidence]] supports the assumed model, rather than simply an average observed count?
+
+Matching one expected count is not equivalent to establishing the independent increments and simple-event timing of the process. These assumptions determine the statements the model makes beyond the average.
+
+== Semantic relationships ==
+
+* [[Related to::Exponential distribution]]
+* [[Related to::Markov chain]]
+* [[Related to::Poisson distribution]]
+* [[Related to::Probability distribution]]
+* [[Related to::Queueing theory]]
+
+{{#knowledgegraph:nodes=Poisson process|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+This table records semantic links asserted by other knowledge objects. Such links do not establish the correctness of process assumptions for any particular application.
 
 {{#ask:
  [[Related to::Poisson process]]
+ |?Entity type
  |?Domain
  |format=table
  |mainlabel=Related knowledge object
- |limit=12
- |default=''No incoming relationships have been asserted.''
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
 }}
 
-== See also ==
-* [[Probability distribution]]
-* [[Markov chain]]
-* [[Queueing theory]]
-
 == References ==
+
 <references />
 
 [[Category:Mathematics]]

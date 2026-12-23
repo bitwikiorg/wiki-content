@@ -1,38 +1,137 @@
-{{Source status|status=source-grounded domain exemplar|note=Source-grounded domain exemplar; definition aligned with NIST and Encyclopedia of Mathematics.}}
 {{Knowledge object
  |title=Prime number
  |entity_type=Concept
  |domain=Mathematics
  |status=Established
- |provenance=V2 domain exemplar
+ |provenance=Classical and modern elementary number theory
 }}
 
 = Prime number =
 
 == Overview ==
-A '''prime number''' is an integer greater than 1 whose only positive integer divisors are 1 and itself.
 
-== Definition ==
-Examples are 2, 3, 5, 7, and 11. An integer greater than 1 that is not prime is composite.
+A '''prime number''' is an integer greater than one that has precisely two positive divisors: one and the number itself. For example, the only positive divisors of five are 1 and 5, so five is prime. The integer four has 1, 2 and 4 as positive divisors, so it is not prime.
 
-== Scope & importance ==
-Prime numbers are fundamental building blocks of positive integers. The fundamental theorem of arithmetic states that every integer greater than 1 can be expressed as a product of prime numbers uniquely up to the order of the factors.
+Every positive integer greater than one is either prime or composite. A composite number has at least one positive divisor strictly between one and the number itself. The integer one is neither prime nor composite under these definitions. Weinberger and Church give these definitions in their elementary number-theory text.<ref name="prime_wc">Shmuel Weinberger and Tom Church (2010). [https://math.stanford.edu/~church/teaching/175/script2.pdf ''Elementary Number Theory'', Math 175, Script 2, “Primes”], p. 1, Definition 2.1 and Theorems 2.2–2.5.</ref>
 
-== Core concepts ==
-Primality concerns divisibility. The number 1 is neither prime nor composite. The number 2 is the only even prime because every other even integer greater than 2 is divisible by 2.
+Prime numbers are fundamental in elementary number theory because every integer greater than one can be expressed as a product of primes, and the prime factors in such an expression are uniquely determined apart from their order. The primes are also infinite in number.
 
-== Examples ==
-13 is prime because its positive divisors are only 1 and 13. 15 is composite because 15 = 3 × 5.
+== Positive divisors and the definition ==
 
-== Applications / implications ==
-Prime numbers are central to number theory and appear in algorithms, primality testing, factorization, and many cryptographic constructions.
+For positive integers <math>d</math> and <math>n</math>, a positive divisor of <math>n</math> is a number <math>d</math> for which
 
-== Epistemic notes ==
-The definition of primality is elementary, while the distribution and behavior of primes lead to deep open problems. A simple definition can therefore support a very large theoretical structure.
+:<math>n=dq</math>
+
+for some positive integer <math>q</math>. This relation can be written <math>d\mid n</math>. It expresses an exact divisibility relationship, rather than an approximate quotient.
+
+The positive integer <math>n>1</math> is prime if its only positive divisors are 1 and <math>n</math>. Equivalently, it cannot be expressed as a product of two integers that are both greater than one. A composite integer, in contrast, has such a factorization. These are equivalent formulations of the elementary definition.<ref name="prime_wc" />
+
+For example, the integer nine is composite because <math>9=3\times3</math>. The repetition of the factor three does not introduce a second distinct divisor of the same value. Its distinct positive divisors are 1, 3 and 9.
+
+The usual elementary definition concerns positive integers greater than one. It therefore does not assign a prime or composite classification to zero, negative integers or non-integers as if they belonged to the same domain. Broader algebraic settings have related definitions of prime elements, but those are not the subject of the elementary integer definition here.
+
+== Classification of positive integers ==
+
+The integer one has just one positive divisor: itself. It is not a prime because it does not have two distinct positive divisors. It is not a composite number because it cannot be represented as a product of two integers greater than one.
+
+The integer two is prime because its positive divisors are precisely 1 and 2. It is the only even prime: any larger positive even integer has 2 as a proper divisor and is therefore composite. Not all odd integers are prime; nine provides a small counterexample.
+
+{{#mermaid:
+graph TD
+ A["Positive integer"] --> B["1: neither"]
+ A --> C["Greater than 1"]
+ C --> D["Two: prime"]
+ C --> E["More: composite"]
+}}
+
+'''Reading the diagram:''' the arrows group positive integers according to the elementary prime and composite definitions. For an integer greater than one, “Two” and “More” refer to the number of distinct positive divisors, not to the value of the integer itself. The diagram is a conceptual classification of the domain rather than an implementation or computational search procedure.
+
+The following records list the complete distinct positive-divisor sets for five small illustrative integers and their classifications. They are elementary examples of the definition.
+
+{{Prime divisor case|order=1|integer=1|divisors=1|count=1|classification=Neither}}
+{{Prime divisor case|order=2|integer=2|divisors=1 and 2|count=2|classification=Prime}}
+{{Prime divisor case|order=3|integer=4|divisors=1, 2, 4|count=3|classification=Composite}}
+{{Prime divisor case|order=4|integer=5|divisors=1 and 5|count=2|classification=Prime}}
+{{Prime divisor case|order=5|integer=9|divisors=1, 3, 9|count=3|classification=Composite}}
+
+{{#cargo_query:
+ |tables=PrimeDivisorCases
+ |fields=IntegerValue=Number,PositiveDivisors=Positive divisors,DivisorCount=Count,Classification=Classification
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative divisor records available.
+}}
+
+The divisor count in these records counts distinct positive divisors, not the number of times a factor appears in a product. The examples distinguish one, exactly two and more than two distinct positive divisors. They illustrate the definition; they are not evidence for a general classification of the integers beyond the values shown.
+
+== Prime factors and unique factorization ==
+
+A '''prime factor''' of a positive integer is a positive divisor that is itself prime. Different prime factors of the same integer may occur with multiplicity when the integer is represented as a product.
+
+The fundamental theorem of arithmetic states that every integer greater than one can be expressed as a product of primes and that the multiset of prime factors is unique, apart from reordering. Both parts are important: existence means that the representation is available in principle; uniqueness means that two complete prime-only product representations of the same positive integer agree in their prime factors and multiplicities.<ref name="prime_wc" /> The classical proposition that a prime dividing a product must divide at least one of its factors appears in Euclid's ''Elements'', Book VII, Proposition 30.<ref name="prime_euclid30">Euclid. [https://www.claymath.org/library/historical/euclid/files/elem.7.30.html ''Elements'', Book VII, Proposition 30], T. L. Heath English translation reproduced in the Clay Mathematics Institute historical archive.</ref>
+
+For example,
+
+:<math>12=2\times2\times3=3\times2\times2.</math>
+
+Both expressions use the same prime factors: two occurrences of 2 and one occurrence of 3. The order differs, not the prime factorization. The same integer can also be represented by <math>3\times4</math>, but 4 is not prime, so this expression is not itself a complete prime factorization.
+
+The exclusion of one from the primes is important for the ordinary uniqueness statement. If one were included as a prime factor, arbitrarily many additional factors of one could be inserted without changing a product. The standard convention excludes one. One is a multiplicative identity, whereas the primes are the building blocks of the factorization of integers greater than one.
+
+The theorem concerns the existence and uniqueness of a mathematical representation. This is distinct from a claim about [[Computation|computation]] that obtains the representation or about the resources required by an [[Algorithm|algorithm]]. Existence and uniqueness alone establish neither an implementation nor its resource bounds.
+
+== Why there are infinitely many primes ==
+
+Euclid's ''Elements'', Book IX, Proposition 20, establishes that prime numbers exceed any assigned finite collection of prime numbers.<ref name="prime_euclid20">Euclid. [https://www.claymath.org/library/historical/euclid/files/elem.9.20.html ''Elements'', Book IX, Proposition 20], T. L. Heath English translation reproduced in the Clay Mathematics Institute historical archive.</ref> Euclid's historical argument adds one to the least common multiple of the specified primes; the following modern version uses their product as a common multiple.
+
+Suppose, for contradiction, that there were only finitely many primes, listed as <math>p_1,p_2,\ldots,p_k</math>. Form the positive integer
+
+:<math>N=p_1p_2\cdots p_k+1.</math>
+
+Every listed prime divides the product <math>p_1p_2\cdots p_k</math>. Therefore each listed prime leaves a remainder of 1 when dividing <math>N</math>. None of the listed primes can divide <math>N</math> exactly.
+
+Since <math>N>1</math>, the fundamental theorem of arithmetic ensures that it has a prime divisor. This latter property is also found in Euclid's Book VII, Proposition 32, using the historical convention for numbers.<ref name="prime_euclid32">Euclid. [https://www.claymath.org/library/historical/euclid/files/elem.7.32.html ''Elements'', Book VII, Proposition 32], T. L. Heath English translation reproduced in the Clay Mathematics Institute historical archive.</ref> That divisor cannot be one of the primes on the supposed complete list. This contradicts the assumption that the list contained every prime.
+
+Notice that the argument does not establish that <math>N</math> itself must be prime. It only establishes that at least one prime divisor of <math>N</math> lies outside the proposed finite list. This is sufficient for the contradiction and for the conclusion that the set of primes is infinite.
+
+The argument concerns all proposed finite collections rather than any particular computed example. It is a [[Proof|proof]] using contradiction, a form of reasoning studied in [[Logic|logic]]. The mathematical conclusion does not depend on having enumerated a large number of prime numbers.
+
+== What the definition and theorems establish ==
+
+The definition identifies the property a positive integer must satisfy in order to be prime. It is an [[Abstraction|abstraction]] that characterizes the number by its divisibility relation, independently of the notation used to represent that integer. The fundamental theorem of arithmetic describes the prime-only representation of positive integers greater than one. The infinitude result establishes that there is no finite list containing every prime. These are distinct mathematical claims.
+
+A small example can illustrate the definition, such as showing that five has exactly two positive divisors. A finite collection of examples can also demonstrate that integers can have different numbers of divisors. Such examples do not establish the infinitude of primes or the uniqueness of factorization for all positive integers; those general assertions require mathematical proof.
+
+[[Evidence|Evidence]] in a mathematical context can include a worked example for a particular case and a proof of a general theorem. These have different logical scopes. A counterexample can refute a universal claim, while a limited collection of supporting examples does not by itself establish the universal claim. Euclid's proposition and the elementary factorization theorem illustrate the distinction between exhibiting particular instances and proving general properties.
+
+== Semantic relationships ==
+
+* [[Related to::Abstraction]]
+* [[Related to::Algorithm]]
+* [[Related to::Computation]]
+* [[Related to::Logic]]
+* [[Related to::Proof]]
+
+{{#knowledgegraph:nodes=Prime number|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+These relationships identify other knowledge objects that make authored statements about the topic. They do not establish an arithmetic identity or a mathematical theorem.
+
+{{#ask:
+ [[Related to::Prime number]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* [https://csrc.nist.gov/glossary/term/Prime_number NIST — Prime number]
-* [https://encyclopediaofmath.org/wiki/Prime_number Encyclopedia of Mathematics]
+
+<references />
 
 [[Category:Mathematics]]
 [[Category:Domain exemplars]]

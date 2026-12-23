@@ -1,19 +1,161 @@
 {{Knowledge object
  |title=Poisson distribution
+ |entity_type=Concept
  |domain=Mathematics
- |provenance=NIST/SEMATECH e-Handbook; Le Cam's Poisson approximation (1960)
+ |status=Established
+ |provenance=NIST/SEMATECH e-Handbook and published probability theory
 }}
-{{Reading depth|base=Poisson distribution}}
+{{Reading depth|base=Poisson distribution|current=Core}}
 
-The '''Poisson distribution''' is a [[Probability distribution|probability distribution]] on the nonnegative integers. A single positive parameter gives both its mean and variance. It can describe a count over a specified interval in a homogeneous [[Poisson process]], or approximate a sum of many independent rare binary events. Those are different reasons for using the same probability law.<ref name="nist">NIST/SEMATECH, [https://www.itl.nist.gov/div898/handbook/eda/section3/eda366j.htm Poisson Distribution], ''e-Handbook of Statistical Methods''.</ref><ref name="lec">Lucien Le Cam, [https://msp.org/pjm/1960/10-4/pjm-v10-n4-p11-p.pdf ''An approximation theorem for the Poisson binomial distribution''], ''Pacific Journal of Mathematics'' 10, 1181–1197 (1960).</ref>
+= Poisson distribution =
 
-== One count, not an entire process ==
-If the count per hour has Poisson mean 2, the probability of zero in an hour is <math>e^{-2}\approx0.135</math>. That probability law is not itself proof that neighboring hours have independent counts or that event times within them are uniform. Those properties require evidence or assumptions about a process, not merely a fit to totals.
+== Overview ==
 
-== When the fit may fail ==
-A changing exposure can change the expected count. Mixing across very different expected counts can produce more variation than a single Poisson law. For example, pooling observations from a quiet shift and a busy shift hides variation in the mean across shifts. Compare fixed exposures and conditions before treating dispersion from pooled observations as a property of one process.
+The '''Poisson distribution''' is a discrete [[Probability distribution|probability distribution]] for a count taking values 0, 1, 2, and so on. In this model, [[Probability|probability]] is assigned to each possible count. Its single parameter, conventionally written <math>\lambda</math>, is both its expected count and its variance. NIST lists the probability mass function, mean and standard deviation for the distribution.<ref name="pois_nist">NIST/SEMATECH. [https://www.itl.nist.gov/div898/handbook/eda/section3/eda366j.htm “Poisson Distribution”], ''e-Handbook of Statistical Methods'', §1.3.6.6.19; probability mass function and distribution characteristics.</ref>
+
+A probability distribution for one count is not the same object as a stochastic process that describes events over time. A homogeneous Poisson process has additional assumptions about the joint behavior of event counts in different intervals. The same Poisson law can also arise as an approximation to a sum of independent binary variables under suitable conditions. These are different reasons why one might use a Poisson distribution.
+
+== The probability law ==
+
+For a random count <math>X</math> with a positive parameter <math>\lambda</math>, the probability mass function is
+
+:<math>\Pr(X=k)=\frac{e^{-\lambda}\lambda^k}{k!},\qquad k=0,1,2,\ldots.</math>
+
+Here <math>k!</math> is the factorial of the nonnegative integer <math>k</math>, with <math>0!=1</math>. The distribution places no probability mass on negative integers or non-integer values. The sum of its probabilities is one. The boundary case <math>\lambda=0</math> is a degenerate distribution concentrated at zero, understood as the limit of the positive-parameter family.
+
+The expected value and variance satisfy
+
+:<math>\operatorname{E}[X]=\lambda,\qquad \operatorname{Var}(X)=\lambda.</math>
+
+The standard deviation is therefore <math>\sqrt{\lambda}</math>, not <math>\lambda</math> in general. If <math>\lambda=2</math>, the mean and variance are both 2, and the standard deviation is approximately 1.414. These are properties of the specified probability law, not values that every finite sample must reproduce exactly.<ref name="pois_nist" />
+
+{| class="wikitable"
+! Quantity !! Meaning !! Example at λ = 2
+|-
+| Parameter λ || The expected count in the specified observation interval || 2
+|-
+| Probability mass || Probability assigned to one count value || P(X = 0) ≈ 0.1353
+|-
+| Mean || Expected count over the distribution || 2
+|-
+| Variance || Expected squared deviation from the mean || 2
+|-
+| Standard deviation || Square root of the variance || ≈ 1.414
+|}
+
+The parameter is an expected count, and it need not be an integer even though the possible values of the random variable are integers. If an underlying homogeneous process has an event rate of <math>r</math> per unit time, the expected count in an interval of duration <math>t</math> is <math>\lambda=rt</math>. Rate and interval count parameter should not be confused: changing the specified interval changes the parameter for the count under that model.
+
+== A fictional library count ==
+
+Suppose a fictional library assigns a Poisson distribution with mean 2 to the number of arrivals during one fixed hour. This is an illustrative assumption, not an estimate based on actual library data.
+
+For zero arrivals, the formula gives <math>e^{-2}</math>, approximately 0.135335. For exactly one arrival it gives <math>2e^{-2}</math>, approximately 0.270671. For exactly two, it gives the same value because the factorial <math>2!</math> cancels one factor of 2. The probability of at least one arrival is the complement of the probability of zero: <math>1-e^{-2}\approx0.864665</math>.
+
+{{#mermaid:
+graph TD
+ A[One fixed hour] --> B[0: 13.5%]
+ A --> C[1 or more: 86.5%]
+ C --> D[1: 27.1%]
+ C --> E[2 or more: 59.4%]
+}}
+
+'''Reading the diagram:''' the arrows partition the possible count values into disjoint groups in the fictional one-hour example. The percentages are probabilities of the labeled counts or groups relative to the entire original distribution, not conditional on the preceding box. The arrows do not represent successive hours or the order of arrivals.
+
+The following records list probabilities rounded to six decimal places, including the probability of a count of six or more. They are theoretical probability values, not observed frequencies.
+
+{{Poisson library case|order=1|count=0|probability=0.135335}}
+{{Poisson library case|order=2|count=1|probability=0.270671}}
+{{Poisson library case|order=3|count=2|probability=0.270671}}
+{{Poisson library case|order=4|count=3|probability=0.180447}}
+{{Poisson library case|order=5|count=4|probability=0.090224}}
+{{Poisson library case|order=6|count=5|probability=0.036089}}
+{{Poisson library case|order=7|count=6 or more|probability=0.016564}}
+
+{{#cargo_query:
+ |tables=PoissonLibraryCases
+ |fields=CountGroup=Arrivals,ProbabilityRounded=Probability
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative Poisson records available.
+}}
+
+The exact probabilities of the first six records sum to approximately 0.983436; the remaining tail is approximately 0.016564. The independently rounded entries in the displayed table sum to 1.000001, not exactly one, because rounding was performed for each entry separately. The exact probabilities sum to one.
+
+The counts 1 and 2 are equally likely and each has greater probability than any other single count in this example. However, the probability of the group “2 or more” is greater than the probability of the count 1 because that group includes multiple distinct possible values. The most likely individual count and the most likely group of counts answer different questions.
+
+== A count distribution and a Poisson process ==
+
+A homogeneous [[Poisson process]] is a model of events occurring in time with a constant rate and independent increments. In such a model, the count during any fixed interval has a Poisson distribution whose parameter is proportional to the interval duration. Counts in disjoint intervals are independent, and counts in intervals of the same length have the same distribution. Gallager's treatment of the Poisson process distinguishes its increment properties from individual count values.<ref name="pois_gallager">Robert G. Gallager (2011). [https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/3a19ce0e02d0008877351bfa24f3716a_MIT6_262S11_chap02.pdf ''Discrete Stochastic Processes'', Chapter 2, “Poisson Processes”], MIT OpenCourseWare 6.262, §2.2, pp. 75 and 77, Definitions 2.2.4–2.2.5, Theorems 2.2.2–2.2.3 and Eq. 2.16; count and increment properties.</ref>
+
+Knowing the count in a fixed interval follows a Poisson distribution is not enough to conclude that a process has these joint properties. The marginal distribution gives probabilities for each count considered separately. It does not specify whether the counts of adjacent intervals are independent. It also does not determine how individual event times are distributed within a particular interval. In the more specific homogeneous Poisson process model, the waiting time from the start to the first event follows an [[Exponential distribution|exponential distribution]] with the process's positive rate parameter. It is a continuous duration, not a discrete interval count. Bertsekas and Tsitsiklis list these distinct random variables under the assumptions of a Poisson process.<ref name="pois_btprocess">Dimitri P. Bertsekas and John N. Tsitsiklis. [https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/d973b10c2587781f86ca4f2aff49098f_MITRES_6_012S18_Textbook.pdf#page=48 ''Introduction to Probability''], selected textbook material, MIT OpenCourseWare, printed p. 47 (PDF p. 48), §6.2, “Random Variables Associated with the Poisson Process and their Properties.”</ref>
+
+For the imaginary library, the one-hour model specifies the count law for that hour. It does not by itself establish that the next hour has the same mean, that counts in the two hours are independent or that the event times within either hour obey a particular model. The additional assumptions of a homogeneous Poisson process would need to be stated separately and supported appropriately.
+
+== Poisson approximation to binary counts ==
+
+One route to the Poisson law is as a limit of binomial distributions. A binomial random variable describes the number of successes in a specified number of independent binary trials with a common success probability. If the number of trials increases while their common probability decreases so that their product remains a fixed positive number <math>\lambda</math>, the distribution of the total approaches a Poisson distribution with parameter <math>\lambda</math>.<ref name="pois_btbino">Dimitri P. Bertsekas and John N. Tsitsiklis. [https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/d973b10c2587781f86ca4f2aff49098f_MITRES_6_012S18_Textbook.pdf#page=47 ''Introduction to Probability''], selected textbook material, MIT OpenCourseWare, printed p. 46 (PDF p. 47), “Poisson Approximation to the Binomial.”</ref>
+
+A related result concerns sums of independent binary random variables that need not have equal success probabilities. Le Cam's 1960 approximation theorem addresses the accuracy of a Poisson approximation for such sums under conditions expressed in terms of their success probabilities.<ref name="pois_lecam">Lucien Le Cam (1960). [https://msp.org/pjm/1960/10-4/pjm-v10-n4-p11-p.pdf “An approximation theorem for the Poisson binomial distribution”, ''Pacific Journal of Mathematics'' 10(4), 1181–1197], §1, p. 1181, approximation theorem for independent binary summands; DOI: 10.2140/pjm.1960.10.1181.</ref> This is a mathematical approximation result, not an assertion that all counts involving uncommon events follow the same distribution. Dependencies among the contributing events can affect whether the independent-trial model is an appropriate description.
+
+The binomial limit and approximation result concern the distribution of a sum. They do not establish a homogeneous Poisson process with a time parameter and independent increments. Conversely, the interpretation of a homogeneous Poisson process does not require the observed events to have arisen as a specified finite set of independent binary trials.
+
+== Heterogeneity and dispersion ==
+
+The equality of the mean and variance is a characteristic of a single Poisson distribution. It need not hold when observations with different expected counts are combined. A mixture of Poisson distributions is a different model from a single Poisson distribution whose parameter equals the average of the component parameters.
+
+Let <math>\Lambda</math> be a nonnegative random parameter with finite second moment, and suppose <math>X</math> is conditionally Poisson given <math>\Lambda</math> with that parameter. The law of total variance gives
+
+:<math>\operatorname{Var}(X)=\operatorname{E}[\operatorname{Var}(X\mid\Lambda)]+\operatorname{Var}(\operatorname{E}[X\mid\Lambda])=\operatorname{E}[\Lambda]+\operatorname{Var}(\Lambda).</math>
+
+The corresponding mean is <math>\operatorname{E}[X]=\operatorname{E}[\Lambda]</math>. This follows from the conditional Poisson mean and variance and the general law of total variance, as presented by Bertsekas and Tsitsiklis.<ref name="pois_bertsekas">Dimitri P. Bertsekas and John N. Tsitsiklis. [https://live.ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/d973b10c2587781f86ca4f2aff49098f_MITRES_6_012S18_Textbook.pdf ''Introduction to Probability''], selected textbook material, MIT OpenCourseWare, printed p. 32 (PDF p. 33), law of total variance.</ref>
+
+For a purely fictional extension of the library model, suppose half of the intervals are assigned mean 1 and half mean 3. The overall expected count is 2. The variance of the two possible parameter values, 1 and 3 with equal probability, is 1. Thus the count variance under the mixture is 2 + 1 = 3, rather than 2.
+
+Variance greater than the mean is described as overdispersion relative to the Poisson mean–variance relationship. Varying expected counts provide one possible account of that pattern, not a unique diagnosis. Other departures from the model can also produce dispersion inconsistent with a single Poisson law. Moreover, finite-sample mean and variance estimates need not match even if the assumed distribution is correct.
+
+== Interpreting the distribution ==
+
+A Poisson model makes specific claims about probabilities of counts within the stated observation interval. Its usefulness depends on the question, conditions and evidence. Equal mean and variance estimates in an observed sample do not prove that the full probability law is Poisson, and unequal estimates alone do not determine the reason for a discrepancy.
+
+[[Uncertainty]] in an application may concern the count itself under an assumed model, the value of its parameter, the relationship between counts across intervals or the appropriateness of the distribution. These are different sources of uncertainty and need not be represented by the same probability calculation.
+
+When interpreting a count-model claim, the following distinctions matter:
+
+* Is the parameter a count in a fixed interval or a rate per unit exposure?
+* Does the reported probability concern exactly one count, a range or a complementary event?
+* Is a single probability law being asserted or a process with additional joint assumptions?
+* Are the conditions treated as fixed, or does the expected count vary across observations?
+* What [[Evidence|evidence]] is available about the modeled count and the assumptions that connect it to the observed situation?
+
+These distinctions concern the scope of probability statements and prevent a count distribution from being treated as a complete description of the underlying process.
+
+== Semantic relationships ==
+
+* [[Related to::Exponential distribution]]
+* [[Related to::Poisson process]]
+* [[Related to::Probability]]
+* [[Related to::Probability distribution]]
+* [[Related to::Uncertainty]]
+
+{{#knowledgegraph:nodes=Poisson distribution|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+These relationships indicate semantic statements made elsewhere about this topic. They do not independently establish the applicability of a particular probability model.
+
+{{#ask:
+ [[Related to::Poisson distribution]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
+
 <references />
 
 [[Category:Mathematics]]

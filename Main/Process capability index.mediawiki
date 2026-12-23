@@ -1,24 +1,159 @@
 {{Knowledge object
  |title=Process capability index
+ |entity_type=Concept
  |domain=Engineering, Mathematics
- |provenance=Kane, Process Capability Indices (1986); NIST/SEMATECH e-Handbook of Statistical Methods
+ |status=Established
+ |provenance=Statistical quality theory and process capability literature
 }}
-{{Reading depth|base=Process capability index}}
+{{Reading depth|base=Process capability index|current=Core}}
 
-A '''process capability index''' compares the variation of a stable process with the specification for its output. Cₚ compares overall spread with the width of a two-sided specification. Cₚₖ also reflects how close the process mean is to the nearer specification limit. Neither establishes that the process is stable; use a [[Control chart|control chart]] and the production record for that question.<ref name="nist">NIST/SEMATECH, [https://www.itl.nist.gov/div898/handbook/pmc/section1/pmc16.htm What is Process Capability?], ''e-Handbook of Statistical Methods''.</ref>
+= Process capability index =
+
+== Overview ==
+
+A '''process capability index''' is a statistical comparison between the distribution of a process characteristic and the specification limits associated with that characteristic. The common indices <math>C_p</math> and <math>C_{pk}</math> express this comparison using the process mean and standard deviation and the specified lower and upper limits.
+
+The indices summarize different aspects of a model. <math>C_p</math> compares the total width of a two-sided specification with a multiple of the process standard deviation. <math>C_{pk}</math> also accounts for where the modeled process mean lies relative to the two limits. Consequently, the same specification width and standard deviation can give the same <math>C_p</math> but different <math>C_{pk}</math> values.
+
+A capability index is not a direct count of observations outside a specification. Nor does the mere existence of such an index establish that the process has been stable, the measurements are accurate, or the model describes the distribution appropriately.<ref name="pci_nist">NIST/SEMATECH. [https://www.itl.nist.gov/div898/handbook/pmc/section1/pmc16.htm ''e-Handbook of Statistical Methods'', §6.1.6, “What is Process Capability?”], stable-process interpretation, population and estimated capability-index formulas, one-sided measures and uncertainty of estimates.</ref>
+
+== Specification and observation ==
+
+A specification defines a requirement associated with a particular characteristic. In a two-sided specification, a lower limit and an upper limit bound the interval of values under discussion. The limits belong to the requirement, not to the descriptive statistical distribution of the process.
+
+[[Measurement]] supplies observations of the characteristic, which may be summarized by a mean, a standard deviation, and other statistical quantities. These observations are distinct from the requirement. A process can have consistently observed values that differ from the range specified by a requirement.
+
+{| class="wikitable"
+! Quantity !! What it describes
+|-
+| Lower and upper specification limits || The boundaries of a requirement for a characteristic
+|-
+| Mean || The average value in the statistical distribution or its sample estimate
+|-
+| Standard deviation || Statistical spread of values, in the same units as the measured quantity
+|-
+| Control limits || Statistical boundaries associated with a control-chart model, not acceptance specifications
+|-
+| Capability index || A dimensionless summary comparing chosen statistical quantities and specification limits
+|}
+
+Specification limits and control limits have distinct purposes. A [[Control chart|control chart]] represents observations or statistics in relation to a control model; its limits do not by themselves define the acceptable range of the measured characteristic. Conversely, specification limits do not establish statistical stability over time. Interpretation of a capability index assumes a defined, sufficiently stable statistical model for the characteristic, rather than proving such stability from the index itself.<ref name="pci_control">NIST/SEMATECH. [https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc32.htm ''e-Handbook of Statistical Methods'', §6.3.2, “What are Variables Control Charts?”], subsection “Control limits vs. specifications”.</ref><ref name="pci_nist" />
+
+== Two-sided capability indices ==
+
+Let <math>L<U</math> denote the lower and upper specification limits, respectively. Assume a process characteristic is represented by a stable distribution with finite mean <math>\mu</math> and positive finite standard deviation <math>\sigma</math>. The conventional population indices are
+
+:<math>C_p=\frac{U-L}{6\sigma}</math>
+
+and
+
+:<math>C_{pk}=\min\left(\frac{\mu-L}{3\sigma},\frac{U-\mu}{3\sigma}\right).</math>
+
+These are conventional population forms of the indices.<ref name="pci_nist" /> They are dimensionless comparisons because the specification limits, mean, and standard deviation are expressed in the same units. The factor six in the first formula and the factor three in each of the latter formula's comparisons are conventions of these indices. They do not independently establish the probability of observations within those distances.
+
+<math>C_p</math> depends on the width of the specification and on statistical spread. <math>C_{pk}</math> represents the smaller of the two signed standardized distances between the mean and the limits. The signed distances are positive when the mean is inside the limits, zero at the corresponding limit, and negative if the mean is beyond that limit.
+
+If both limits apply, then <math>C_{pk}\le C_p</math>. This follows because the minimum of the two expressions in the definition of <math>C_{pk}</math> cannot exceed their arithmetic mean, which equals <math>C_p</math>. Equality holds when the mean is exactly at the midpoint of the specification. An equal spread does not imply equal signed distance to the specification limits if the means differ.
+
+For a one-sided specification, an index may represent the distance to the applicable limit alone. A two-sided specification width is undefined when only one bound is supplied. The two-sided formula cannot be interpreted as though both limits existed. Kane’s original abstract distinguishes indices for two-sided and one-sided limits, including distinctions in the specification of a target.<ref name="pci_kane">Victor E. Kane (1986). [https://www.tandfonline.com/doi/abs/10.1080/00224065.1986.11978984 “Process Capability Indices”, ''Journal of Quality Technology'' 18(1), 41–52], publisher-indexed author abstract only, direct abstract retrieval unavailable; distinction of indices for two-sided and one-sided limits; DOI: 10.1080/00224065.1986.11978984.</ref><ref name="pci_nist" />
+
+== Distinguishing width and location ==
+
+{{#mermaid:
+graph TD
+ A["Spread"] --> B["Cp: spec width"]
+ A --> C["Cpk: signed margin"]
+}}
+
+'''Reading the diagram:''' the total width and spread determine Cp. Both specification limits and the mean determine the smaller signed margin, which is compared with the spread to obtain Cpk. These indices use different combinations of the same model quantities. The diagram does not describe a process design, adjustment, or acceptance rule.
 
 == Example ==
-Suppose the specification for thickness is 94 to 106 micrometres. A stable process has standard deviation 2 micrometres, so Cₚ is (106 − 94)/(6 × 2) = 1.00. At mean 100, Cₚₖ is also 1.00. At mean 102 with the same spread, Cₚ remains 1.00 but Cₚₖ falls to 4/(3 × 2) ≈ 0.67. The process is just as consistent, but less margin remains on the upper side. Keeping production centered and reducing variability are different interventions.<ref name="nist" />
 
-== Reading a capability claim ==
-State the characteristic, specification, observation period, stability evidence, and method used to estimate variability. Control limits describe process behavior; specification limits state what output is acceptable. A conversion from an index to an expected rate outside specification requires a defensible distribution model, especially in the tails. The ratios themselves do not count rejected parts and do not certify a process against a universal threshold.<ref name="nist" />
+=== A fictional bookmark thickness ===
 
-== See also ==
-* [[Control chart]]
-* [[Measurement]]
-* [[Confidence interval]]
+Consider an abstract model of paper bookmark thickness in a fictional museum collection. The stipulated mathematical specification interval is 9 to 15 in invented thickness units. The cases below are separate artificial descriptions with stipulated means and standard deviations; they are not actual paper dimensions, specifications for a real product, or observations from a production process.
+
+The width of the interval is six model units. Five separate cases illustrate the meaning of the formulas. The exact fractional values are represented as text so that no rounding is needed.
+
+{{Process capability case|order=1|record=A|mean=12|spread=1|cp=1|cpk=1}}
+{{Process capability case|order=2|record=B|mean=13|spread=1|cp=1|cpk=2/3}}
+{{Process capability case|order=3|record=C|mean=15|spread=1|cp=1|cpk=0}}
+{{Process capability case|order=4|record=D|mean=16|spread=1|cp=1|cpk=−1/3}}
+{{Process capability case|order=5|record=E|mean=12|spread=1/2|cp=2|cpk=2}}
+
+{{#cargo_query:
+ |tables=ProcessCapabilityCases
+ |fields=CaseLabel=Case,MeanValue=Mean,StdDeviation=Standard deviation,CpValue=Cp,CpkValue=Cpk
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative capability records available.
+}}
+
+Cases A and B have the same width of six and standard deviation one, so their values of <math>C_p</math> are both one. At mean 12 (case A), both limit distances are three and <math>C_{pk}=1</math>. At mean 13 (case B), the distances to the lower and upper limits are four and two. The smaller normalized distance is <math>2/(3\times1)=2/3</math>. This illustrates that the width-spread comparison alone does not describe the mean's location within the specified interval.
+
+At mean 15 (case C), the smaller distance is zero and <math>C_{pk}=0</math>. At mean 16 (case D), the upper-limit distance is negative one, giving <math>C_{pk}=-1/3</math>. The negative sign describes the location of the mean relative to the limit; it is not a negative probability. Case E has the same midpoint mean as case A and half its standard deviation, giving values of two for both indices.
+
+The values are dimensionless arithmetic consequences of the stipulated abstract inputs. They are not capability assessments of any real process or criteria for deciding whether a real object is acceptable.
+
+== Relation to probabilities outside specification ==
+
+The indices depend on the mean, spread and specification limits. These quantities do not determine a general [[Probability distribution|probability distribution]] or its tail probabilities. Two distributions can have the same mean and variance but different probabilities of exceeding the same limit.
+
+For example, in a separate fictional mathematical comparison, one distribution has equal probability at values 11 and 13, and another has probability 3/4 at 12, 1/8 at 10 and 1/8 at 14. Both have mean 12 and variance one. Their distributions differ even though their means and standard deviations agree. If the same two-sided specification were used for both, their indices would agree by construction. Their probabilities relative to a given cutoff may nevertheless differ.
+
+A separate assumption such as normality can connect standardized distances to model probabilities in the tails. A normal distribution has a particular relation between distance from the mean and probability beyond that distance. Other distributions need not have the same relation. The index itself neither establishes the normal model nor measures the actual rate of observations outside the specification.<ref name="pci_nist" />
+
+This distinction concerns the mathematical meaning of the indices, rather than a prediction of how a real process will behave.
+
+== Estimates, time and uncertainty ==
+
+The formulas above use population parameters. In practice an estimate of a mean or standard deviation may be obtained from a finite collection of measurements. An estimate of a capability index is therefore not identical to the exact value defined by a population distribution.<ref name="pci_nist" />
+
+The relevance of a statistical summary depends on the observations it represents. A collection of measurements spanning different conditions may not describe a single stable population; a sample estimate can also depend on which sources of variation the chosen summary includes. The distinction between the variation of observations within a group and variation across different periods is part of the meaning of a reported standard deviation.
+
+[[Uncertainty]] about the estimated indices may concern the observation sample, measurement error, the chosen population model or stability assumptions. A [[Confidence interval|confidence interval]] under specified statistical assumptions describes an inferential uncertainty calculation for an estimated quantity. It does not independently guarantee the appropriateness of the statistical model, measurement assumptions or specification.
+
+== Interpreting a capability statement ==
+
+A statement about a process capability index concerns a specified characteristic, limits, and a model of the process distribution. It has to be distinguished from statements about the number of observed items outside specification or a guarantee of future results.
+
+Relevant distinctions include:
+
+* Specification limits describe requirements; control limits describe a statistical control model.
+* A spread-based ratio is not the same thing as a location-sensitive ratio.
+* A population index is not the same as a sample estimate.
+* A stable distribution may still have its mean outside a specification, and a computed index does not establish stability.
+* A modeled probability outside the specification requires information about the distribution, not merely its mean and standard deviation.
+
+The [[Evidence|evidence]] for a capability claim should be understood in terms of what was actually measured, the observation conditions, the specification and the statistical assumptions. No universal acceptance decision follows from an index value alone.
+
+== Semantic relationships ==
+
+* [[Related to::Confidence interval]]
+* [[Related to::Control chart]]
+* [[Related to::Measurement]]
+* [[Related to::Probability distribution]]
+* [[Related to::Uncertainty]]
+
+{{#knowledgegraph:nodes=Process capability index|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+These authored relationships identify connected mathematical concepts. They do not establish the statistical capability, stability or suitability of any actual process.
+
+{{#ask:
+ [[Related to::Process capability index]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
+
 <references />
 
 [[Category:Engineering]]

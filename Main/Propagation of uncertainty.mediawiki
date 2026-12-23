@@ -1,24 +1,180 @@
-'''Propagation of uncertainty''' is the calculation of how uncertain input quantities affect the uncertainty of a quantity derived from them. In [[Measurement|measurement]], it is used when the quantity of interest is inferred from more directly observed quantities, calibration corrections, or other terms in a measurement model. The propagation depends both on how strongly the output responds to each input and on how the inputs vary together.<ref name="gum">Joint Committee for Guides in Metrology (2008). [https://www.bipm.org/en/doi/10.59161/jcgm100-2008e ''Evaluation of measurement data: Guide to the expression of uncertainty in measurement'']. JCGM 100:2008, sections 4–5.</ref>
+{{Knowledge object
+ |title=Propagation of uncertainty
+ |entity_type=Concept
+ |domain=Science, Mathematics
+ |status=Established
+ |provenance=Measurement uncertainty standards and elementary statistical moment theory
+}}
 
-== First-order propagation ==
-Suppose the output is defined by a function ''Y'' = ''f''(''X''₁, …, ''X''ₙ). Let ''c''ᵢ be the partial derivative of ''f'' with respect to the ''i''th input, evaluated at the input estimates. To first order, the combined variance of the output is
-:''u''<sub>c</sub><sup>2</sup>(''y'') ≈ ∑<sub>i</sub> ∑<sub>j</sub> ''c''<sub>i</sub> ''c''<sub>j</sub> cov(''X''<sub>i</sub>, ''X''<sub>j</sub>).
-Here the diagonal terms are the input variances, and the other terms are covariances. The combined standard uncertainty is the square root of this variance, in units of the output. If input covariances are zero, the variance reduces to the sum of the squared products of each sensitivity coefficient and its corresponding input standard uncertainty, ∑(cᵢuᵢ)². This approximation is based on linearizing the measurement model near the input estimates.<ref name="nist">National Institute of Standards and Technology. [https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-law-propagation-uncertainty ''NIST Technical Note 1297: Appendix A. Law of Propagation of Uncertainty''], equations A-1 and A-2.</ref>
+= Propagation of uncertainty =
 
-For example, consider the difference ''D'' = ''X'' − ''Y'' between two lengths. If their standard uncertainties are 0.20 mm and 0.30 mm and their covariance is zero, the standard uncertainty of the difference is approximately 0.36 mm. If the correlation is instead +0.50, the covariance is 0.030 mm². With the same two input uncertainties, the difference then has variance 0.070 mm² (standard uncertainty about 0.26 mm), whereas the sum has variance 0.190 mm² (standard uncertainty about 0.44 mm). The covariance terms have opposite signs. These variance calculations are exact for a sum or difference given the stated variances and covariance, because both functions are linear. Shared calibration contributions can therefore change the result even when the individual standard uncertainties are unchanged.<ref name="nist" />
+== Overview ==
 
-== Propagation of distributions ==
-When linearization is inadequate, an alternative is to specify a joint probability distribution for the input quantities and propagate it through the model. A Monte Carlo implementation draws input vectors from that joint distribution, evaluates the model for each vector, and summarizes the resulting output distribution. In contrast to a single first-order variance estimate, this procedure can estimate output quantiles and represent asymmetric coverage intervals. The sample must adequately resolve the reported summaries; the result still depends on the input distributions, their dependence, and the adequacy of the model.<ref name="mc">Joint Committee for Guides in Metrology (2008). [https://www.bipm.org/en/doi/10.59161/jcgm101-2008 ''Evaluation of measurement data: Supplement 1 to the Guide to the expression of uncertainty in measurement — Propagation of distributions using a Monte Carlo method'']. JCGM 101:2008.</ref>
+'''Propagation of uncertainty''' is the description of how uncertainty associated with the inputs of a mathematical model contributes to uncertainty associated with its output. In the mathematical formulation used in measurement, the quantity of interest is related to other quantities by a specified model. The uncertainty of the resulting quantity depends on both the modeled input uncertainties and the relationship between the inputs and the output.<ref name="pu_nist">National Institute of Standards and Technology. [https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-law-propagation-uncertainty ''NIST Technical Note 1297: Appendix A. Law of Propagation of Uncertainty''], §§A.1–A.3, equations (A-1)–(A-3), model and first-order uncertainty propagation with covariance.</ref>
 
-== Scope and reporting ==
-An uncertainty calculation only propagates sources included in the model. Potentially important inputs include calibration corrections and changes in instruments or conditions. Standard uncertainty is not itself a coverage interval: a report that gives an interval should specify how it was constructed. [[Sensitivity analysis]] assesses how inputs affect an output; propagation also requires a quantitative description of how uncertain those inputs are.<ref name="gum" /><ref name="mc" />
+Separate uncertainties generally cannot be combined by looking only at their individual sizes. The way quantities vary together also matters. For example, two uncertain quantities can each have the same standard deviation in two different models, while their sum or difference has a different standard deviation because the covariance differs.
 
-== See also ==
-* [[Uncertainty]]
-* [[Accuracy and precision]]
-* [[Scientific model]]
+The propagated uncertainty is a property of the model, its uncertain input quantities and their relationships. It is not necessarily an account of every source of uncertainty in a real measurement or a prediction of the actual error of an individual reported value.
+
+== Uncertainty and error ==
+
+In [[Measurement|measurement]], an error describes the difference between a measured quantity value and an appropriate reference quantity value. An uncertainty describes the dispersion associated with the values attributed to a quantity, under the relevant information and model. The two concepts are related but not identical.<ref name="pu_vimerror">Joint Committee for Guides in Metrology (2012). [https://jcgm.bipm.org/vim/en/2.16.html ''International Vocabulary of Metrology'', JCGM 200:2012, §2.16], measurement error.</ref><ref name="pu_vimunc">Joint Committee for Guides in Metrology (2012). [https://jcgm.bipm.org/vim/en/2.26.html ''International Vocabulary of Metrology'', JCGM 200:2012, §2.26], measurement uncertainty and dispersion.</ref>
+
+A standard uncertainty is expressed as a standard deviation.<ref name="pu_vimsd">Joint Committee for Guides in Metrology (2012). [https://jcgm.bipm.org/vim/en/2.30.html ''International Vocabulary of Metrology'', JCGM 200:2012, §2.30], standard measurement uncertainty.</ref> A variance is the square of the standard deviation. For a quantity measured in a given unit, its standard uncertainty has that same unit, whereas its variance has the square of the unit.
+
+{| class="wikitable"
+! Concept !! What it describes
+|-
+| Quantity estimate || A reported value attributed to a quantity
+|-
+| Measurement error || Difference from a reference quantity value
+|-
+| Standard uncertainty || Dispersion represented as a standard deviation
+|-
+| Covariance || How deviations of two quantities are related in a statistical model
+|-
+| Propagated uncertainty || Dispersion of an output quantity implied by a specified model of uncertain inputs
+|}
+
+A propagated standard uncertainty does not by itself identify the difference between the reported output estimate and its unknown actual or reference value. A statistical model of dispersion cannot establish all the sources of discrepancy between a model and the world.
+
+== Model and input dependence ==
+
+Let a quantity <math>Y</math> be related to input quantities <math>X_1,\ldots,X_n</math> by a specified model,
+
+:<math>Y=f(X_1,\ldots,X_n).</math>
+
+A model of the input quantities can assign separate variances to each input and covariances to pairs of inputs. A covariance concerns how the inputs' deviations from their means vary together. Positive covariance indicates a tendency for both deviations to have the same sign; negative covariance indicates a tendency for them to have opposite signs, in the averaged sense of the covariance definition.
+
+Independence of input quantities with finite second moments implies zero covariance. The converse does not hold in general: zero covariance is not proof of complete independence. Covariance is one particular numerical description of the joint relationship among the inputs.<ref name="pu_mitcov">MIT OpenCourseWare (Fall 2018). [https://ocw.mit.edu/courses/6-436j-fundamentals-of-probability-fall-2018/f6a391ad22d454dea0903bb72eb58728_MIT6_436JF18_lec06.pdf 6.436J/15.085J, Fundamentals of Probability, Lecture 6: More on Discrete Random Variables and Their Expectations], §§3.1–3.3, pp. 4–5, covariance, independence, variance of a sum and correlation.</ref>
+
+{{#mermaid:
+graph TD
+ A["Input SDs"] --> C["Model"]
+ B["Covariance"] --> C
+ C --> D["Output SD"]
+}}
+
+'''Reading the diagram:''' the model relates uncertain inputs to an output, while their joint variation is information needed to interpret the resulting output uncertainty. The individual spreads alone do not generally determine the output spread. This is a conceptual description of model-based uncertainty, not a measurement procedure.
+
+[[Sensitivity analysis]] studies how a model output relates to its inputs. Propagation of uncertainty additionally requires a quantitative description of the uncertainty of those inputs, including their dependence where relevant. A sensitive input is not necessarily highly uncertain, and a highly uncertain input need not contribute strongly to a particular output model.
+
+== Exact propagation for a linear expression ==
+
+For two random quantities X and Y with finite second moments, the variance of a linear combination obeys an exact identity:
+
+:<math>\operatorname{Var}(aX+bY)=a^2\operatorname{Var}(X)+b^2\operatorname{Var}(Y)+2ab\operatorname{Cov}(X,Y).</math>
+
+The covariance term is present because the square of the combined centered deviations contains a cross term. No particular probability distribution, such as normality, is required for this variance identity.<ref name="pu_mitcov" />
+
+For a sum, the covariance term has a positive coefficient:
+
+:<math>\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\operatorname{Cov}(X,Y).</math>
+
+For a difference, it has a negative coefficient:
+
+:<math>\operatorname{Var}(X-Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)-2\operatorname{Cov}(X,Y).</math>
+
+Thus positive covariance increases the variance of a sum and decreases that of a difference, relative to the zero-covariance case with the same marginal variances. Negative covariance has the opposite effects. These are mathematical comparisons for stipulated models, not claims that a real measurement can or should alter the covariance.
+
+== Fictional catalogue quantities ==
+
+Consider two fictitious museum catalogue quantities X and Y expressed in the same abstract unit, denoted U. Their stipulated standard uncertainties are 0.20 U and 0.30 U. Therefore their variances are 0.04 U² and 0.09 U². The two marginal variances are the same in the following three models, but the correlation coefficients differ.
+
+If the correlation coefficient is 0.50, the covariance is <math>0.50\times0.20\times0.30=0.030</math> U². A correlation of zero gives zero covariance, and a correlation of −0.50 gives covariance −0.030 U². These are invented mathematical moments, not measurements, specifications, estimates or results from a physical system.
+
+The six rows represent the sum and the difference for each of the three alternative covariance models. Covariances and variances are in U²; standard uncertainties are in U. Variances are exact under the stipulated linear models. The standard uncertainties are rounded to three decimal places.
+
+{{Propagation uncertainty case|order=1|correlation=0|covariance=0.000|expression=Sum|variance=0.130|uncertainty=0.361}}
+{{Propagation uncertainty case|order=2|correlation=0|covariance=0.000|expression=Difference|variance=0.130|uncertainty=0.361}}
+{{Propagation uncertainty case|order=3|correlation=+0.50|covariance=+0.030|expression=Sum|variance=0.190|uncertainty=0.436}}
+{{Propagation uncertainty case|order=4|correlation=+0.50|covariance=+0.030|expression=Difference|variance=0.070|uncertainty=0.265}}
+{{Propagation uncertainty case|order=5|correlation=−0.50|covariance=−0.030|expression=Sum|variance=0.070|uncertainty=0.265}}
+{{Propagation uncertainty case|order=6|correlation=−0.50|covariance=−0.030|expression=Difference|variance=0.190|uncertainty=0.436}}
+
+{{#cargo_query:
+ |tables=PropagationUncertaintyCases
+ |fields=CorrelationLabel=Correlation,CovarianceValue=Covariance,ExpressionLabel=Expression,VarianceValue=Variance,StandardUncertainty=Std uncertainty
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative uncertainty records available.
+}}
+
+Under zero covariance, both expressions have variance <math>0.04+0.09=0.13</math> U². Under positive covariance 0.030 U², the sum has variance <math>0.13+0.06=0.19</math> U² and the difference has variance <math>0.13-0.06=0.07</math> U². The positive-covariance difference therefore has standard uncertainty <math>\sqrt{0.07}\approx0.265</math> U.
+
+The negative-covariance model reverses the two values. Its sum has variance 0.07 U² and its difference has variance 0.19 U². The input standard uncertainties have not changed among the three fictional models; only the covariance differs.
+
+These values describe statistical dispersion of the outputs, not individual output errors. They do not determine output probabilities for specific intervals in the absence of additional distributional information.
+
+== First-order approximation for a nonlinear model ==
+
+A nonlinear model does not generally preserve the linear variance identities when applied to uncertain input quantities. A widely used first-order approximation replaces the variation of the model near the chosen input estimates by its local linear variation.
+
+If the appropriate partial derivatives exist, write <math>c_i</math> for the derivative of f with respect to the i-th input, evaluated at the input estimates. These quantities are called sensitivity coefficients. Under a first-order approximation the propagated variance is
+
+:<math>u_c^2\approx\sum_{i=1}^n\sum_{j=1}^n c_i c_j\operatorname{Cov}(X_i,X_j).</math>
+
+The diagonal terms involve the individual variances. The other terms involve the covariances. In the case of zero input covariances the expression reduces to the sum of squared products of sensitivity coefficients and individual standard uncertainties.<ref name="pu_nist" />
+
+The model must be sufficiently well described by the local linearization over the relevant range of uncertain values for the approximation to be informative. Well-defined derivatives by themselves do not establish its adequacy.<ref name="pu_gum">Joint Committee for Guides in Metrology (2008). [https://www.bipm.org/documents/20126/2071204/JCGM_100_2008_E.pdf/cb0ef43f-baa5-11cf-3f85-4dcd86f77bd6 ''Evaluation of measurement data: Guide to the expression of uncertainty in measurement'', JCGM 100:2008], §5.1.2, equation (10) and note, p. 19, first-order uncertainty propagation and adequacy of linearization.</ref> The approximation can miss effects of nonlinear variation, including circumstances where the first-order terms vanish while the output remains uncertain.
+
+For example, suppose a symmetric abstract random quantity can be −1, 0, or 1 with probabilities 1/4, 1/2, and 1/4, respectively. Its mean is zero. The square of the quantity has values zero and one with equal probability, giving variance one quarter. The derivative of the square at zero is zero, so its first-order linear approximation about the mean gives zero propagated variance. The example shows that a nonlinear output may be uncertain even when its first-order approximation has no variation. It also illustrates why zero covariance does not imply independence: the quantity and its square have covariance zero by symmetry, but the square is determined by the quantity and is not constant.
+
+This is distinct from the exact linear identity used for the sum and difference in the catalogue example.
+
+== Distributional descriptions ==
+
+A joint [[Probability distribution|probability distribution]] of the uncertain inputs, together with a specified output model, defines a probability distribution of its output. This gives a fuller mathematical description than the standard deviation alone. For a nonlinear model the output distribution may have a shape or asymmetry not captured by a first-order variance.<ref name="pu_gum101">Joint Committee for Guides in Metrology (2008). [https://www.bipm.org/en/doi/10.59161/jcgm101-2008 ''Evaluation of measurement data — Supplement 1 to the Guide to the expression of uncertainty in measurement — Propagation of distributions using a Monte Carlo method'', JCGM 101:2008], BIPM official abstract, propagation of probability distributions through a single-output measurement model; not an implementation description.</ref>
+
+Such a distributional description is conditional on both the chosen joint input law and the output model. Knowing the marginal distributions of inputs alone does not determine all their joint relationships. An output law inferred from a particular joint model does not independently validate that model.<ref name="pu_gum1">Joint Committee for Guides in Metrology (2023). [https://www.bipm.org/documents/20126/2071204/JCGM_GUM-1.pdf/74e7aa56-2403-7037-f975-cd6b555b80e6?version=2.1#page=13 ''Guide to the expression of uncertainty in measurement — Part 1: Introduction'', JCGM GUM-1:2023], §5.4.1, indexed publisher PDF, joint input law and propagation of distributions.</ref>
+
+The standard uncertainty is a standard deviation. A coverage interval, by contrast, refers to a stated interval covering a specified proportion of the quantity's distribution under the relevant assumptions.<ref name="pu_vimcover">Joint Committee for Guides in Metrology (2012). [https://jcgm.bipm.org/vim/en/2.36.html ''International Vocabulary of Metrology'', JCGM 200:2012, §2.36], coverage interval and stated probability.</ref> The same standard deviation can be shared by distributions with different quantiles and different coverage intervals.
+
+Thus an output standard uncertainty is not by itself a statement that a particular symmetric interval has a predetermined coverage probability.
+
+== Scope and interpretation ==
+
+The uncertainty obtained by propagation concerns the input quantities, uncertainty sources and relationships represented by the chosen [[Scientific model|scientific model]]. If a relevant source of uncertainty is missing from that model, the calculated output uncertainty does not automatically account for it. If the input dependence is represented incorrectly, the output uncertainty can also be misrepresented.
+
+[[Uncertainty]] about the model itself is distinct from the uncertainty propagated within the model's stated structure. A result may be exact algebraically for a stipulated input law and relevant expression without establishing that the law and expression are adequate descriptions of an actual quantity.
+
+Several distinctions matter when interpreting a reported propagated uncertainty:
+
+* The output quantity and units are part of the model.
+* Standard uncertainty and variance have different units and meanings.
+* Individual uncertainties and their covariance are distinct information.
+* Exact linear variance identities and first-order nonlinear approximations have different scopes.
+* Standard deviations are not coverage intervals and do not characterize all distributional properties.
+
+The [[Evidence|evidence]] supporting the input uncertainty description and the model is separate from the mathematical validity of the propagation formula. Both are necessary to understand what a reported uncertainty represents.
+
+== Semantic relationships ==
+
+* [[Related to::Measurement]]
+* [[Related to::Probability distribution]]
+* [[Related to::Scientific model]]
+* [[Related to::Sensitivity analysis]]
+* [[Related to::Uncertainty]]
+
+{{#knowledgegraph:nodes=Propagation of uncertainty|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+These authored relationships identify connected mathematical topics. They do not establish the validity of an uncertainty model or the adequacy of a particular measurement.
+
+{{#ask:
+ [[Related to::Propagation of uncertainty]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
+
 <references />
 
 [[Category:Science]]

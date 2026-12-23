@@ -1,65 +1,209 @@
-{{Source status|status=Wave 5 compiled article|note=Probability concept grounded in mathematical probability and philosophy of probability.}}
 {{Knowledge object
  |title=Probability
  |entity_type=Concept
  |domain=Mathematics, Philosophy
  |status=Established
- |provenance=Kolmogorov (1933), Foundations of the Theory of Probability; de Finetti (1937), subjective assessment and coherence
+ |provenance=Mathematical probability and philosophy of probability
 }}
-{{Reading depth|base=Probability}}
+{{Reading depth|base=Probability|current=Core}}
 
 = Probability =
 
 == Overview ==
-'''Probability''' is a mathematical framework for representing chance, uncertainty, or degrees of support under specified axioms and interpretations.
 
-The probability calculus is mathematically precise, while the meaning assigned to probabilities can vary by interpretation.
+'''Probability''' is a mathematical quantity assigned to an event in a specified model. It takes values between zero and one and obeys rules that determine how probabilities of related events must combine. The calculus is used to represent physical chance, uncertainty and degrees of belief, among other interpretations.
 
-== Basic axioms ==
-In the standard probability model, probabilities are nonnegative, the whole sample space has probability one, and the probability of a union of pairwise disjoint events is the sum of their probabilities. The last rule applies to countably many events as well as to finitely many. Kolmogorov developed the infinite case using finite additivity and a separate continuity axiom.<ref>Andrei N. Kolmogorov (1950 English translation of the 1933 original), [https://www.york.ac.uk/depts/maths/histstat/kolmogorov_foundations.pdf ''Foundations of the Theory of Probability''], chapters I–II.</ref>
+The mathematical rules are distinct from the justification for attaching a particular probability to the real world. Saying that an event has probability one half requires specifying the event and the model or information under which the value is asserted. It does not imply that a particular occurrence must produce one outcome rather than another.
 
-== Events and sample space ==
-A sample space Ω represents possible outcomes.
+This distinction is important in understanding [[Uncertainty|uncertainty]]. A probability assignment may be internally consistent while the assumptions behind it are inappropriate for the question being considered. Not every uncertain question has a well-justified numerical probability.
 
-An event is a subset of Ω to which the model assigns a probability. In a finite model every subset can be treated as an event. In more general models the collection of events is specified as part of the model; see [[Probability/Technical|the technical treatment]].
+== Outcomes, events and probability spaces ==
 
-=== Counting outcomes requires a model ===
-When tossing two fair, independent coins, the ordered outcomes HH, HT, TH and TT each have probability 1/4. The possible counts of heads are 0, 1 and 2, but the counts are not equally probable: one head can arise in two ways, so its probability is 1/2. Listing possible outcomes is not enough to justify giving them equal weight.
+In the standard mathematical model, a probability space consists of three components, written <math>(\Omega,\mathcal F,P)</math>:
 
-In a continuous model, an event with probability zero need not be impossible. If a point is modeled as uniformly selected from [0, 1], an interval's probability is its length, but any single point has probability zero. The whole interval still has probability one: the rule for summing disjoint probabilities does not apply to an uncountable union of single points.
+{| class="wikitable"
+! Component !! Meaning
+|-
+| Sample space <math>\Omega</math> || The set of possible elementary outcomes of the model
+|-
+| Event collection <math>\mathcal F</math> || The sets of outcomes to which the model assigns probabilities
+|-
+| Probability measure <math>P</math> || The function assigning a probability to each event
+|}
 
-== Interpretations ==
-Major interpretations include:
+An event <math>A</math> belongs to <math>\mathcal F</math>. It occurs when the realized outcome is an element of <math>A</math>. An event can contain several outcomes, one outcome or none. In finite examples all subsets of the sample space can be events. In more general probability spaces the event collection is a sigma-algebra: it contains the entire sample space and is closed under complements and countable unions.<ref name="prob_mit1">MIT OpenCourseWare (Fall 2018). [https://ocw.mit.edu/courses/6-436j-fundamentals-of-probability-fall-2018/c37dc8b61cdf6bde689a627bfa5b4942_MIT6_436JF18_lec01.pdf 6.436J/15.085J, Fundamentals of Probability, Lecture 1: Probabilistic Models and Probability Measures], §§1, 4–5, Definitions 2–3 and Proposition 2, pp. 5, 8–9; §6, Theorem 1, p. 11, additivity and continuity.</ref>
 
-* long-run frequency;
-* propensity or physical chance;
-* subjective degree of belief;
-* logical/evidential probability.
+A proposed event must be defined within the model. For example, an event described as a catalogue entry having a particular label is different from an event described as a catalogue entry belonging to a particular group. The same outcome can belong to both events.
 
-The same mathematical calculus can be used under different interpretations.
+== Axioms ==
 
-Therefore:
+A probability measure in the standard formulation satisfies three fundamental mathematical conditions:
 
-<pre>
-probability ≠ frequency by definition
-</pre>
+* Nonnegativity: <math>P(A)\ge 0</math> for each event <math>A</math>.
+* Normalization: <math>P(\Omega)=1</math>.
+* Countable additivity: for a countable sequence of mutually disjoint events <math>A_1,A_2,\ldots</math>, the probability of their union is the sum of their probabilities,
+
+:<math>P\left(\bigcup_{i=1}^{\infty}A_i\right)=\sum_{i=1}^{\infty}P(A_i).</math>
+
+Mutually disjoint events share no outcomes. The rule does not say that arbitrary events can have their probabilities added, because overlapping events would then be counted more than once.
+
+Kolmogorov's 1933 axiomatization formulated finite additivity and a separate continuity axiom for infinite event collections. In the modern countably additive formulation, continuity for decreasing sequences of events with empty intersection follows from these measure properties. The two presentations express equivalent requirements in the standard sigma-algebra setting.<ref name="prob_kol">Andrei N. Kolmogorov (1933; second English edition, 1956). [https://sites.socsci.uci.edu/~bskyrms/bio/readings/kolmogorov_theory_of_probability_small.pdf ''Foundations of the Theory of Probability''], translation edited by Nathan Morrison, Chapter I, §1, p. 2, axioms I–V; Chapter II, §1, Axiom VI and generalized addition theorem; Chapter I, §§4–5, pp. 6–11, conditional probability and independence.</ref><ref name="prob_mit1" />
+
+Several consequences follow from the axioms. The empty event has probability zero. For any event <math>A</math>, its complement <math>A^c</math> consists of all outcomes not in <math>A</math>. Since <math>A</math> and its complement are disjoint and together form the sample space,
+
+:<math>P(A^c)=1-P(A).</math>
+
+Nonnegative probabilities of both events imply that <math>0\le P(A)\le1</math>. For two arbitrary events, their union can be partitioned into disjoint parts:
+
+:<math>P(A\cup B)=P(A)+P(B)-P(A\cap B).</math>
+
+The overlapping probability is subtracted once because it was included in both of the individual probabilities.<ref name="prob_mit1" />
+
+== A finite equally weighted museum model ==
+
+Consider a fictional museum catalogue with eight stipulated possible outcomes, labelled 1 through 8. The model assigns each outcome probability one eighth. An outcome has or does not have three separate descriptive fields: group, blue mark and circular mark. Here the term descriptive field does not assert statistical independence; that property depends on the actual probability assignments.
+
+Define event A as a blue mark being present, B as membership of group East, and C as a circular mark being present. These are artificial labels in a mathematical model, not measurements from a museum or an assessment of any real process.
+
+{{Probability museum case|order=1|record=1|group=East|blue=Present|circle=Present|weight=1/8}}
+{{Probability museum case|order=2|record=2|group=East|blue=Present|circle=Absent|weight=1/8}}
+{{Probability museum case|order=3|record=3|group=East|blue=Present|circle=Absent|weight=1/8}}
+{{Probability museum case|order=4|record=4|group=East|blue=Absent|circle=Present|weight=1/8}}
+{{Probability museum case|order=5|record=5|group=West|blue=Present|circle=Present|weight=1/8}}
+{{Probability museum case|order=6|record=6|group=West|blue=Absent|circle=Absent|weight=1/8}}
+{{Probability museum case|order=7|record=7|group=West|blue=Absent|circle=Absent|weight=1/8}}
+{{Probability museum case|order=8|record=8|group=West|blue=Absent|circle=Present|weight=1/8}}
+
+{{#cargo_query:
+ |tables=ProbabilityMuseumCases
+ |fields=RecordLabel=Outcome,GroupLabel=Group,BlueMark=Blue mark,CircularMark=Circular mark,OutcomeWeight=Model probability
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative outcomes available.
+}}
+
+The outcomes of event A are 1, 2, 3 and 5. Thus its probability is four eighths, or one half. The complement has four outcomes and also has probability one half. Event B contains 1, 2, 3 and 4, with probability one half. The intersection A and B contains 1, 2 and 3, with probability three eighths. Their union contains 1, 2, 3, 4 and 5, with probability five eighths. The union formula gives <math>1/2+1/2-3/8=5/8</math>, consistent with this direct count.
+
+This calculation uses the explicit assumption that all eight elementary outcomes have equal probability. A list of eight possible outcomes does not on its own establish that equal weighting is appropriate. The distinct possible values of a derived count likewise need not be equally probable just because each is possible.
 
 == Conditional probability ==
-[[Conditional probability]] represents probability given information or an event.
 
-It is central to dependence, Bayes' theorem, statistical inference, and stochastic modeling.
+[[Conditional probability]] describes the probability of an event given another event. When the event B has positive probability, the elementary conditional probability of A given B is
 
-== Probability and uncertainty ==
-Probability is one formal representation of uncertainty.
+:<math>P(A\mid B)=\frac{P(A\cap B)}{P(B)}.</math>
 
-Not every uncertain question has a justified numerical probability, and assigning a number does not guarantee the model is appropriate.
+This probability refers to the portion of probability within B that belongs to A.<ref name="prob_mit3">MIT OpenCourseWare (Fall 2018). [https://ocw.mit.edu/courses/6-436j-fundamentals-of-probability-fall-2018/5ba99e3803701c145f1d06c26dcf61b8_MIT6_436JF18_lec03.pdf 6.436J/15.085J, Fundamentals of Probability, Lecture 3: Conditioning and Independence], §1, Definition 1 and Theorem 1, pp. 1–2; §2, Definition 2, pp. 3–4.</ref> It does not describe the unconditional probability of A in the whole sample space. Conditioning changes the set or information relative to which probabilities are being described.
 
-== Related concepts ==
-[[Uncertainty]], [[Evidence]], [[Conditional probability]], and [[Probability distribution]] connect the probability calculus to epistemic use and distributional modeling.
+{{#mermaid:
+graph TD
+ A["All 8 outcomes"] --> B["East: 4 outcomes"]
+ A --> C["West: 4 outcomes"]
+ B --> D["Blue in East: 3 of 4"]
+ C --> E["Blue in West: 1 of 4"]
+}}
+
+'''Reading the diagram:''' the overall model contains eight equally weighted outcomes, divided into two groups of four. Restricting attention to East leaves three blue-marked outcomes out of four, while restricting attention to West leaves one out of four. The condition changes the denominator and the relevant portion of the model.
+
+In the museum example, <math>P(A)=1/2</math>, but <math>P(A\mid B)=3/4</math>. Given West instead, the probability of A is one quarter. The law of total probability recovers the unconditional probability by weighting those two conditional probabilities by the probability of each group:
+
+:<math>P(A)=P(A\mid B)P(B)+P(A\mid B^c)P(B^c)=\tfrac34\cdot\tfrac12+\tfrac14\cdot\tfrac12=\tfrac12.</math>
+
+The elementary ratio is not defined when the conditioning event has probability zero. More general conditional probability constructions exist, but they involve additional mathematical structure and should not be identified with division by zero.
+
+== Independence and disjointness ==
+
+Two events A and B are independent if
+
+:<math>P(A\cap B)=P(A)P(B).</math>
+
+If B has positive probability, this condition is equivalent to <math>P(A\mid B)=P(A)</math>. Independence therefore concerns the relationship between probabilities in the model, not whether events overlap as sets.
+
+In the museum model, A and B are not independent. Their intersection has probability three eighths, whereas the product of their probabilities is one quarter. For A and C, however, event C consists of outcomes 1, 4, 5 and 8. The intersection of A and C consists of 1 and 5 and has probability one quarter, equal to the product of their individual probabilities. A and C are therefore independent in this model even though their event sets overlap.
+
+Disjoint events have an empty intersection and thus intersection probability zero. Two disjoint events of positive probability cannot be independent, because the product of their positive probabilities is nonzero.
+
+Independence is not the same as absence of a causal relationship or proof of distinct physical processes. It is a relation among specified events under a probability measure. For more than two events, mutual independence is stronger than pairwise independence: pairwise products alone do not establish all required higher-order products.<ref name="prob_mit3" />
+
+== Zero probability and probability one ==
+
+In finite models whose elementary outcomes all have positive probability, a probability-zero event must be empty. That conclusion need not hold in a general probability space.
+
+In a model whose real-valued outcome is uniform over the interval from zero to one, the probability of a subinterval is its length. Any fixed individual point has probability zero even though the point belongs to the sample space. The whole interval nevertheless has probability one. Countable additivity does not license adding probabilities over an uncountable collection of singleton points.
+
+Similarly, a probability-one event need not contain every logically possible outcome of the sample space. It can exclude a nonempty event of probability zero. The expressions ''almost surely'' and ''almost everywhere'' recognize such probability-zero exceptions in their respective measure settings.<ref name="prob_mit1" />
+
+== Probability distributions and models ==
+
+A random variable is a measurable mapping from the outcome space to a space of values. Its [[Probability distribution|probability distribution]] transfers the probabilities of suitable sets of outcomes to probabilities of sets of values. Several elementary outcomes can map to the same value, and their probability contributions must then be accounted for together. The list of distinct values is not sufficient to determine their probabilities.<ref name="prob_mit4">MIT OpenCourseWare (Fall 2018). [https://ocw.mit.edu/courses/6-436j-fundamentals-of-probability-fall-2018/9797310bed4c7f5b5d40d007783eec8d_MIT6_436JF18_lec04.pdf 6.436J/15.085J, Fundamentals of Probability, Lecture 4], Definition 2, distribution of a random variable.</ref>
+
+An observed fraction is obtained from actual observations. A model probability is assigned under the assumptions of the model. The two are related by results such as laws of large numbers, which describe frequency convergence under specified probabilistic assumptions. For example, the weak law for independent, identically distributed observations with finite absolute expectation gives convergence of their mean in probability; for binary outcome indicators the mean is an empirical frequency.<ref name="prob_mit17">MIT OpenCourseWare (Fall 2018). [https://ocw.mit.edu/courses/6-436j-fundamentals-of-probability-fall-2018/f44fa78f05ac31a4ba2bd82f599dcf60_MIT6_436JF18_lec17.pdf 6.436J/15.085J, Fundamentals of Probability, Lecture 17: Laws of Large Numbers and Central Limit Theorem], §3, Theorem 3, p. 5, weak law for independent identically distributed observations with finite absolute expectation.</ref> They are not identical quantities by definition.
+
+For instance, the eight outcomes in the fictional museum model are the elementary outcomes stipulated by its construction. They are not eight repeated experimental observations and the fractions shown in the example are model probabilities, not estimates from sampled evidence. In an empirical collection, similar arithmetic may instead provide a descriptive frequency. Interpreting that frequency as information about an underlying population requires additional assumptions.
+
+[[Probability calibration]] concerns agreement between forecast probabilities and observed frequencies conditional on the forecast, in a specified population. It illustrates one setting in which the relationship between probabilities and frequencies is itself a subject of measurement. Calibration is not a definition of probability or a property established by a single observed outcome.<ref name="prob_rg">Roopesh Ranjan and Tilmann Gneiting (2010). [https://academic.oup.com/jrsssb/article/72/1/71/7076442 “Combining Probability Forecasts”, ''Journal of the Royal Statistical Society: Series B'' 72(1), 71–91], §2.1, conditional calibration and weaker marginal consistency; DOI: 10.1111/j.1467-9868.2009.00726.x.</ref>
+
+== Interpretations of probability ==
+
+The formal calculus does not prescribe one exclusive philosophical meaning for its numerical assignments. Several influential interpretations address different aspects of probability:
+
+{| class="wikitable"
+! Interpretation !! Central idea
+|-
+| Frequency || Probability understood in relation to repeated occurrences or a limiting relative frequency under specified conditions
+|-
+| Physical chance or propensity || Probability understood as a feature of a physical situation or chance-producing arrangement
+|-
+| Subjective or personalist || Probability understood as a degree of belief or assessment subject to consistency requirements
+|-
+| Logical or evidential || Probability understood in relation to the support that information gives a proposition
+|}
+
+These are broad families of philosophical views rather than exhaustive and mutually exclusive formal definitions. The interpretation of a probability statement can depend on the question at issue, and different accounts can disagree concerning which statements admit probabilities and what makes their numerical values justified.<ref name="prob_hajek">Alan Hájek (substantive revision 16 November 2023). [https://plato.stanford.edu/entries/probability-interpret/ “Interpretations of Probability”, ''Stanford Encyclopedia of Philosophy''], §3 and §§3.1–3.6, overview of philosophical interpretations.</ref>
+
+In personalist accounts, coherence constrains the consistency of probability assessments. De Finetti explicitly presented his subjective treatment as one philosophical conception, in which degree of doubt can be graded.<ref name="prob_definetti">Bruno de Finetti (1937). [https://web.mit.edu/6.435/www/deFinetti37.pdf “La prévision : ses lois logiques, ses sources subjectives”, ''Annales de l’Institut Henri Poincaré'' 7(1), 1–68], avant-propos p. 1, introduction pp. 3–4 and Chapter I opening p. 4, subjective conception and graded doubt; original French scan.</ref> In frequentist accounts, the relationship between probability and repeated observations under stated conditions is central. Neither perspective makes every assigned probability an established empirical fact.
+
+[[Bayesian inference]] is a mathematical framework that relates conditional probability distributions under a specified model, allowing prior information and observed evidence to be represented together. It is associated with subjective accounts in some settings, but its mathematical use is not restricted to one philosophical interpretation.
+
+== Interpretation and limits ==
+
+Several different questions can arise when a probability statement is made:
+
+* What exactly is the event, and which outcomes are possible within the model?
+* What weighting assumptions or conditional information determine its probability?
+* Are events disjoint, independent, or dependent under the stated probability model?
+* Does the number describe a model probability, a sample frequency or an assessment under a particular interpretation?
+* What [[Evidence|evidence]] supports applying the model to the circumstances under consideration?
+
+An internally correct calculation does not establish that the event space, assumptions or probability weights are appropriate descriptions of actual circumstances. Conversely, the existence of uncertainty does not itself establish that a meaningful numerical assignment can be made.
+
+== Semantic relationships ==
+
+* [[Related to::Bayesian inference]]
+* [[Related to::Conditional probability]]
+* [[Related to::Probability calibration]]
+* [[Related to::Probability distribution]]
+* [[Related to::Uncertainty]]
+
+{{#knowledgegraph:nodes=Probability|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+These authored relationships identify connected mathematical and conceptual topics. They do not establish any particular probability assignment or its applicability to a population.
+
+{{#ask:
+ [[Related to::Probability]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
+
 <references />
-* Bruno de Finetti, [https://www.numdam.org/item/AIHP_1937__7_1_1_0/ La prévision : ses lois logiques, ses sources subjectives] (1937), one influential subjective approach.
 
 [[Category:Mathematics]]
 [[Category:Philosophy]]

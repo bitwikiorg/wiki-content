@@ -1,72 +1,142 @@
-{{Source status|status=Wave 8 compiled article|note=AI planning concept grounded in automated-planning literature and planning/acting research.}}
 {{Knowledge object
  |title=Planning (artificial intelligence)
  |entity_type=Concept
  |domain=Computer science, Systems science
  |status=Established
- |provenance=V2 public corpus; Wave 8 compiled context
+ |provenance=Published artificial intelligence planning and action representation literature
 }}
 {{Reading depth|base=Planning (artificial intelligence)|current=Core}}
 
 = Planning (artificial intelligence) =
 
 == Overview ==
-In artificial intelligence, '''planning''' is the computational problem of selecting or synthesizing actions that can move an agent or system from an initial situation toward a goal under a model of actions and environment dynamics.
 
-Automated planning is one of the classical areas of AI.
+'''Planning''' in artificial intelligence concerns the representation and selection of possible future actions in relation to a desired state or goal. A plan is an account of proposed activity, not evidence that the activity has already happened. In their historical formulation of planning, Fikes and Nilsson described the transformation of a represented starting world into a model satisfying a desired goal.<ref name="plan_fikes">Richard E. Fikes and Nils J. Nilsson (1971). [https://www.sciencedirect.com/science/article/abs/pii/0004370271900105 “STRIPS: A new approach to the application of theorem proving to problem solving”, ''Artificial Intelligence'' 2(3–4), 189–208], author abstract, historical problem definition; DOI: 10.1016/0004-3702(71)90010-5.</ref> Depending on the problem, the plan representation may include abstract activities, their relationships or conditions on their proposed occurrence.
 
-== Planning problem ==
-A planning problem commonly specifies:
+An important distinction is between what a system is intended to achieve and what its representation assumes about the world. A goal describes a desired condition, whereas a plan describes how the condition is proposed to become true. Even if the plan is internally coherent, the condition may not be achieved in the actual world. The validity of a plan relative to assumptions, its feasibility in a real situation, and evidence about its outcome are distinct questions.
 
-* an initial state or belief state;
-* available actions;
-* action preconditions or applicability;
-* action effects or transition dynamics;
-* goals or objectives.
+Planning is related to reasoning about action, [[Knowledge representation|knowledge representation]], [[Decision theory|decision theory]], search and scheduling. These fields overlap without being identical. The particular form of an AI planning problem depends on how the relevant world, actions, goals and constraints are represented.
 
-A planner searches or reasons over possible action sequences, policies, or partial plans.
+== Representing a planning problem ==
 
-== Planning and search ==
-Planning often uses search, but:
+Planning presupposes some account of what is known at the starting point and what changes are possible. A state may represent a set of relevant conditions rather than a complete description of the world. An action description may specify conditions under which an action is considered applicable and what changes its successful occurrence is expected to produce. These descriptions are part of a model; they are not evidence that the described action has occurred. Poole and Mackworth describe states, applicability conditions, modeled effects and goal conditions as distinct elements of the planning representation.<ref name="plan_poole">David L. Poole and Alan K. Mackworth (2023). [https://artint.info/3e/html/ArtInt3e.Ch6.S1.html ''Artificial Intelligence: Foundations of Computational Agents'', 3rd ed., §6.1, “Representing States, Actions, and Goals”], conceptual definitions of states, preconditions, effects and goals.</ref>
 
-<pre>
-planning ≠ search by definition
-</pre>
+A goal defines a condition or outcome that the planning representation is concerned with. An action can be assigned an expected effect without making that effect a goal in itself. Conversely, a goal might specify a result without prescribing a single way of achieving it.
 
-Planning systems can use heuristic search, constraint solving, satisfiability, dynamic programming, hierarchical decomposition, symbolic reasoning, or other methods.
+{| class="wikitable"
+! Concept !! What it expresses !! What it does not establish by itself
+|-
+| Initial state || The conditions assumed to hold at the start || A complete description of the actual world
+|-
+| Goal condition || A desired state or criterion of success || That the condition has become true
+|-
+| Preconditions || Conditions relative to which an action is considered applicable || That every relevant real-world condition is known
+|-
+| Expected effect || A change represented as a consequence of a successful action || That the change has been observed
+|-
+| Constraint || A required relation or restriction on a proposed plan || That the plan is feasible under all actual circumstances
+|-
+| Observation || Information about some actual or reported condition || That an unobserved state is false
+|}
 
-== Planning and acting ==
-A plan is not the same thing as execution.
+A [[Scientific model|scientific model]] can abstract matters that are not relevant to a specific question. A planning representation is likewise selective. It can distinguish some state descriptions while leaving other properties unspecified. A problem that is well-defined within this abstraction may still fail to capture a material condition in the real situation. A [[State machine|state machine]] likewise describes possible states and transitions; specifying those transitions does not by itself specify a desired goal or show that any transition actually occurred.
 
-Ghallab, Nau, and Traverso emphasize that acting in real environments can require monitoring, feedback, replanning, and continual deliberation.
+== Plans, dependencies and schedules ==
 
-Thus:
+An order expresses something about which proposed activities precede others. A dependency describes a requirement relating activities or conditions; it need not prescribe the relative order of every pair of activities. A schedule can assign times or resources to proposed events. The distinctions can be useful when evaluating a representation: a plan can be specific about dependencies while leaving a schedule partly unspecified. Poole and Mackworth explain partial orders in planning as relations of precedence between proposed action occurrences.<ref name="plan_partial">David L. Poole and Alan K. Mackworth (2023). [https://artint.info/3e/html/ArtInt3e.Ch6.S5.html ''Artificial Intelligence: Foundations of Computational Agents'', 3rd ed., §6.5, “Partial-Order Planning”], opening conceptual definition of before relations.</ref> If two activities are not ordered by such a relation, this alone does not establish that they are feasible at the same time.
 
-<pre>
-plan synthesis ≠ plan execution
-</pre>
+The applicability of a proposed action is relative to the assumptions made about its preconditions. An expected effect describes a predicted transition in the representation. Neither the presence of a dependency in a diagram nor the successful assignment of a schedule establishes that the actual prerequisites were satisfied or that the predicted transition occurred.
 
-== Classical and nonclassical planning ==
-Classical planning often assumes a deterministic, fully observable, static environment with known actions.
+== A fictional museum display ==
 
-Other planning frameworks handle uncertainty, partial observability, time, resources, multiple agents, continuous dynamics, or changing environments.
+A fictional museum's display plan describes two prerequisites: the label has been approved and the display case is available. The model treats these as necessary together for the planned display. The desired result is more specific: the object is on display and its matching label is visible. Approval of the label is not a claim that it is visible on the completed display.
 
-== LLM-agent planning ==
-Modern AI-agent systems often use language models to decompose tasks or produce textual action sequences.
+{{#mermaid:
+graph TD
+ L[Label approved] --> R[Prerequisites ready]
+ C[Case available] --> R
+ R --> D[Display proposed]
+ D --> V[Goal check]
+}}
 
-Those techniques may implement useful planning behavior, but they should not replace the broader automated-planning concept.
+'''Reading the diagram:''' the two arrows into Prerequisites ready denote conditions required together in this museum example. The later arrows distinguish a proposed display from checking the actual result; neither arrow asserts that a physical action has occurred.
 
-A generated chain of text is not automatically a valid plan.
+Consider five fictional reports made at different times or in distinct hypothetical situations. The table treats prerequisites and goal observations separately. “Both” means that the label is approved and case available; “Incomplete” means that at least one of the two required conditions is not satisfied. “Unknown” means that the report does not establish the stated condition either way.
 
-== Related concepts ==
-[[Intelligent agent]], [[AI agent]], [[Reasoning]], [[State machine]], [[Algorithm]], [[Autonomous agent (artificial intelligence)]], and [[Tool use (artificial intelligence)]] provide the surrounding action-selection context.
+{{Planning display case|order=1|prerequisites=Incomplete|displayed=No|label=No|goal=Not met}}
+{{Planning display case|order=2|prerequisites=Both|displayed=No|label=No|goal=Not met}}
+{{Planning display case|order=3|prerequisites=Both|displayed=Yes|label=Yes|goal=Met}}
+{{Planning display case|order=4|prerequisites=Both|displayed=Yes|label=Unknown|goal=Unverified}}
+{{Planning display case|order=5|prerequisites=Both|displayed=Yes|label=No|goal=Not met}}
 
-[[Feedback]] becomes essential when planning is coupled to acting, monitoring, and replanning in an environment whose actual outcomes may differ from the plan model.
+{{#cargo_query:
+ |tables=PlanningDisplayCases
+ |fields=Prerequisites=Prerequisites,Displayed=Object displayed,LabelVisible=Matching label visible,GoalStatus=Goal status
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative display records available.
+}}
+
+The second record illustrates that both proposed prerequisites can be satisfied while the goal is still false. The third record says that the object is displayed and its matching label is visible, so the goal is met under the stipulated definition. In the fourth record, the object is displayed but the visibility of the matching label is not established; the available information does not establish either that the full goal is met or that it is not met. In the fifth record, visibility is known to be false, so the goal is not met.
+
+All five records describe imaginary conditions, not data about an actual museum or results of an actual planning system. They make one distinction concrete: satisfying the prerequisites of a proposed plan and attaining its desired outcome are different properties of the situation. The report that a matching label is unknown is also distinct from the report that no matching label is visible.
+
+== Planning and uncertainty ==
+
+Planning representations differ in the assumptions made about the state of the world, the effects of actions and the information available to the system. In a deterministic state-transition model, an applicable modeled action has one predicted successor state; a nondeterministic model admits multiple possible outcomes. Ghallab, Nau and Traverso distinguish these forms of representation in their discussion of nondeterministic models.<ref name="plan_nondet">Malik Ghallab, Dana Nau and Paolo Traverso (2016). [https://www.cambridge.org/core/books/abs/automated-planning-and-acting/deliberation-with-nondeterministic-models/43ABEDFD93A4F93DE0897780DAD370E0 ''Automated Planning and Acting'', Chapter 5, “Deliberation with Nondeterministic Models”, pp. 155–216], publisher summary and opening conceptual distinction; DOI: 10.1017/CBO9781139583923.007.</ref> The authors separately explain that actual environments need not satisfy the assumptions of deterministic state-transition models.<ref name="plan_deterministic">Malik Ghallab, Dana Nau and Paolo Traverso (2025). [https://www.cambridge.org/core/books/abs/acting-planning-and-learning/deterministic-statetransition-systems/D1748CC3768BF94DE57B9CA867BAF791 ''Acting, Planning, and Learning'', Part I, “Deterministic State-Transition Systems”], publisher summary.</ref>
+
+The meaning of uncertainty needs to be specified. The relevant starting state may not be fully known; a proposed action may have different possible effects; the environment may change independently of the action; or a report may be incomplete. Addressing one kind of [[Uncertainty|uncertainty]] does not automatically resolve the others.
+
+For instance, in the fictional museum the absence of a report about label visibility is uncertainty about the goal's satisfaction. It is not the same claim as uncertainty about whether the case is available. Nor does it logically contradict a report showing that the object is on display. Different descriptions concern different facts about the situation.
+
+Models can represent dependencies under particular assumptions, but a plan justified under one set of assumptions may cease to be valid under changed assumptions. This is not merely an issue of textual consistency. It concerns whether the representation describes the conditions that matter for the actual proposed events.
+
+== Planning, acting and verification ==
+
+A plan represents proposed future activity. Acting is the occurrence of activities in the world, while observation concerns information about the resulting conditions. Research on planning and acting treats their relationship as an important distinction. Ghallab, Nau and Traverso argued that acting requires reasoning beyond simply executing a prior plan.<ref name="plan_acting14">Malik Ghallab, Dana Nau and Paolo Traverso (2014). [https://www.sciencedirect.com/science/article/pii/S0004370213001173 “The actor's view of automated planning and acting: A position paper”, ''Artificial Intelligence'' 208, 1–17], author abstract; DOI: 10.1016/j.artint.2013.11.002.</ref> They distinguish the organization of abstract activities for goals from deciding about action in the context of actual circumstances in their later introduction to planning and acting.<ref name="plan_acting25">Malik Ghallab, Dana Nau and Paolo Traverso (2025). [https://www.cambridge.org/core/books/abs/acting-planning-and-learning/introduction/E9EE9D55003FF91D7E80B53EC71D0187 ''Acting, Planning, and Learning'', Chapter 1, “Introduction”, pp. 1–10], publisher summary; DOI: 10.1017/9781009579346.003.</ref>
+
+A proposal may be coherent in the terms of its model but not feasible in a real environment. It may be feasible but not carried out. It may be carried out without producing the intended result. These distinctions separate the evaluation of a proposal, a report of execution and the attainment of a goal.
+
+The same issue arises when a system expresses a plan in natural language. A fluent description may be useful for communicating goals and dependencies, but its linguistic plausibility does not establish that state assumptions are true, that an action is feasible or that a described outcome has occurred. A natural-language plan should be distinguished from the separate evidence required to support claims about its implementation. This distinction does not depend on the particular system used to produce the description.
+
+An assessment of a planning claim can therefore distinguish the following questions:
+
+* What state or goal does the representation describe?
+* Which assumptions, conditions and dependencies does the proposed plan rely on?
+* Is feasibility asserted within a defined model or in the relevant real environment?
+* Has any execution actually been observed?
+* What [[Evidence|evidence]] supports the judgment that the goal is met?
+
+These are questions about the meaning and validity of claims, not a guarantee of successful planning.
+
+== Semantic relationships ==
+
+* [[Related to::Decision theory]]
+* [[Related to::Knowledge representation]]
+* [[Related to::Scientific model]]
+* [[Related to::State machine]]
+* [[Related to::Uncertainty]]
+
+{{#knowledgegraph:nodes=Planning (artificial intelligence)|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+These records express relations asserted by other knowledge objects. They do not independently establish that a proposed plan is valid or that an action has been executed.
+
+{{#ask:
+ [[Related to::Planning (artificial intelligence)]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* Malik Ghallab, Dana Nau & Paolo Traverso, ''Automated Planning and Acting'' (2016).
-* Patrik Haslum et al., ''An Introduction to the Planning Domain Definition Language'' (2019).
-* Ghallab, Nau & Traverso, “The Actor's View of Automated Planning and Acting”, ''Artificial Intelligence'' 208 (2014), 1–17.
+
+<references />
 
 [[Category:Computer science]]
 [[Category:Systems science]]

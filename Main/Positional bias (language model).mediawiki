@@ -1,32 +1,145 @@
-{{Source status|status=Wave cognitive-bias atlas compiled article|note=Research synthesis integrating human cognition and, where applicable, artificial cognition.}}
 {{Knowledge object
  |title=Positional bias (language model)
  |entity_type=Concept
  |domain=Computer science
  |status=Established
- |provenance=V2 public corpus; comparative cognition wave
+ |provenance=Published descriptive research on model behavior and positional effects
 }}
 
 = Positional bias (language model) =
 
 == Overview ==
-'''Positional bias''' in language models is systematic variation in model behavior caused by where otherwise comparable information or answer options occur in the input or output structure.
 
-== Forms ==
-Observed forms include preference for early options, late options, particular labels, or favorable locations within long contexts.
+'''Positional bias''' in language-model research refers to systematic variation in observed model behavior associated with the ordinal position or placement of information, answer alternatives or other elements in the represented input or response structure. It is a behavioral description. An apparent association with position is not, by itself, proof that position causally determines the behavior or that one position is universally favored.
 
-== Phenomenon versus mechanism ==
-Position bias is a behavioral description. Different architectures, training procedures, prompt formats, and decoding setups can produce similar positional patterns.
+Research has examined positional variation under different conditions. Liu and colleagues reported sensitivity of language-model task performance to the placement of relevant information within inputs.<ref name="posb_liu">Nelson F. Liu et al. (2024). [https://aclanthology.org/2024.tacl-1.9/ “Lost in the Middle: How Language Models Use Long Contexts”, ''Transactions of the Association for Computational Linguistics'' 12, 157–173], author abstract, descriptive positional sensitivity; DOI: 10.1162/tacl_a_00638.</ref> Mina and colleagues discuss position-associated effects separately from token and class-frequency-related phenomena in their study of cognitive-bias constructs in language models.<ref name="posb_mina">Mario Mina, Valle Ruiz-Fernández, Júlia Falcão, Luis Vasquez-Reina and Aitor Gonzalez-Agirre (2025). [https://aclanthology.org/2025.coling-main.120/ “Cognitive Biases, Task Complexity, and Result Interpretability in Large Language Models”, ''Proceedings of the 31st International Conference on Computational Linguistics'', 1767–1784], author abstract, distinctions among constructs and heterogeneity across studied settings.</ref> These observations concern the studied conditions. They do not imply that each model or each task exhibits the same kind or extent of positional variation.
 
-== Measurement ==
-Robust evaluation permutes option and evidence order while preserving semantics. A single ordering cannot establish positional bias.
+A useful account distinguishes where an item appears, what the item is, the meaning of the available information and what outcome measure is being examined. These properties need not be interchangeable.
+
+== Position and related notions ==
+
+An ordinal position is a place in an ordering: for example, an item can occur in the first, second or third location of an ordered list. The item has an identity and content that are conceptually separate from that location. A label, such as a word or symbol used to designate an item, is also distinguishable from the item's ordinal position.
+
+A response associated with a particular label may reflect properties of that label or of its meaning, rather than its ordinal placement. Similarly, apparent positional variation may be associated with differences between the items occupying different locations. Position, label and identity are distinct variables, even when particular observed records do not establish them independently.
+
+{| class="wikitable"
+! Distinction !! Meaning !! What the description does not establish
+|-
+| Ordinal position || Index or place of an item in a specified ordering || Its identity or semantic content
+|-
+| Item identity || Which item is being described or considered || Its ordinal location in every representation
+|-
+| Label identity || The symbol or name associated with an item || The item's relative location
+|-
+| Length || Total extent of the represented input or list || The particular placement of an item
+|-
+| Outcome measure || The property being counted or summarized || A causal explanation of the observed behavior
+|}
+
+Length and position are distinct. An item might occur at ordinal position two in both a short list and a long list, even though its relative location within the list is different. Absolute index, relative position and distance from another referenced element are not necessarily the same measure. A claim about an association with one of these quantities should not be silently converted into a claim about all the others.
+
+== Relationship to recency and long-context effects ==
+
+Position-associated patterns are sometimes described using the vocabulary of primacy and recency, referring to phenomena associated with initial and more recently encountered elements, respectively. These are descriptions of possible patterns, not universal statements of which pattern occurs in a particular system. Mina and colleagues distinguish such positional concepts from several frequency-related constructs in their analysis.<ref name="posb_mina" />
+
+The [[Recency effect|recency effect]] in human cognitive research concerns the relationship between recent experience or recently presented items and particular measured outcomes. An analogous term may be used for a language model's observed behavior, but similarity of a descriptive pattern does not demonstrate a shared mechanism with human memory. The nature of the measured outcome and the system being studied are essential to the comparison.
+
+The [[Lost-in-the-middle effect|lost-in-the-middle effect]] concerns a particular class of position-associated performance variation reported in research on longer language-model inputs. Liu and colleagues' study is concerned with the location of relevant information within the input and reports variation in task performance.<ref name="posb_liu" /> That subject is narrower than positional bias generally. Not every positional difference concerns long inputs or information retrieval, and the label does not establish an explanation of how a particular model represents the information.
+
+== Measurements and the meaning of a reported difference ==
+
+A statement about a [[Large language model|large language model]] can concern different quantities. For example, one description may summarize how often categories appear in responses; another may summarize the fraction of outcomes marked correct according to a stated criterion. These are not the same measured property.
+
+A category's selection share gives its fraction among the recorded selections. It can be defined even when no correctness criterion is supplied. A correctness proportion requires a stated denominator and a definition of correctness. The overall proportion of correct outcomes, and the proportion correct within a selected category, are further distinct quantities. For example, the official scikit-learn metric documentation defines one classification accuracy measure as the fraction of correctly classified samples, distinct from their count.<ref name="posb_accuracy">scikit-learn (version 1.5.2). [https://scikit-learn.org/1.5/modules/generated/sklearn.metrics.accuracy_score.html Classification accuracy metric documentation], indexed definition in “Returns”, fraction correctly classified versus count; definition only.</ref>
+
+[[Measurement]] in this context includes the definition of what is counted, the reference quantity or denominator, and the meaning assigned to the resulting record. An observed distribution of selections cannot be interpreted as an accuracy distribution without additional information.
+
+== A fictional museum catalogue ==
+
+Consider an entirely fictional set of sixty catalogue records at a museum. Each record contains one marked entry and a separate annotation saying whether that marked entry matches the catalogue's stipulated reference. The marked entries are grouped into three ordinal-position categories labeled P, Q and R, which are part of the invented record description without identifying any actual placement. Nothing in these records was generated by a language model, and the figures are not an experiment, an actual evaluation, or a claim about a system.
+
+The records can be summarized in two different ways. Selection share is the number of marked entries in a position category divided by all sixty records. Conditional correctness is the number of matching entries among the records in that category divided by the number of records in that category.
+
+{{#mermaid:
+graph TD
+ A[60 records] --> B[Selection share]
+ A --> C[Conditional match]
+ B --> D[All records]
+ C --> E[Group records]
+}}
+
+'''Reading the diagram:''' the arrows distinguish the denominators of two descriptive summaries of the fictional records. Selection share uses all records; the conditional match proportion uses only the records assigned to the stated position category. The diagram does not describe a language-model evaluation procedure.
+
+{{Positional catalogue case|order=1|position=P|selected=12|matched=9|share=20%|conditional=75%}}
+{{Positional catalogue case|order=2|position=Q|selected=30|matched=15|share=50%|conditional=50%}}
+{{Positional catalogue case|order=3|position=R|selected=18|matched=9|share=30%|conditional=50%}}
+
+{{#cargo_query:
+ |tables=PositionalCatalogueCases
+ |fields=PositionLabel=Position,SelectedCount=Marked,MatchCount=Matches,SelectionShare=Share,ConditionalMatch=Match within group
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative catalogue records available.
+}}
+
+Category Q accounts for half the marked records: 30 out of 60. Its conditional match proportion is instead 15 out of 30, also 50 percent, but that numerical equality is coincidental: the two quantities have different numerators and denominators.
+
+Category P accounts for 12 out of 60 records (20 percent), with a match proportion of 9 out of 12 (75 percent). Category R accounts for 18 out of 60 (30 percent), with a match proportion of 9 out of 18 (50 percent). These comparisons show that the most common category in a set of records need not have the highest fraction of matching outcomes.
+
+The total number of matching entries is 33, so the overall match proportion is 33 out of 60, or 55 percent. Averaging the three within-group percentages without considering group sizes would give approximately 58.33 percent, a different quantity from the overall record-level proportion.
+
+All of these statements concern the stipulated catalogue records only. The categories may contain different kinds of items, and the group summaries contain no observations of the same item under alternative placements. The numerical differences therefore do not identify a causal effect of position, let alone a positional bias in a real language model.
+
+== Phenomenon versus explanation ==
+
+A model's observed behavior can be associated with many aspects of the setting in which the observation is made. A positional association does not identify the contribution of the model architecture, training history, represented input, response format or other related conditions. Even similar observed patterns in two different systems do not establish that they have the same cause.
+
+The descriptive notion is also narrower than a general claim about a model's preferences. A position category is not itself an item or a meaning, and its frequency among responses is not an account of why particular responses were produced. The reported outcome measure determines which numerical claim is being made.
+
+Observed differences carry [[Uncertainty|uncertainty]] about their scope and interpretation. A finding associated with a particular collection of inputs, output categories or tasks may not characterize a different collection. The meaning of a positional result therefore depends on the reported material and the conditions under which the claim is established.
+
+== Interpreting claims about positional behavior ==
+
+A statement that a language model is position-sensitive can vary in meaning. It might concern a descriptive association with ordinal location, a difference in accuracy, a difference in selection frequencies or a comparison among specified representations. These do not have the same implications.
+
+When reading a reported claim, the relevant distinctions are:
+
+* Is position defined as an absolute index, a relative location or some other quantity?
+* Does the claim distinguish position from item identity, label identity and input length?
+* Is the numerical outcome a share of selections, a correctness rate or another measurement?
+* Is the claim descriptive of the observed conditions, or does it provide [[Evidence|evidence]] supporting a causal explanation?
+* What cases and conditions limit the scope of the reported observation?
+
+These questions identify what a result actually means. A measure of positional variation is not itself an explanation of the model's internal mechanism, a general property of every model, or an indication that a particular output is correct.
+
+== Semantic relationships ==
+
+* [[Related to::Large language model]]
+* [[Related to::Lost-in-the-middle effect]]
+* [[Related to::Measurement]]
+* [[Related to::Recency effect]]
+* [[Related to::Uncertainty]]
+
+{{#knowledgegraph:nodes=Positional bias (language model)|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+These relationships record statements made elsewhere about the connection of this subject to other knowledge objects. They do not establish empirical positional effects or a causal mechanism.
+
+{{#ask:
+ [[Related to::Positional bias (language model)]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* Itzhak et al., EMNLP 2023, research on primacy in instruction-tuned language models.
-* Liu et al., “Lost in the Middle” (TACL 2024).
-* Mina et al., “Cognitive Biases, Task Complexity, and Result Interpretability in Large Language Models”, COLING 2025.
-* Rupprecht, Ahnert & Strohmaier, “Prompt Perturbations Reveal Human-Like Biases in Large Language Model Survey Responses”, NLP+CSS 2026.
+
+<references />
 
 [[Category:Cognitive science]]
 [[Category:Artificial intelligence]]
-

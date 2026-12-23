@@ -1,34 +1,156 @@
-{{Source status|status=Wave 13 compiled article|note=Public concept compiled from the Wave 13 Internet/Web/platform context.}}
 {{Knowledge object
  |title=Protocol (computing)
  |entity_type=Concept
  |domain=Computer science, Technology
  |status=Established
- |provenance=V2 public corpus; Wave 13 compiled context
+ |provenance=Primary standards and research on communication rules, semantics, and interoperability
 }}
 {{Reading depth|base=Protocol (computing)|current=Core}}
 
 = Protocol (computing) =
 
 == Overview ==
-A '''protocol''' in computing is a defined set of rules, message structures, state transitions, and conventions that allows communicating systems to coordinate.
 
-Protocols specify how information is formatted, exchanged, interpreted, and sequenced. They may operate between processes on one machine or across networks.
+A '''protocol''' in computing defines shared rules under which participants communicate. It concerns the form of the information they exchange, the meaning they assign to it, and the constraints on the sequence and behavior of an exchange. A protocol may concern software components on the same computing system or participants communicating across a [[Computer network|computer network]]. The World Wide Web Consortium describes its important interfaces in terms of the structure, meaning and sequencing of messages; the Open Systems Interconnection reference model defines a protocol in terms of rules governing the communication behavior of entities at a specified layer.<ref name="p_webarch">I. Jacobs and N. Walsh, eds. (2004). [https://www.w3.org/TR/webarch/ Architecture of the World Wide Web, Volume One]. W3C Recommendation, §5.4, protocol-based interoperability.</ref><ref name="p_x200">ITU-T Recommendation X.200 (1994), [https://www.itu.int/rec/dologin_pub.asp?id=T-REC-X.200-199407-I%21%21PDF-E&lang=e&type=items#page=10 Information technology — Open Systems Interconnection — Basic Reference Model: The basic model], §§1.2–1.4, 4.3.1–4.3.6, 5.2.1.5, 5.2.1.9 and 5.2.2.1–5.2.2.2; joint text with ISO/IEC 7498-1:1994.</ref>
 
-A protocol is an agreement about interaction, not a particular software implementation. Multiple implementations can interoperate when they conform to the same protocol.
+The shared rules are distinct from the particular programs, equipment and internal representations that realize them. Two independently developed programs may interact according to a common specification even if their internal designs differ. Conversely, two programs may understand the same data representation but interpret that data differently or expect it to occur in different circumstances. A common representation alone is therefore insufficient to establish interoperability.<ref name="p_x200"/><ref name="p_webarch"/>
 
-== Boundaries ==
-* protocol ≠ implementation
-* protocol ≠ API
-* protocol ≠ data format alone
+A protocol is neither every convention used by a program nor necessarily a machine-readable document. A specification can describe the rules in natural language or a formal notation; an implementation exhibits behavior intended to conform to those rules. The rule, the account of the rule, and the observed behavior are three distinct objects.
 
-== Related concepts ==
-[[Computer network]], [[Distributed system]], [[Internet protocol suite]], [[Application programming interface]], [[Interoperability]] provide neighboring concepts.
+== What a protocol describes ==
+
+The distinction between message form, interpretation and permissible behavior is useful when separating the aspects of an exchange. A communication rule can constrain more than one of these aspects at a time. Holzmann’s account of communication protocols distinguishes what messages look like, how they are exchanged and what participants understand them to mean; shared representation and standardized rules do not independently guarantee correctness.<ref name="p_webarch"/><ref name="p_x200"/><ref name="p_holzmann">G. J. Holzmann (1991). [https://www.spinroot.com/spin/Doc/Book91_PDF/F1.pdf Design and Validation of Computer Protocols], chapter 1, §§1.3–1.4, pp. 12–14, author-hosted original book chapter. Only the conceptual distinctions are used.</ref>
+
+{| class="wikitable"
+! Aspect !! Question addressed
+|-
+| Representation || Which information can appear in an exchange, and in what recognizable form?
+|-
+| Meaning || What does the information communicated represent?
+|-
+| Participants and roles || Which participants are involved, and what responsibilities does the specification assign to each role?
+|-
+| Sequence and behavior || Under which conditions does a particular communication event belong to the exchange?
+|-
+| Completion and expectations || Which observations are sufficient to recognize a completed exchange, and which leave its outcome undetermined?
+|}
+
+For instance, a catalogue-result event can convey the existence of a record matching a request. A no-match event can describe an unsuccessful search, while nevertheless constituting a permissible completion of an exchange. In each case the meaning is assigned by the agreed rules rather than inferred merely from the fact that information arrived. The example does not assume that a catalogue entry is accurate, or that a blank record is equivalent to a report that no entry matches a request.
+
+These examples distinguish three judgments: whether transmitted information has the expected representation, whether the communicating participants assign the same meaning to it, and whether its occurrence is consistent with the rules governing their interaction. The judgments need not agree. The distinction supports reasoning about [[Interoperability|interoperability]] without assuming that every internal component of two systems has to be identical.<ref name="p_x200"/><ref name="p_webarch"/>
+
+== A fictional catalogue exchange ==
+
+Suppose an imaginary library catalogue has three kinds of act: a catalogue request, a matching-entry report, and a no-match report. For this illustration each observation describes one exchange beginning with no prior request. The catalogue-specific convention permits either report only after a request. Either report completes that particular exchange. No report is yet established merely by observing the request. These stipulations describe a conceptual relation between event meanings, not a real networking protocol, message grammar or implementation.
+
+The table contains four possible observations under the same stipulated rules.
+
+{{Protocol computing illustration|order=1|first=Request|next=Matching entry|allowed=Yes|complete=Yes}}
+{{Protocol computing illustration|order=2|first=Request|next=No match|allowed=Yes|complete=Yes}}
+{{Protocol computing illustration|order=3|first=Matching entry|next=None observed|allowed=No|complete=No}}
+{{Protocol computing illustration|order=4|first=Request|next=None observed|allowed=Yes|complete=No}}
+
+{{#cargo_query:
+ |tables=ProtocolComputingExamples
+ |fields=FirstEvent=First event,NextEvent=Next event,SequenceAllowed=Allowed,ExchangeComplete=Complete
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative observations available.
+}}
+
+The first two observations satisfy the stipulated ordering and contain an outcome. The third lacks the required earlier request; the event is recognizable but not permitted in that position. The fourth is a permitted beginning rather than a completed exchange. Neither an unobserved response nor a genuine no-match response establishes that an actual catalogue lacks an item of interest beyond the scope of that catalogue and request. If an observation omitted earlier events, an isolated result would not establish a violation of the ordering rule on its own.
+
+The four observations illustrate why interpreting a report and determining whether it belongs to a valid interaction are separate tasks. No frequency or reliability is inferred from the number of illustrated rows.
+
+{{#mermaid:
+graph TD
+ A["No prior request"] --> B["Request"]
+ B --> C["Matching entry"]
+ B --> D["No match"]
+}}
+
+'''Reading the diagram:''' the request must precede either report under this fictional rule. The two branches show alternative permitted completed observations, not simultaneous results. A request with no later report is an incomplete observation. The diagram does not determine whether the reported content is correct.
+
+A report can be understood at the level of meaning while failing the order rule, as the third row shows. The absence of a later event in the fourth row does not specify why it is absent. A reader would need separate [[Evidence|evidence]] about an observed exchange to judge whether comparable statements about a real system are warranted.
+
+== State and interaction ==
+
+The behavior specified by some protocols depends on the history of the exchange. The fictional library example makes that dependence explicit: an observed report is judged differently according to whether the specified preceding event occurred. Here a state describes the information about prior events that is relevant to the stipulated rule. A participant's actual internal representation of that information is not determined by the illustration.
+
+One formal treatment of communicating protocols is the finite-state-machine model studied by Brand and Zafiropulo. Their original abstract describes an investigation of communication protocols using finite state, including questions about the events a protocol allows a response to. This is a family of models for communication behavior, not a claim that every conceivable protocol is representable by the same finite-state model or that a model itself establishes interoperability.<ref name="p_brand">D. Brand and P. Zafiropulo (1983). [https://research.ibm.com/publications/on-communicating-finite-state-machines On communicating finite-state machines]. Journal of the ACM, DOI 10.1145/322374.322380, authors' abstract as archived by IBM Research.</ref> Bochmann's earlier study of formal communication descriptions similarly examines models in terms of states and transitions, while discussing limits of the approach. These original studies establish the use of particular modeling abstractions, not that every implementation is literally organized as the model.<ref name="p_bochmann">G. V. Bochmann (1978). [https://www.site.uottawa.ca/~bochmann/CSI5174/CourseNotes/Literature/Boch78i%20-%20from%20Computer%20Networks.pdf Finite State Description of Communication Protocols]. Computer Networks 2: 361–372, abstract and §§1–2, author-hosted original, DOI 10.1016/0376-5075(78)90015-6.</ref>
+
+Not every protocol requires the same kind of relationship between exchanges. For example, the semantic specification for HTTP describes the protocol as stateless and treats individual requests as independently interpretable in the relevant sense; a system using HTTP can nevertheless retain application information. The term stateless in this source concerns the protocol abstraction, not a declaration that the communicating software contains no state at all.<ref name="p_http">R. T. Fielding, M. Nottingham and J. Reschke, eds. (2022). [https://datatracker.ietf.org/doc/html/rfc9110/ HTTP Semantics]. IETF RFC 9110, §§1.1 and 3.3; only the description of communication semantics and statelessness is used here.</ref>
+
+Distinguishing a protocol from its participants' implementation helps avoid overinterpreting the models. A sequence may conform to an abstract rule even though the implementations maintain quite different information internally. Conversely, recognizing the message type does not demonstrate that the participants interpret it consistently or that a complete exchange has occurred.
+
+== Protocols, services and layers ==
+
+An interaction defined by a protocol may be part of a larger arrangement of related protocols. A layered description separates responsibilities at different levels of abstraction. The OSI Basic Reference Model distinguishes services made available at a layer boundary from the rules governing communication among corresponding entities of a layer. The model provides a framework for identifying and coordinating standards rather than prescribing the internal structure of each implementation.<ref name="p_x200"/>
+
+In the Internet host architecture described by RFC 1122 in 1989, communication responsibilities were grouped into application, transport, Internet and link layers. RFC 1122 specifies and discusses requirements for the latter three layers, while its companion RFC 1123 addresses application and support protocols. At this level of description, those four categories distinguish application interactions, services supporting communication between endpoints, communication across connected networks, and communication over a directly connected network. The description is a historical architecture of the [[Internet protocol suite]] and Internet hosts, not a universal four-layer definition of all communication systems or a complete statement of current implementation requirements.<ref name="p_rfc1122">R. Braden, ed. (1989). [https://www.rfc-editor.org/rfc/rfc1122.html Requirements for Internet Hosts — Communication Layers]. IETF RFC 1122, Summary and §1.1.3, pp. 8–10; historical host architecture. Later documents update parts of RFC 1122.</ref>
+
+In a layered description, a service concerns what a component offers another component. The protocol defines the communication behavior of its participating entities at a given abstraction. Different protocols can contribute to a larger service; the fact that two components use one shared protocol does not establish that all other parts of their interaction agree. This distinction matters for [[Distributed system|distributed systems]], whose participants may be associated with multiple kinds of communication and service abstractions.<ref name="p_x200"/><ref name="p_rfc1122"/>
+
+== Boundaries with related concepts ==
+
+{| class="wikitable"
+! Concept !! Distinction
+|-
+| Protocol || Common rules governing communication between participants.
+|-
+| [[Application programming interface|Application programming interface (API)]] || An interface that presents software operations or capabilities. It may rely on a protocol; an API need not describe a network message exchange.
+|-
+| Data format || Rules for representing information. A format alone does not establish the purpose or permissible order of exchanges.
+|-
+| Implementation || Particular software or equipment that realizes behavior, whether or not it conforms to the same shared rule as another participant.
+|-
+| Service || Behavior or capability made available at an abstraction boundary; the rules for communication among participants can be considered separately.
+|}
+
+The boundaries are conceptual, not a requirement that specifications be stored as separate documents. Some specifications describe more than one of these aspects. The Web Architecture Recommendation contrasts protocol-based interfaces with traditional APIs, while the OSI reference model provides a distinction between services and communicating peer entities.<ref name="p_webarch"/><ref name="p_x200"/>
+
+JSON, for example, is specified by RFC 8259 as a data interchange format. Its rules describe the portable representation of values; recognizing a representation does not by itself specify when a participant should communicate it or what effect it is expected to have in an exchange.<ref name="p_json">T. Bray, ed. (2017). [https://www.rfc-editor.org/rfc/rfc8259.html The JavaScript Object Notation (JSON) Data Interchange Format]. IETF RFC 8259, abstract and §1.</ref> A library-specific institutional example illustrates the difference. The Library of Congress explains MARC bibliographic records in terms of their machine-readable data organization and separately identifies Z39.50 as a protocol for information search and retrieval. The fact that two systems can recognize a record representation does not settle how they communicate about a record.<ref name="p_marc">Library of Congress, [https://www.loc.gov/marc/umb/um01to06.html Understanding MARC Bibliographic], Parts I–II, institutional explanatory text.</ref><ref name="p_z3950">Library of Congress, [https://www.loc.gov/standards/z3950/agency/ Z39.50 Maintenance Agency], institutional scope description.</ref> The fictional catalogue observations make the same distinction without relying on any particular real format or protocol.
+
+== Requirements and conformance ==
+
+A protocol specification may distinguish mandatory requirements from recommendations and permitted alternatives. Parties can support different optional capabilities while retaining some common interactions.<ref name="p_rfc2119"/> One common convention in the IETF is BCP 14, comprising RFC 2119 and its clarification RFC 8174. In documents adopting that convention, uppercase MUST and MUST NOT describe absolute obligations and prohibitions; uppercase SHOULD allows for justified exceptions; and uppercase MAY identifies an optional choice. RFC 8174 clarifies that these special defined meanings apply to uppercase words under the stated convention. Ordinary lowercase language can still express normative requirements; capitalization alone does not establish that a particular statement or document is normative.<ref name="p_rfc2119">S. Bradner (1997). [https://www.rfc-editor.org/rfc/rfc2119.html Key words for use in RFCs to Indicate Requirement Levels]. IETF RFC 2119, §§1–6; updated by RFC 8174.</ref><ref name="p_rfc8174">B. Leiba (2017). [https://www.rfc-editor.org/rfc/rfc8174.html Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words]. IETF RFC 8174, §§1–2; BCP 14 capitalization clarification.</ref>
+
+Conformance is a relationship between the behavior assessed and the requirements being applied. Interoperability concerns whether participants can actually interact as intended within the relevant scope. A specification may provide shared rules without guaranteeing that every implementation conforms to them. A demonstration of one permitted exchange does not establish agreement in every other possible exchange; likewise, two participants' compatible interpretations of one data representation need not establish agreement about the wider service. The W3C protocol-based interoperability principle and the OSI reference model connect these ideas without identifying them as identical.<ref name="p_x200"/><ref name="p_webarch"/> The IETF standards-process document RFC 6410 makes a concrete distinction between a published specification and observations of interoperability: its 2011 criteria for advancing a document to Internet Standard include two independent and interoperating implementations, broad deployment and successful experience. These criteria describe a specific standards process, not a universal certification rule for all computing protocols.<ref name="p_rfc6410">R. Housley, D. Crocker and E. W. Burger (2011). [https://www.rfc-editor.org/rfc/rfc6410.html Reducing the Standards Track to Two Maturity Levels]. IETF RFC 6410, §§2.2 and 3.2.</ref>
+
+== Interpreting claims about protocols ==
+
+Consider which protocol or specification a claim concerns, the version and abstraction at issue, and the behavior being evaluated. Questions about a representation, a message's semantic interpretation, the ordering rules, the underlying implementation, or actual interoperability can be answered by different kinds of evidence.
+
+For example, the fictional catalogue example distinguishes four cases without measuring the performance of any real software. The term permitted describes a relationship to the stipulated rules; complete describes whether the fictional exchange contains its specified outcome. Neither judgment certifies the content of the catalogue. A claim about real communicating components needs evidence appropriate to the specified rules and the actual behavior observed. A historical standards document also should not be read as a contemporary implementation guide without checking its scope and updates.<ref name="p_rfc1122"/><ref name="p_rfc8174"/>
+
+== Semantic relationships ==
+
+* [[Related to::Application programming interface]]
+* [[Related to::Computer network]]
+* [[Related to::Distributed system]]
+* [[Related to::Internet protocol suite]]
+* [[Related to::Interoperability]]
+
+{{#knowledgegraph:nodes=Protocol (computing)|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+These typed relationships indicate conceptual context. They do not certify that any particular implementation conforms to a specification or interoperates with another.
+
+{{#ask:
+ [[Related to::Protocol (computing)]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* IETF RFC 1122, ''Requirements for Internet Hosts — Communication Layers'' (1989).
-* Andrew S. Tanenbaum and David J. Wetherall, ''Computer Networks'', protocol layering discussions.
-* IETF RFC 2119 / RFC 8174, normative requirement terminology used in protocol specifications.
+
+<references />
 
 [[Category:Computer science]]
 [[Category:Technology]]

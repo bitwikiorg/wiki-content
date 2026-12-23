@@ -1,36 +1,104 @@
-{{Source status|status=Wave 11 compiled article|note=Public concept compiled from the Wave 11 decentralized-systems context.}}
+{{Source status|status=Source-grounded synthesis|note=Complementary key roles, cryptographic functions and limits of attribution.}}
 {{Knowledge object
  |title=Public-key cryptography
  |entity_type=Concept
  |domain=Computer science, Mathematics
  |status=Established
- |provenance=V2 public corpus; Wave 11 compiled context
+ |provenance=Diffie and Hellman (1976); NIST FIPS 186-5 and SP 800-56B Rev. 2
 }}
 {{Reading depth|base=Public-key cryptography|current=Core}}
 
 = Public-key cryptography =
 
 == Overview ==
-'''Public-key cryptography''' uses related public and private keys to perform complementary cryptographic operations without requiring every interacting party to share the same secret key in advance.
 
-Depending on the scheme, a public key can be used to verify signatures, encrypt data or keys, or participate in key agreement, while the corresponding private key must remain controlled by its holder.
+'''Public-key cryptography''' is a family of cryptographic schemes in which related keys have different roles. One member of a pair can be made public while the other remains private. The intended separation is that knowledge of the public member does not make recovery of its private counterpart computationally feasible under the scheme's assumptions. The available operations depend on the particular scheme: a public key may support encryption, signature verification or the establishment of shared secret material. <ref name="pkc">NIST Computer Security Resource Center, [https://csrc.nist.gov/glossary/term/public_key_cryptography Public key cryptography], glossary, entry attributed to SP 800-56B.</ref><ref name="key">NIST Computer Security Resource Center, [https://csrc.nist.gov/glossary/term/public_key Public key], glossary, definitions attributed to SP 800-57 and SP 800-175B.</ref>
 
-Public-key cryptography is a broad family, not one algorithm. RSA, elliptic-curve systems, and post-quantum schemes use different mathematical assumptions and support different operations.
+Diffie and Hellman's 1976 paper framed two related problems: the burdens of distributing previously shared secret information and the need for digital attestations. The resulting distinction is important: keeping information confidential, attesting to its contents, establishing shared secret material and attributing a key to an identity are not interchangeable goals. <ref name="diffie">Whitfield Diffie and Martin E. Hellman (1976), [https://ee.stanford.edu/~hellman/publications/24.pdf “New Directions in Cryptography”], IEEE Transactions on Information Theory 22(6), 644–654, §I, pp. 644–645, doi:10.1109/TIT.1976.1055638.</ref>
 
-A public key being public does not authenticate who controls the corresponding private key. Certificates, trusted directories, decentralized identifiers, or other binding mechanisms may be needed.
+== Complementary roles and distinct claims ==
 
-== Boundaries ==
-* public-key cryptography ≠ encryption only
-* public key ≠ identity proof by itself
-* public-key cryptography ≠ blockchain
+Symmetric cryptographic schemes use secret material shared by the relevant parties; the asymmetric arrangement distinguishes public and private key roles. This distinction concerns key relationships, not the relative merit of all schemes or a claim that every operation becomes possible with every public key. In particular, a signature is not simply a universal inverse of encryption. Different schemes specify different operations and conditions. <ref name="key"/><ref name="diffie"/>
 
-== Related concepts ==
-[[Cryptography]], [[Digital signature]], [[Identity]], [[Verification]], [[Blockchain]], and [[Computer security]] provide the cryptographic context.
+=== Confidentiality and attestation ===
+
+Encryption concerns the confidentiality of information. In an appropriate public-key encryption scheme, the public member can support protection of information meant for the corresponding private-key holder. The resulting confidentiality claim is conditional on the scheme and its assumptions; it does not in itself establish who authored a message. <ref name="key"/>
+
+A [[Digital signature|digital signature]] addresses a different question: whether an attestation verifies in relation to particular data and a public key. The NIST signature standard distinguishes mathematical verification from the assurances needed about the key, its holder and its identity binding. Thus verification may support attribution under appropriate assurances, but it is not proof that a signed statement is factually true, that its content is confidential or that the signer approves every possible interpretation. <ref name="dss">NIST (2023), [https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf#page=19 Digital Signature Standard (DSS)], FIPS 186-5, §3, pp. 9–10; §3.1, p. 12; §3.3, pp. 13–14, doi:10.6028/NIST.FIPS.186-5.</ref>
+
+=== Establishment of shared material ===
+
+Key establishment concerns the outcome of making shared secret material available to relevant parties. Agreement and transport describe different conceptual arrangements: the participants' contributions determine the shared material in an agreement, whereas transport concerns material selected by one party and communicated securely to another. SP 800-56B Rev. 2 addresses this topic within a particular mathematical family and is not a universal specification for all public-key schemes. <ref name="establish">Elaine Barker et al. (2019), [https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-56Br2.pdf#page=14 Recommendation for Pair-Wise Key-Establishment Using Integer Factorization Cryptography], NIST SP 800-56B Rev. 2, Definitions, pp. 4–7, doi:10.6028/NIST.SP.800-56Br2.</ref><ref name="scope">NIST, [https://csrc.nist.gov/pubs/sp/800/56/b/r2/final SP 800-56B Rev. 2 publication abstract], scope of the recommendation.</ref>
+
+Establishing shared material does not by itself encrypt a particular document, sign it or prove a particular external identity. The distinction is between an established relationship concerning secret material and separate claims concerning information and its provenance. <ref name="establish"/><ref name="dss"/>
+
+=== Identity binding ===
+
+A public key is an identifiable value, not by itself an independently verified human or institutional identity. A certificate is one form of signed attestation linking a public key to an identifier. The existence of that attestation must be distinguished from the assurance that its binding is trustworthy and applicable. A successfully verified signature can therefore be a component of identity evidence without settling all questions about identity or intent. <ref name="establish"/><ref name="dss"/>
+
+== Worked example: a fictional archive ==
+
+Imagine four archive records describing stipulated outcomes, not actual cryptographic experiments or procedures. Each record concerns the same imaginary collection of catalogue descriptions. What differs is the property asserted. The third record makes no separate claim about external identity, and the second stipulates adequate assurances about the key and its identity binding.
+
+{{Public-key cryptography illustration|order=1|scenario=Sealed record|role=Encryption|establishes=Confidentiality|limit=Not authorship}}
+{{Public-key cryptography illustration|order=2|scenario=Public attestation|role=Signature|establishes=Attribution evidence|limit=Not secrecy or truth}}
+{{Public-key cryptography illustration|order=3|scenario=Shared material|role=Establishment|establishes=Shared secret material|limit=Not identity alone}}
+{{Public-key cryptography illustration|order=4|scenario=Bare public key|role=Key identity|establishes=Key value only|limit=Not holder identity}}
+
+{{#cargo_query:
+ |tables=PublicKeyCryptographyIllustration
+ |fields=Scenario=Archive record,Role=Role,Establishes=Stipulated result,Limitation=Not established
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative records available.
+}}
+
+The first record stipulates that confidentiality is achieved, but cannot on that basis establish authorship. The second contains a verified public attestation and the stipulated binding assurances, supporting attribution; everyone may still read the attested catalogue description, and the description may still contain a mistake. The third stipulates that shared material was established but says nothing about the confidentiality of an individual catalogue entry or who authored it. The fourth identifies a key value without any independent binding to a person or institution. These are different categories of [[Evidence|evidence]]; the cited standards describe cryptographic roles, not the fictional outcomes.
+
+{{#mermaid:
+flowchart TD
+    A["Key roles"] --> B["Confidentiality"]
+    A --> C["Attestation"]
+    A --> D["Shared material"]
+}}
+
+'''Reading the diagram:''' the branch labels describe distinct purposes, not a sequence of operations or functions available to every scheme. The same family label does not establish the same result. Attribution also depends on separate identity assurances, rather than on the mere fact that a key is public.
+
+== Boundaries and interpretation ==
+
+* A public-private key relationship is an asymmetric cryptographic abstraction; the promised computational properties are relative to a specified scheme and assumptions, not an unconditional mathematical guarantee.
+* Signature verification is not a complete judgement of identity, factual truth or intent.
+* Identity binding is an additional evidential relationship, distinct from a publicly available key.
+* Shared material, confidentiality and attestation can coexist in a wider system but are not synonymous.
+
+== Semantic relationships ==
+
+* [[Related to::Authentication]]
+* [[Related to::Cryptography]]
+* [[Related to::Digital signature]]
+* [[Related to::Identity]]
+* [[Related to::Verification]]
+
+{{#knowledgegraph:nodes=Public-key cryptography|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+The following table lists recorded typed relationships to this article; its coverage depends on the pages and annotations in the wiki, not on the complete extent of the concept.
+
+{{#ask:
+ [[Related to::Public-key cryptography]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* NIST glossary, “public key cryptography (PKC)”, current terminology.
-* NIST FIPS 186-5, ''Digital Signature Standard'' (2023).
-* NIST SP 800-56B Rev. 2, recommendation for pair-wise key establishment using integer-factorization cryptography (2019).
+
+<references />
 
 [[Category:Computer science]]
 [[Category:Mathematics]]

@@ -1,34 +1,146 @@
-{{Reading depth|base=Power spectral density}}
+{{Knowledge object
+ |title=Power spectral density
+ |entity_type=Concept
+ |domain=Mathematics, Engineering
+ |status=Established
+ |provenance=Published probability and spectral-density theory
+}}
+{{Reading depth|base=Power spectral density|current=Core}}
 
-'''Power spectral density''' ('''PSD''') describes how the mean square of a [[Signal|signal]] is distributed over frequency. For a voltage signal and a spectrum expressed in hertz, the density is in V²/Hz. Its integral over a frequency band is a mean-square voltage contribution, not a power in watts unless a suitable physical conversion is supplied.<ref name="welch">Peter D. Welch, [https://doi.org/10.1109/TAU.1967.1161901 ''The Use of Fast Fourier Transform for the Estimation of Power Spectra: A Method Based on Time Averaging over Short, Modified Periodograms''], ''IEEE Transactions on Audio and Electroacoustics'' 15, 70–73 (1967).</ref>
+= Power spectral density =
 
-== Spectrum of a process and estimate from a record ==
-For a zero-mean wide-sense stationary process with absolutely summable [[Autocorrelation|autocovariance]] ''C''[''k''], the '''Wiener–Khintchine relationship''' expresses the two-sided density per hertz as
+== Overview ==
 
-: ''S''(''f'') = (1/''f''<sub>s</sub>) ∑<sub>k</sub> ''C''[''k''] exp(−2πi''fk''/''f''<sub>s</sub>),
+'''Power spectral density''' (PSD) describes the distribution of a mean-square quantity over a frequency coordinate. A density gives an amount per unit frequency, rather than the total amount associated with a frequency range. The total within a band is represented by the area under the density over that band, not simply by its height at one location. Pishro-Nik states the integrated mean-square relationship for a real wide-sense stationary process when an ordinary PSD exists.<ref name="psd_pn">Hossein Pishro-Nik (2014). [https://www.probabilitycourse.com/chapter10/10_2_1_power_spectral_density.php ''Introduction to Probability, Statistics, and Random Processes'', §10.2.1, “Power Spectral Density”], integrated mean-square and band interpretation only.</ref>
 
-where ''f''<sub>s</sub> is the sample rate and the sum is over integer lags. Integrating it over one sampled-frequency interval of width ''f''<sub>s</sub> yields ''C''[0], the variance. Centering matters: the nonzero mean of an uncentered process contributes a discrete line at zero frequency rather than a smooth density. Other ideal spectral lines also require a spectral measure or a distributional representation.<ref name="khintchine">A. Khintchine, [https://gdz.sub.uni-goettingen.de/download/pdf/PPN235181684_0109/LOG_0041.pdf ''Korrelationstheorie der stationären stochastischen Prozesse''], ''Mathematische Annalen'' 109, 604–615 (1934), [https://doi.org/10.1007/BF01449156 doi:10.1007/BF01449156].</ref><ref name="harris">Fredric J. Harris, [https://doi.org/10.1109/PROC.1978.10837 ''On the Use of Windows for Harmonic Analysis with the Discrete Fourier Transform''], ''Proceedings of the IEEE'' 66, 51–83 (1978).</ref>
+The word “power” in this mathematical terminology does not necessarily refer to physical power measured in watts or an amount of [[Energy|energy]]. The meaning and units of the squared quantity depend on the underlying variable and the convention used for its spectrum. For example, a density for a variable in some unit <math>U</math> can have units <math>U^2</math> per unit of frequency; integrating over frequency gives a quantity in <math>U^2</math>. The SI distinguishes the hertz (frequency), joule (energy) and watt (power).<ref name="psd_nist">National Institute of Standards and Technology (2019). [https://www.nist.gov/pml/special-publication-330/sp-330-section-2 ''The International System of Units'', Special Publication 330, Section 2], Table 4, unit categories for frequency, energy and power.</ref>
 
-A finite record gives an estimate rather than the process PSD. In the rectangular-window periodogram, let ''X''[''j''] be the unscaled forward discrete Fourier transform of ''N'' real samples and let Δ''f'' = ''f''<sub>s</sub>/''N''. A two-sided density estimate in bin ''j'' is<ref name="welch" /><ref name="harris" />
+A power spectral density is a particular kind of spectral description. It can be used to characterize the distribution of mean square across frequencies in a stipulated process model. A finite record and a theoretical distribution of mean-square quantity are not the same object, and the interpretation of any reported density depends on its definition and normalization.
 
-: ''P''<sub>2</sub>[''j''] = |''X''[''j'']|² / (''N'' ''f''<sub>s</sub>).
+== Density, band amount and total ==
 
-Summing ''P''<sub>2</sub>[''j'']Δ''f'' over all bins gives the mean square of the input record, or the mean square of its centered values when the mean has been removed. For a one-sided estimate from a real signal, combine paired negative and positive frequency bins by doubling the interior positive bins. Leave the zero-frequency bin and, for even ''N'', the Nyquist bin at ''f''<sub>s</sub>/2 undoubled.
+Consider a nonnegative density <math>S(f)</math> defined over a frequency coordinate <math>f</math>, under a convention for which the integrated density corresponds to mean square. The amount associated with a band from <math>f_1</math> to <math>f_2</math> is expressed as
 
-== Worked example ==
-Take the four voltage samples <code>[2, 0, −2, 0]</code> at 8 Hz. The mean is zero, Δ''f'' is 2 Hz, and the only nonzero transform bins are at +2 and −2 Hz, each with magnitude 4 V using the unscaled transform. The two-sided bin densities are 16/(4 × 8) = 0.50 V²/Hz each. Combining the pair gives 1.00 V²/Hz in the one-sided +2 Hz bin. Multiplying by the bin width gives 2.00 V², exactly the record mean square (4 + 0 + 4 + 0)/4. This is a check of the normalization, not evidence of a continuous noise spectrum.
+:<math>Q_{[f_1,f_2]}=\int_{f_1}^{f_2}S(f)\,df.</math>
 
-== Comparing estimates ==
-Windowing changes how a frequency component spreads into neighboring bins; it also requires a normalization matched to the window for estimating density. Welch's method averages appropriately normalized periodograms from segments of the record, reducing variation in the estimate at the cost of shorter segments and coarser frequency resolution for a fixed record length. Overlapping segments need not be statistically independent.<ref name="welch" /><ref name="harris" />
+A suitable density integrates over its whole frequency domain to the corresponding total mean-square quantity. This description assumes the spectral quantity has an ordinary density and a finite total. It does not identify the density with the amount found at a single frequency.<ref name="psd_pn" />
 
-Report the sample rate, window and segment length, any detrending, and whether the output is one-sided or two-sided. A value in V²/Hz is a density, not the V² contribution of an individual bin. Spurious peaks can also come from aliasing in the [[Measurement|measurement]] or leakage from neighboring frequencies.<ref name="harris" />
+If a density is constant at value <math>h</math> across a band of width <math>w</math>, its band contribution is the area of a rectangle, <math>hw</math>. This is a mathematical interpretation of a stipulated density, not a method for obtaining a spectrum from a physical record.
 
-== See also ==
-* [[Signal/Technical|Technical treatment of signals]]
-* [[Digital signal processor]]
-* [[Spectral leakage]]
+{| class="wikitable"
+! Quantity !! Interpretation !! Units in a compatible convention
+|-
+| Frequency coordinate || The axis over which the spectral quantity is distributed || Frequency unit
+|-
+| Density height || Mean-square quantity per unit of frequency || Squared variable unit per frequency unit
+|-
+| Band width || Extent of a designated frequency interval || Frequency unit
+|-
+| Band amount || Integrated mean-square quantity in the designated interval || Squared variable unit
+|-
+| Total || Integrated amount over the stated full domain || Squared variable unit
+|}
+
+A nonnegative density assigns a nonnegative amount to each interval. Two disjoint intervals have an aggregate amount equal to the sum of their separate amounts. These are properties of the mathematical description and do not establish why a particular spectral distribution has its observed form.
+
+== Fictional band-area records ==
+
+Suppose a fictional collection of abstract mathematical records describes two possible density profiles. Each profile consists of two disjoint rectangular bands, A and B, with widths 1 and 3 in arbitrary frequency-coordinate units. The widths and heights are stipulated values. They are not measurements of a physical signal, results of a spectral analysis, or specifications for constructing a signal.
+
+In the first profile, called X, band A has height 4 and band B has height 2. Their areas are <math>4\times1=4</math> and <math>2\times3=6</math>, respectively. Band A is taller, but band B has the greater area. The total over the represented bands is 10.
+
+{{#mermaid:
+graph TD
+ A[Band A: 4] --> C[Total: 10]
+ B[Band B: 6] --> C
+}}
+
+'''Reading the diagram:''' the arrows add the two fictional band amounts of profile X to their total. The labels describe integrated areas, not density heights at individual frequencies. They do not describe the generation, transfer or processing of a physical signal.
+
+For comparison, profile Y has the same band widths but different stipulated heights. The records are mathematical rectangle areas using a common arbitrary unit basis.
+
+{{PSD band area case|order=1|profile=X|band=A|width=1|height=4|amount=4}}
+{{PSD band area case|order=2|profile=X|band=B|width=3|height=2|amount=6}}
+{{PSD band area case|order=3|profile=Y|band=A|width=1|height=1|amount=1}}
+{{PSD band area case|order=4|profile=Y|band=B|width=3|height=3|amount=9}}
+
+{{#cargo_query:
+ |tables=PSDBandAreaCases
+ |fields=ProfileLabel=Profile,BandLabel=Band,BandWidth=Width,DensityHeight=Height,BandAmount=Amount
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative band-area records available.
+}}
+
+In profile X the band amounts are 4 and 6; in profile Y they are 1 and 9. Both profiles have total 10 across the two stipulated bands. Thus identical totals do not imply identical distributions across the represented frequency axis. Conversely, identical density heights across two bands would not imply identical amounts if the widths differed.
+
+The example does not provide a spectrum of an actual process. It illustrates the distinction between a density and its integral. A different account could include other intervals; if these two bands were only a subset of the modeled domain, 10 would be their combined amount rather than the total over all frequencies.
+
+== Mean square and conventions ==
+
+The meaning of the integrated spectrum depends on the definition of the underlying quantity and spectrum. For a real-valued random variable <math>X</math> with a finite second moment, the mean square is <math>\operatorname{E}[X^2]</math>. The variance is <math>\operatorname{E}[(X-\operatorname{E}[X])^2]</math>. These quantities are equal for zero mean, but in general
+
+:<math>\operatorname{E}[X^2]=\operatorname{Var}(X)+(\operatorname{E}[X])^2.</math>
+
+A reported spectral description may concern the mean-square quantity of the full variable or the variance of fluctuations about its mean, depending on its stated definition. A definition that treats a mean contribution separately is not automatically inconsistent with one that includes it in the total. The relevant comparison is between the quantities actually defined. The identity follows from the general definition of variance.<ref name="psd_variance">Hossein Pishro-Nik (2014). [https://www.probabilitycourse.com/chapter3/3_2_4_variance.php ''Introduction to Probability, Statistics, and Random Processes'', §3.2.4, “Variance”], second-moment identity.</ref> Aue's treatment of weakly stationary discrete-time processes provides a variance-based spectral-density normalization over a specified normalized frequency interval.<ref name="psd_aue">Alexander Aue. [https://stats.libretexts.org/Bookshelves/Advanced_Statistics/Time_Series_Analysis_(Aue)/4:_Spectral_Analysis/4.2:_The_Spectral_Density_and_the_Periodogram ''Time Series Analysis'', §4.2, “The Spectral Density and the Periodogram”], Proposition 4.2.1(a–c), nonnegativity, symmetry and integrated variance only.</ref>
+
+A spectrum can also be presented using different frequency-domain conventions. The term two-sided refers to a description on a signed frequency axis, while one-sided refers to a description on one side of that axis. The naming by itself does not specify a numerical normalization or the relationship between density values. Pishro-Nik's stated mean-square relation concerns the integral across the signed frequency axis; Aue states nonnegativity and symmetry for the normalized real discrete-time process in his specified setting.<ref name="psd_pn" /><ref name="psd_aue" />
+
+Changing the frequency unit also changes how a density value is expressed per unit of that frequency coordinate. A total obtained by integrating over the same stated frequency range should be compared in compatible units and conventions. Merely comparing numerical heights without knowing their units and definitions can confuse a change in representation with a change in quantity.
+
+== Density and probability distributions ==
+
+There is a mathematical analogy between a spectral density and other density descriptions. A [[Probability distribution|probability distribution]] may assign probability to an interval through an integral of a probability density, but a power spectral density is not ordinarily normalized to a total probability of one. Its integral represents the spectral quantity associated with the stated model and convention, which may have physical dimensions.
+
+The common mathematical feature is the distinction between a density value and an accumulated amount. The kind of amount differs. A spectral area is not inherently a probability, and the density per unit frequency cannot be interpreted as an ordinary probability solely because it is nonnegative.
+
+The fictional rectangle example is restricted to an ordinary density with finite integrated amount. It does not claim to represent every possible spectral measure or convention.
+
+== Model, observation and interpretation ==
+
+A theoretical spectral density is a property of a [[Scientific model|scientific model]] under its assumptions. A description obtained from a finite record concerns some observed or derived representation of that record. A finite representation is not automatically identical to the process-level spectral quantity it is intended to characterize. This distinction matters even when both are shown with frequency and density axes.
+
+[[Measurement]] includes the definition of the quantity, the reference unit and the conditions under which a reported value is interpreted. A numerical ordinate in a graph is a density height only in relation to the plotted quantity and its unit convention. An accompanying statement of the frequency range and the meaning of the ordinate is relevant to its interpretation.
+
+[[Uncertainty]] can concern the process model, the relationship of observations to that model, the represented total, the distribution within particular intervals or the interpretation of the convention used. These are different questions. Equal totals do not demonstrate equal spectral distributions, and different displayed heights do not by themselves identify the cause of a difference.
+
+When interpreting a reported PSD claim, relevant distinctions include:
+
+* What squared quantity and frequency coordinate does the density describe?
+* Is a quoted value a density height or an amount integrated over a stated range?
+* What domain and normalization establish the relation between the density and the total?
+* Is the description of a theoretical process or of a finite record?
+* What [[Evidence|evidence]] supports the stated quantity and its interpretation?
+
+These distinctions concern what a representation means. They do not identify a process mechanism or establish a particular interpretation solely from a graph.
+
+== Semantic relationships ==
+
+* [[Related to::Energy]]
+* [[Related to::Measurement]]
+* [[Related to::Probability distribution]]
+* [[Related to::Scientific model]]
+* [[Related to::Uncertainty]]
+
+{{#knowledgegraph:nodes=Power spectral density|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+These relationships are authored links from other knowledge objects. They do not establish that a spectral model describes any particular physical observation.
+
+{{#ask:
+ [[Related to::Power spectral density]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
+
 <references />
 
 [[Category:Mathematics]]

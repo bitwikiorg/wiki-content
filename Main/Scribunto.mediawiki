@@ -1,48 +1,94 @@
+{{Source status|status=Source-reviewed article|note=MediaWiki extension and its documented Lua host interface.}}
 {{Knowledge object
+ |title=Scribunto
  |entity_type=Technology
  |domain=Computer science
  |status=Established
- |provenance=MediaWiki Scribunto documentation
+ |provenance=MediaWiki Scribunto documentation; source-reviewed synthesis
 }}
 
 = Scribunto =
 
-'''Scribunto''' is a MediaWiki extension that embeds a scripting runtime into wiki pages. Although the framework was designed to support scripting languages generally, its production language is [[Lua]].
+== Overview ==
+'''Scribunto''' is an extension to [[MediaWiki]] that makes scripting available during wiki page parsing. It provides a framework for embedded scripting languages; the official extension documentation describes [[Lua]] as its supported language. A module is stored in the Module namespace, and the #invoke parser function selects an exposed module function and passes arguments to it. The function's result is incorporated into the page being processed.<ref name="scribunto">MediaWiki contributors. Extension:Scribunto. [https://www.mediawiki.org/w/index.php?title=Extension:Scribunto&oldid=8753856 Official documentation, revision 8753856, 28 November 2026], introduction, Usage and Lua environment.</ref>
 
-Scribunto gives MediaWiki a `Module:` namespace for executable code and the `#invoke` parser function for calling exported module functions from wikitext.
+A useful distinction is between the language, the host extension and the page. Lua defines language constructs such as values, tables and functions. Scribunto provides the wiki-specific execution context and interface. A wiki page or template uses that interface to request a result.
+
+For example, a museum wiki might describe exhibits using consistent display labels. A module can represent reusable logic for formatting a label while the template remains an interface for the author. A rendered label is not automatically a persisted structured record.
+
+== Language and host ==
+The Lua 5.1 reference manual describes Lua as an embedded programming language and identifies the host as the program that provides its execution context. Lua tables associate keys with values and can represent many different structures, including records and collections.<ref name="lua">Ierusalimschy, R., de Figueiredo, L. H. &amp; Celes, W. Lua 5.1 Reference Manual. [https://www.lua.org/manual/5.1/manual.html Official language reference], §§1 and 2.2.</ref>
+
+Scribunto exposes a MediaWiki-specific [[Application programming interface|API]] for the parsing context and the libraries the host makes available. The official extension documentation describes a base Lua 5.1 language environment, but its behavior is not identical to an unrestricted interpreter. Arguments and variables from one invocation do not automatically become the environment of another invocation. The documented host provides restricted libraries rather than arbitrary access to the operating system, filesystem or processes. Exact capabilities depend on the installed version and additional extensions; the manual explicitly cautions that some documented features may not yet be deployed.
+
+== Module interface and frames ==
+An exposed module returns a Lua table that identifies functions reachable through the invocation interface. This module-level table is distinct from the result of calling one of those functions. The host passes an invocation frame to the selected function, and the called function usually produces text for the page.
+
+The official Scribunto Lua reference manual distinguishes the direct arguments of an invocation from arguments belonging to its containing template. The invocation's argument values are strings, including digit text; the parent frame provides access to the caller's context, often a template. The two sets of arguments need not have identical values. This does not imply that every invocation has a parent in every possible context.
+
+The manual also describes how returned values are converted to text and concatenated for incorporation into the page. At this point earlier processing stages have already occurred, so simply returning text resembling a template invocation is not equivalent to performing that template expansion. These are host-specific parser semantics, not a generic rule of Lua.<ref name="manual">MediaWiki contributors. Extension:Scribunto/Lua reference manual. [https://www.mediawiki.org/w/index.php?title=Extension:Scribunto/Lua_reference_manual&oldid=8793624 Official documentation, revision 8793624, 19 December 2026], Introduction, Module structure, Accessing parameters, Returning text and parsing priorities, Frame object and Differences from standard Lua.</ref>
+
+== A fictional label comparison ==
+Suppose a fictional museum label module has two stipulated exposed functions. One selects the direct invocation argument and the other deliberately selects an item from its containing template's parameters. Each returns the selected text prefixed with “Label: ”. These are illustrative inputs and intended results, not actual executions or saved logs.
+
+{{Scribunto museum label comparison illustration|order=1|case=A|direct=Blue|parent=Not applicable|source=Direct|output=Label: Blue}}
+{{Scribunto museum label comparison illustration|order=2|case=B|direct=Blue|parent=Copper|source=Direct|output=Label: Blue}}
+{{Scribunto museum label comparison illustration|order=3|case=C|direct=Blue|parent=Copper|source=Parent|output=Label: Copper}}
+{{Scribunto museum label comparison illustration|order=4|case=D|direct=7|parent=Not applicable|source=Direct|output=Label: 7}}
+
+{{#cargo_query:
+ |tables=ScribuntoMuseumLabelComparisonIllustration
+ |fields=CaseLabel=Case,DirectLabel=Direct,ParentLabel=Parent,SourceLabel=Source,OutputLabel=Illustrated output
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
+
+{{#mermaid:
+flowchart TD
+ D["Direct"] --> C["Choice"]
+ P["Parent"] --> C
+ C --> R["Return"]
+ R --> V["Page"]
+}}
+'''Reading the diagram:''' direct and parent arguments are separate possible sources. The function deliberately chooses which source to read and returns a value for the page. The arrows do not imply that both sources are automatically combined.
+
+Cases B and C have the same stipulated input contexts but use different declared argument sources. The resulting labels differ because the selected function reads a different source, not because one input silently overwrites the other. Case D contains the string “7”; displaying a digit does not imply that the host supplied a numerical value.
+
+The table stores a description of these illustrative cases. It is not a record of module invocation events.
+
+== Structured data is a separate responsibility ==
+Cargo is a separate MediaWiki extension for representing selected wiki data as database tables. Its documented operations distinguish table declaration, storage of rows and retrieval by query. A module's returned string is not inherently a Cargo row; structured storage requires the relevant behavior of the data extension. Two pages that display identical labels may have different structured records, or no stored record at all.<ref name="cargo">MediaWiki contributors. Extension:Cargo. [https://www.mediawiki.org/w/index.php?title=Extension:Cargo&oldid=8800297 Official documentation, revision 8800297, 23 December 2026], overview of table storage and parser functions.</ref>
+
+Semantic Scribunto is another extension, documented as supporting the integration of Scribunto with Semantic MediaWiki and requiring both extensions. Its presence is distinct from Scribunto itself.<ref name="semantic">MediaWiki contributors. Extension:Semantic Scribunto. [https://www.mediawiki.org/w/index.php?title=Extension:Semantic_Scribunto&oldid=8796445 Official documentation, revision 8796445, 21 December 2026], description and prerequisites.</ref> Additional facilities can support structured knowledge and presentation; an output label alone does not establish that an [[RDF]] statement has been stored, exported or verified.
+
+== Boundaries in a programmable wiki ==
+A wiki may combine page content, reusable templates, scripting modules, structured data and a semantic graph. These layers serve complementary purposes. A parser extension is not by itself a cross-service transport, independent agent runtime or stored knowledge model.
+
+The project's architecture navigation includes [[BITwiki:Lua architecture]] and [[BITwiki:Programmable knowledge substrate]]. These links identify the project-specific topics; the documented capabilities above concern the general extension, not an assertion about deployment or current project configuration.
 
 == Structured relationships ==
+* Host dependency: [[Depends on::MediaWiki]]
+* Language dependency: [[Depends on::Lua]]
+* [[Related to::Semantic MediaWiki]]
+* [[Related to::Cargo (MediaWiki extension)]]
+* [[Related to::Knowledge graph]]
+* [[Related to::Programming language]]
 
-* Depends on: [[Depends on::MediaWiki]]
-* Depends on: [[Depends on::Lua]]
+{{#knowledgegraph:nodes=Scribunto|properties=Related to,Depends on|depth=1|width=100%|height=350px}}
 
-These relationships describe Scribunto's host/runtime dependencies at the abstraction level relevant to BITwiki.
-
-== Execution model ==
-
-A module returns a Lua table containing functions or values. Public functions can be called from a wiki page or template through `#invoke`, while modules can compose other modules using Lua `require()`.
-
-The host exposes MediaWiki-aware libraries under `mw`. These provide controlled access to parser frames, titles, text, HTML construction, language functions, URI handling, logging, and extension-specific libraries.
-
-Scribunto executes under resource and security constraints. It is not equivalent to running an unrestricted local Lua interpreter with arbitrary filesystem, process, or network access.
-
-== Why it exists ==
-
-Wikitext templates and ParserFunctions can express conditional and reusable behavior, but large procedural template systems become difficult to maintain and can be expensive to parse. Scribunto moves non-trivial reusable logic into a real programming language while preserving templates as the wikitext-facing interface.
-
-== Scribunto in BITwiki ==
-
-BITwiki treats Scribunto as part of its programmable knowledge substrate. Wikitext remains authoring syntax; Semantic MediaWiki and Cargo provide structured wiki state; Scribunto/Lua performs deterministic normalization, type checking, bounded inference, transformation, and semantic presentation.
-
-This role is specified in [[BITwiki:Lua architecture]] and [[BITwiki:Programmable knowledge substrate]].
-
-BIThub/Discourse may consume views generated from this substrate through integration surfaces, but Scribunto itself is not a cross-service transport or background agent runtime.
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Scribunto]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-
-* [https://www.mediawiki.org/wiki/Extension:Scribunto MediaWiki — Scribunto]
-* [https://www.mediawiki.org/wiki/Extension:Scribunto/Lua_reference_manual MediaWiki — Scribunto/Lua reference manual]
-* [[Lua]]
-* [[MediaWiki]]
+<references />
 
 [[Category:Computer science]]

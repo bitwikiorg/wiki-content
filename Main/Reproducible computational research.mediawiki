@@ -1,24 +1,121 @@
-{{Source status|status=Reviewed subject overview|note=See the linked definitions and worked examples.}}
+{{Source status|status=Source-grounded synthesis|note=Workflow artifacts, run records and named result comparison; fictional museum snapshots.}}
 {{Knowledge object
  |title=Reproducible computational research
  |entity_type=Concept
  |domain=Science, Computer science
  |status=Established
- |provenance=Sandve et al. 2013 workflow rules; ACM artifact evidence categories v1.1
+ |provenance=Sandve et al. (2013); Wilson et al. (2017); NASEM (2019); ACM SIGSIM PADS (2024)
 }}
-{{Reading depth|base=Reproducible computational research}}
+{{Reading depth|base=Reproducible computational research|current=Core}}
 
 = Reproducible computational research =
 
 == Overview ==
-'''Reproducible computational research''' is the practice of making reported computational results regenerable. It answers an operational question: what does another person need to rerun a named result, and what record shows whether it agreed? [[Reproducibility]] owns the definitions and standards for agreement. This article covers workflows, artifacts and rerun reports.<ref name="sandve">[https://doi.org/10.1371/journal.pcbi.1003285 Sandve et al. (2013), Ten Simple Rules for Reproducible Computational Research, rules 1–6]</ref>
 
-== What an artifact badge establishes ==
-The ACM v1.1 scheme separates public archival availability, evaluation of artifact functionality or reusability, and independently obtained results. Its Results Reproduced badge concerns main results independently obtained using some author artifacts; Results Replicated does not use author-supplied artifacts. These venue definitions describe what was checked; a badge for a functional artifact is not evidence that it reproduced a particular number, and the badge scheme is not a guarantee of validity.<ref name="acm">[https://www.acm.org/publications/policies/artifact-review-and-badging-current ACM, Artifact Review and Badging v1.1: definitions and evidence requirements]</ref>
+'''Reproducible computational research''' makes the computational results of a study identifiable and regenerable. It concerns the materials and workflow needed to recalculate a named result, as well as the record of what was actually checked. A number in an article is only the endpoint: the input data, transformations, software, parameters and conditions that produced it help define the computation. Sandve and colleagues described practices for recording and retaining those details in their 2013 editorial.<ref name="sandve">Geir Kjetil Sandve, Anton Nekrutenko, James Taylor and Eivind Hovig (2013), [https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003285 Ten Simple Rules for Reproducible Computational Research], ''PLOS Computational Biology'' 9(10):e1003285, DOI 10.1371/journal.pcbi.1003285, introduction and Rules 1–10.</ref>
 
-The [[Reproducible computational research/Simple|Simple presentation]] follows a figure to the data and transformation that produced it. The [[Reproducible computational research/Technical|Technical presentation]] specifies a run manifest and a procedure for narrowing discrepancies. See [[Provenance]], [[Version control]] and [[Benchmark contamination]] for related but separate questions of lineage, revisions and evaluation leakage.
+This article focuses on workflows and their records. [[Reproducibility]] covers the conceptual distinction between consistent computation using original data and replication using new data, as well as criteria for assessing agreement. The [[Reproducible computational research/Simple|Simple presentation]] and [[Reproducible computational research/Technical|Technical presentation]] provide other reading depths.
+
+== The artifacts behind a result ==
+
+A computational artifact is a research object associated with a computation, such as a dataset, analysis script, configuration, intermediate output or figure. The objects needed to regenerate a result depend on the work. For a named numerical result or figure, useful records can distinguish the following:
+
+* '''Input snapshot:''' which data values or version were actually used, rather than only a mutable dataset title.
+* '''Workflow:''' the transformations from the original inputs to the result, including important preprocessing, manual decisions, parameters and postprocessing.
+* '''Software and conditions:''' the relevant code revision, external programs, dependencies and computational environment.
+* '''Output and lineage:''' the named result, intermediate values where useful, and the connection between an output and the claims that refer to it.
+
+Sandve and colleagues recommend tracking the full workflow, avoiding undocumented manual transformations, preserving software versions and maintaining accessible intermediate results. Wilson and colleagues likewise recommend practices such as retaining original data where feasible, documenting processing, making dependencies explicit and keeping a change record. These are practical recommendations, not guarantees that an arbitrary artifact collection is complete.<ref name="sandve"/><ref name="wilson">Greg Wilson et al. (2017), [https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005510 Good enough practices in scientific computing], ''PLOS Computational Biology'' 13(6):e1005510, DOI 10.1371/journal.pcbi.1005510, Box 1, Data management and Software.</ref>
+
+A description of a workflow and a record of an actual run serve different purposes. A workflow specifies the intended computation; a run record links the executed conditions to actual inputs and resulting outputs. A file's existence or version label alone does not demonstrate that the corresponding version was used in a published calculation. [[Provenance]] describes the lineage of the result, while [[Version control|version control]] records changes to artifacts over time.
+
+== Worked example: museum catalogue snapshots ==
+
+Imagine a fictional museum report that gives the mean number of items in three catalogue sections. The original dataset snapshot D1 contains the values 2, 4 and 6. Let P1 be the specified procedure that takes the arithmetic mean of all three entries.
+
+:<math>\bar{x}_{D1}=\frac{2+4+6}{3}=4.</math>
+
+A run record for the original result R1 records D1, P1, the sum 12, the count 3 and the displayed mean 4. A separate execution R2 using the same D1 and P1 obtains the same result. Now suppose the final entry of the existing dataset is corrected from 6 to 9, creating a distinct snapshot D2. Applying P1 to D2 gives
+
+:<math>\bar{x}_{D2}=\frac{2+4+9}{3}=5.</math>
+
+This is a computation using a revised dataset, not reproduction of the reported D1 value. The correction of an existing record does not by itself create an independent new-data study.
+
+{{Reproducible research museum snapshot illustration|order=1|run=R1|snapshot=D1|procedure=P1|sum=12|count=3|mean=4|outcome=Original result}}
+{{Reproducible research museum snapshot illustration|order=2|run=R2|snapshot=D1|procedure=P1|sum=12|count=3|mean=4|outcome=Matches original}}
+{{Reproducible research museum snapshot illustration|order=3|run=R3|snapshot=D2|procedure=P1|sum=15|count=3|mean=5|outcome=Revised input}}
+{{Reproducible research museum snapshot illustration|order=4|run=R4|snapshot=D1|procedure=P2|sum=6|count=2|mean=3|outcome=Different procedure}}
+{{Reproducible research museum snapshot illustration|order=5|run=R5|snapshot=D1|procedure=P1|sum=Unavailable|count=Unavailable|mean=Unavailable|outcome=No comparison}}
+
+{{#cargo_query:
+ |tables=ReproducibleResearchMuseumSnapshotIllustration
+ |fields=RunLabel=Run,SnapshotLabel=Snapshot,ProcedureLabel=Procedure,SumValue=Sum,CountValue=Count,MeanValue=Mean,OutcomeLabel=Assessment
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative run records available.
+}}
+
+{{#mermaid:
+flowchart TD
+    D["D1: original data"] --> A["P1: mean 4"]
+    D --> B["P2: mean 3"]
+    E["D2: revised data"] --> C["P1: mean 5"]
+}}
+
+'''Reading the diagram:''' the original snapshot supports both the stated computation and a different procedure. The revised snapshot supports a separate calculation even when the stated procedure is unchanged. The matching runs R1 and R2 agree on the named result because they use the same stipulated data and calculation.
+
+The alternative P2 omits the last entry of D1, giving a sum of 6 and a count of 2, hence a mean of 3. Comparing intermediate sums and counts exposes a substantive difference in the stipulated procedures, rather than unexplained numerical variation. Run R5 represents an unavailable output, for example when a required artifact cannot be accessed. No mean can be compared for that run. These are illustrative records, not results of actual software testing. A numerical match alone does not establish that a dataset describes the real world accurately.
+
+== Randomness and comparison conditions ==
+
+Some computations include stochastic steps. Sandve and colleagues recommend recording the random seeds and identifying the stages that use randomness. In a specified deterministic pseudorandom generator, repeating the same initialized sequence can reproduce those generated values if the implementation and relevant sequence of calls remain the same. A seed alone is not sufficient evidence of whole-workflow reproducibility; other conditions, such as numerical operations, software versions and execution context, can also affect outcomes.<ref name="sandve"/>
+
+A reproducibility assessment needs an explicit comparison criterion for the named output. In many calculations exact numerical or bitwise agreement is appropriate. In other cases an understood source of numerical uncertainty can justify comparison within a specified tolerance or range of variation. The 2019 National Academies report distinguishes these cases and cautions that exact agreement can also reproduce an error. Artifact availability and actual rerun success are different observations.<ref name="nasem">National Academies of Sciences, Engineering, and Medicine (2019), [https://www.nationalacademies.org/read/25303/chapter/7 Reproducibility and Replicability in Science], National Academies Press, DOI 10.17226/25303, chapter 4, Recommendation 4-1, Assessing Reproducibility pp59–60, Findings 4-3 and 4-5, Conclusion 4-1.</ref>
+
+== Reporting a check ==
+
+A useful account of a reproduction attempt identifies the target result and its original version, the artifacts and conditions used or unavailable, whether execution completed, the output if obtained, and the applicable comparison criterion. In the museum example, equal output from R1 and R2 supports agreement for the chosen result. R3 and R4 answer different computational questions because an input or a procedure changed. R5 lacks an observed result: its inability to support a comparison is not the same as observing a numerical mismatch.
+
+Intermediate results can help identify where two observed executions first disagree, within the portion of the workflow for which records exist. Agreement at one intermediate point does not prove that every earlier operation was identical. Inspecting the underlying data and calculations behind plots and linking textual statements to the relevant output makes it possible to examine more than a final displayed number.<ref name="sandve"/><ref name="nasem"/>
+
+== What artifact evaluations establish ==
+
+Artifact evaluations distinguish availability, ability to exercise a workflow, suitability for reuse and actually obtaining a reported result. As a dated example, the 2024 ACM SIGSIM PADS conference artifact-evaluation policy distinguishes functional and reusable artifacts, archived availability and reproduced results. Its Results Reproduced badge concerns a subsequent study in which people other than the authors obtain the main results using some author-provided artifacts. The conference describes its artifact evaluation as separate from the ordinary acceptance process.<ref name="pads">ACM SIGSIM PADS (2024), [https://sigsim.acm.org/conf/pads/2024/blog/artifact-evaluation/ Reproducibility and Artifact Evaluation], sections Criteria, The Badges and Evaluation Process (dated conference policy).</ref>
+
+This is an example of the venue's stated criteria, not a universal definition of every artifact-badging scheme. The central ACM v1.1 policy and any other badge criteria are not inferred from the conference example. A functional artifact does not by itself establish agreement for a particular result; a reproduced result does not establish the truth of every claim in the paper. The artifacts and reports are [[Evidence|evidence]] for what was actually examined.
+
+== Reproduction and scientific interpretation ==
+
+The transparent reuse of a documented workflow can support scrutiny and cumulative work within the [[Scientific method|scientific method]], while independent observations and other checks address different questions. A computation can reproduce an evaluation that suffers from [[Benchmark contamination|benchmark contamination]], in which information from an evaluation set has influenced the evaluated system. This is a conceptual distinction between repeatability of a reported outcome and validity of its evaluation, not an allegation about any particular system.
+
+The availability of research artifacts should also be distinguished from authorization to disclose them. The National Academies recommendation for documenting the data, methods and environment explicitly recognizes restrictions on nonpublic information.<ref name="nasem"/> Reproducibility can be assessed under appropriate access conditions; an access restriction should be reported as a limitation rather than silently treated as a demonstrated numerical failure.
+
+== Semantic relationships ==
+
+* [[Related to::Reproducibility]]
+* [[Related to::Provenance]]
+* [[Related to::Version control]]
+* [[Related to::Scientific method]]
+
+{{#knowledgegraph:nodes=Reproducible computational research|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+The following links reflect recorded semantic annotations from other knowledge objects, not an exhaustive map of the subject.
+
+{{#ask:
+ [[Related to::Reproducible computational research]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
+
 <references />
 
 [[Category:Science]]

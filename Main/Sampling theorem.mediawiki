@@ -9,25 +9,98 @@
 = Sampling theorem =
 
 == Overview ==
-The '''sampling theorem''' states when equally spaced samples determine a continuous-time [[Signal|signal]]. For a signal whose frequency content vanishes above <math>B</math> hertz in magnitude, a sampling rate <math>f_s>2B</math> allows exact reconstruction in the ideal model. This result assumes exact sample values and a complete, uniformly spaced sequence. It does not say that a finite record of arbitrary measurements determines what happened between readings.<ref name="shannon">Claude E. Shannon (1949), [https://doi.org/10.1109/JRPROC.1949.232969 Communication in the Presence of Noise], ''Proceedings of the IRE'' 37(1): 10–21, §II.</ref>
+The '''sampling theorem''' describes when a continuous-time function is uniquely determined by its exact values on an equally spaced grid. In the usual baseband statement, the function has no spectral content outside a finite frequency band, and its sampling frequency is strictly greater than twice the band limit. Under the mathematical assumptions, the entire sequence of exact samples determines the original function.
 
-== Why distinct signals can give identical samples ==
-At ten samples per second, a 3 Hz cosine and a 7 Hz cosine give the same samples. At sample index <math>n</math>, their phases are <math>2\pi(3/10)n</math> and <math>2\pi(7/10)n</math>. Since the second is <math>2\pi n-2\pi(3/10)n</math>, the two cosines agree for every integer <math>n</math>. This is '''[[Aliasing|aliasing]]''': one sequence is compatible with distinct continuous signals. The frequencies are not physically identical; the sampling operation makes them indistinguishable. Measuring more samples at the same rate and on the same grid cannot separate these two candidates.<ref name="mit">Alan V. Oppenheim and Harold Edgerton, [https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/lecture-16-sampling/ Sampling], MIT OpenCourseWare, ''Signals and Systems'', lecture 16.</ref>
+[[Sampling theorem/Simple|Simple]] · [[Sampling theorem/Technical|Technical]]
 
-The condition <math>f_s>2B</math> avoids overlap between shifted copies of the signal spectrum in the baseband setting. The quantity <math>2B</math> is the Nyquist rate for that band limit; <math>f_s/2</math> is the Nyquist frequency for a particular sampling rate. The distinction matters: one comes from the signal model, the other from the chosen sampler. At an exact boundary, a sine wave at <math>f_s/2</math> aligned to the sampling grid gives only zeros, so the simple strict-inequality formulation does not promise recovery of arbitrary tones at the boundary.<ref name="shannon" /><ref name="mit" />
+The theorem is not a statement that a finite set of arbitrary or noisy measurements uniquely identifies a continuous function. Its force comes from restricting the class of possible functions before making an inference from their samples.
 
-== Reconstruction and measurement ==
-In ideal reconstruction, each sample sets the amplitude of a shifted sinc function. That function is one at its own grid point and zero at the other grid points. With the band-limit and sampling assumptions, their sum recovers the signal, not just a curve passing through the samples. Joining the dots with straight segments generally gives a different reconstruction.<ref name="shannon" />
+== Mathematical conditions ==
+Let <math>T>0</math> be the grid spacing and let the sample at integer index <math>n</math> be <math>x(nT)</math>. The sampling frequency is <math>f_s=1/T</math>. If the function's Fourier spectrum vanishes outside frequencies of magnitude at most <math>B</math>, a sufficient standard condition for exact recovery in the ideal band-limited model is
 
-An analog anti-alias filter attenuates higher frequencies before digitization. A digital filter applied afterward cannot, from the samples alone, distinguish a true component in the passband from one that has folded onto the same discrete frequency. Physical filters have a transition band, so a design can leave room between the frequencies of interest and half the sample rate. Sampling also differs from amplitude quantization: recording time points more often cannot restore differences already lost when amplitudes were rounded.<ref name="mit" />
+:<math>f_s>2B.</math>
 
-== See also ==
-* [[Digital signal processor]]
-* [[Measurement]]
-* [[Rate-distortion theory]]
+MIT's Lecture 16 presents this strict condition for an all-integer sequence of equally spaced samples.<ref name="mitnote">MIT OpenCourseWare. RES.6.007 Signals and Systems, Lecture 16: Sampling. [https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/8708ec068ebdea2c4ee2f38fad39fb83_MITRES_6_007S11_lec16.pdf#page=1 Course notes], pp. 16-1, 16-3, Markerboard 16.1.</ref>
+
+The quantity <math>2B</math> is conventionally the Nyquist rate associated with a band limit; <math>f_s/2</math> is the Nyquist frequency associated with a chosen sample grid. One depends on the assumed continuous function class, whereas the other depends on the grid.
+
+Shannon's 1949 Theorem 1 states recovery at the critical spacing <math>1/(2B)</math>. His proof treats the spectrum using ordinary Fourier integrals and determines its Fourier-series coefficients from the complete sample sequence. In that setting the equality case can be valid; it is not a guarantee for every generalized spectrum that may contain pure tones exactly at the band endpoints.<ref name="shannonbody">Shannon, C. E. (1949). Communication in the Presence of Noise. ''Proceedings of the IRE'' 37(1), 10–21, doi:10.1109/JRPROC.1949.232969. [https://webusers.imj-prg.fr/~antoine.chambert-loir/enseignement/2018-19/shannon/shannon1949.pdf#page=2 IEEE 1998 reprint], §II, printed p. 448, Theorem 1 and equations (2)–(7).</ref>
+
+== Worked example: different functions, identical grid values ==
+Consider two purely mathematical functions of an abstract real coordinate <math>t</math>:
+
+:<math>x(t)=\cos(2\pi t),\qquad y(t)=\cos(6\pi t).</math>
+
+On the grid <math>t=n/4</math>, both have identical values at every integer index:
+
+:<math>y(n/4)=\cos(3\pi n/2)=\cos(2\pi n-\pi n/2)=x(n/4).</math>
+
+{{Sampling theorem example illustration|order=1|index=0|coordinate=0|x=1|y=1}}
+{{Sampling theorem example illustration|order=2|index=1|coordinate=1/4|x=0|y=0}}
+{{Sampling theorem example illustration|order=3|index=2|coordinate=1/2|x=-1|y=-1}}
+{{Sampling theorem example illustration|order=4|index=3|coordinate=3/4|x=0|y=0}}
+{{Sampling theorem example illustration|order=5|index=4|coordinate=1|x=1|y=1}}
+{{#cargo_query:
+ |tables=SamplingTheoremExampleIllustration
+ |fields=SampleIndex=Index,CoordinateLabel=Coordinate,ValueX=X,ValueY=Y
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
+
+But at a point outside that grid, for example,
+
+:<math>x(1/8)=\frac{\sqrt2}{2},\qquad y(1/8)=-\frac{\sqrt2}{2}.</math>
+
+{{#mermaid:
+flowchart TD
+ A["Function X"] --> S["Same samples"]
+ B["Function Y"] --> S
+ A --> X["Off-grid X"]
+ B --> Y["Off-grid Y"]
+}}
+'''Reading the diagram:''' different continuous functions can agree at every sampled point while taking different values between points. The arrows refer to evaluating the mathematical functions at the stipulated coordinates; no physical process is represented.
+
+This is the basic ambiguity called aliasing. MIT's note describes how different continuous sinusoids can be consistent with the same sequence of values.<ref name="mitnote"/> The equality in the table is exact, not a consequence of rounding or noise. It is also not a contradiction of the sampling theorem: on this grid, the higher-frequency candidate does not belong to the class with frequencies strictly below half the grid's sampling frequency.
+
+== Equality at a band endpoint ==
+The strict condition excludes pure tones exactly at the grid's Nyquist frequency. For the same grid, consider
+
+:<math>z(t)=\sin(4\pi t),\qquad z(n/4)=\sin(\pi n)=0.</math>
+
+This shares the entire grid sequence with the zero function, yet <math>z(1/8)=1</math>. Thus equality at a critical frequency cannot guarantee unique recovery if such pure endpoint tones are admitted. A pure sinusoid is not a finite-energy function on the whole real line and has a generalized rather than ordinary integrable Fourier spectrum; it does not invalidate the critical-rate result for the more restricted ordinary-spectrum class.
+
+== Ideal interpolation and finite information ==
+In Shannon's ordinary-spectrum setting, the sinc functions associated with distinct sample points are zero at the other points on the critical grid. His equation (7) represents the function using an infinite series of shifted sinc terms, with coefficients given by the complete sequence of exact samples.<ref name="shannonbody"/> This is an ideal mathematical representation, not a claim that any curve through a collection of points is the same function.
+
+For a finite subset of sample points, a shifted sinc basis function centered at an unobserved grid point would agree with the zero function on every observed point but differ at its own center. Both lie in the mathematical band-limited setting of the critical grid. That finite subset alone therefore does not identify a unique function in the full class, although more restrictive parametric classes can behave differently.
+
+The theorem's exact-recovery statement also assumes exact sample values. No error bound for a finite or noisy record follows solely from the ideal uniqueness statement.
+
+== Measurement and interpretation ==
+Sampling in the time coordinate is distinct from representing an amplitude with a limited set of numerical values. Interpreting [[Evidence|evidence]] from actual measurements requires accounting for the assumptions and uncertainties of the measurement process. A [[Scientific model|scientific model]] of a function can restrict the set of candidates compatible with a sequence; an observed sequence alone does not prove that this model describes the underlying process. The examples here are mathematical functions, not measured or physical signals.
+
+== Related knowledge objects ==
+* [[Related to::Signal]]
+* [[Related to::Aliasing]]
+* [[Related to::Measurement]]
+* [[Related to::Rate-distortion theory]]
+
+{{#knowledgegraph:nodes=Sampling theorem|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Sampling theorem]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-<references />
+<references/>
 
 [[Category:Mathematics]]
 [[Category:Electronics]]

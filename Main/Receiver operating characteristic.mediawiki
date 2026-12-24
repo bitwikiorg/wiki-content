@@ -1,35 +1,127 @@
+{{Source status|status=Source-grounded synthesis|note=Descriptive binary classification metrics; hypothetical museum catalog labels.}}
 {{Knowledge object
  |title=Receiver operating characteristic
  |entity_type=Method
  |domain=Mathematics, Computer science
- |provenance=Peterson, Birdsall and Fox (1954); Hanley and McNeil (1982); illustrative ranking and prevalence examples
+ |provenance=Fawcett (2006); Hanley and McNeil (1982); Saito and Rehmsmeier (2015)
 }}
-
 {{Reading depth|base=Receiver operating characteristic}}
 
 = Receiver operating characteristic =
 
 == Overview ==
-A '''receiver operating characteristic''' ('''ROC''') curve shows how the true positive rate and false positive rate of a scored detector change as its decision threshold moves. The horizontal axis uses the fraction of actual negatives flagged; the vertical axis uses the fraction of actual positives flagged. The curve compares the detector's attainable operating points in the evaluated data. It does not choose a threshold, report the probability that a flag is correct, or test whether the scores themselves are calibrated probabilities.<ref name="peterson">W. W. Peterson, T. G. Birdsall and W. C. Fox (1954), [https://doi.org/10.1109/TIT.1954.1057460 The Theory of Signal Detectability], ''Transactions of the IRE Professional Group on Information Theory'' 4(4): 171–212.</ref>
 
-== From a score to a curve ==
-For a system that ranks items by how likely they are to contain a fault, start with a threshold above all scores so nothing is flagged. Lower the threshold and tabulate the new true and false positive rates at every distinct score. At a threshold below all scores every item is flagged. A detector that catches more faults at the same false positive rate has an advantage at that operating point. Curves can cross, so the preferred detector in a low-false-alarm region need not be the one that performs better in the rest of the plot.<ref name="peterson" />
+A '''receiver operating characteristic''' ('''ROC''') curve summarizes binary [[Classification|classification]] by relating the true positive rate to the false positive rate across score cutoffs. The horizontal coordinate is the proportion of actual negatives classified as positive; the vertical coordinate is the proportion of actual positives classified as positive. This describes a relationship in the evaluated data. It does not select a cutoff, state the proportion of positive predictions that are correct, or establish whether the numerical scores are probabilities.<ref name="fawcett">Tom Fawcett (2006), [https://www.math.ucdavis.edu/~saito/data/roc/fawcett-roc.pdf An introduction to ROC analysis], ''Pattern Recognition Letters'' 27, 861–874, §§2–3, 4.1–4.2 (rank and class proportions), 5 (equal-score interpretation only), 7, DOI 10.1016/j.patrec.2005.10.010.</ref>
 
-== What the area measures ==
-The area under the curve (AUC) with standard linear interpolation equals the probability that a randomly drawn positive receives a larger score than a randomly drawn negative, with half credit for equal scores. This is a ranking interpretation, not an accuracy percentage at any particular threshold.<ref>James A. Hanley and Barbara J. McNeil (1982), [https://doi.org/10.1148/radiology.143.1.7063747 The Meaning and Use of the Area Under a Receiver Operating Characteristic (ROC) Curve], ''Radiology'' 143(1): 29–36.</ref>
+For a benign example, a museum catalog can contain two categories of entry, illustrated and text-only. Assign the illustrated category the positive label and the text-only category the negative label. These labels name classes; they do not indicate value, quality or moral importance. The examples below use hypothetical scores for such catalog entries. The [[Receiver operating characteristic/Simple|Simple presentation]] and [[Receiver operating characteristic/Technical|Technical presentation]] provide other reading depths.
 
-For example, take positive scores 0.9 and 0.6 and negative scores 0.7, 0.6 and 0.2. The first positive outranks all three negatives. The second outranks one, ties one and loses to one. The resulting AUC is <math>(3+1+0.5)/6=0.75</math>. Any strictly increasing transformation of every score preserves these rankings and ties, so it preserves the AUC even if the numbers become worse predictions of actual probabilities. The five examples are illustrative; their area is not a precise estimate of performance on a new population.
+== The two ROC coordinates ==
 
-== Why a flag may still be unreliable ==
-Suppose a threshold has an 80% true positive rate and a 5% false positive rate, and 1% of items in the population actually contain a fault. Among 10,000 items, the expected counts are 80 true flags and 495 false flags. About 14% of flags would then correspond to actual faults. This fraction depends on the [[Conditional probability|base rate]] even though the two ROC coordinates are conditional on actual class. If the kinds of positives or negatives also change between populations, the ROC curve itself need not transfer. A precision–recall plot shows the fraction of flags that are true positives (precision) against the fraction of actual positives caught (recall). It complements ROC when readers need to see how many flags they can expect to be right at the observed prevalence.<ref name="saito-rehmsmeier">Takaya Saito and Marc Rehmsmeier, [https://doi.org/10.1371/journal.pone.0118432 ''The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets''], ''PLOS ONE'' 10(3), e0118432 (2015).</ref>
+For a particular classification of entries, let TP be the number of actual positives assigned the positive label and FN the number of actual positives assigned the negative label. Let FP and TN be the corresponding counts among actual negatives assigned positive and negative labels.
 
-== See also ==
-* [[Signal detection theory]]
-* [[Classification]]
+:<math>\mathrm{TPR}=\frac{TP}{TP+FN},\qquad \mathrm{FPR}=\frac{FP}{FP+TN}.</math>
 
-An ROC curve evaluates ranking across decision thresholds. Use [[Probability calibration|probability calibration]] or a score such as the [[Brier score]] when the numerical probability forecasts also matter.
+Both denominators must be nonzero for both coordinates to be defined. The false positive rate is not the fraction of predicted positives that turn out to be negative. The latter has denominator TP+FP, when that denominator is nonzero. The two quantities condition on different events.
+
+An empirical ROC diagram has coordinates between zero and one. At one extreme, a labeling that assigns no items the positive label gives (0,0); assigning all items the positive label gives (1,1). Intermediate points summarize the observed classification at corresponding score cutoffs. Equal scores do not support a ranking within a tied group; straight segments between the adjacent empirical ROC points are a conventional representation of such ties; points inside such a segment need not correspond to a distinct deterministic cutoff. Curves can cross, and a larger overall area does not imply a higher true positive rate at every false positive rate.<ref name="fawcett"/>
+
+== Area and ranking ==
+
+The area under the ROC curve (AUC) summarizes ranking under the standard straight-line interpolation convention. In a finite labeled sample containing both classes, consider a uniformly chosen positive entry and a uniformly and independently chosen negative entry. AUC equals the probability that the positive score is higher plus half the probability that the scores tie:
+
+:<math>\mathrm{AUC}=\Pr(S_+>S_-)+\tfrac12\Pr(S_+=S_-).</math>
+
+Here the probabilities refer to the specified pair-drawing distribution. For continuous scores with no ties, only the first term remains. Hanley and McNeil's original paper identifies the mathematical connection between the area, the pairwise-ranking interpretation and a rank statistic; Fawcett explains equal-score handling and the corresponding area convention.<ref name="hanley">James A. Hanley and Barbara J. McNeil (1982), [https://pubmed.ncbi.nlm.nih.gov/7063747/ The meaning and use of the area under a receiver operating characteristic (ROC) curve], ''Radiology'' 143(1), 29–36, author abstract, mathematical ranking relationship only; DOI 10.1148/radiology.143.1.7063747.</ref><ref name="fawcett"/>
+
+AUC is not a percentage of individual classifications that are correct at a chosen cutoff. It can range from zero to one; a score ranking in the opposite direction can have an AUC below one half. A strictly increasing transformation common to all scores preserves their ordering and ties and therefore preserves this AUC, even if the resulting numerical values are very different.
+
+=== Worked example: six pairs ===
+
+Take two illustrated catalog entries with scores 0.9 and 0.6, and three text-only entries with scores 0.7, 0.6 and 0.2. These numbers are stipulated rankings, not measured probabilities or empirical results. Each possible pair has one illustrated and one text-only entry. The six equally weighted pair records are:
+
+{{ROC catalog pair illustration|order=1|posscore=0.9|negscore=0.7|credit=1}}
+{{ROC catalog pair illustration|order=2|posscore=0.9|negscore=0.6|credit=1}}
+{{ROC catalog pair illustration|order=3|posscore=0.9|negscore=0.2|credit=1}}
+{{ROC catalog pair illustration|order=4|posscore=0.6|negscore=0.7|credit=0}}
+{{ROC catalog pair illustration|order=5|posscore=0.6|negscore=0.6|credit=0.5}}
+{{ROC catalog pair illustration|order=6|posscore=0.6|negscore=0.2|credit=1}}
+
+{{#cargo_query:
+ |tables=ROCCatalogPairIllustration
+ |fields=PositiveScore=Positive score,NegativeScore=Negative score,PairCredit=Pair credit
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No hypothetical catalog pair records available.
+}}
+
+The illustrated entry with score 0.9 outranks all three text-only entries. The illustrated entry with score 0.6 outranks one text-only entry, ties one and is outranked by one. The six pair credits therefore sum to 4.5.
+
+{{#mermaid:
+flowchart TD
+    A["Six cross-class pairs"] --> B["Four higher scores: 4"]
+    B --> C["One tie: 0.5"]
+    C --> D["One lower score: 0"]
+    D --> E["Mean credit: 0.75"]
+}}
+
+'''Reading the diagram:''' the three middle boxes partition the same six pairs into mutually exclusive comparison outcomes, not sequential classification decisions. Their credits sum to four and one half. Dividing by six yields
+
+:<math>\mathrm{AUC}=\frac{4+0.5+0}{6}=0.75.</math>
+
+The tie contributes one half, not a full correct ranking or a full incorrect ranking. The empirical value summarizes these five stipulated entries; it is not a precise estimate of performance on another population.
+
+== Why ROC coordinates and precision differ ==
+
+The prevalence of the positive class is distinct from the two ROC coordinates. Let p denote the fraction of illustrated entries in a hypothetical collection, t the true positive rate and f the false positive rate. When positive predictions have nonzero probability, the fraction of positively labeled entries that actually belong to the positive class is the [[Conditional probability|conditional probability]]
+
+:<math>\mathrm{precision}=\frac{pt}{pt+(1-p)f}.</math>
+
+Suppose a mathematical example stipulates t=0.80, f=0.05 and p=0.01. Among 10,000 catalog entries, 100 are illustrated and 9,900 are text-only. Under the stipulated class-conditional proportions, the expected counts are:
+
+{| class="wikitable"
+! Actual category !! Assigned positive !! Assigned negative
+|-
+| Illustrated || 80 || 20
+|-
+| Text-only || 495 || 9,405
+|}
+
+Of the 575 expected positive predictions, 80 correspond to illustrated entries. Their fraction is <math>80/575\approx0.1391</math>, or approximately 13.9%. This is a hypothetical calculation at given coordinates, not a different interpretation of the false positive rate, and not an estimate for real museums.
+
+If only the relative abundance of the classes changes and their conditional score distributions remain unchanged, the population ROC curve remains unchanged. Precision, however, generally depends on prevalence. If the conditional score distributions change, the ROC curve itself need not transfer. A precision–recall plot describes precision against recall (the true positive rate) and thus provides a complementary view of classification in the observed class distribution.<ref name="saito">Takaya Saito and Marc Rehmsmeier (2015), [https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0118432 The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets], ''PLOS ONE'' 10(3), e0118432, definitions and discussion of class imbalance and plot baselines only.</ref>
+
+== Ranking, calibration and evidence ==
+
+A numeric score that ranks entries does not need to be a probability forecast. [[Probability calibration|Probability calibration]] asks whether forecast probabilities correspond to observed frequencies under a specified evaluation. The [[Brier score]] evaluates probability forecasts using squared differences between forecasts and binary outcomes. These are not interchangeable with AUC: a common strictly increasing transformation leaves AUC unchanged but generally changes the numerical forecasts and their probabilistic evaluation.
+
+A reader assessing [[Evidence|evidence]] from a reported ROC curve needs to know the class definitions, the population or sample, and the convention used for tied scores. An area summarizes one aspect of the ranking and cannot by itself establish the accuracy or reliability of a particular set of positive predictions, or guarantee that the results transfer to a new population.<ref name="fawcett"/><ref name="saito"/>
+
+== Semantic relationships ==
+
+* [[Related to::Classification]]
+* [[Related to::Conditional probability]]
+* [[Related to::Probability calibration]]
+* [[Related to::Brier score]]
+
+{{#knowledgegraph:nodes=Receiver operating characteristic|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+The following links reflect recorded semantic annotations from other knowledge objects, not an exhaustive map of the subject.
+
+{{#ask:
+ [[Related to::Receiver operating characteristic]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
+
 <references />
 
 [[Category:Mathematics]]

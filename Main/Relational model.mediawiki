@@ -1,28 +1,116 @@
+{{Source status|status=Source-grounded synthesis|note=Conceptual relational data model, original mathematical and historical sources; fictional catalogue illustration.}}
 {{Knowledge object
  |title=Relational model
+ |entity_type=Concept
  |domain=Computer science, Mathematics
- |provenance=E. F. Codd (1970), A Relational Model of Data for Large Shared Data Banks
+ |status=Established
+ |provenance=Codd (1970); Chen (1976); SQLite SELECT documentation
 }}
-{{Reading depth|base=Relational model}}
+{{Reading depth|base=Relational model|current=Core}}
 
-The '''relational model''' represents data as relations: sets of tuples with attributes drawn from defined domains. A query describes a result in terms of those relations, not the route through physical records used to find it. Keys identify records in the logical model; indexes and other access paths belong to implementation. This distinction allows a database to change its storage strategy without changing the logical meaning of a query.<ref name="codd">E. F. Codd (1970), [https://doi.org/10.1145/362384.362685 ''A Relational Model of Data for Large Shared Data Banks''], ''Communications of the ACM'' 13(6):377–387.</ref>
+= Relational model =
 
-== Relations and intended facts ==
-A bibliography can store one tuple per work, one per contributor and one per contribution. A tuple linking a contributor to a work records a different fact from the tuple that names the person. Queries can select rows, project attributes and join rows that share identifiers. They need not repeat the person's name in every contribution record, or use a name as an identifier.<ref name="codd" />
+== Overview ==
 
-{{#mermaid:graph LR;
- A[Work records] --> J[Join on stable identifiers];
- B[Contribution records] --> J;
- C[Person records] --> J;
- J --> D[People credited for a work];
+The '''relational model''' is a mathematical way to represent data as collections of facts about things and their relationships. A relation contains tuples, each of which assigns values to specified roles. For instance, a museum catalogue can record works, contributors and contributions separately; the association between a contributor and a work is a fact in its own right. A logical question about these facts does not have to describe how physical data is stored or reached.<ref name="codd">E. F. Codd (1970), [https://course.ccs.neu.edu/cs3200sp18s3/ssl/readings/codd.pdf A Relational Model of Data for Large Shared Data Banks], ''Communications of the ACM'' 13(6):377–387, DOI 10.1145/362384.362685, §§1.1–1.4 and 2.1.2–2.1.3.</ref>
+
+The [[Relational model/Simple|Simple presentation]] and [[Relational model/Technical|Technical presentation]] provide other reading depths.
+
+== Relations, attributes and domains ==
+
+A mathematical [[Relation|relation]] of arity n is a subset of the Cartesian product of n domains:
+
+:<math>R\subseteq D_1\times D_2\times\cdots\times D_n.</math>
+
+A tuple has one value for each specified position. Attributes name the roles of these positions, especially when several attributes share the same domain. For example, two identifiers might use the same kind of symbolic value but represent different roles. A relation's current set of tuples is distinct from its schema, which specifies its structure and can express constraints. Because a relation is a set, identical tuples occur only once, and the order in which tuples are enumerated has no mathematical significance. This does not make the roles of the values inside a tuple interchangeable.<ref name="codd"/>
+
+A table can depict the extension of a relation, but the picture is not the storage layout. In particular, the existence of rows and columns in a display does not prove that an implementation has mathematical set semantics.
+
+== Keys and constraints ==
+
+A candidate key is an attribute or combination of attributes intended to identify tuples uniquely across permissible states of a relation, with no superfluous component. A primary key is one selected candidate. Uniqueness in a small sample alone is not sufficient to establish a candidate key: the constraint concerns all allowed states. A reference can associate an attribute value with an identifier in another relation, or in the same relation. The existence of such a constraint does not establish that reference data is accurate about the world.<ref name="codd"/>
+
+In the original 1970 account, data independence was a central goal. Logical representations and application meanings should not depend unnecessarily on changes to internal ordering, indexing or access paths. This is a separation of levels, not a promise that every physical reorganization preserves execution time, or that changing a logical schema never affects an application. Codd explicitly set aside implementation methods in that paper.<ref name="codd"/>
+
+== Relational operations ==
+
+Several operations describe results in terms of their input relations. Selection retains tuples satisfying a condition. Projection retains designated coordinate values and removes duplicate resulting tuples under mathematical set semantics. A natural join combines tuples whose shared attributes agree, using the specified attribute roles. The combined result is a relation, not a claim about the order in which physical records were visited. Codd's treatment also examines conditions under which a join can recover the given projections; an arbitrary join or decomposition does not automatically preserve information.<ref name="codd"/>
+
+== Worked example: museum catalogue ==
+
+Consider two distinct fictional contributors P1 and P2 whose display name is Alex, and two works W1 (Ceramics) and W2 (Maps). Person identifiers and work identifiers are stipulated unique in their respective relations. The person-work pair identifies one contribution in this example. The three contribution pairs are
+
+:<math>C=\{(P1,W1),(P2,W1),(P1,W2)\}.</math>
+
+Each pair matches one person record and one work record by its identifiers. The following table depicts those three matches, including the display name supplied by the matching person record.
+
+{{Relational model museum contribution illustration|order=1|person=P1|work=W1|name=Alex}}
+{{Relational model museum contribution illustration|order=2|person=P2|work=W1|name=Alex}}
+{{Relational model museum contribution illustration|order=3|person=P1|work=W2|name=Alex}}
+
+{{#cargo_query:
+ |tables=RelationalModelMuseumContributionIllustration
+ |fields=PersonId=Person identity,WorkId=Work identity,DisplayName=Display name
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative contribution matches available.
 }}
 
-'''Reading the diagram:''' a contribution connects a person record to a work record. The join reconstructs a requested view; it does not assert that people with the same display name are identical.
+{{#mermaid:
+flowchart TD
+    W["Work identity"] --> C["Contribution pair"]
+    P["Person identity"] --> C
+    C --> J["Matched catalogue facts"]
+}}
 
-== Distinguish the model from the language ==
-An [[Related to::Entity–relationship model|entity–relationship model]] describes what the subject contains and which associations are meaningful. The relational model offers one way to represent those facts and constraints. SQL systems draw on relational ideas but can have duplicate output rows and special treatment of missing values; a particular SQL query should be checked for its actual row semantics.<ref>[https://www.sqlite.org/lang_select.html SQLite, ''SELECT''], sections 2.4 and 2.6.</ref>
+'''Reading the diagram:''' contribution pairs identify both the person and the work. Matching the corresponding records adds information about those entities; the display name is not the matching identifier.
+
+There are two matches for W1, one for W2 and three altogether. If only the names on the W1 matches are retained, mathematical projection yields the one-element set
+
+:<math>\pi_{\mathrm{name}}(M_{W1})=\{\mathrm{Alex}\}.</math>
+
+A duplicate-retaining result instead contains two name rows reading Alex. For all three matches, projection onto names alone still gives one distinct value, while a duplicate-retaining result contains three name rows. Neither count alone establishes how many distinct people exist. Equal display names do not imply equal person identities. These are logical consequences of the stipulated data, not measured database behavior.
+
+== Normalization and conceptual modeling ==
+
+Normalization concerns the organization of attributes and relations to reduce problematic redundancy and clarify dependencies. The original 1970 normal form treated nonsimple domains, including domains whose values were themselves relations, under specific restrictions; it was not a presentation of all later normal forms. Splitting a relation without regard to its constraints need not preserve the original information.<ref name="codd"/>
+
+An [[Entity–relationship model|entity–relationship model]] describes identifiable entities and associations between them. Chen's 1976 account distinguishes information about entities and relationships from different levels of data representation, including representations independent of access paths. It provides a way to describe the meaning of the modeled subject. Relational representation is a way to express such facts, but the two models are not synonymous and a correct translation depends on the relevant constraints.<ref name="chen">Peter Pin-Shan Chen (1976), [https://dspace.mit.edu/bitstream/handle/1721.1/47432/entityrelationshx00chen.pdf The Entity-Relationship Model—Toward a Unified View of Data], ''ACM Transactions on Database Systems'' 1(1):9–36, DOI 10.1145/320434.320440, §§2.1–2.2, MIT institutional reprint (1977).</ref>
+
+== The relational model and SQL systems ==
+
+SQL systems draw on relational ideas without necessarily reproducing mathematical set semantics in every result. For example, SQLite documents simple nonaggregate result evaluation per filtered input row and preserves duplicate output rows by default. Its duplicate-elimination operation compares complete result rows under specified rules, including treating two NULL values as equal for that particular comparison. This does not imply that NULL represents the same real-world entity in two records, or that the same comparison rules govern every SQL operation or implementation.<ref name="sqlite">SQLite, [https://www.sqlite.org/lang_select.html SELECT], official language reference, §§2.4 and 2.6 (result generation and duplicate handling).</ref>
+
+== Representation and evidence ==
+
+In [[Knowledge representation|knowledge representation]], the distinction between a logical model and the underlying records matters. Two representations can support the same logical answer despite differing physical arrangements; two records with matching selected fields can still represent different entities. A constraint or join result is not independently sufficient [[Evidence|evidence]] of a real-world fact: the provenance, correctness and completeness of the input records remain separate questions.
+
+== Semantic relationships ==
+
+* [[Related to::Relation]]
+* [[Related to::Entity–relationship model]]
+* [[Related to::Database]]
+* [[Related to::Data structure]]
+
+{{#knowledgegraph:nodes=Relational model|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+The following links reflect recorded semantic annotations from other knowledge objects, not an exhaustive map of the subject.
+
+{{#ask:
+ [[Related to::Relational model]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
+
 <references />
 
 [[Category:Computer science]]

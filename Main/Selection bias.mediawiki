@@ -11,54 +11,85 @@
 = Selection bias =
 
 == Overview ==
-'''Selection bias''' is systematic distortion caused by how units, participants, observations, or data enter, remain in, or are excluded from a sample or analysis.
+'''Selection bias''' is systematic distortion of an estimate or association arising from which observations enter or remain in an analysis, relative to a specified target. Inclusion can be unequal without distorting every quantity of interest. The question is not merely how many observations are missing, but which information is absent and which claim the remaining [[Evidence|evidence]] is meant to support.
 
-Selection bias is a methodological/statistical problem. It is not a cognitive bias merely because both use the word ''bias''.
+For example, a catalogue covering three quarters of a fictional museum collection need not describe every feature of the whole collection equally well. The missing quarter might differ in one feature but not another. This is a methodological issue distinct from [[Confirmation bias]], which concerns the preference for evidence or interpretations that support a belief. Both may occur in the same inquiry.
 
-== Sampling ==
-A sample can misrepresent a target population when inclusion probability is related to variables relevant to the outcome.
+== Target, selection and variability ==
+A target may be a population proportion, a conditional association, or a causal quantity defined under additional assumptions. An estimate from included observations need not equal the corresponding target quantity. Nonresponse, incomplete coverage, and attrition are possible sources of distortion, but the mechanism and target determine whether bias occurs.
 
-Examples include volunteer samples, nonresponse, loss to follow-up, and convenience sampling.
+In the fixed-response-status account of household surveys, Groves shows that the difference between the respondent mean and the population mean depends on both the nonresponse fraction and the difference between respondent and nonrespondent means, with other errors set aside. The response rate alone is not a measure of that bias; different survey quantities can have different biases at the same response rate.<ref name="groves">Robert M. Groves (2006). “Nonresponse Rates and Nonresponse Bias in Household Surveys.” ''Public Opinion Quarterly'' 70(5):646–675. [https://academic.oup.com/poq/article/70/5/646/4084443 Section “What Do We Know about the Linkage between Nonresponse Rates and Nonresponse Bias?”], fixed-response-status account. DOI 10.1093/poq/nfl033.</ref>
 
-== Conditioning and colliders ==
-In causal inference, selection can create associations that were not present in the target population.
+Random sampling variability, by contrast, describes variation between samples under a sampling model. A large selected sample can have little random variability yet systematically differ from its target. Conversely, a discrepancy in one small sample does not by itself establish systematic selection bias.
 
-If selection depends on a variable influenced by two causes, conditioning on that selection variable can induce collider bias.<ref>[https://doi.org/10.1097/01.ede.0000135174.63482.43 Hernán, Hernández-Díaz and Robins (2004), A Structural Approach to Selection Bias]</ref>
+== Conditioning on selection ==
+In the structural causal account of Hernán, Hernández-Díaz and Robins, conditioning on a common effect of an exposure (or one of its causes) and an outcome (or one of its causes) can create selection bias. Their classification distinguishes this common-effect structure from common-cause confounding; it is not a definition of every possible descriptive sampling bias.<ref name="structural">Miguel A. Hernán, Sonia Hernández-Díaz and James M. Robins (2004). “A Structural Approach to Selection Bias.” ''Epidemiology'' 15(5):615–625. [https://pubmed.ncbi.nlm.nih.gov/15308962/ Original author abstract], structural distinction. DOI 10.1097/01.ede.0000135174.63482.43.</ref>
 
-== Survivorship ==
-[[Survivorship bias]] occurs when the surviving units are used to answer a question about the full starting population.
+A common effect is a ''collider'' on a path between its contributing variables. Conditioning on it, or on a descendant of it, can open an association along that path. The resulting numeric association depends on the distribution and other paths; the diagram alone does not establish a causal effect between the contributing variables.<ref name="whatif8">Miguel A. Hernán and James M. Robins. ''Causal Inference: What If'' (2020, author version dated 26 April 2024). [https://www.hsph.harvard.edu/miguel-hernan/wp-content/uploads/sites/1268/2024/04/hernanrobins_WhatIf_26apr24.pdf#page=114 Chapter 8, §§8.1–8.2, printed pp. 103–105]. Consulted in the indexed copy of the dated PDF; its original Harvard address now redirects.</ref>
 
-This can make successful cases appear more representative than they are.
+== Worked example: two museum snapshots ==
+Suppose a fictional museum has 80 catalogue tokens marked by two binary labels, X and Y. Each joint category contains 20 tokens. The labels are independent in this stipulated target. Consider two separately specified inclusion snapshots: A contains every token with either label equal to one; B has the included counts shown below. These are invented finite counts, not research results or a proposed sampling procedure.
 
-== Selection bias and random error ==
-A small sample can produce random sampling variability without systematic selection bias.
+{{Selection bias museum inclusion illustration|order=1|x=0|y=0|target=20|a=0|b=10}}
+{{Selection bias museum inclusion illustration|order=2|x=0|y=1|target=20|a=20|b=10}}
+{{Selection bias museum inclusion illustration|order=3|x=1|y=0|target=20|a=20|b=20}}
+{{Selection bias museum inclusion illustration|order=4|x=1|y=1|target=20|a=20|b=20}}
+{{#cargo_query:
+ |tables=SelectionBiasMuseumInclusionIllustration
+ |fields=XLabel=X,YLabel=Y,TargetCount=Target,IncludedA=A,IncludedB=B
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
-Conversely, a very large biased sample can estimate the wrong target very precisely.
+The target proportion with Y=1 is 40/80=1/2. Both snapshots contain 60/80=75% of the collection. Yet among included tokens the Y=1 proportions differ:
 
-Therefore:
+:<math>P_{\mathrm{A}}(Y=1\mid S=1)=\frac{40}{60}=\frac23,\qquad P_{\mathrm{B}}(Y=1\mid S=1)=\frac{30}{60}=\frac12.</math>
 
-<pre>
-selection bias ≠ sampling variability
-</pre>
+Snapshot A exceeds the target Y proportion by 1/6 (about 16.67 percentage points); B matches it. Both snapshots overrepresent X=1 (40/60 compared with 40/80). Equal inclusion rates do not imply equal bias, and a distorted X proportion need not distort the Y proportion.
 
-== Selection bias and confirmation bias ==
-[[Confirmation bias]] concerns cognitive search or interpretation favoring a belief.
+{{#mermaid:
+flowchart TD
+ X["X label"] --> S["Inclusion S"]
+ Y["Y label"] --> S
+ S --> O["Read S=1"]
+}}
+'''Reading the diagram:''' In snapshot A, X and Y both determine inclusion S. Reading only included records conditions the analysis on their common effect. Neither arrow asserts that X causes Y or Y causes X.
 
-Selection bias concerns which observations are present in the dataset or analysis.
+In the target, the Y=1 proportion is 1/2 for both X categories. Within A, conditioning changes the pattern:
 
-A research process can contain both, but they are different mechanisms.
+:<math>P_{\mathrm{A}}(Y=1\mid X=0,S=1)=\frac{20}{20}=1,\qquad P_{\mathrm{A}}(Y=1\mid X=1,S=1)=\frac{20}{40}=\frac12.</math>
 
-== Mitigation ==
-Strategies include probability sampling, careful eligibility definitions, tracking attrition, weighting, sensitivity analysis, causal diagrams, and explicit specification of the target population.
+B has Y=1 proportions 10/20 and 20/40, both equal to 1/2. The association in A is induced by the specified inclusion mechanism, not an effect of one label on the other. [[Conditional probability]], [[Probability]] and [[Correlation]] distinguish such conditional and marginal comparisons.
 
-In a follow-up study, [[Selection bias/Technical#Weighting for loss to follow-up|inverse-probability weighting]] can give more weight to observed people whose measured histories made continued follow-up less likely. Its justification depends on those histories accounting for the selection relevant to the outcome and on each target group having some chance of remaining observed. It cannot restore an outcome category that is never observed without further information or assumptions.<ref name="rf">James M. Robins and Dianne M. Finkelstein, [https://doi.org/10.1111/j.0006-341X.2000.00779.x ''Correcting for Noncompliance and Dependent Censoring in an AIDS Clinical Trial with Inverse Probability of Censoring Weighted (IPCW) Log-Rank Tests''], ''Biometrics'' 56(3), 779–788 (2000).</ref>
+== Survivorship and limits of identification ==
+[[Survivorship bias]] is a related pattern in which retained or surviving records are used to describe a larger starting population. An omitted group can change the measured composition if its characteristics differ from those retained.
 
-== Related concepts ==
-[[Probability]], [[Correlation]], [[Conditional probability]], [[Causality]], and [[Scientific method]] provide the statistical and methodological context for selection bias.
+Snapshot A excludes the joint category X=0,Y=0 by its stipulated rule. An empty category observed in a different finite sample is not necessarily structurally impossible. Nor does the retained dataset alone give the missing category's values or establish its relation to the target.
+
+The causal framework of Hernán and Robins describes assumptions under which missing-outcome selection can be addressed: exchangeability conditional on appropriate covariates, positivity (a nonzero probability of remaining observed in relevant strata), and consistency with a sufficiently defined target. These assumptions are not guaranteed merely by observing covariates. In particular, structural absence cannot be repaired from retained records alone without additional information or assumptions.<ref name="whatif85">Hernán and Robins, ''Causal Inference: What If'', author version dated 26 April 2024. [https://www.hsph.harvard.edu/miguel-hernan/wp-content/uploads/sites/1268/2024/04/hernanrobins_WhatIf_26apr24.pdf#page=122 Chapter 8, §8.5, printed pp. 113–114]. Dated indexed PDF; original Harvard address now redirects.</ref> The existing Technical discussion of [[Selection bias/Technical#Weighting for loss to follow-up|inverse-probability weighting]] concerns this distinct identification question, not a guarantee of correction.
+
+== Related knowledge objects ==
+* [[Related to::Survivorship bias]]
+* [[Related to::Conditional probability]]
+* [[Related to::Causality]]
+* [[Related to::Scientific method]]
+
+{{#knowledgegraph:nodes=Selection bias|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Selection bias]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
 <references />
-* [https://www.hsph.harvard.edu/miguel-hernan/wp-content/uploads/sites/1268/2024/04/hernanrobins_WhatIf_26apr24.pdf#page=112 Hernán and Robins, Causal Inference: What If, chapter 8].
 
 [[Category:Science]]
 [[Category:Mathematics]]

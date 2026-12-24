@@ -1,19 +1,132 @@
+{{Source status|status=Source-grounded synthesis|note=Randomized assignment within pre-specified blocks; hypothetical paper-library example.}}
 {{Knowledge object
  |title=Randomized block design
  |entity_type=Method
  |domain=Mathematics
  |status=Established
- |provenance=R. A. Fisher, Statistical Methods for Research Workers, Chapter VIII; NIST/SEMATECH e-Handbook §5.3.3.2
+ |provenance=R. A. Fisher; NIST/SEMATECH e-Handbook; Bai, Romano and Shaikh
 }}
 {{Reading depth|base=Randomized block design}}
 
 = Randomized block design =
 
 == Overview ==
-A '''randomized block design''' groups experimental units by a relevant characteristic known before treatment, then randomly assigns treatments separately within the groups, called ''blocks''. The point is to make treatment comparisons within shared conditions rather than letting between-block differences dominate them. In a ''complete'' block design, every block contains every treatment. Blocking concerns treatment assignment, not how units are sampled from a population.<ref name="nist">[https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm NIST/SEMATECH e-Handbook, §5.3.3.2: Randomized block designs]</ref>
 
-R. A. Fisher illustrated the principle by arranging field strips into groups to account for local differences and assigning treatments at random within each group. The [[Randomized block design/Simple|Simple presentation]] explains which units get randomized. The [[Randomized block design/Technical|Technical presentation]] walks through the eight assignments in a three-pair example and distinguishes what the result can establish from questions of [[Causality|causal scope]] and [[Replication|replication]].<ref name="fisher">[https://psychclassics.yorku.ca/Fisher/Methods/chap8.htm R. A. Fisher, Statistical Methods for Research Workers, Chapter VIII, pp. 225–227, York University transcription]</ref>
+A '''randomized block design''' groups experimental units using information available before treatment assignment, then restricts random assignment according to those groups, called ''blocks''. The purpose is to compare treatments among units that share relevant conditions. In a complete block design every treatment is represented in each block. Blocking describes how treatments are assigned; it does not itself describe how the units were sampled from a population.<ref name="nist">[https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm NIST/SEMATECH e-Handbook, §5.3.3.2: Randomized block designs], definition, within-block comparison and additive model.</ref>
+
+R. A. Fisher illustrated restricted random assignment using groups of field strips so that comparisons could distinguish local variation from treatment differences.<ref name="fisher">Ronald A. Fisher, [https://psychclassics.yorku.ca/Fisher/Methods/chap8.htm ''Statistical Methods for Research Workers''], Chapter VIII, §48, Example 45, printed pp. 226–227, York University transcription.</ref> The [[Randomized block design/Simple|Simple presentation]] explains which units receive assignments. The [[Randomized block design/Technical|Technical presentation]] gives a separate numerical illustration with three pairs and discusses incomplete layouts, causal scope and replication.
+
+== Assignment and comparison ==
+
+Consider three matched groups of paper records at a library. Each group has two distinct records with similar length. The library wishes to compare two abstract annotation methods, A and B, by recording a numerical score for each record. In this fictional example, each pair is formed before assigning methods, and a separate fair random choice determines which record receives A and which receives B. A block is the pair; the record is the assignment unit.<ref name="bai">Yuehao Bai, Joseph P. Romano and Azeem M. Shaikh, [https://home.uchicago.edu/amshaikh/webfiles/pairs.pdf Inference in Experiments With Matched Pairs], author-hosted manuscript, §2 Assumption 2.2, §3.4 and Remark 3.13.</ref>
+
+{{#mermaid:
+flowchart TD
+    A["Match units before assignment"] --> B["Three fixed pairs"]
+    B --> C["Randomize one A and one B per pair"]
+    C --> D["Three within-pair differences"]
+    D --> E["Average the differences"]
+}}
+
+'''Reading the diagram:''' the assignment box represents a separate fair random choice in each of the three pairs, not independent choices for the two members of a pair. Once one record receives A, the other must receive B. Pair membership stays fixed when comparing alternative assignments. In a complete design with more than two treatments and exactly one unit per treatment per block, a uniform permutation of treatment labels within each block is one possible randomization rule. Other assignment rules require their own analysis.<ref name="fisher"/>
+
+An additive description of a balanced complete design is
+
+:<math>Y_{ij}=\mu+T_i+B_j+\varepsilon_{ij}.</math>
+
+Here i indexes treatment, j indexes block, and the terms describe a common location, treatment contribution, block contribution and residual. For two treatments in the same block, subtracting their scores removes the shared additive block term, leaving the treatment difference and residual difference. The model does not guarantee that every block behaves additively; treatment effects can vary by block. The NIST handbook presents this additive representation and estimates for the balanced layout.<ref name="nist"/>
+
+== Worked example: three pairs ==
+
+Suppose the observed scores in the library example are as follows. These are invented numbers, not measurements or evidence of a real method's effectiveness.
+
+{{Randomized block pair illustration|order=1|pair=Pair 1|scorea=12|scoreb=10|difference=2}}
+{{Randomized block pair illustration|order=2|pair=Pair 2|scorea=34|scoreb=30|difference=4}}
+{{Randomized block pair illustration|order=3|pair=Pair 3|scorea=56|scoreb=50|difference=6}}
+
+{{#cargo_query:
+ |tables=RandomizedBlockPairIllustration
+ |fields=PairLabel=Matched pair,ScoreA=Method A score,ScoreB=Method B score,ScoreDifference=Score difference
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No hypothetical pair records available.
+}}
+
+The mean of the within-pair differences is
+
+:<math>\bar D=(2+4+6)/3=4.</math>
+
+It is a contrast among these six records, not a claim that the same difference holds in other libraries. A common additive increase of ten score units in both observations of a pair would not change that pair's difference. By contrast, a factor that affects only one record can still affect the comparison.
+
+=== Which assignments count? ===
+
+To test the sharp null that neither method changes any individual record's score, treat the observed scores as fixed under either label. Assume no interference between records and the stated fair, independent assignment across pairs. Swapping the labels in a pair reverses its difference without changing its magnitude. There are two assignments per pair, so the three-pair design gives eight equally likely assignments. The unrestricted set of twenty assignments of three A labels to six records would include layouts not allowed here.<ref name="bai"/><ref name="rosenbaum">Paul R. Rosenbaum and Jeffrey H. Silber, [https://pmc.ncbi.nlm.nih.gov/articles/PMC3416023/ Amplification of Sensitivity Analysis in Matched Observational Studies], ''Journal of the American Statistical Association'' 104 (2009), 1398–1405, §§2.1–2.2, equation 1 (randomized paired-assignment reference only).</ref>
+
+{| class="wikitable"
+! Sign pattern !! Sum of differences !! Mean difference
+|-
+| + + + || 12 || 4
+|-
+| + + − || 0 || 0
+|-
+| + − + || 4 || 4/3
+|-
+| + − − || −8 || −8/3
+|-
+| − + + || 8 || 8/3
+|-
+| − + − || −4 || −4/3
+|-
+| − − + || 0 || 0
+|-
+| − − − || −12 || −4
+|}
+
+With the absolute mean difference as the pre-specified test statistic, precisely two assignments are at least as extreme as the observed absolute mean of four. The exact two-sided [[Permutation test|randomization test]] p-value is
+
+:<math>p=2/8=1/4.</math>
+
+This is a probability of obtaining a statistic at least that extreme under the declared assignment distribution and sharp null. It is not the probability that the methods are identical, and a zero average effect with nonzero individual effects is a different null hypothesis.<ref name="rosenbaum"/> The example also shows the limited resolution of a very small design. With equal-sized blocks such as these pairs, the average of the block differences equals the difference of the two pooled method means; for unequal sizes, the weights in a block-level average may change the target quantity.<ref name="rosenbaum"/>
+
+== Complete and incomplete layouts ==
+
+A complete layout places all treatments in each block. An incomplete layout intentionally omits some treatments from particular blocks, rather than losing observations after assignment. For three treatments A, B and C and three two-unit blocks, the planned pairs AB, AC and BC contain each treatment twice and each distinct treatment pair once. If assignments are randomized within those blocks, this is a simple balanced incomplete layout. The pair multiplicities are a feature of the planned design, not a result of the random assignment alone.<ref name="zhang">Hao Zhang, [https://www.stat.purdue.edu/~zhanghao/STAT514OL/Lecture_Notes/LectureNotes16-Incomplete-Block-Design-.html Incomplete Block Designs], Purdue University STAT 514 lecture notes, “Connected Design” and “Balanced Incomplete Block Designs”.</ref>
+
+By contrast, the four planned pairs AB, AB, CD, CD for four treatments give every treatment two appearances but do not connect A or B to C or D through common blocks. Under a model with unrestricted additive block effects, across-group treatment contrasts cannot be separated from the block effects in this disconnected layout. Equal replication counts are not sufficient for pairwise balance or connectedness.<ref name="zhang"/>
+
+== Interpretation and limits ==
+
+Blocking can improve precision when differences between blocks explain meaningful outcome variation. It does not ensure improved precision for an irrelevant blocking characteristic, fix every within-block imbalance, or remove the need to check the assignment rule and missing outcomes. The shared block term in the additive example is a mathematical cancellation, not a guarantee of constant effects.<ref name="nist"/><ref name="fisher"/>
+
+Random assignment supports a [[Causality|causal]] comparison of the assigned methods for the participating records under the stipulated potential-outcome and interference assumptions. It does not make the participating records a random sample of a wider population.<ref name="imai">Kosuke Imai, [https://imai.fas.harvard.edu/teaching/files/matchexp.pdf Causal Inference Lecture Notes: Covariate Adjustments in Randomized Experiments] (2008), §4.2, pp. 8–9.</ref> An observation is not necessarily an assignment unit: if an entire group receives one treatment, taking repeated measurements of its individual members does not turn those measurements into independent treatment assignments. The distinction is important for [[Replication|replication]]: a new investigation with newly obtained data is different from taking more measurements of existing units.
+
+A reader assessing [[Evidence|evidence]] from a blocked comparison needs to know the unit receiving treatment, preassignment block definition, permitted assignments and comparison statistic before interpreting results. The example's score differences and reference distribution are theoretical, not empirical evidence.
+
+== Semantic relationships ==
+
+* [[Related to::Causality]]
+* [[Related to::Permutation test]]
+* [[Related to::Replication]]
+
+{{#knowledgegraph:nodes=Randomized block design|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+The following links reflect recorded semantic annotations from other knowledge objects, not an exhaustive map of the subject.
+
+{{#ask:
+ [[Related to::Randomized block design]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
+
 <references />
+
 [[Category:Mathematics]]

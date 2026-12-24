@@ -11,115 +11,85 @@
 = Self-modeling agent =
 
 == Overview ==
-A '''self-modeling agent''' is an artificial agent that maintains and uses a representation of some aspect of its own state, capabilities, structure, limits, or behavior.
+A '''self-modeling agent''' is an artificial system that represents some aspect of itself, such as its current state, capabilities, limitations or behavior, and uses that representation in reasoning about itself, for example to interpret or predict aspects of its own behavior. This is a functional description rather than a single architecture or a settled taxonomy.
 
-The self-model matters because it participates in prediction, reasoning, control, diagnosis, explanation, or adaptation. Merely storing metadata about an agent does not necessarily make the agent self-modeling.
+The distinction between an active model and a passive label matters. A catalogue assistant with a stored name and a list of previous outputs has records about itself. If those records represent its own capabilities and inform a prediction, they can serve as part of a self-model. Merely reciting the records does not establish that role, that the representation is accurate, or that the system possesses subjective experience.
 
-A self-modeling agent does not require consciousness, subjective self-awareness, or a human-like self-concept.
+== What can be represented? ==
+A self-model may concern physical structure, computational state, task-related capability, the limits of available information, or the reliability of particular judgments. A representation is necessarily selective: it can describe one aspect accurately while leaving another unknown.
 
-== What can be self-modeled? ==
-A self-model can represent different properties of the agent, including:
+The edited volume by Lewis and colleagues describes computational self-awareness as an engineering concept concerned with obtaining information about a computing system's state and progress and maintaining models relevant to reasoning about its behavior.<ref name="lewis">Peter R. Lewis, Marco Platzner, Bernhard Rinner, Jim Tørresen and Xin Yao (eds.) (2016). ''Self-aware Computing Systems: An Engineering Approach''. Springer. [https://link.springer.com/book/10.1007/978-3-319-39675-0 Publisher book description]. DOI 10.1007/978-3-319-39675-0.</ref> Bellman and colleagues distinguish strong and weak forms of self-modeling in a chapter addressing runtime representations and their correspondence with changing surroundings.<ref name="bellman">Kirstie L. Bellman et al. (2017). “Self-modeling and Self-awareness.” In Kounev et al. (eds.), ''Self-Aware Computing Systems'', Springer, pp. 279–304. [https://link.springer.com/chapter/10.1007/978-3-319-47474-8_9 Original chapter abstract]. DOI 10.1007/978-3-319-47474-8_9.</ref> These are engineering frameworks for particular concepts, not evidence that every self-modeling agent uses the same kind of representation.
 
-* physical structure;
-* available tools or actions;
-* computational resources;
-* skills and capabilities;
-* uncertainty or confidence;
-* internal state;
-* goals and commitments;
-* failure modes;
-* policy behavior;
-* relationships between the agent and its environment.
+== Boundaries with neighboring concepts ==
+* A '''world model''' represents the environment or task domain. A self-model represents the agent or its relation to that environment. Knowing what is in a catalogue differs from representing one's own ability to read it.
+* [[Agent self-identity]] concerns the identity of an agent across contexts or time. A correctly maintained identifier does not establish a correct representation of the agent's capabilities.
+* [[Agent memory (artificial intelligence)|Agent memory]] can contain a self-model, observations relevant to one, or unrelated retained information. Stored information and its representational use are distinct.
+* [[Metacognition]] concerns cognition about cognition; it can overlap with self-modeling when the modeled subject is a reasoning process. Models of other features, such as physical structure, are not necessarily metacognitive.
+* [[Machine consciousness]] raises questions about experience that functional self-modeling alone cannot resolve. A claim about computational representation is not a verdict concerning phenomenal consciousness.
 
-Different systems self-model at different levels. A robot may infer its body morphology; a software agent may track its available tools, limitations, or decision history.
+== Research precedents ==
+Bongard, Zykov and Lipson reported in 2006 a robotic system in which an internally inferred representation of its own physical structure played a role in its behavior; the study also describes a change in that representation following a physical change.<ref name="bongard">Josh Bongard, Victor Zykov and Hod Lipson (2006). “Resilient Machines Through Continuous Self-Modeling.” ''Science'' 314(5802):1118–1121. [https://pubmed.ncbi.nlm.nih.gov/17110570/ Original author abstract]. DOI 10.1126/science.1133687.</ref> This is a specific example of an engineering self-model with functional significance, not a demonstration of general agency or subjective experience.
 
-== Self-model versus world model ==
-A '''world model''' represents the environment or task domain.
+In their theoretical framework for human metamemory, Nelson and Narens distinguish the information that informs a representation of cognition (monitoring) from influence on cognition itself (control). They also treat introspective reports as observations that can have distortions rather than as infallible accounts of internal processes.<ref name="nelson">Thomas O. Nelson and Louis Narens (1990). “Metamemory: A Theoretical Framework and New Findings.” ''Psychology of Learning and Motivation'' 26. [https://sites.socsci.uci.edu/~lnarens/1990/Nelson%26Narens_Book_Chapter_1990.pdf#page=3 §II.A, Principles 2–3 and discussion of introspective reports, pp. 126–128].</ref> The framework provides conceptual distinctions from human research; it does not establish that artificial systems have identical psychological processes.
 
-A '''self-model''' represents the agent itself or its relation to the environment.
+A more recent example from [[Artificial intelligence|artificial intelligence]] research is Kim, Islam and Goel's 2026 paper on an agent's user-requested knowledge revisions. Its abstract describes a representation of its own task process at a metacognitive level.<ref name="kim">Jisu Kim, Mahimul Islam and Ashok Goel (2026). “A Metacognitive Architecture for Correcting LLM Errors in AI Agents.” AAAI-26. [https://ojs.aaai.org/index.php/AAAI/article/download/41465/45426#page=1 Original proceedings abstract, p. 40272]. DOI 10.1609/aaai.v40i47.41465.</ref> This is a description of one research system, not evidence that all systems that report their reasoning can assess it accurately.
 
-The two can interact:
+Nolte and colleagues' 2026 systematic scoping review included 101 reports covering 35 distinct computational metacognitive architectures, with searches in 16 databases from December 2023 to June 2024. The review concerns architectures that represent, retain and process episodic metacognitive information. It reports that only about 17% of the identified architectures had quantitative evaluation on this specific review focus, alongside heterogeneous terminology and data availability.<ref name="nolte">Robin Nolte et al. (2026). “How metacognitive architectures remember their own thoughts: a systematic scoping review.” ''Artificial Intelligence Review'' 59, article 213. [https://jongebloed.me/publication/2025-metacognition-review Published article abstract on coauthor's site, Methods, Results and Limitations]. DOI 10.1007/s10462-026-11669-5.</ref> This is a bounded assessment of literature available to the review, not a universal evaluation of the effectiveness of self-models or a comprehensive survey through publication in 2026.
 
-<pre>
-world model: what is the environment like?
-self-model: what am I able to do within it?
-</pre>
+== Worked example: an assistant's read status ==
+Suppose a fictional museum catalogue assistant has the stable identifier M and a catalogue containing twelve object labels. Both stay unchanged across four imagined records. A separate representation describes its own read status. For this example, the representation is used to make a prediction about whether the catalogue is readable at the observation time. The last column compares that prediction with an independently stipulated status record, if one exists.
 
-Some cognitive and metacognitive architectures explicitly model the system's own reasoning processes as an object of higher-level control.
+{{Self-modeling agent museum record illustration|order=1|case=A|prediction=Available|observed=Available|assessment=Agreement}}
+{{Self-modeling agent museum record illustration|order=2|case=B|prediction=Available (old)|observed=Unavailable|assessment=Disagreement}}
+{{Self-modeling agent museum record illustration|order=3|case=C|prediction=Unknown|observed=Available|assessment=No prediction}}
+{{Self-modeling agent museum record illustration|order=4|case=D|prediction=Available|observed=Not observed|assessment=No observation}}
+{{#cargo_query:
+ |tables=SelfModelingAgentMuseumRecordIllustration
+ |fields=CaseLabel=Case,PredictionLabel=Prediction,ObservedLabel=Observation,AssessmentLabel=Assessment
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
-== Self-model versus identity ==
-[[Agent self-identity]] and self-modeling answer different questions.
+{{#mermaid:
+flowchart TD
+ P["Prediction"] --> C["Compare"]
+ O["Observation"] --> C
+ C --> A["Agree"]
+ C --> D["Disagree"]
+ C --> N["Not assessed"]
+}}
+'''Reading the diagram:''' Agreement and disagreement require a definite prediction and an observation of the same property at the relevant time. When either is absent, the comparison cannot establish correctness.
 
-<pre>
-identity: which persistent agent is this?
-self-model: what does the agent represent about itself?
-</pre>
+In A the prediction agrees with the record. In B an older representation is used as a prediction for the current time, but the stipulated record contradicts it. In C the representation makes no definite prediction. In D there is a prediction but no independent observation. An absent observation is neither a successful comparison nor a demonstrated failure.
 
-A self-model can be inaccurate while the agent's persistent identity remains correctly resolved. Conversely, a system can maintain a stable identifier without maintaining any meaningful representation of its own capabilities or state.
+Only two rows have both a definite prediction and an independent observation; one agrees. The conditional agreement is 1/2 among those two rows, not a general accuracy estimate, and the four imagined cases are not empirical observations. Neither the assistant's stable identity nor its catalogue contents determines whether its representation of its own status is current.
 
-== Self-model versus memory ==
-[[Agent memory (artificial intelligence)|Agent memory]] is retained computational state.
+== Evidence and uncertainty ==
+A functional self-model may be partial, stale or inconsistent with available observations. An expression of confidence is not automatically independent [[Evidence|evidence]] of the capability described. [[Uncertainty]] about a representation and lack of an independently observed result are also distinct; the former concerns what the model expresses and the latter concerns the evidence available for evaluating it.
 
-A self-model is a particular representation whose subject is the agent itself.
+A self-model is useful as a scientific object because its claims and functional role can be distinguished: whether the system has a representation, whether that representation informs a prediction, and whether the prediction agrees with independent observations are separate questions. None alone establishes broad competence or consciousness.
 
-Memory can contain a self-model, evidence used to update a self-model, or records with no self-representational role at all.
+== Related knowledge objects ==
+* [[Related to::Agent self-identity]]
+* [[Related to::Agent memory (artificial intelligence)]]
+* [[Related to::Metacognition]]
+* [[Related to::Scientific model]]
 
-== Robotics example ==
-Bongard, Zykov, and Lipson demonstrated a robot that inferred models of its own morphology from sensorimotor data, used those models to generate behavior, detected unexpected change after damage, and rebuilt its self-model to recover locomotion.
+{{#knowledgegraph:nodes=Self-modeling agent|properties=Related to|depth=1|width=100%|height=350px}}
 
-This is a strong example of functional self-modeling: the internal model is not decorative metadata but a causal part of adaptation.
-
-== Computational self-awareness and metacognition ==
-Research on self-aware computing treats a system's knowledge of its own state and behavior as an engineering resource for autonomous adaptation. Metacognitive architectures similarly use representations of object-level cognition to monitor or control the system's own reasoning.
-
-The terminology is not perfectly unified. "Self-modeling", "computational self-awareness", and "metacognition" overlap but are not synonyms.
-
-A useful boundary is:
-
-* self-modeling concerns maintaining/using a model of the system itself;
-* metacognition concerns cognition about or control of cognition;
-* self-aware computing is a broader engineering program in which self-models can support adaptation and explanation.
-
-== Model update loop ==
-A self-model can participate in a loop such as:
-
-<pre>
-observe self/environment
-→ infer or update self-model
-→ predict consequences
-→ choose action
-→ observe result
-→ compare prediction with result
-→ revise self-model
-</pre>
-
-The update need not be continuous. Some systems update only when prediction errors, anomalies, or explicit introspection events trigger revision.
-
-== Uses ==
-Self-models can support:
-
-* damage recovery;
-* capability-aware planning;
-* resource management;
-* confidence calibration;
-* failure diagnosis;
-* strategy selection;
-* explanation of system behavior;
-* metacognitive correction.
-
-A self-model can also fail. A stale, overconfident, or contaminated self-model can cause an agent to choose actions on false assumptions about its own capabilities.
-
-== Epistemic notes ==
-There is direct research precedent for machine self-modeling, especially in robotics and self-aware computing. The broader category "self-modeling agent" spans multiple traditions and should therefore be defined functionally rather than tied to one architecture.
-
-Claims about computational self-modeling should not be silently converted into claims about phenomenal consciousness.
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Self-modeling agent]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* Josh Bongard, Victor Zykov, and Hod Lipson, “Resilient Machines Through Continuous Self-Modeling”, ''Science'' 314(5802), 2006, DOI: 10.1126/science.1133687.
-* Kirstie L. Bellman et al., “Self-modeling and Self-awareness”, in ''Self-Aware Computing Systems'', Springer, 2017, DOI: 10.1007/978-3-319-47474-8_9.
-* Peter R. Lewis et al. (eds.), ''Self-aware Computing Systems: An Engineering Approach'', Springer, 2016, DOI: 10.1007/978-3-319-39675-0.
-* Robin Nolte et al., “How metacognitive architectures remember their own thoughts: a systematic scoping review”, ''Artificial Intelligence Review'' 59 (2026), article 213.
-* Jisu Kim, Mahimul Islam, and Ashok Goel, “A Metacognitive Architecture for Correcting LLM Errors in AI Agents”, ''AAAI-26'', 2026, DOI: 10.1609/aaai.v40i47.41465.
-* [https://www.scholarpedia.org/article/Artificial_General_Intelligence Scholarpedia — Artificial General Intelligence.] Used for orientation to cognitive-architecture traditions and references including Soar and related architectures.
+<references />
 
 [[Category:Computer science]]

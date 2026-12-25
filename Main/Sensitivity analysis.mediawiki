@@ -8,13 +8,95 @@
 
 = Sensitivity analysis =
 
-{{:Sensitivity analysis/Simple}}
-
 '''Read at another depth:''' [[Sensitivity analysis/Simple|Simple]] · [[Sensitivity analysis/Technical|Technical]].
 
-This method is related to [[Related to::Uncertainty|uncertainty]], [[Related to::Scientific model|scientific modelling]] and [[Related to::Dimensional analysis|dimensional analysis]], without treating them as equivalent. [[Propagation of uncertainty]] combines the model response with information about how uncertain the inputs are and how they vary together.
+== Overview ==
+'''Sensitivity analysis''' studies how the output of a model changes when its inputs or assumptions change. It can describe responsiveness near a specified input point, or compare contributions to output variability across an explicitly defined set of possible inputs. The Joint Research Centre distinguishes attribution of output uncertainty to inputs from the related task of quantifying and propagating uncertainty.<ref name="jrc">European Commission Joint Research Centre, [https://joint-research-centre.ec.europa.eu/sensitivity-analysis-samo_en “Sensitivity Analysis: SAMO,”] introductory definition and purposes.</ref> These questions are complementary, not interchangeable.
+
+A sensitivity result is conditional on a particular [[Related to::Scientific model|scientific model]], a selected output, the inputs considered, and their allowed values or [[Related to::Probability distribution|probability distribution]]. It describes the model, not automatically the world represented by the model. A large sensitivity may reflect the model's assumed functional relationship, substantial input uncertainty, or both. A small sensitivity may apply only to the specified region or assumptions.
+
+== Local and global sensitivity ==
+Let a scalar output be represented by ''f'' of input variables. A local sensitivity can be expressed as the partial derivative of ''f'' with respect to an input at one specified point, if the derivative exists. Its sign describes the direction of infinitesimal response and its magnitude is expressed in output units per unit of that input. Sobol’s 2001 article distinguishes this point-specific analysis from global study of the function over an input region.<ref name="sobol">Sobol’, I. M. (2001), [https://www.sciencedirect.com/science/article/abs/pii/S0378475400002706 “Global sensitivity indices for nonlinear mathematical models and their Monte Carlo estimates,”] ''Mathematics and Computers in Simulation'' 55(1–3), 271–280, introduction and sections “ANOVA-representation,” “Sensitivity indices,” “Ranking of input variables,” and “Sensitivity indices for subsets of variables.”</ref> A derivative need not exist for a categorical input; a finite comparison can still describe a stipulated change.
+
+The units of a raw derivative matter: expressing the same input in different units changes the numerical derivative. [[Related to::Dimensional analysis|Dimensional analysis]] clarifies this distinction. Comparing raw derivative magnitudes for differently scaled quantities may therefore be misleading. Relative or standardized comparisons depend on their normalization and may be undefined when the relevant baseline or scale is zero.
+
+A fixed one-factor-at-a-time comparison varies one input while holding the others unchanged. This can reveal the effect of a change at the selected baseline, but it may miss responses occurring elsewhere. Saltelli and Annoni (2010) criticize the use of such restricted sweeps as a comprehensive analysis, particularly when input effects interact.<ref name="saltelli2010">Saltelli, A. and Annoni, P. (2010), [https://www.sciencedirect.com/science/article/pii/S1364815210001180 “How to avoid a perfunctory sensitivity analysis,”] ''Environmental Modelling & Software'' 25(12), 1508–1517, abstract and introduction.</ref> A local comparison and a global analysis can thus answer different questions without either arithmetic result being wrong.
+
+Morris (1991) proposed a preliminary screening approach for deterministic computational models in which individual input changes are considered at varied backgrounds, rather than repeatedly returning only to one point.<ref name="morris">Morris, M. D. (1991), [https://www.stat.cmu.edu/technometrics/90-00/vol-33-02/v3302161.pdf#page=1 “Factorial Sampling Plans for Preliminary Computational Experiments,”] ''Technometrics'' 33(2), 161–174, abstract and opening introduction, printed pp. 161–162.</ref> Screening seeks candidate influential inputs; it is not itself a complete decomposition of uncertainty or proof of causal effects.
+
+== Variance-based global sensitivity ==
+Under an explicitly specified distribution of mutually independent inputs and a finite, positive variance of the output, the functional analysis-of-variance decomposition separates variability into individual effects and joint effects. Sobol’s original treatment uses a uniform unit box; the ratios of variance components to total variance define global sensitivity indices.<ref name="sobol" /> Owen and Prieur describe the extension to independent nonuniform inputs and explain why dependent inputs create distinct conceptual difficulties for conventional ANOVA attribution.<ref name="owen">Owen, A. B. and Prieur, C. (2017), [https://arxiv.org/pdf/1610.02080#page=1 “On Shapley value for measuring importance of dependent inputs,”] arXiv:1610.02080v3, introduction and §2.1 (author preprint, March 2017).</ref>
+
+For independent inputs, a first-order index is the variance of the output's conditional mean given the input, divided by total output variance. It represents the input’s individual contribution. A total-order index includes the component for that input and all interaction components involving it. The difference between the two indices is the share assigned to joint effects involving that input. First-order shares and all higher-order interaction shares sum to one under the stated conditions. Total-order indices can sum to more than one, because a joint component belongs to the totals of multiple participants. If the output variance is zero, these normalized indices are undefined.
+
+A [[Related to::Statistical interaction|statistical interaction]] means that the response associated with one input depends on the value of another within the specified model. A first-order ranking alone can miss joint effects. Even when distributions are independent, changing their ranges or weights can change the attribution. When they are dependent, the conventional independent-input decomposition and its interpretation cannot simply be carried over.
+
+== Uncertainty and related questions ==
+[[Propagation of uncertainty]] combines the input uncertainty with the model's response. For example, NIST Technical Note 1297 Appendix A describes the measurement-uncertainty law as a first-order Taylor approximation with sensitivity coefficients evaluated at input estimates, input standard uncertainties and covariance terms.<ref name="nist">National Institute of Standards and Technology, [https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-law-propagation-uncertainty “NIST TN 1297: Appendix A. Law of Propagation of Uncertainty,”] §A.3, equation (A-3).</ref> This is not a general global variance decomposition for arbitrary nonlinear models.
+
+Sensitivity also differs from identifiability. In the purely mathematical example ''h(a,b)=a+b'', both partial derivatives equal one, but an exact observed sum of 10 cannot identify the two unrestricted real inputs individually: (4,6) and (7,3) both satisfy it. A strong response to an input is not equivalent to an observation that uniquely determines that input.
+
+Robustness is a conclusion about stability relative to a stated criterion and set of changes. Sensitivity analysis can provide information relevant to such a conclusion, but it cannot establish robustness for unexamined scenarios or unmodeled uncertainties. [[Related to::Uncertainty|Uncertainty]] may also arise from model form, omitted information or assumptions that the analysis leaves fixed.
+
+== Worked example: fictional display scores ==
+A fictional museum assigns an arbitrary display score with the mathematical rule ''f(X,Y)=10+2X+Y+XY''. Neither input represents an actual measurement or intervention. For illustration, X is equally likely to be −1 or +1, and Y independently takes −r or +r with equal probability. We examine two stipulated input distributions, r=1 and r=3. Each column of possible outputs below describes four equiprobable joint input assignments, not a sample of museum data. The narrow column uses r=1; the wide column uses r=3.
+
+{{Sensitivity analysis museum score illustration|order=1|record=A|role=X=-1, Y=-r|evidence=8|limit=8}}
+{{Sensitivity analysis museum score illustration|order=2|record=B|role=X=-1, Y=+r|evidence=8|limit=8}}
+{{Sensitivity analysis museum score illustration|order=3|record=C|role=X=+1, Y=-r|evidence=10|limit=6}}
+{{Sensitivity analysis museum score illustration|order=4|record=D|role=X=+1, Y=+r|evidence=14|limit=18}}
+{{#cargo_query:
+ |tables=SensitivityAnalysisMuseumScoreIllustration
+ |fields=RecordLabel=Case,RoleLabel=Inputs,EvidenceLabel=Narrow score,LimitLabel=Wide score
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
+
+{{#mermaid:
+flowchart LR
+ A["Y shift"] --> B["X=-1"]
+ A --> C["X=+1"]
+ B --> D["0"]
+ C --> E["4r"]
+}}
+'''Reading the diagram:''' the same change in Y from −r to +r changes the score by zero when X=−1 and by 4r when X=+1. The labels 0 and 4r are score differences, not variance shares. At the first baseline, a one-factor comparison would miss Y’s effect at the second baseline.
+
+The mean score is 10 in both distributions. Since X and Y are independent and each has mean zero, the three centered terms 2X, Y and XY have pairwise zero covariance. Their respective variances are 4, r² and r², so total variance is 4+2r². The individual and interaction components can also be checked from the four listed scores: for r=1 the conditional means for X=−1 and +1 are 8 and 12, while those for Y=−1 and +1 are 9 and 11. For r=3 the X means stay 8 and 12, while the Y means become 7 and 13. Variability of those conditional means yields the individual components; the remaining variance is the interaction.
+
+{| class="wikitable"
+! Quantity !! r=1 !! r=3
+|-
+| Output variance || 6 || 22
+|-
+| First-order index, X || 2/3 || 2/11
+|-
+| First-order index, Y || 1/6 || 9/22
+|-
+| Interaction index, X and Y || 1/6 || 9/22
+|-
+| Total-order index, X || 5/6 || 13/22
+|-
+| Total-order index, Y || 1/3 || 9/11
+|}
+The first-order and total-order rankings both reverse when the spread of Y changes, although the model rule is unchanged. The output mean also stays unchanged while its variance changes. The table is an exact mathematical illustration, not empirical evidence of what would happen in a real museum. Dependence between X and Y or different input weights would require revisiting the calculation and its interpretation. For example, keep the same marginal input distributions but make Y=rX. Only two joint assignments remain; either input now determines the other. Both conditional-mean variances equal the entire output variance (9 for r=1, 25 for r=3). Dividing each by the total gives two ratios of one, not disjoint variance shares. The independent-input decomposition is consequently not valid for this dependent case.
+
+== Evidence and limitations ==
+A sensitivity report is not [[Evidence|evidence]] that the model itself is valid: it characterizes output behavior under assumptions, rather than independently verifying those assumptions. The selected inputs, baseline or distribution, output quantity, sensitivity measure and relevant limitations determine the scope of the result.
+
+Saltelli and colleagues’ 2019 review covered 280 scientific papers, focusing on highly cited modeling works, and reported that 42% of the papers in their analysis failed their criterion of adequate exploration of the input space. The authors describe results as discipline-dependent. This is a finding about that review sample and its assessment criterion, not a rate for all sensitivity analyses.<ref name="saltelli2019">Saltelli, A. et al. (2019), [https://www.sciencedirect.com/science/article/pii/S1364815218302822 “Why so many published sensitivity analyses are false: A systematic review of sensitivity analysis practices,”] ''Environmental Modelling & Software'' 114, 29–39, highlights, abstract and introduction.</ref> Neither sensitivity indices nor a local derivative justify universal input rankings, inferential claims about untested data, or conclusions about assumptions not varied.
+
+== Semantic relationships ==
+* [[Related to::Uncertainty]]
+* [[Related to::Scientific model]]
+* [[Related to::Dimensional analysis]]
+* [[Related to::Probability distribution]]
+* [[Related to::Statistical interaction]]
+
+{{#knowledgegraph:nodes=Sensitivity analysis|properties=Related to|depth=1|width=100%|height=350px}}
 
 == Incoming semantic connections ==
+This query shows recorded relationships within the available scope:
 {{#ask:
  [[Related to::Sensitivity analysis]]
  |?Entity type

@@ -5,16 +5,79 @@
  |provenance=NIST reference measurements, IBM overlay target experiments, and 2024 IRDS metrology roadmap
 }}
 
+= Semiconductor metrology =
+
 '''Reading depth:''' [[Semiconductor metrology/Simple|Simple]] · [[Semiconductor metrology/Technical|Technical]]
 
 == Overview ==
-{{:Semiconductor metrology/Simple}}
+'''Semiconductor metrology''' is the application of measurement science to semiconductor materials, devices and related systems. The International Vocabulary of Metrology (VIM) defines metrology as the science concerned with measurement and its application, encompassing theoretical and practical aspects.<ref name="vim22">Joint Committee for Guides in Metrology (JCGM). International Vocabulary of Metrology, 3rd edition (VIM3), [https://jcgm.bipm.org/vim/en/2.2.html §2.2, metrology].</ref> NIST's CHIPS Metrology Program identifies accuracy, precision and suitability for the intended purpose as priorities for measurements in microelectronics.<ref name="nist">National Institute of Standards and Technology. [https://www.nist.gov/chips/research-development-programs/metrology-program Metrology Program], official opening statement of program emphasis.</ref>
 
-== Semantic relationships ==
-[[Related to::Measurement]]
-[[Related to::Photolithography]]
-[[Related to::Semiconductor fabrication]]
-[[Related to::Wafer testing]]
+Metrology is distinct from [[Semiconductor fabrication|semiconductor fabrication]] itself. It concerns the interpretation and quality of measurement information about a material, device or system, rather than the physical manufacture of the object. [[Photolithography]] names a pattern-defining manufacturing activity, while [[Wafer testing|wafer testing]] concerns examination of wafers. Identifying such an activity does not by itself establish the quality of a reported measurement or demonstrate conformance to a requirement.
+
+== Measurement and the intended quantity ==
+The VIM distinguishes the following concepts:
+
+* '''Measurement''' is experimental acquisition of values attributable to a quantity. It does not apply to nominal properties in the VIM terminology.<ref name="vim21">JCGM. VIM3, [https://jcgm.bipm.org/vim/en/2.1.html §2.1, measurement], definition and notes 1–2.</ref>
+* The '''measurand''' is the quantity intended to be measured. Identifying the object alone is insufficient to identify that quantity.<ref name="vim23">JCGM. VIM3, [https://jcgm.bipm.org/vim/en/2.3.html §2.3, measurand], definition and note 1.</ref>
+* A '''measurement result''' contains values attributed to the measurand and other relevant information. It is not the measurand itself.<ref name="vim29">JCGM. VIM3, [https://jcgm.bipm.org/vim/en/2.9.html §2.9, measurement result], definition and notes 1–2.</ref>
+
+These distinctions separate a question about a physical quantity from a reported answer to that question. They also separate a measurement result from an acceptance requirement, which specifies what would qualify as conformity to a stated criterion.
+
+== Uncertainty and reference relationships ==
+Measurement uncertainty characterizes the dispersion of quantity values attributed to a measurand on the basis of the available information; its parameter is nonnegative.<ref name="vim226">JCGM. VIM3, [https://jcgm.bipm.org/vim/en/2.26.html §2.26, measurement uncertainty], definition.</ref> The VIM notes that a measurement result is generally expressed using a measured value and its uncertainty, but may be expressed as a single value where uncertainty is considered negligible for a particular purpose.<ref name="vim29" /> An omitted uncertainty statement does not by itself establish that it is negligible, or that another purpose has the same requirements.
+
+'''Metrological traceability''' is a property of a measurement result relating it to a reference by an uninterrupted documented chain of calibrations, each contributing to measurement uncertainty. The VIM explicitly distinguishes this from ordinary documentary traceability and notes that metrological traceability does not guarantee the absence of mistakes or the suitability of uncertainty for an intended purpose.<ref name="vim241">JCGM. VIM3, [https://jcgm.bipm.org/vim/en/2.41.html §2.41, metrological traceability], definition and notes 5 and 8.</ref>
+
+A record about how a document originated may therefore support documentary provenance without establishing metrological traceability of the value recorded within it.
+
+== Worked example: fictional museum records ==
+Imagine a museum holding four records concerning a catalogue question about an identified object. The records are fictional and represent different documentary roles. No actual measurement value, semiconductor property, instrument or procedure is specified.
+
+{{Semiconductor metrology museum record illustration|order=1|record=A|role=Observation|evidence=Stated observation about item|limit=Conformance to criterion}}
+{{Semiconductor metrology museum record illustration|order=2|record=B|role=Criterion|evidence=Intended catalogue condition|limit=Condition fulfilled}}
+{{Semiconductor metrology museum record illustration|order=3|record=C|role=Reference record|evidence=Documentary reference relationship|limit=Metrological traceability}}
+{{Semiconductor metrology museum record illustration|order=4|record=D|role=Quantity report|evidence=Value reported; uncertainty unstated|limit=Uncertainty magnitude or fitness}}
+{{#cargo_query:
+ |tables=SemiconductorMetrologyMuseumRecordIllustration
+ |fields=RecordLabel=Record,RoleLabel=Role,EvidenceLabel=Record supports,LimitLabel=Does not establish
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
+
+{{#mermaid:
+flowchart LR
+ A["Records"] --> B["Observation"]
+ A --> C["Criterion"]
+ A --> D["Reference"]
+ A --> E["Report"]
+}}
+'''Reading the diagram:''' the branches classify the records by their roles, not by chronological stages. The observation does not establish conformity to the criterion, and the criterion is not itself evidence that the condition holds. The reference record supplies documentary context, not an established metrological traceability chain. The report has no stated uncertainty; its absence does not imply that the uncertainty is zero or adequate for a given purpose.
+
+The analogy concerns information and the scope of claims. It is not a measurement procedure or a semiconductor production example.
+
+== Relation to evidence and models ==
+A [[Measurement|measurement]] result supports a claim about a specified quantity; it does not automatically establish all properties of the subject. The relevant [[Evidence|evidence]] and [[Uncertainty|uncertainty]] depend on the claim made. A [[Scientific model|scientific model]] represents selected aspects of its subject and is distinct from the observations and associated information on which a measurement claim rests. Evaluating the significance of any result is a different question from simply recording it.
+
+== Knowledge relationships ==
+* [[Related to::Measurement]]
+* [[Related to::Photolithography]]
+* [[Related to::Semiconductor fabrication]]
+* [[Related to::Wafer testing]]
+* [[Related to::Uncertainty]]
+
+{{#knowledgegraph:nodes=Semiconductor metrology|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Semiconductor metrology]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
 <references />

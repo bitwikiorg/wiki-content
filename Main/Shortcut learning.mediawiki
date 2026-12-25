@@ -11,53 +11,76 @@
 = Shortcut learning =
 
 == Overview ==
-'''Shortcut learning''' is a research framing for cases in which a learning system relies on comparatively easy predictive cues or decision rules that perform well on the training or standard benchmark distribution but fail to capture the intended robust task strategy.
+'''Shortcut learning''' describes a learned pattern of behavior that succeeds under a familiar set of evaluation conditions without reliably capturing the relation that the task was intended to represent. When the surrounding conditions change, the learned behavior may no longer transfer. Geirhos and colleagues use the term for decision rules that perform well on standard benchmarks yet fail to carry over to more demanding conditions.<ref name="geirhos">Geirhos, R., Jacobsen, J.-H., Michaelis, C., Zemel, R., Brendel, W., Bethge, M. and Wichmann, F. A. (2020), [https://arxiv.org/abs/2004.07780v5 “Shortcut learning in deep neural networks,”] ''Nature Machine Intelligence'' 2, 665–673; author version 5, 21 November 2023, abstract.</ref> This identifies a possible difference between apparent success and the intended basis of that success, not a claim that every simple rule is a shortcut.
 
-The term became prominent in deep-learning analysis through Geirhos and colleagues.
+The term concerns [[Generalization (machine learning)|generalization]]: how far behavior observed within a specified setting supports claims about performance beyond that setting. A relationship may be predictive in one context without retaining the same meaning or predictive value in another. Whether a learned relation counts as a shortcut therefore depends on the task's intended meaning and the scope of the evaluated behavior.
 
-== Shortcuts ==
-Possible shortcuts include:
+== Association and intended relation ==
+A [[Spurious correlation|spurious correlation]] can associate a target with an incidental attribute without demonstrating that the attribute is part of the intended explanation. A shortcut is a characterization of the behavior that relies on such a relation; the correlation itself is a property of the observations. A correlated attribute need not always be spurious, and a useful association need not be causal.
 
-* image backgrounds;
-* watermarks;
-* acquisition-device signatures;
-* text style or lexical cues;
-* dataset-specific artifacts;
-* demographic/site proxies;
-* answer-format regularities.
+In an empirical study presented at ICLR 2019, Geirhos and colleagues report that the ImageNet-trained convolutional neural networks they considered favored texture over shape in the studied comparison.<ref name="texture">Geirhos, R., Rubisch, P., Michaelis, C., Bethge, M., Wichmann, F. A. and Brendel, W. (2019), [https://arxiv.org/abs/1811.12231v3 “ImageNet-trained CNNs are biased towards texture; increasing shape bias improves accuracy and robustness,”] ICLR; author version 3, 9 November 2022, abstract, descriptive finding only.</ref> The observation concerns those studied systems and conditions. It does not establish that every neural network depends on texture, or that reliance on texture is always inappropriate.
 
-A cue is a shortcut relative to the intended task and evaluation context.
+[[Inductive bias]] concerns the assumptions or tendencies affecting which relationships a learning system represents. Distinct learned relationships can be compatible with the same observed outcomes, especially when the data do not distinguish the relationships. A successful result does not by itself establish which relation accounted for it.
 
-== Generalization failure ==
-Shortcut rules can achieve excellent in-distribution accuracy.
+== Distribution and information scope ==
+[[Distribution shift]] is a difference between the distributions characterizing reference and later conditions. The MIT Press overview of ''Dataset Shift in Machine Learning'' describes the phenomenon as a change in the joint distribution of inputs and outputs between training and test.<ref name="shift">Quiñonero-Candela, J. et al., eds. (2008), [https://academic.oup.com/mit-press-scholarship-online/book/13447 ''Dataset Shift in Machine Learning'',] MIT Press Scholarship Online, book abstract.</ref> A shift can change how informative an associated attribute is. It need not, however, change every association or reduce the performance of every model. Distribution shift describes the conditions; shortcut learning describes a mismatch between a learned relation and the intended scope of generalization.
 
-They become visible when conditions change, confounding cues are removed, counterfactual examples are introduced, or evaluation targets a more robust notion of the task.
+[[Overfitting]] concerns how a fitted description relates to observations beyond those used to fit it. A relation may generalize within the original distribution yet fail when a different distribution no longer supports it. Thus a shortcut is not necessarily the same as memorization of particular examples or poor performance within the original conditions; the terms overlap in some situations without being interchangeable.
 
-== Spurious correlations ==
-Shortcuts often exploit [[Spurious correlation|spurious correlations]].
+Data leakage is a further distinction. Kaufman, Rosset and Perlich characterize leakage as the introduction of information about a target that is not legitimately available for the stated inference.<ref name="leakage">Kaufman, S., Rosset, S. and Perlich, C. (2011), [https://cris.iucc.ac.il/en/publications/leakage-in-data-mining-formulation-detection-and-avoidance/ “Leakage in data mining: Formulation, detection, and avoidance,”] Proceedings of KDD'11, 556–563, author abstract, affiliated research portal.</ref> The issue concerns the legitimacy and scope of information. A shortcut may involve a legitimately available attribute whose relation to the intended target is contingent; leakage does not require a change in the distribution that generated the observations. They are distinct problems that can coexist.
 
-However:
+== Worked example: fictional museum summaries ==
+Consider eight invented museum records in each of two archive contexts. The reference catalogue has four entries of category A and four of category B in both contexts. Two already documented summaries, one describing the entry and one associated with its decorative label, have stipulated agreement counts with the reference catalogue. The example characterizes records only; no real classifier was built or used.
 
-<pre>
-spurious correlation = relation/data property
-shortcut learning = learner's use of an easy decision rule
-</pre>
+{{Shortcut learning museum summary illustration|order=1|record=Ordinary|role=Descriptive summary|evidence=8 of 8|limit=100%}}
+{{Shortcut learning museum summary illustration|order=2|record=Ordinary|role=Decorative summary|evidence=8 of 8|limit=100%}}
+{{Shortcut learning museum summary illustration|order=3|record=Changed|role=Descriptive summary|evidence=8 of 8|limit=100%}}
+{{Shortcut learning museum summary illustration|order=4|record=Changed|role=Decorative summary|evidence=4 of 8|limit=50%}}
+{{#cargo_query:
+ |tables=ShortcutLearningMuseumSummaryIllustration
+ |fields=RecordLabel=Context,RoleLabel=Existing summary,EvidenceLabel=Agreements,LimitLabel=Proportion
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
-The concepts overlap but are not identical.
+{{#mermaid:
+flowchart LR
+ A["Records"] --> B["Ord D 8"]
+ A --> C["Ord L 8"]
+ A --> D["Chg D 8"]
+ A --> E["Chg L 4"]
+}}
+'''Reading the diagram:''' Ord denotes ordinary context, Chg changed context, D descriptive summary, and L decorative-label summary. The branches show agreements out of eight in the fictional records. In the ordinary context both summaries agree with every reference entry, so their observed agreement proportions are equal. In the changed context the decorative-label summary agrees with two category A and two category B reference entries, or four of eight, while the descriptive summary still agrees with all eight. The reference category proportions did not change, but the joint relationship between decorative descriptions and reference categories differs.
 
-== Scope ==
-Shortcut learning is a useful explanatory framework, not a theorem that explains every failure of deep learning.
+Within this invented archive, decoration is a convention, not the cause of the reference category. A perfect association in the ordinary records therefore cannot independently establish that decoration causes or defines the category. The coincidence of the two summaries in that context also cannot establish that both would retain the same relationship elsewhere.
 
-Models can use both robust and shortcut features simultaneously.
+As a counterexample to necessary performance loss under distribution shift, consider a third stipulated archive context with six A entries and two B entries. Suppose both existing summaries still agree with every reference entry. The category mixture has changed from four A and four B, yet both agreement proportions remain 8/8. A shift in distributions and a reduction in agreement are not logically equivalent.
 
-Whether a feature is an undesirable shortcut depends partly on task intent and deployment conditions.
+== Evidence and limitations ==
+The fictional counts demonstrate what identical evaluation scores can and cannot establish. They do not establish a general error rate for shortcuts, reveal the internal mechanisms of actual neural networks, or imply either summary must succeed in a future context. A [[Scientific model|scientific model]] represents assumptions about relationships; observations supply [[Evidence|evidence]] for claims only within the scope they support. The distinction between apparent success, information legitimacy, and intended generalization matters whether the observed agreement is high or low.
 
-== Related concepts ==
-[[Spurious correlation]], [[Distribution shift]], [[Generalization (machine learning)]], [[Overfitting]], and [[Inductive bias]] provide the generalization context.
+== Semantic relationships ==
+* [[Related to::Spurious correlation]]
+* [[Related to::Distribution shift]]
+* [[Related to::Generalization (machine learning)]]
+* [[Related to::Overfitting]]
+* [[Related to::Inductive bias]]
+
+{{#knowledgegraph:nodes=Shortcut learning|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Shortcut learning]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* Geirhos et al., “Shortcut Learning in Deep Neural Networks”, ''Nature Machine Intelligence'' 2 (2020), 665–673.
-* Schramowski et al., “Making Deep Neural Networks Right for the Right Scientific Reasons”, ''Nature Machine Intelligence'' 2 (2020), 476–486.
-* recent PMLR literature on shortcut mitigation and spurious features.
+<references />
 
 [[Category:Computer science]]

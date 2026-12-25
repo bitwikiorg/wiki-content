@@ -10,42 +10,86 @@
 = Simpson's paradox =
 
 == Overview ==
-'''Simpson's paradox''' is a reversal between a comparison in pooled data and the same comparison in every subgroup. One production line can yield a higher fraction of acceptable parts for each part design yet a lower fraction overall, because it makes proportionally more of the difficult design. The overall and subgroup figures describe different comparisons; the reversal does not by itself show which one answers a causal question.<ref name="Hernan">Miguel A. Hernán, David Clayton and Niels Keiding (2011), [https://doi.org/10.1093/ije/dyr041 The Simpson's paradox unraveled], ''International Journal of Epidemiology'' 40(3): 780–785.</ref>
+'''Simpson's paradox''' is a statistical phenomenon in which an association observed within each of several subgroups differs from the association observed when those subgroups are combined. In a strict reversal, the direction of the association is the same in every subgroup but opposite in the aggregate. Judea Pearl's 2013 technical report describes this reversal as a difference between the association measured across a population and the associations obtained by conditioning on a third variable.<ref name="pearl">Pearl, J. (2013), [https://ftp.cs.ucla.edu/pub/stat_ser/r414.pdf#page=1 ''Understanding Simpson's Paradox''], UCLA technical report R-414, December 2013, opening and section 1, p. 1; author report, not the final 2014 journal article.</ref>
 
-== Worked example: product mix ==
-The figures below are hypothetical. Each cell reports acceptable parts divided by inspected parts.
+The observed association can change because the constituent groups are represented in different proportions. It is not an arithmetic contradiction. The underlying question is which association is being described and, separately, what evidence supports an interpretation of it.
 
-{| class="wikitable"
-! Design !! Line A !! Line B
-|-
-| Easier || 9/10 (90%) || 72/90 (80%)
-|-
-| Harder || 36/90 (40%) || 3/10 (30%)
-|-
-| Actual combined output || 45/100 (45%) || 75/100 (75%)
-|}
+== Historical scope ==
+E. H. Simpson's 1951 paper studied the interpretation of interactions in contingency tables. Its original summary explains that, even when a particular definition of second-order interaction gives zero, independently analysing the component tables does not automatically follow as a justified statistical procedure.<ref name="simpson">Simpson, E. H. (1951), [https://academic.oup.com/jrsssb/article/13/2/238/7026675 ''The Interpretation of Interaction in Contingency Tables''], ''Journal of the Royal Statistical Society: Series B'' 13(2), 238–241, publisher summary; original July 1951 issue.</ref> This is a broader concern about interpreting a table, not a claim that the original abstract defines strict reversal.
 
-Line A leads by ten percentage points for each design. Its overall rate is lower because nine tenths of its output consists of the harder design, whereas nine tenths of Line B's output consists of the easier design. With a common 50:50 mix used as the comparison target, the observed design-specific rates give 65% for A and 55% for B. Those figures are standardized comparisons, not observed totals. Predicting the effect of actually changing production would require evidence that those rates still applied at the new mix.
+Yule's 1903 paper on association of attributes is an earlier work in this area.<ref name="yule">Yule, G. U. (1903), [https://academic.oup.com/biomet/article-abstract/2/2/121/207363 ''Notes on the Theory of Association of Attributes in Statistics''], ''Biometrika'' 2(2), 121–134, publisher bibliographic record only.</ref> Pearl's historical account distinguishes associations that disappear upon aggregation, reported in earlier works including Yule's and Simpson's, from later accounts of strict sign reversal.<ref name="pearl" /> This distinction avoids treating every change in the strength of an association as a reversal or assigning historical priority from the name alone.
 
-In [[Conditional probability|probability notation]], if <math>Y</math> is acceptance, <math>L</math> is line and <math>D</math> is design, the overall rate is
-:<math>P(Y=1\mid L)=\sum_d P(Y=1\mid L,D=d)P(D=d\mid L).</math>
-A reversal is possible because each line uses its own weights. If the lines have the same design weights, and one leads in every design, averaging the design-specific differences with those common weights cannot reverse the sign.
+== Why the numerical reversal is possible ==
+A proportion describes a specified numerator relative to a specified denominator. For two disjoint, exhaustive strata, the proportion within an entire group is a weighted mean of its two stratum-specific proportions, with weights equal to that group's shares of observations in the strata. This follows from partitioning the denominator and numerator. It is a special case of the law of total [[Probability|probability]].
 
-== Choosing a comparison ==
-The pooled rate answers a question about the mix each line actually produced. The standardized rate answers how their observed design-specific rates compare at a specified common mix. Neither alone identifies the effect of moving a job from one line to another. For example, lines may receive different lots of raw material even within the same design.
+When comparing groups, the two pooled proportions may use different weights. Even if the first group has a larger proportion in each stratum, the first group's observations may be concentrated in the stratum with generally smaller proportions. The weighted means can then reverse order. Pearl distinguishes this arithmetic phenomenon from the interpretive issues that make it surprising.<ref name="pearl-arithmetic">Pearl, J. (2013), [https://ftp.cs.ucla.edu/pub/stat_ser/r414.pdf#page=4 ''Understanding Simpson's Paradox''], same UCLA technical report R-414, section 2.1, printed p. 4, opening arithmetic discussion only.</ref>
 
-Conditioning can help or harm a [[Causality|causal comparison]]. If design influences both which line receives a job and its chance of passing, accounting for design can remove one source of confounding. If instead selection for inspection depends on both the line and a defect indicator, restricting the analysis to inspected parts can induce an association that is absent in the full output. In that case inspection is a ''collider'', a common effect of two variables. Hernán, Clayton and Keiding use related examples to show why a contingency table alone cannot decide whether adjusting for a third variable clarifies or distorts a causal comparison.<ref name="Hernan" />
+For a comparison of proportions, if both groups instead use identical nonnegative stratum weights that sum to one, and each within-stratum difference is strictly positive, the weighted difference must be positive. This is a statement about the same specified weights, not a general claim about every possible statistical measure or how the groups arose.
 
-An [[Simpson's paradox/Technical#A difference without reversal or confounding|odds ratio can change after pooling]] even when the two groups have the same mix of designs. A difference in magnitude alone is not a reversal and does not establish confounding. Keep the effect measure and target population explicit before comparing pooled and subgroup results.<ref name="grp">Sander Greenland, James M. Robins and Judea Pearl, [https://doi.org/10.1214/ss/1009211805 ''Confounding and Collapsibility in Causal Inference''], ''Statistical Science'' 14(1), 29–46 (1999), section on collapsibility of effect measures.</ref>
+== Worked example: fictional museum catalogue ==
+Imagine two invented museum archives A and B with 60 catalogue entries each. Entries are partitioned into Print and Pottery, and the recorded outcome is whether a specified catalogue field is present. The following are stipulated counts of entries with that field, out of the total in each archive and stratum.
 
-== History ==
-In 1951 E. H. Simpson used a hypothetical contingency table to challenge a mechanical rule for interpreting component tables. His example compared stratum-specific and pooled odds ratios; it did not require the strict sign reversal illustrated above. The modern name commonly refers to the more specific reversal, while the original problem asks when collapsing or separating groups yields a meaningful comparison.<ref>E. H. Simpson (1951), [https://doi.org/10.1111/j.2517-6161.1951.tb00088.x The Interpretation of Interaction in Contingency Tables], ''Journal of the Royal Statistical Society: Series B (Methodological)'' 13(2): 238–241.</ref><ref name="Hernan" />
+{{Simpson's paradox museum catalogue illustration|order=1|record=A|role=Print|evidence=9/10|limit=90%}}
+{{Simpson's paradox museum catalogue illustration|order=2|record=A|role=Pottery|evidence=20/50|limit=40%}}
+{{Simpson's paradox museum catalogue illustration|order=3|record=B|role=Print|evidence=40/50|limit=80%}}
+{{Simpson's paradox museum catalogue illustration|order=4|record=B|role=Pottery|evidence=3/10|limit=30%}}
+{{#cargo_query:
+ |tables=SimpsonsParadoxMuseumCatalogueIllustration
+ |fields=RecordLabel=Archive,RoleLabel=Type,EvidenceLabel=Count,LimitLabel=Rate
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
-== See also ==
-* [[Selection bias]]
-* [[Probability]]
+Archive A has a larger proportion of entries with the field among Print records (90% versus 80%) and among Pottery records (40% versus 30%). In each stratum the difference A minus B is 10 percentage points.
+
+But the pooled proportions are A: (9 + 20)/(10 + 50) = 29/60, approximately 48.3%; B: (40 + 3)/(50 + 10) = 43/60, approximately 71.7%. The exact difference is −14/60 = −7/30, approximately −23.3 percentage points. The direction has reversed.
+
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ A["A vs B"] -->|+10 pp| B["Print"]
+ A -->|+10 pp| C["Pottery"]
+ A -->|-23.3 pp| D["Pooled"]
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' each arrow labels a descriptive difference in the proportion with the field, A minus B, in percentage points (pp). The two within-type differences are positive; the pooled difference is negative, rounded to one decimal place. The arrows do not represent causes or decisions.
+
+== Comparing the weights ==
+Print represents 10/60 = 1/6 of archive A and 50/60 = 5/6 of archive B. The Pottery weights are reversed: 5/6 for A and 1/6 for B. Thus A's pooled rate is (1/6 × 9/10) + (5/6 × 2/5) = 29/60, while B's pooled rate is (5/6 × 4/5) + (1/6 × 3/10) = 43/60. B has a larger share of the type with generally higher rates, which accounts for the reversal in these stipulated counts.
+
+For comparison, giving both types the same illustrative weight of one half in each archive yields A: (90% + 40%)/2 = 65% and B: (80% + 30%)/2 = 55%. These equal-weight figures answer another descriptive question. More generally, since both stratum differences are exactly 1/10, their average with any common nonnegative weights summing to one is also 1/10. Identical weights cannot reverse these particular within-stratum differences.
+
+Neither the pooled figures nor the hypothetical equal-weight figures identify a causal effect. They describe differently weighted comparisons. The example contains no evidence about what would happen if any catalogue entry were changed, or why the observed records have the stated composition.
+
+== Interpretation and limitations ==
+The paradox concerns the distinction between marginal and [[Conditional probability|conditional probabilities]], and does not by itself identify [[Causality|causality]]. A numerical reversal tells us that different comparisons have different associations, not which causal explanation is true. Pearl's opening discussion emphasizes the need for causal considerations beyond statistical associations when the question is causal.<ref name="pearl" /> The arithmetic alone neither makes every third variable an appropriate causal adjustment nor makes either the pooled or stratified result universally preferable.
+
+[[Selection bias]] concerns how inclusion in a set of observations relates to the quantities being described; a reversal is not proof that selection bias occurred. [[Statistical interaction]] concerns whether an association differs across specified conditions and on a stated scale. In the fictional example the within-stratum differences in proportions are identical even though pooling reverses the comparison. There is no varying difference on that particular additive proportion scale, which does not establish absence of interaction on other scales.
+
+A [[Scientific model|scientific model]] separates the descriptive comparison from assumptions about data generation and from empirical [[Evidence|evidence]] bearing on those assumptions. The invented archive counts demonstrate an exact arithmetic possibility, not an empirical inference, a recommended decision, or a causal mechanism.
+
+== Semantic relationships ==
+* [[Related to::Conditional probability]]
+* [[Related to::Causality]]
+* [[Related to::Selection bias]]
+* [[Related to::Probability]]
+* [[Related to::Statistical interaction]]
+
+{{#knowledgegraph:nodes=Simpson's paradox|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Simpson's paradox]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
 <references />
 
 [[Category:Mathematics]]
+[[Category:Statistics]]

@@ -10,46 +10,82 @@
 
 = State continuity =
 
-== Definition ==
-'''State continuity''' is the maintenance of an explicitly defined relationship between a system's earlier and later states across updates, interruptions, migration, replication or regeneration. A system can change while remaining operationally continuous; it can also preserve identical data while changing identity or authority. The required relation depends on the system's purpose and its domain.
+== Overview ==
+'''State continuity''' concerns the relationship between a continuing subject and its condition or description at distinct points in time or contexts. In a documentary model, continuity can be represented by an attributed relationship among records rather than by treating all their contents as identical. A later record can describe the same subject while containing different information. This article focuses on that representational sense, not a universal definition of continuity across all disciplines.
 
-== Identity, state and provenance ==
-A '''state''' is a description of system variables at a given point or scope. '''Identity''' identifies the persistent referent to which state belongs. '''Continuity''' specifies how a later state is connected to an earlier one. A '''provenance record''' explains where the state came from, which operation transformed it, and who or what was responsible.
+[[Identity]] of a continuing subject is distinct from identity of a particular record. In the W3C PROV Data Model, separately identified entities describe fixed aspects of something, and a more specific entity may represent particular temporal or contextual aspects of a more general entity.<ref name="provdm">W3C (2013), [https://www.w3.org/TR/prov-dm/ ''PROV-DM: The PROV Data Model'',] Recommendation, 30 April 2013, §§5.1.1, 5.2.2 and 5.5.1–5.5.2.</ref> This is a documentary distinction, not evidence about the uninterrupted existence of a subject between descriptions.
 
-<pre>
-earlier state -- recorded transformation --> later state
-       |                                     |
-  source identity                     current identity
-              \-- provenance link --/
-</pre>
+== State, subject and record ==
+The state of a record is not necessarily the state of the thing it describes. A catalogue entry can change because its description was corrected, even if the described object itself has not changed. Conversely, an unchanged record can fail to reflect a change in the object. State is therefore relative to the defined subject, attributes and context.
 
-These cannot be reduced to byte-for-byte equality. Two snapshots may be identical yet belong to separate forks. Conversely, a running system may evolve substantially while preserving a valid persistence relation.
+The PROV Model Primer distinguishes versions of a continuing document from the document in general: each revision constitutes a new entity in the model, connected to the continuing document by a specialization relation. Different descriptions of the same subject can also be related as alternates.<ref name="primer">W3C (2013), [https://www.w3.org/TR/prov-primer/ ''PROV Model Primer'',] Working Group Note, 30 April 2013, §§2.6 and 2.9; informative companion.</ref> These relations do not imply that the content of different versions is identical.
 
-== Computers and agents ==
-In software, continuation requires an appropriate consistency model, checkpoint or event log, state restoration rules and authorization. Distributed snapshots require explicit treatment of messages in transit and causal order rather than collecting arbitrary simultaneous-looking process snapshots. For [[AI agent|AI agents]], a reloaded context is not automatically the correct continuation without validated identity, ownership, permissions, goals and state versioning.
+A similar distinction appears in preservation metadata. PREMIS version 3 describes an intellectual entity as a distinct intellectual or artistic creation that can have more than one representation.<ref name="premis">PREMIS Editorial Committee (2015), [https://www.loc.gov/standards/premis/premis-3-0-final.pdf#page=18 ''PREMIS Data Dictionary for Preservation Metadata'',] version 3.0, June 2015, revised November 2015, p. 8, “More on Objects”.</ref> A representation and the entity represented are not necessarily the same kind of thing.
 
-== Organisms and cognition ==
-Biological organisms preserve and rebuild organization during metabolic turnover. Genetic material can be inherited by offspring while the offspring is a distinct individual. Psychological continuity invokes memory, beliefs, intentions or dispositions in some philosophical accounts of personal identity, but disputed branching cases show why copying state does not settle numerical identity.
+== Revision, provenance and time ==
+A revision is not merely a later observation. In PROV-DM, a revision is a kind of derivation in which a new version retains substantial content from a preceding entity. A specialization relation, on the other hand, links a more specific entity to its more general subject. An alternate relation indicates related descriptions of a common thing, not in itself a causal influence.<ref name="provdm" /> Thus, two records about the same subject may be related without one being a revision of the other.
 
-== Design and audit criteria ==
-# Specify the identity of the referent and the boundaries of its state.
-# Define allowed state transitions, version changes and forks.
-# Track provenance of imported, merged or derived state.
-# Verify restoration invariants and distinguish rollback from progression.
-# Record changes in authority and access independently from changes in data.
+Version identifiers and version histories express different information. The W3C Data on the Web Best Practices distinguishes the identity of a particular version from the description of changes between versions, as well as the general series from a version specific to a particular time.<ref name="dwbp">W3C (2017), [https://www.w3.org/TR/2017/REC-dwbp-20170131/ ''Data on the Web Best Practices'',] Recommendation, 31 January 2017, Best Practices 7, 8 and 11, rationale and intended outcomes.</ref> Identifying two versions of a record does not establish that every intervening version is known.
 
-These are engineering heuristics, not a universal law of identity across biology, philosophy and computing.
+[[Provenance]] provides information about origins and production that can inform an assessment of reliability or quality.<ref name="overview">W3C (2013), [https://www.w3.org/TR/prov-overview/ ''PROV-Overview'',] Working Group Note, 30 April 2013, abstract and §1, non-normative overview.</ref> It does not independently prove accuracy. Distinguishing the contents of a record from the [[Metadata|metadata]] describing it helps clarify the scope of a continuity claim.
 
-== Epistemic notes ==
-"State continuity" here is a cross-domain operational abstraction. It does not establish consciousness, unique personal identity, or that all physical systems are state machines in the same sense.
+== Worked example: fictional museum catalogue ==
+The following four invented paper cards contain different documentary descriptions. G represents a general catalogue entry K without a fixed quantity. A and B are two identified editions of K. B explicitly records that it is a revision of A. U is a separate unattributed card whose subject is unknown.
 
-== Related concepts ==
-[[Identity]], [[Agent self-identity]], [[Memory]], [[Informational inheritance]], [[Distributed system]], [[Systems biology]], [[Consciousness]], [[State machine]].
+{{State continuity museum catalogue illustration|order=1|record=G|role=K|evidence=General|limit=Not stated}}
+{{State continuity museum catalogue illustration|order=2|record=A|role=K|evidence=Edition 1|limit=12}}
+{{State continuity museum catalogue illustration|order=3|record=B|role=K|evidence=Edition 2|limit=13}}
+{{State continuity museum catalogue illustration|order=4|record=U|role=Unknown|evidence=Unknown|limit=13}}
+{{#cargo_query:
+ |tables=StateContinuityMuseumCatalogueIllustration
+ |fields=RecordLabel=Card,RoleLabel=Subject,EvidenceLabel=Version,LimitLabel=Count
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
+
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ A["A"] -->|version| G["K"]
+ B["B"] -->|version| G
+ B -->|revises| A
+ U["U"] -->|subject| Q["Unknown"]
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' A and B refer to the stipulated continuing catalogue subject represented by G; B has an explicit revision link to A. U has no documented subject identity. Its numerical value alone cannot establish a link to K.
+
+Of four documentary cards, three explicitly refer to K, two of those identify fixed editions, and one revision relation is explicitly stated. A and B can be considered specializations of G within the given description scope, and as alternates of one another in the PROV sense. B and U both state 13, but equal quantity text establishes neither identity nor derivation, and the two cards do not represent two demonstrated independent confirmations.
+
+The difference from A to B is 13 − 12 = 1 in the recorded quantity. This does not demonstrate a physical change in museum inventory: B could record a correction or a changed observation. The records do not establish the history between the two editions.
+
+These are fictional cards, not actual system states.
+
+== Interpretation and limitations ==
+The example demonstrates how documentary continuity can be described through a defined common subject and separate fixed records. [[Knowledge representation|Knowledge representation]] addresses the distinctions made explicit in a model; [[Memory|memory]] is a related topic in the broad sense of retained information, but neither a record nor retained information by itself establishes personal identity.
+
+A [[Scientific model|scientific model]] may represent continuity under defined assumptions. What the available [[Evidence|evidence]] supports depends on the particular claims and observation scope. The W3C Data Quality Vocabulary provides a framework for describing quality information and evaluating fitness for purpose, rather than defining quality exhaustively or guaranteeing it from the existence of metadata.<ref name="dqv">W3C (2016), [https://www.w3.org/TR/vocab-dqv/ ''Data on the Web Best Practices: Data Quality Vocabulary'',] Working Group Note, 15 December 2016, abstract and introduction.</ref> A well-described lineage can support interpretation without showing that every state is known, every record is correct, or a subject is continuously present.
+
+== Semantic relationships ==
+* [[Related to::Identity]]
+* [[Related to::Memory]]
+* [[Related to::Provenance]]
+* [[Related to::Metadata]]
+* [[Related to::Knowledge representation]]
+
+{{#knowledgegraph:nodes=State continuity|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::State continuity]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* [https://doi.org/10.1145/214451.214456 Chandy & Lamport (1985), "Distributed Snapshots: Determining Global States of Distributed Systems", ''ACM Transactions on Computer Systems'' 3(1):63–75.]
-* [https://www.w3.org/TR/prov-o/ W3C (2013), ''PROV-O: The PROV Ontology''.] Entities, activities and agents in provenance.
-* [https://plato.stanford.edu/entries/identity-personal/ Stanford Encyclopedia of Philosophy, "Personal Identity".] Persistence, branching and psychological/biological accounts.
+<references />
 
 [[Category:Systems science]]
-[[Category:Computer science]]

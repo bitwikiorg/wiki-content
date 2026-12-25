@@ -1,12 +1,74 @@
 {{Reading depth|base=Statistical interaction}}
 
-'''Statistical interaction''' means that a contrast for one variable changes across levels of another variable, on a specified outcome scale. For example, the difference in completion rates between two tutorial formats may depend on whether hints are available. The contrast could instead be a ratio; the same four rates can show interaction as differences but not as ratios.<ref name="vk">Tyler J. VanderWeele and Mirjam J. Knol (2014), [https://doi.org/10.1515/em-2013-0005 “A Tutorial on Interaction”], ''Epidemiologic Methods'' 3:33–72, §§2.2–2.3 and 2.6.</ref>
+= Statistical interaction =
 
-== Compare the changes, not the levels ==
-An outcome can be more common in one group while a particular change has the same-sized association in both groups. The additive interaction is the difference between those changes: compare format within the no-hint group, compare format within the hint group, then subtract the first difference from the second. This is the same arithmetic if the roles of format and hints are exchanged. Fisher used such contrasts to explain what a factorial design can estimate that one-factor-at-a-time experiments can miss.<ref name="fisher">R. A. Fisher, [https://gwern.net/doc/statistics/decision/1937-fisher-thedesignofexperiments.pdf#page=116 ''The Design of Experiments''], 2nd ed. (1937), ch. VI, “Interaction,” pp. 104–105.</ref>
+== Overview ==
+A '''statistical interaction''' occurs when the relationship of one factor to a response varies with the level or value of another factor. This is a property of a specified description or model, not necessarily a claim that the factors physically act together. The NIST statistical handbook defines interaction in terms of the dependence of a factor's effect on another factor's level.<ref name="nist">NIST/SEMATECH, [https://itl.nist.gov/div898/handbook/pri/section7/pri7.htm ''e-Handbook of Statistical Methods'', §5.7 “A Glossary of DOE Terminology”,] entry “Interactions”.</ref>
 
-== What the contrast cannot establish ==
-Choose the scale for the question: percentage points for differences in expected counts at a given population size, ratios for proportional change, or odds ratios when odds are the intended measure. A contrast between observed groups is not proof of a causal mechanism. [[Causality|Causal]] interpretation depends on assignment, sampling, and assumptions about other variables. A pooled contrast can also differ from the within-group contrasts because the groups have different proportions; that aggregation question belongs to [[Simpson's paradox]].<ref name="vk" />
+== Main effects and conditional contrasts ==
+A main effect in a factorial description may compare mean responses for one factor averaged across levels of other factors. An interaction instead concerns how the differences between cell means vary across those levels. For example, equal differences between two categories in each of two groups give parallel mean patterns on the difference scale; unequal differences give nonparallel patterns.<ref name="meyers">Meyers, L. S., Gamst, G. and Guarino, A. J. (2009), [https://www.cambridge.org/core/books/abs/data-analysis-using-sas-enterprise-guide/twoway-betweensubjects-design/B18FD36C438B431F12B55C37AC6CB765 “Two-Way Between-Subjects Design”,] in ''Data Analysis Using SAS Enterprise Guide'', Cambridge University Press, ch. 24, pp. 223–237, public author chapter summary (online 2012), conceptual comparison of main effects and cell-mean patterns only.</ref> Nonparallel sample means alone do not establish statistical significance or a population-level interaction.
+
+Interaction depends on the response scale. For positive responses, a comparison of differences may yield a different conclusion from a comparison of ratios. Duncan and Kefford emphasize this scale dependence, potential spurious interactions in models with correlated factors and omitted nonlinear relationships, and limitations of a single product term as a representation of more complex relationships.<ref name="duncan">Duncan, R. P. and Kefford, B. J. (2021), [https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.13714 “Interactions in statistical models: Three things to know”,] ''Methods in Ecology and Evolution'' 12, 2287–2297, abstract and conceptual opening of §2 and §3 (no equations used; the 2022 corrigendum concerns equations 8–9).</ref>
+
+== Worked example: fictional museum catalogue ==
+Four invented records describe two paper label styles X and Y in cabinets A and B. Each record represents 100 entries; the response is the number bearing a fictional paper mark. These are stipulated descriptive values, not actual observations or an experiment.
+
+{{Statistical interaction museum catalogue illustration|order=1|record=A|role=X|evidence=10|limit=100}}
+{{Statistical interaction museum catalogue illustration|order=2|record=A|role=Y|evidence=20|limit=100}}
+{{Statistical interaction museum catalogue illustration|order=3|record=B|role=X|evidence=30|limit=100}}
+{{Statistical interaction museum catalogue illustration|order=4|record=B|role=Y|evidence=60|limit=100}}
+{{#cargo_query:
+ |tables=StatisticalInteractionMuseumCatalogueIllustration
+ |fields=RecordLabel=Cabinet,RoleLabel=Style,EvidenceLabel=Marked,LimitLabel=Total
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
+
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ A["A: 10"] -->|+10| B["A: 20"]
+ C["B: 30"] -->|+30| D["B: 60"]
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' Each arrow describes the difference between the stipulated counts for X and Y in one cabinet. The differences vary although both ratios of Y to X are 2. Arrows represent comparisons, not causes.
+
+* Cabinet A has a difference of 20 − 10 = 10 marked entries per 100.
+* Cabinet B has a difference of 60 − 30 = 30 marked entries per 100.
+* The difference of differences, B minus A, is 30 − 10 = 20 percentage points.
+
+The corresponding ratios are 20/10 = 2 and 60/30 = 2. The ratio of ratios, B divided by A, is 1. The reference counts are positive and the denominators are equal. The table exhibits an interaction on the additive difference scale but not on the multiplicative ratio scale.
+
+For contrast, suppose the final count were 40 instead of 60, with the other three unchanged. The two differences would both be 10 percentage points, with a difference of differences of zero. The ratios would be 2 and 4/3, giving a ratio of ratios of 2/3. This alternative table has no additive contrast but does have a multiplicative contrast. A zero interaction on one scale therefore does not imply a zero interaction on every scale.
+
+These are fictional catalogue counts, not actual measurements.
+
+== Interpretation and limitations ==
+A statistical interaction is distinct from a conclusion about mechanism or [[Causality|causality]]. VanderWeele and Knol discuss how different statistical scales and causal or mechanistic notions of interaction must be distinguished, and the limitations of inferring mechanisms from statistical results.<ref name="vanderweele">VanderWeele, T. J. and Knol, M. J. (2014), [https://www.degruyterbrill.com/document/doi/10.1515/em-2013-0005/html “A Tutorial on Interaction”,] ''Epidemiologic Methods'' 3(1), 33–72, DOI 10.1515/em-2013-0005, abstract and opening conceptual scope only.</ref> The fictional contrasts above are arithmetic descriptions of the stipulated cells; they establish no sampling distribution, causal mechanism or generalization to other records.
+
+[[Conditional probability|Conditional probability]] describes probabilities within specified conditions; proportions in descriptive records need not identify such probabilities for a population. [[Correlation|Correlation]] concerns association and is not an interaction contrast. [[Simpson's paradox]] concerns differences between aggregate and conditional patterns, including possible reversal. Statistical interaction instead compares conditional relationships themselves; neither implies the other in general.
+
+[[Uncertainty]] about observed cell means, model specification, population relationships and causality is distinct from the algebraic contrast itself. A [[Scientific model|scientific model]] and its [[Evidence|evidence]] are evaluated relative to assumptions and the specified scale. A single coefficient or descriptive table is not sufficient to establish all forms of interaction.
+
+== Semantic relationships ==
+* [[Related to::Causality]]
+* [[Related to::Simpson's paradox]]
+* [[Related to::Correlation]]
+* [[Related to::Conditional probability]]
+* [[Related to::Uncertainty]]
+
+{{#knowledgegraph:nodes=Statistical interaction|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Statistical interaction]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
 <references />

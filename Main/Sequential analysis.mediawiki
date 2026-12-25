@@ -9,27 +9,68 @@
 = Sequential analysis =
 
 == Overview ==
-'''Sequential analysis''' studies how to draw conclusions from accumulating observations when looking, continuing, or stopping is part of the procedure. The question is not whether the data can be examined more than once, but whether the inferential guarantee accounts for every permitted opportunity to decide. The same observations can support different conclusions under fixed-sample inference, a calibrated group-sequential design, and a [[Confidence interval|time-uniform confidence sequence]].<ref>Steven R. Howard et al., [https://arxiv.org/pdf/1810.08240#page=1 ''Time-uniform, nonparametric, nonasymptotic confidence sequences''], §1 and eq. (1), published in ''Annals of Statistics'' 49(2), 2021.</ref>
+'''Sequential analysis''' concerns statistical inference when observations accumulate and the amount of information available for inference can change during the study. Unlike an analysis defined for a single fixed sample size, a sequential framework accounts for the possibility of multiple observation times and of an endpoint that is not fixed in advance. Howard and colleagues distinguish sequential testing from an isolated fixed-time result by describing a stopping rule and a decision variable together.<ref name="howard">Howard, S. R., Ramdas, A., McAuliffe, J. and Sekhon, J. (2021), [https://arxiv.org/pdf/1810.08240v6 “Time-uniform, nonparametric, nonasymptotic confidence sequences,”] author version 6, 31 July 2021, §§1, 1.1 and 6; published article ''Annals of Statistics'' 49(2), 1055–1080.</ref> This is a distinction about the scope of inference, not a guarantee of better inference.
 
-== Three ways to plan the looks ==
-* '''Fixed sample:''' calibrate the decision at one fixed sample size. This alone does not bound the chance of rejection at any earlier look.
-* '''Group sequential:''' make decisions at a set of discrete analyses with thresholds calibrated for crossing any boundary in the design. A maximum sample size can still be fixed in advance. Some designs allocate false-positive probability as information accumulates instead of requiring all future look times to be known from the beginning.<ref>K. K. Gordon Lan and David L. DeMets, [https://eclass.uoa.gr/modules/document/file.php/MATH301/PracticalSession3/Lan_DeMets_1983.pdf#page=2 ''Discrete Sequential Boundaries for Clinical Trials''], §2, ''Biometrika'' 70(3), 1983.</ref>
-* '''Time uniform:''' use a procedure whose guarantee holds over its entire treated time horizon, rather than separately at each look. This can support inspection at arbitrary observation times in the model. It does not automatically adjust for choosing a different outcome or hypothesis after viewing the data.<ref>Howard et al., [https://arxiv.org/pdf/1810.08240#page=1 §1, eq. (1)].</ref>
+The concept includes designs with specified observation times and designs with a data-dependent endpoint. These distinctions are not interchangeable: observing a developing record does not necessarily mean that all its observations determine when recording ends.
 
-== A fair coin with two looks ==
-Consider independent fair flips and one one-sided decision, “too many heads.” At six flips, five or more heads occurs on seven of the 64 equally likely six-flip strings. Add an early decision at three flips if the first three are all heads. Eight strings now qualify at the early look, and four of those also qualify at the last look. The full false-positive probability becomes <math>(8+7-4)/64=11/64</math>, above a target of <math>1/8</math>, even though neither look alone exceeds that target. Choosing a fourth-flip look requiring four heads, then keeping the final rule, gives exactly <math>(4+7-3)/64=1/8</math>. These are illustrative designs fixed before observing flips and calibrated by exact enumeration, not a general prescription for setting boundaries.<ref>Lan and DeMets, [https://eclass.uoa.gr/modules/document/file.php/MATH301/PracticalSession3/Lan_DeMets_1983.pdf#page=2 §2], for the discrete boundary design principle, not these toy thresholds.</ref>
+== Observation times and inferential scope ==
+A statement calibrated for a specified observation time need not have the same interpretation when selected because of what happened at that time. Even if observations themselves are independent, results calculated from overlapping accumulated observations need not be independent. Armitage, McPherson and Rowe's 1969 study describes how repeating significance tests at the same nominal level on accumulating data can increase the overall chance of a significant result under the null hypothesis.<ref name="armitage">Armitage, P., McPherson, C. K. and Rowe, B. C. (1969), [https://rss.onlinelibrary.wiley.com/doi/abs/10.2307/2343787 “Repeated Significance Tests on Accumulating Data,”] ''Journal of the Royal Statistical Society: Series A'' 132(2), 235–244; author summary.</ref> This does not identify a universal inflation factor. The joint distribution of the results matters, including whether the events coincide.
 
-{{#mermaid:graph LR;
-D["Accumulating observations"] --> F["Fixed sample: one decision"];
-D --> G["Group sequential: discrete calibrated looks"];
-D --> T["Time uniform: simultaneous guarantee"];
+A [[P-value|p-value]] is not the probability that a hypothesis is true or a measure of the size of an effect. The American Statistical Association's 2016 summary also emphasizes reporting and transparency in interpreting statistical evidence.<ref name="asa">American Statistical Association (2016), [https://www.amstat.org/asa/files/pdfs/P-ValueStatement.pdf#page=2 “American Statistical Association Releases Statement on Statistical Significance and P-Values,”] official release, six principles, p. 2.</ref> [[Multiple testing]] considers the implications of more than one statistical test; repeated looks at one accumulating record are an important related situation, not necessarily a collection of independent tests.
+
+== Pointwise and simultaneous uncertainty ==
+A fixed-time [[Confidence interval|confidence interval]] has an intended coverage property at a specified time under its defining assumptions. A confidence sequence instead has a simultaneous coverage property over its stated time domain. Howard and colleagues define a confidence sequence by requiring that the probability of all designated intervals containing their respective target parameters together is at least one minus the specified error probability.<ref name="howard" /> This requirement differs from a collection of separate pointwise coverage claims. A time-uniform statement remains conditional on the assumptions under which it was established; it is not a guarantee about any particular realized record.
+
+A [[Likelihood ratio|likelihood ratio]] compares the relative probabilities or densities of observations under specified models. Its meaning depends on those models and is distinct from a probability that a hypothesis is true. [[Uncertainty]] includes not only variation in the observations but also the adequacy of the assumptions used to interpret them. The existence of a sequential framework does not itself establish the quality of the evidence or the suitability of a scientific model.
+
+== Worked example: fictional museum labels ==
+Imagine three fictional exhibit labels, each independently round or square with equal probability. This specifies exactly eight equally probable ordered triples. Define two events solely for illustration: the first label is round, and at least two of the three labels are round. These events are not statistical tests, stopping rules or recommended decisions.
+
+{{Sequential analysis museum look illustration|order=1|record=A|role=Both events|evidence=3 of 8|limit=3/8}}
+{{Sequential analysis museum look illustration|order=2|record=B|role=First only|evidence=1 of 8|limit=1/8}}
+{{Sequential analysis museum look illustration|order=3|record=C|role=Later only|evidence=1 of 8|limit=1/8}}
+{{Sequential analysis museum look illustration|order=4|record=D|role=Neither event|evidence=3 of 8|limit=3/8}}
+{{#cargo_query:
+ |tables=SequentialAnalysisMuseumLookIllustration
+ |fields=RecordLabel=Case,RoleLabel=Event outcome,EvidenceLabel=Paths,LimitLabel=Probability
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
 }}
-''The branches differ in what their guarantees cover, not only in how frequently a researcher looks.''
 
-== Related reading ==
-* [[P-value]] explains the tail probability for the analysis procedure being used.
-* [[Multiple testing]] treats another source of repeated opportunities for false positives.
-* [[Likelihood ratio]] compares how two models account for observations.
+{{#mermaid:
+flowchart LR
+ A["Paths"] --> B["Both"]
+ A --> C["First"]
+ A --> D["Later"]
+ A --> E["Neither"]
+}}
+'''Reading the diagram:''' the four branches classify the outcomes of the two events. First means first only, and Later means later only. Both and first only together give four paths of eight; both and later only also give four paths of eight. Each event therefore has probability 1/2. Their union consists of five paths of eight, or 5/8. Treating them as independent events would yield 3/4, which is not their actual union probability in this model: the later event includes the first label in its definition.
+
+As a contrasting fictional model, suppose all three labels are copies of one randomly chosen round or square label. Each label retains the same marginal probability of being round, but the two events now coincide and their union has probability 1/2. This counterexample changes the dependence assumption rather than the event definitions or individual label probabilities.
+
+== Evidence and limitations ==
+The illustrative probabilities are determined by stipulated assumptions, not measurements of a museum or a calibration for real statistical work. They show why looking more than once is not generally equivalent to one look, and why the difference need not be the same in every model. A [[Scientific model|scientific model]] and the [[Evidence|evidence]] used to assess it are distinct. A reported result cannot be interpreted solely from its numerical value without knowing what information it summarizes and the inferential scope it was intended to have.
+
+== Semantic relationships ==
+* [[Related to::Confidence interval]]
+* [[Related to::P-value]]
+* [[Related to::Multiple testing]]
+* [[Related to::Likelihood ratio]]
+* [[Related to::Uncertainty]]
+
+{{#knowledgegraph:nodes=Sequential analysis|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Sequential analysis]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
 <references />

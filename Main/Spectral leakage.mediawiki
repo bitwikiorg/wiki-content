@@ -10,11 +10,70 @@
 = Spectral leakage =
 
 == Overview ==
-'''Spectral leakage''' is the spread of a frequency component into nearby or distant frequencies in a spectral estimate because only a finite, weighted portion of the signal was observed. Even an untapered finite record is a rectangular window. In frequency space a single ideal line picks up the shape of the window's frequency response, rather than necessarily occupying just one plotted bin.<ref name="harris">[https://doi.org/10.1109/PROC.1978.10837 Fredric J. Harris, “On the Use of Windows for Harmonic Analysis with the Discrete Fourier Transform”, sections I–III and Fig. 10 (1978)]</ref>
+'''Spectral leakage''' is the appearance of spectral contributions spread beyond the locations associated with an idealized frequency component when a finite portion of a [[Signal|signal]] is represented in the frequency domain. It is a distinction between the representation of the available record and the frequency description of the ideal continuing signal, rather than proof that additional independent components have appeared in the original phenomenon.<ref name="tum">Technical University of Munich-hosted LNTwww, [https://en.lntwww.lnt.ei.tum.de/Signal_Representation/Spectrum_Analysis “Spectrum Analysis,”] ''Signal Representation'', opening definition under “Spectral leakage effect.”</ref>
 
-Leakage is distinct from aliasing, which makes frequencies indistinguishable after regular sampling, and from genuine broadband noise in the input. The [[Spectral leakage/Technical|Technical presentation]] gives an exact synthetic example. [[Power spectral density]] explains per-hertz scaling and the difference between band area and peak height.
+== Finite observation and representation ==
+A spectral representation describes variation in terms of frequency rather than directly describing the observation at successive times. An idealized continuing pattern and a record of a finite part of that pattern are different mathematical objects. The Carnegie Mellon University computer-music text distinguishes ideal sharp spectral lines from broadened spectral representations associated with a finite segment; this is the conceptual phenomenon of leakage.<ref name="cmu">Carnegie Mellon University, [https://www.cs.cmu.edu/~15322/book/ch08/01.html ''Principles of Computer Music'', section 8.1, “Issue 1: Finite signals,”] introductory question and Figure 42 conceptual caption and explanation.</ref>
+
+The apparent spread belongs to the spectral representation of the finite record relative to the idealized representation. It is not evidence that the physical source itself changed. Conversely, an observed spectral contribution away from an expected component is not automatically attributable to leakage; the underlying source may contain additional components. These concepts concern the limits of interpretation, not a method for identifying an actual source.
+
+The distinction is representation-dependent. The conceptual statement that finite observation can broaden ideal spectral lines does not entail that every possible finite representation has nonzero contributions at every displayed location. Interpreting a displayed spectrum requires distinguishing what the source model stipulates from what the finite record contains and what the representation expresses.
+
+== Worked example: fictional museum catalogue ==
+Consider four invented paper exhibit records. The source categories are catalogue labels, not actual frequencies, waveforms or devices. Their marks are drawn symbols rather than measured spectral values.
+
+{{Spectral leakage museum catalogue illustration|order=1|record=A|role=Ideal|evidence=1|limit=1}}
+{{Spectral leakage museum catalogue illustration|order=2|record=B|role=Finite|evidence=1|limit=3}}
+{{Spectral leakage museum catalogue illustration|order=3|record=C|role=Distinct|evidence=3|limit=3}}
+{{Spectral leakage museum catalogue illustration|order=4|record=D|role=Unrecorded|evidence=Unknown|limit=3}}
+{{#cargo_query:
+ |tables=SpectralLeakageMuseumCatalogueIllustration
+ |fields=RecordLabel=ID,RoleLabel=Record,EvidenceLabel=Sources,LimitLabel=Marks
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
+
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ A["3 marks"] -->|B| B["1 source"]
+ A -->|C| C["3 sources"]
+ A -->|D| D["Unknown"]
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' Three records with the same number of displayed marks can have different stipulated or unrecorded source counts. The branches distinguish documentary categories, not physical signal characteristics or a sequence of operations.
+
+A is an ideal depiction of one source category named I with one mark. B is a finite depiction of that same stipulated category I with three marks. C has three separately named source categories and three marks. D has three marks but no recorded source count. B and C have identical displayed counts but different stipulated source-category counts.
+
+Three marks alone do not establish three independent sources. This is an analogy for separating a depiction from the information recorded about its origin; it is not a numerical model of spectral leakage, an actual signal observation or a calculation of spectral contributions.
+
+== Interpretation and limitations ==
+A [[Scientific model|scientific model]] and the result of a [[Measurement|measurement]] have distinct roles. The ideal model describes a hypothetical pattern; a finite record contains limited [[Information|information]] about an observed phenomenon. The spectral representation is a description of that record, not an independent observation of every feature that appears in it.
+
+The [[Provenance|provenance]] of a representation helps distinguish observed data, modelling assumptions and derived descriptions. [[Uncertainty]] remains about whether an apparent feature belongs to the source or reflects the limitations of the representation. The opening definitions cited above explain the concept, but they are not empirical [[Evidence|evidence]] about any particular source.
+
+== Semantic relationships ==
+* [[Related to::Signal]]
+* [[Related to::Measurement]]
+* [[Related to::Scientific model]]
+* [[Related to::Information]]
+* [[Related to::Uncertainty]]
+
+{{#knowledgegraph:nodes=Spectral leakage|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Spectral leakage]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
 <references />
+
 [[Category:Mathematics]]
 [[Category:Engineering]]

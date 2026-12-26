@@ -1,0 +1,4 @@
+# Generalization (machine learning): Technical
+AI Wiki treats the broad concept; Wikipedia is narrower and gives more attention to stability; DataFranca gives French terminology and a classification-oriented definition. Rather than repeat either exposition, the revision separates target risk from the gap and the precision of an independent test, then works through a shift in population mix. The probability statement assumes independent target draws and a fixed predictor with bounded loss; the shift arithmetic assumes fixed within-group error rates.
+
+The inventory includes the visible references of the two equivalent pages and the related Wikipedia article. The repeated Mohri textbook entry is merged. The Scholarpedia article is adjacent, not a substitute, and its full bibliography was out of scope here. Further comparator coverage, candidate verification, and review of the Canonical and Simple pages remain pending.

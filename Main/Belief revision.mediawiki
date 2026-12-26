@@ -1,75 +1,65 @@
-{{Source status|status=Wave 5 compiled article|note=Belief-revision concept grounded in AGM and contemporary belief-change literature.}}
 {{Knowledge object
  |title=Belief revision
  |entity_type=Concept
  |domain=Philosophy, Computer science
  |status=Established
- |provenance=V2 public corpus; Wave 5 compiled context
+ |provenance=Alchourrón, Gärdenfors and Makinson (1985); Gärdenfors (1988); Darwiche and Pearl (1997); Hansson, Stanford Encyclopedia of Philosophy (2026 revision)
 }}
 {{Reading depth|base=Belief revision|current=Core}}
 
 = Belief revision =
 
 == Overview ==
-'''Belief revision''' is the formal study of how a body of beliefs should change when information is added, removed, or conflicts with existing commitments.
-
-The field is central to formal epistemology and knowledge representation.
+'''Belief revision''' is the formal study of how beliefs change when information is added, withdrawn, or found to conflict with existing commitments. It is a topic in formal epistemology and knowledge representation. The Alchourrón–Gärdenfors–Makinson framework (AGM) distinguishes expansion, contraction, and revision.<ref name="agm">Carlos E. Alchourrón, Peter Gärdenfors and David Makinson (1985), [https://doi.org/10.2307/2274239 “On the Logic of Theory Change: Partial Meet Contraction and Revision Functions”], ''The Journal of Symbolic Logic'' 50(2), 510–530; [https://www.cs.huji.ac.il/w~lehmann/nonmon/AGM_JSL.pdf#page=4 §2, pp. 512–513].</ref>
 
 == Belief states ==
-A common formal representation treats an agent's beliefs as sentences in a logical language.
-
-The classic AGM framework represents a belief state as a logically closed belief set.
-
-Other approaches use finite or non-closed belief bases.
+In AGM, a belief set contains sentences and all their logical consequences. A belief base need not explicitly include all the sentences that can be inferred from it. The distinction matters when a conclusion has several supports: removing it as an explicit sentence from a base does not withdraw commitment to it if the remaining sentences still imply it.<ref name="sep">Sven Ove Hansson, [https://plato.stanford.edu/entries/logic-belief-revision/ “Logic of Belief Revision”], ''Stanford Encyclopedia of Philosophy'', substantive revision 29 July 2026.</ref>
 
 == Expansion ==
-'''Expansion''' adds a new belief without removing old beliefs.
-
-If the new belief conflicts with the existing set, simple expansion can produce inconsistency.
+'''Expansion''' adds a sentence and closes the resulting set under logical consequence without removing old beliefs. If the input conflicts with the existing set, expansion yields an inconsistent set.<ref name="agm" />
 
 == Contraction ==
-'''Contraction''' removes commitment to a specified belief while changing the remaining state as little as the framework allows.
+'''Contraction''' withdraws commitment to a sentence without requiring acceptance of its negation. AGM contraction by a sentence that is not a logical truth leaves a closed set that no longer entails it. Partial-meet contraction selects one or more maximal subsets of the old set that do not entail the sentence and retains what those subsets have in common. Here “maximal” means no further old sentence can be added without entailing it, not that the subsets contain the largest possible number of sentences.<ref name="agm" />
 
 == Revision ==
-'''Revision''' incorporates new information while restoring or preserving consistency when the input conflicts with existing beliefs.
+'''Revision''' accepts a new sentence and, when that sentence is itself consistent, yields a consistent set under the standard AGM revision postulates. The Levi identity constructs revision by contracting the negation of the input and then expanding by the input:<ref name="agm" />
 
-A central AGM construction relates revision to contraction through the Levi identity.
+:<math>K * \varphi = (K \div \neg\varphi) + \varphi.</math>
+
+Here <math>K</math> is the starting belief set, <math>\varphi</math> is the input, and <math>\div</math> and <math>+</math> denote contraction and expansion, respectively.
 
 == Minimal change ==
-Belief-revision systems try to preserve as much prior information as possible while satisfying rationality constraints.
+In a fictional catalog, a tile is believed to be square and red. A correction says it is not both square and red. Expansion alone would leave a contradiction. One revision can retain that the tile is square; with the correction, this entails that it is not red. Another can retain that it is red, which entails that it is not square. These are two possible revisions, not an exhaustive list. The correction does not by itself say which earlier belief to retain.
 
-How minimal change should be defined is a major theoretical question.
+{{#mermaid:graph TD;
+  A[Not both] --> B[Keep square];
+  A --> C[Keep red];
+  B --> D[Not red];
+  C --> E[Not square];
+}}
+''Two possible revisions accept the same correction but differ in which old belief they retain.''
+
+Different principles can guide the choice among such outcomes. For example, an ordering of epistemic entrenchment represents which beliefs are more resistant to withdrawal. Preservation does not amount to counting sentences in a deductively closed set.<ref>Peter Gärdenfors (1988), [https://search.worldcat.org/title/1167074018 ''Knowledge in Flux: Modeling the Dynamics of Epistemic States''], The MIT Press, ISBN 0-262-07109-6.</ref><ref name="sep" />
 
 == Beyond AGM ==
-Contemporary belief-change research includes:
+Later work studies belief bases, multiple-source merging, dynamic epistemic approaches, and changes in graded beliefs. Non-prioritized revision need not accept every input in full.<ref name="sep" />
 
-* belief bases;
-* iterated revision;
-* non-prioritized revision;
-* merging multiple sources;
-* dynamic epistemic approaches;
-* connections to probabilities.
-
-AGM is foundational but is not the whole field.
+In ''iterated revision'', the current accepted sentences may not specify how an agent would respond to the next input. Darwiche and Pearl distinguish the current belief set from a richer epistemic state that also represents priorities. Their additional postulates constrain how those priorities can change across a sequence of revisions.<ref>Adnan Darwiche and Judea Pearl (1997), [https://doi.org/10.1016/S0004-3702(96)00038-0 “On the Logic of Iterated Belief Revision”], ''Artificial Intelligence'' 89(1–2), 1–29, §§1 and 3.</ref>
 
 == Belief revision and Bayesian inference ==
-AGM-style revision primarily models full beliefs.
-
-[[Bayesian inference]] models graded probabilities or credences.
-
-The frameworks can be connected, but:
-
-<pre>
-belief revision ≠ Bayesian conditionalization
-</pre>
+AGM primarily models full beliefs: what an agent accepts, without assigning a numerical degree to each sentence. [[Bayesian inference]] updates graded probabilities. The frameworks can be connected, but AGM revision and Bayesian conditionalization are not the same operation.<ref name="sep" />
 
 == Related concepts ==
-[[Belief]], [[Knowledge]], [[Inference]], and [[Consistency (logic)]] provide the epistemic and logical background for formal belief change.
+[[Knowledge]] and [[Inference]] provide further background for formal belief change.
+
+* [[Related to::Belief]]
+* [[Related to::Consistency (logic)]]
+* [[Related to::Bayesian inference]]
+
+{{#knowledgegraph:nodes=Belief revision|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
-* Stanford Encyclopedia of Philosophy, “Logic of Belief Revision”, substantive revision 29 July 2026.
-* Carlos E. Alchourrón, Peter Gärdenfors & David Makinson, “On the Logic of Theory Change: Partial Meet Contraction and Revision Functions”, ''Journal of Symbolic Logic'' 50 (1985), 510–530.
-* Peter Gärdenfors, ''Knowledge in Flux: Modeling the Dynamics of Epistemic States'' (1988).
+<references />
 
 [[Category:Philosophy]]
 [[Category:Computer science]]

@@ -1,34 +1,45 @@
-{{Source status|status=Wave 13 compiled article|note=Public concept compiled from the Wave 13 Internet/Web/platform context.}}
 {{Knowledge object
  |title=Authorization
  |entity_type=Concept
  |domain=Computer science, Technology
  |status=Established
- |provenance=V2 public corpus; Wave 13 compiled context
+ |provenance=NIST SP 800-162; NIST SP 800-53 Rev. 5; Ferraiolo et al. (2001)
 }}
 {{Reading depth|base=Authorization|current=Core}}
 
 = Authorization =
 
 == Overview ==
-'''Authorization''' is the process or policy decision that determines whether a subject is permitted to perform an action on a resource under defined rules.
+'''Authorization''' determines whether a subject may perform a particular action on a resource under a policy. In account-based [[Related to::Authentication|authentication]], evidence supports the link between a claimant and a particular account. Authorization answers a different question: is this action permitted, for this resource, under these rules? A public resource can permit anonymous reading even though other actions may require an account or a role.<ref name="decision">National Institute of Standards and Technology (2020), [https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf ''Security and Privacy Controls for Information Systems and Organizations'', SP 800-53 Rev. 5], AC-3 and AC-24.</ref><ref>National Institute of Standards and Technology (2025), [https://pages.nist.gov/800-63-4/sp800-63/model/#authentication-process ''Digital Identity Guidelines'', SP 800-63-4], Authentication Process.</ref>
 
-Authorization is commonly evaluated after authentication, but systems can also authorize anonymous or capability-bearing requests without conventional user authentication. Decisions can depend on roles, attributes, relationships, ownership, context, or explicit capabilities.
+== What a decision covers ==
+A capability-based policy can recognize a valid capability for a specified action on a resource without relying on the holder’s identity for that decision. This is distinct from allowing the action to everyone.<ref>Jerome H. Saltzer and Michael D. Schroeder (1975), [https://www.cs.virginia.edu/~evans/cs551/saltzer/ “The Protection of Information in Computer Systems”], ''Proceedings of the IEEE'' 63(9), 1278–1308, §II.B.</ref>
 
-Authentication establishes who or what a claimant is within a system; authorization determines permitted actions.
+A policy can distinguish subjects by role, ownership or relationship to a resource. It can also take account of the resource's attributes, the requested action and, where applicable, environmental conditions. Authorization is part of [[Related to::Computer security|computer security]] because a decision can distinguish permitted use from unauthorized access. A decision is not the same as enforcing that decision, and it does not settle questions of authority or legitimacy outside the policy.<ref name="abac">National Institute of Standards and Technology (2014, updated 2019), [https://nvlpubs.nist.gov/nistpubs/specialpublications/NIST.SP.800-162.pdf#page=17 ''Guide to Attribute Based Access Control (ABAC) Definition and Considerations'', SP 800-162], §§2.2–2.3.</ref><ref name="decision" />
 
-== Boundaries ==
-* authorization ≠ authentication
-* authorization ≠ identity
-* access decision ≠ proof of legitimacy outside the policy
+== Worked example: museum exhibit labels ==
+In a fictional museum, anyone can read a public exhibit label, but only a curator assigned to that exhibit may revise it. A visitor who is not an assigned curator can read the label but cannot revise it. The subject and the label are the same in both requests; the requested action changes the decision.
+
+{{#mermaid:graph TD;
+ A[Exhibit label] --> B{Action?};
+ B -- Read --> C[Allow reading];
+ B -- Revise --> D{Assigned curator?};
+ D -- Yes --> E[Allow revision];
+ D -- No --> F[Deny revision];
+}}
+
+The diagram describes the museum's example policy, not a general rule for authorization. An alternative policy could let the same curator revise a draft label but not a finalized label. In that case the requested action stays the same and the resource's status changes the decision.<ref name="abac" />
+
+== Assigned and active roles ==
+In the Core role-based access control model described by Ferraiolo and colleagues, a role can be assigned to a user without being active in a particular session. Suppose a museum worker is assigned Reader and Cataloguer, but only Reader is active in the session. If reading is permitted to Reader and revision is granted only to Cataloguer, the current session may read but may not revise. Role assignment alone does not make all of a user's roles effective in every session.<ref>David F. Ferraiolo, Ravi Sandhu, Serban Gavrila, D. Richard Kuhn and Ramaswamy Chandramouli (2001), [https://profsandhu.com/cs5323_s17/FSetal-2001.pdf#page=10 “Proposed NIST Standard for Role-Based Access Control”], ''ACM Transactions on Information and System Security'' 4(3), 224–274, §3.1 and Appendix A.1.2; doi:10.1145/501978.501980.</ref> The 2001 paper is a proposal; the later INCITS 359 standard is listed separately.<ref>InterNational Committee for Information Technology Standards, [https://webstore.ansi.org/standards/incits/INCITS3592012R2022 ''Role Based Access Control'', INCITS 359-2012 (R2022)], ANSI catalogue record.</ref>
 
 == Related concepts ==
-[[Authentication]], [[Identity]], [[Computer security]], [[Governance]], policy provide neighboring concepts.
+[[Identity]] concerns who or what an entity is; [[Governance]] concerns who sets or changes the rules under which decisions are made.
+
+{{#knowledgegraph:nodes=Authorization|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
-* NIST SP 800-162, ''Guide to Attribute Based Access Control (ABAC) Definition and Considerations'' (2014).
-* NIST RBAC literature and ANSI INCITS 359 role-based access-control standard family.
-* NIST SP 800-53 Rev. 5, access-control control family.
+<references />
 
 [[Category:Computer science]]
 [[Category:Technology]]

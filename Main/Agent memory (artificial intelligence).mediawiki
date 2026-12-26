@@ -1,19 +1,18 @@
-{{Source status|status=Wave 8 compiled article|note=Agent-memory concept grounded in 2024–2026 RL and foundation-model agent-memory literature; taxonomy remains active.}}
 {{Knowledge object
  |title=Agent memory (artificial intelligence)
  |entity_type=Concept
  |domain=Computer science
  |status=Supported
- |provenance=V2 public corpus; Wave 8 compiled context
+ |provenance=Park et al. (2023); Packer et al. (2023); Wu et al. (2025); Hu et al. (2025)
 }}
-{{Reading depth|base=Agent memory (artificial intelligence)|current=Core}}
+{{Reading depth|base=Agent memory (artificial intelligence)}}
 
 = Agent memory (artificial intelligence) =
 
 == Overview ==
 In artificial intelligence, '''agent memory''' is persistent or selectively retained computational state that allows an artificial agent to use information from prior observations, interactions, actions, or learned experience in future decision-making.
 
-The term covers multiple architectures rather than one storage mechanism.
+The term covers multiple architectures rather than one storage mechanism. A retained record is useful only if the system can retrieve or otherwise apply it when relevant. The same design can store more information than it can recall accurately or present to the model at once.<ref name="hu">Yuyang Hu et al. (2025; revised 2026), [https://arxiv.org/abs/2512.13564 Memory in the Age of AI Agents], survey preprint. Distinguishes memory by form, function and dynamics rather than one storage technology.</ref>
 
 == Why agents use memory ==
 Memory can help an agent:
@@ -38,10 +37,10 @@ Agent memory can be implemented through:
 * parametric updates;
 * structured knowledge stores.
 
-A vector database is one possible implementation, not the definition.
+A vector database is one possible implementation, not the definition. The memory stream in Park et al.'s ''Generative Agents'' contains observations and synthesized reflections. To select records, the system combines recency, importance, and relevance. Its demonstrations concern simulated social behavior, not evidence that the system remembers reliably in unrelated tasks. MemGPT instead emphasizes moving information between a limited main context and external stores. The two systems address different bottlenecks: which experience to bring forward, and how to manage information that does not fit in context.<ref>Joon Sung Park et al. (2023), [https://arxiv.org/abs/2304.03442 Generative Agents: Interactive Simulacra of Human Behavior], UIST 2023, §4.1 and Figure 6.</ref><ref name="memgpt">Charles Packer et al. (2023; revised 2024), [https://arxiv.org/abs/2310.08560 MemGPT: Towards LLMs as Operating Systems], §2.</ref>
 
 == Context window ==
-A model's current context window is temporary input state.
+A model's context window is the bounded sequence of tokens it can process for the current prediction or generation. A retained summary can be put into that sequence, but the window alone does not tell the application which earlier records to keep, revise, or retrieve.<ref name="memgpt" />
 
 Agent memory can persist beyond one context window or one model invocation.
 
@@ -54,23 +53,43 @@ agent memory ≠ context window
 == Retrieval-augmented generation ==
 Retrieval-augmented generation can retrieve stored information for a model.
 
-It can be part of agent memory, but retrieval by itself does not define memory management.
+It can be part of agent memory, but retrieval by itself does not define memory management. The original retrieval-augmented generation (RAG) experiments conditioned a model on documents retrieved from an external index. An index of public documents can support RAG without recording anything an agent learned during a past interaction. Conversely, an agent can restore a short task-state record by its identifier without similarity search.<ref>Patrick Lewis et al. (2020), [https://proceedings.neurips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks], NeurIPS 33.</ref>
 
 Agent memory may also include writing, updating, consolidation, forgetting, conflict resolution, and policy-controlled recall.
+
+== When two memories disagree ==
+Suppose a project assistant saved “use blue for the caption” and later saved a confirmed change to “use green.” Both notes may match a search for the caption color. A good answer to “what color should we use now?” uses the confirmed update; a question about the earlier decision can still require the older note. If the update is missing or its scope is wrong, retrieving the most similar sentence cannot resolve the conflict. The application needs some way to connect each note to its source, date, scope and any replacement. An old memory is not a new authorization to act.
+
+{{#mermaid:graph TD;
+ R[Both notes match] --> Q{Evidence fits?};
+ Q -- No --> H[Verify or abstain];
+ Q -- Yes --> T{Effective date?};
+ T -- From change --> G[Use green];
+ T -- Before --> C[Blue: history];
+}}
+''Figure: relevance finds candidate records. This diagram asks which instruction applied on the date in question: use green from its effective date and blue before it, if the evidence supports the answer. What the store held on that date is a separate question.''
+
+Suppose the blue note was already in the store and the confirmed green instruction took effect on Monday, but was not imported until Thursday. After Thursday, the store can distinguish “Which instruction applied Tuesday?” (green) from “Which instruction could the agent retrieve from this store on Tuesday?” (blue). Zep's temporal knowledge graph distinguishes when facts apply from when they entered the store. The dates answer different questions; neither date by itself proves that a record came from an authorized source or applies to the intended task.<ref>Preston Rasmussen et al. (2025), [https://arxiv.org/html/2501.13956v1 Zep: A Temporal Knowledge Graph Architecture for Agent Memory], arXiv preprint 2501.13956, §§2.1 and 2.2.3.</ref>
+
+Wu and colleagues' LongMemEval tests long-term conversational memory across five abilities, including temporal reasoning, updating facts, and abstaining when the answer is not supported. These are separate from retrieving a matching passage, and a benchmark result does not by itself establish safe retention or permission handling. One diagnostic is to run the same question twice, first with the records normally retrieved and then with only the known relevant evidence the system is allowed to read. LongMemEval used this second condition to test the reading stage. A difference can show that evidence access or selection matters; it does not isolate a single cause of the original error.<ref>Di Wu et al. (2025), [https://proceedings.iclr.cc/paper_files/paper/2025/hash/d813d324dbf0598bbdc9c8e79740ed01-Abstract-Conference.html LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory], ICLR. [https://proceedings.iclr.cc/paper_files/paper/2025/file/d813d324dbf0598bbdc9c8e79740ed01-Paper-Conference.pdf#page=10 §5.5, p. 10, fig. 6].</ref>
 
 == Human-memory analogy ==
 Terms such as “working”, “episodic”, “semantic”, “short-term”, and “long-term” are often borrowed from cognitive science.
 
-These analogies can be useful, but computational systems do not automatically implement the corresponding biological mechanisms.
+These analogies can be useful, but computational systems do not automatically implement the corresponding biological mechanisms. In particular, calling an event log ''episodic'' describes a function of the software; it does not imply the conscious recollection meant by that term in human-memory research.<ref>Endel Tulving and Karl K. Szpunar (2009), [https://www.scholarpedia.org/article/Episodic_memory Episodic memory], ''Scholarpedia'' 4(8):3332.</ref>
 
 == Related concepts ==
-[[AI agent]], [[Memory]], [[Working memory]], [[Database]], [[Knowledge representation]], [[Provenance]], and [[Large language model]] clarify the computational/biological boundary.
+{{#knowledgegraph:nodes=Agent memory (artificial intelligence)|properties=Related to|depth=1|width=100%|height=350px}}
+
+[[AI agent]], [[Memory]], [[Working memory]], [[Database]], [[Knowledge representation]], [[Related to::Provenance]], and [[Large language model]] clarify the computational/biological boundary.
 
 [[Information]] provides the broader representational context: agent memory is a mechanism for retaining and recalling selected information across time, not a synonym for information itself.
 
+== Further reading ==
+* Egor Cherepanov et al. [https://arxiv.org/abs/2412.06531 Unraveling the Complexity of Memory in RL Agents] (2024; revised 2026). Reinforcement-learning classification and evaluation, distinct from interactive chat memory.
+* Pengfei Du. [https://arxiv.org/abs/2603.07670 Memory for Autonomous LLM Agents: Mechanisms, Evaluation, and Emerging Frontiers] (2026 preprint). A survey of mechanisms and evaluation, not a canonical taxonomy.
+
 == References ==
-* Yuyang Hu et al., “Memory in the Age of AI Agents”, arXiv:2512.13564 (2025 preprint).
-* Egor Cherepanov et al., “Unraveling the Complexity of Memory in RL Agents: an Approach for Classification and Evaluation”, arXiv:2412.06531 (2024 preprint).
-* Pengfei Du, “Memory for Autonomous LLM Agents: Mechanisms, Evaluation, and Emerging Frontiers”, arXiv:2603.07670 (2026 preprint).
+<references />
 
 [[Category:Computer science]]

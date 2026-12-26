@@ -1,61 +1,54 @@
-{{Source status|status=Wave 6 compiled article|note=Computational automaton concept grounded in automata theory.}}
 {{Knowledge object
  |title=Automaton (computation)
  |entity_type=Concept
  |domain=Computer science, Mathematics
  |status=Established
- |provenance=V2 public corpus; Wave 6 compiled context
+ |provenance=Rabin and Scott (1959) on finite automata; OpenDSA formal languages and automata; NIST Dictionary of Algorithms and Data Structures
 }}
 {{Reading depth|base=Automaton (computation)|current=Core}}
 
 = Automaton (computation) =
 
 == Overview ==
-A computational '''automaton''' is an abstract machine defined by states and transition rules, often used to recognize, generate, or transform strings and formal languages.
-
-Automata provide simplified mathematical models for studying computation.
+A computational '''automaton''' is an abstract machine whose states and transition rules describe how a computation proceeds. A common use is to recognize strings belonging to a [[Related to::Formal language|formal language]]. Other models can generate strings, transform input into output, or carry out computations. The machine describes the behavior mathematically, independently of the hardware or program implementing it.<ref name="hmu">John E. Hopcroft, Rajeev Motwani and Jeffrey D. Ullman, [https://www.informit.com/store/introduction-to-automata-theory-languages-and-computation-9780321462251 ''Introduction to Automata Theory, Languages, and Computation''], 3rd ed., Pearson, chapters 2, 6 and 8.</ref>
 
 == Components ==
-Depending on the model, an automaton can include:
-
-* a set of states;
-* one or more start states;
-* an input alphabet;
-* transition rules;
-* accepting states or output rules;
-* memory structures such as a stack or tape.
+Depending on the model, an automaton specifies states, one or more starting states, an input alphabet and rules for changing state. A recognizer also needs a condition for accepting an input. Other automata may specify outputs instead. Some models add a stack, a tape or another memory structure. The conditions for starting, accepting or stopping depend on the model; an accepting state need not mean the machine stops as soon as it reaches that state.<ref name="hmu" />
 
 == Finite automata ==
-Finite automata have finitely many states and no unbounded auxiliary memory.
+A finite automaton has finitely many states and no unbounded auxiliary memory. A deterministic finite automaton has a single starting state and, in the usual total-transition definition, exactly one next state for each pair of current state and input symbol. A nondeterministic finite automaton can admit more than one possible continuation. Despite that difference, both recognize exactly the regular languages: a deterministic machine can track the set of states a nondeterministic machine might have reached.<ref name="rs">Michael O. Rabin and Dana Scott (1959), [https://www.cs.cmu.edu/~cdm/resources/RabinScott1959.pdf Finite Automata and Their Decision Problems], ''IBM Journal of Research and Development'' 3(2): 114–125, §1, definitions 1–2, and §5, definition 11 and theorem 11. DOI: 10.1147/rd.32.0114.</ref><ref>Paul E. Black, [https://xlinux.nist.gov/dads/HTML/determFinitStateMach.html Deterministic finite state machine], NIST ''Dictionary of Algorithms and Data Structures''.</ref>
 
-They recognize regular languages.
+=== Worked example: an odd number of ones ===
+This deterministic finite automaton reads a string of 0s and 1s. It starts in Even because it has read zero ones. A 0 leaves the state unchanged; a 1 changes Even to Odd or Odd to Even. It accepts only if it is in Odd after consuming the whole string. The Start arrow marks the initial state and consumes no symbol.<ref name="rs" />
 
-Deterministic and nondeterministic finite automata have the same language-recognition power despite different transition structure.
+{{#mermaid:graph TD;
+ S[Start] --> E[Even];
+ E -- 0 --> E;
+ E -- 1 --> O["Odd (accepting)"];
+ O -- 0 --> O;
+ O -- 1 --> E;
+}}
+
+For <code>10</code>, the state changes from Even to Odd and stays Odd, so the input is accepted. For <code>101</code>, the last 1 moves it back to Even, so the input is rejected despite having visited Odd. The empty string leaves it in Even and is rejected. The two states suffice because only the parity of the count matters. One state cannot distinguish the empty string from <code>1</code>: with no further symbols, their required decisions differ, but a one-state machine ends in the same state on both inputs.
 
 == Stronger automata ==
-Pushdown automata add a stack and recognize context-free languages.
+A pushdown automaton adds a stack to finite control. Nondeterministic pushdown automata recognize exactly the context-free languages. Deterministic pushdown automata recognize a proper subset, so the equivalence of deterministic and nondeterministic ''finite'' automata does not carry over to this model.<ref name="hmu" /><ref>OpenDSA, [https://opendsa-server.cs.vt.edu/OpenDSA/Books/Catalog/html/DPDA.html Deterministic Pushdown Automata], on deterministic and nondeterministic pushdown recognition.</ref>
 
-[[Turing machine|Turing machines]] use an unbounded tape in the idealized model and characterize Turing-computable functions/languages.
+A [[Related to::Turing machine|Turing machine]] has a tape that is unbounded in the mathematical model. A Turing machine that recognizes a language accepts its members and may reject or run forever on inputs outside it. A decider is required to halt on every input and return the correct membership decision. Thus recognizing a language does not always mean deciding it.<ref name="hmu" /><ref>Michael Sipser, [https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/12409362e93748137502be876e72f9b3_IycOPFmEQk8.pdf#page=17 ''Theory of Computation'', lecture 5], MIT OpenCourseWare, transcript p. 17.</ref> With a convention for reading the output at halting, a Turing machine can also compute a function that maps input strings to output strings, rather than just returning a membership decision.<ref>OpenDSA, [https://opendsa-server.cs.vt.edu/OpenDSA/Books/FLAnotes/html/Turing.html#transducers ''Formal Languages and Automata'': Turing Machines], §§8.1.14–8.1.15, acceptors and transducers.</ref>
 
 == Automaton and state machine ==
-[[State machine]] is a broader modeling abstraction based on states and transitions.
-
-Automata theory focuses more specifically on mathematical machine models, language recognition, and computational power.
-
-The terms overlap heavily but are not strict synonyms in all contexts.
+[[Related to::State machine|State machine]] is a broader modeling term for systems described using states and transitions. Automata theory uses such models to ask what languages they can recognize or what computations they can perform. The terms overlap, but not every use of a state machine concerns language recognition.<ref>Paul E. Black, [https://xlinux.nist.gov/dads/HTML/statemachine.html State machine], NIST ''Dictionary of Algorithms and Data Structures''.</ref>
 
 == Automaton and physical machine ==
-An automaton is usually an abstract mathematical object.
-
-It can model physical or software systems, but it is not identical to the hardware that implements it.
+An automaton is an abstract model. It can describe a physical or software system, but its states and transitions do not specify how the system is built. The same abstract machine can have different implementations.<ref name="hmu" />
 
 == Related concepts ==
-[[Formal language]], [[State machine]], [[Computation]], and [[Turing machine]] connect automata to recognition, transition models, and stronger computation models.
+[[Computation]] provides context for comparing what different abstract machines can do.
+
+{{#knowledgegraph:nodes=Automaton (computation)|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
-* OpenDSA, Formal Languages and Automata.
-* Hopcroft, Motwani & Ullman.
-* NIST Dictionary of Algorithms and Data Structures.
+<references />
 
 [[Category:Computer science]]
 [[Category:Mathematics]]

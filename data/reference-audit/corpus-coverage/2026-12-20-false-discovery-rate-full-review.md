@@ -1,0 +1,10 @@
+# False discovery rate: article-by-article review
+
+## Scope and sources
+The worked example separates the false discovery proportion in one run from the expectation across repeated runs. The zero-rejection convention is explicit. With equally likely run outcomes of 0%, 100%, 25% and 0%, the expected proportion is 31.25%; the pooled ratio 2/13 is about 15.38% and weights the outcomes differently. The four cases are made up to demonstrate the distinction, not an empirical experiment, sensitive application, or claim about the performance of a real multiple-testing rule.
+
+## Comparison
+69 comparator rows (adjacent: 3; broader: 2; exact: 6; inaccessible: 9; narrower: 2; no confirmed match: 46; out of scope: 1). The exact records include four language article bodies, a derivative mirror and a structured identity; only their substantive scopes were compared, not counted as independent support. Broader multiple-testing articles and narrower named procedures are not exact concept matches. Ten prior locked rows were preserved byte-for-byte without new requests. A bounded non-match is not a finding of absence. Source disposition evidence: Pinned 69-comparator matrix; original BH and BY work identities checked apart from their comparator discovery. There are 4 normalized works and 18 joined occurrences, including 14 comparative sightings. Discovery and orientation are distinct from support for article claims.
+
+## Post-reset acceptance: False discovery rate
+Private revision 41, parent 13; frozen article SHA-256 514d181fb2aa285d189b4cf30eb24150fa944348a5219fc0b7a1d3503d6d5a33. The native Mermaid and prose describe the relevant probabilities; Cargo renders four native outcome rows with same-label decoy ownership isolated through two real rebuilds. Native Ask, RDF and the separately interactive knowledge graph agree on the three scoped related destinations. Desktop, 390px mobile and no-JavaScript reader pathways, including 2 distinct notes and 4 citation jumps, were verified against the frozen article. Depth variants were preserved, including native MathML on Technical. No production parity or deployment is claimed.

@@ -1,0 +1,78 @@
+{{Knowledge object
+ |title=Sequential analysis
+ |entity_type=Method
+ |domain=Mathematics
+ |provenance=Lan and DeMets (1983), discrete sequential boundaries; Howard et al. (2021), time-uniform confidence sequences
+}}
+{{Reading depth|base=Sequential analysis}}
+
+= Sequential analysis =
+
+== Overview ==
+'''Sequential analysis''' concerns statistical inference when observations accumulate and the amount of information available for inference can change during the study. Unlike an analysis defined for a single fixed sample size, a sequential framework accounts for the possibility of multiple observation times and of an endpoint that is not fixed in advance. Howard and colleagues distinguish sequential testing from an isolated fixed-time result by describing a stopping rule and a decision variable together.<ref name="howard">Howard, S. R., Ramdas, A., McAuliffe, J. and Sekhon, J. (2021), [https://arxiv.org/pdf/1810.08240v6 “Time-uniform, nonparametric, nonasymptotic confidence sequences,”] author version 6, 31 July 2021, §§1, 1.1 and 6; published article ''Annals of Statistics'' 49(2), 1055–1080.</ref> This is a distinction about the scope of inference, not a guarantee of better inference.
+
+The concept includes designs with specified observation times and designs with a data-dependent endpoint. These distinctions are not interchangeable: observing a developing record does not necessarily mean that all its observations determine when recording ends.
+
+== Observation times and inferential scope ==
+A statement calibrated for a specified observation time need not have the same interpretation when selected because of what happened at that time. Even if observations themselves are independent, results calculated from overlapping accumulated observations need not be independent. Armitage, McPherson and Rowe's 1969 study describes how repeating significance tests at the same nominal level on accumulating data can increase the overall chance of a significant result under the null hypothesis.<ref name="armitage">Armitage, P., McPherson, C. K. and Rowe, B. C. (1969), [https://rss.onlinelibrary.wiley.com/doi/abs/10.2307/2343787 “Repeated Significance Tests on Accumulating Data,”] ''Journal of the Royal Statistical Society: Series A'' 132(2), 235–244; author summary.</ref> This does not identify a universal inflation factor. The joint distribution of the results matters, including whether the events coincide.
+
+A [[P-value|p-value]] is not the probability that a hypothesis is true or a measure of the size of an effect. The American Statistical Association's 2016 summary also emphasizes reporting and transparency in interpreting statistical evidence.<ref name="asa">American Statistical Association (2016), [https://www.amstat.org/asa/files/pdfs/P-ValueStatement.pdf#page=2 “American Statistical Association Releases Statement on Statistical Significance and P-Values,”] official release, six principles, p. 2.</ref> [[Multiple testing]] considers the implications of more than one statistical test; repeated looks at one accumulating record are an important related situation, not necessarily a collection of independent tests.
+
+== Pointwise and simultaneous uncertainty ==
+A fixed-time [[Confidence interval|confidence interval]] has an intended coverage property at a specified time under its defining assumptions. A confidence sequence instead has a simultaneous coverage property over its stated time domain. Howard and colleagues define a confidence sequence by requiring that the probability of all designated intervals containing their respective target parameters together is at least one minus the specified error probability.<ref name="howard" /> This requirement differs from a collection of separate pointwise coverage claims. A time-uniform statement remains conditional on the assumptions under which it was established; it is not a guarantee about any particular realized record.
+
+A [[Likelihood ratio|likelihood ratio]] compares the relative probabilities or densities of observations under specified models. Its meaning depends on those models and is distinct from a probability that a hypothesis is true. [[Uncertainty]] includes not only variation in the observations but also the adequacy of the assumptions used to interpret them. The existence of a sequential framework does not itself establish the quality of the evidence or the suitability of a scientific model.
+
+== Worked example: fictional museum labels ==
+Imagine three fictional exhibit labels, each independently round or square with equal probability. This specifies exactly eight equally probable ordered triples. Define two events solely for illustration: the first label is round, and at least two of the three labels are round. These events are not statistical tests, stopping rules or recommended decisions.
+
+{{Sequential analysis museum look illustration|order=1|record=A|role=Both events|evidence=3 of 8|limit=3/8}}
+{{Sequential analysis museum look illustration|order=2|record=B|role=First only|evidence=1 of 8|limit=1/8}}
+{{Sequential analysis museum look illustration|order=3|record=C|role=Later only|evidence=1 of 8|limit=1/8}}
+{{Sequential analysis museum look illustration|order=4|record=D|role=Neither event|evidence=3 of 8|limit=3/8}}
+{{#cargo_query:
+ |tables=SequentialAnalysisMuseumLookIllustration
+ |fields=RecordLabel=Case,RoleLabel=Event outcome,EvidenceLabel=Paths,LimitLabel=Probability
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
+
+{{#mermaid:
+flowchart LR
+ A["Paths"] --> B["Both"]
+ A --> C["First"]
+ A --> D["Later"]
+ A --> E["Neither"]
+}}
+'''Reading the diagram:''' the four branches classify the outcomes of the two events. First means first only, and Later means later only. Both and first only together give four paths of eight; both and later only also give four paths of eight. Each event therefore has probability 1/2. Their union consists of five paths of eight, or 5/8. Treating them as independent events would yield 3/4, which is not their actual union probability in this model: the later event includes the first label in its definition.
+
+As a contrasting fictional model, suppose all three labels are copies of one randomly chosen round or square label. Each label retains the same marginal probability of being round, but the two events now coincide and their union has probability 1/2. This counterexample changes the dependence assumption rather than the event definitions or individual label probabilities.
+
+== Evidence and limitations ==
+The illustrative probabilities are determined by stipulated assumptions, not measurements of a museum or a calibration for real statistical work. They show why looking more than once is not generally equivalent to one look, and why the difference need not be the same in every model. A [[Scientific model|scientific model]] and the [[Evidence|evidence]] used to assess it are distinct. A reported result cannot be interpreted solely from its numerical value without knowing what information it summarizes and the inferential scope it was intended to have.
+
+== Semantic relationships ==
+* [[Related to::Confidence interval]]
+* [[Related to::P-value]]
+* [[Related to::Multiple testing]]
+* [[Related to::Likelihood ratio]]
+* [[Related to::Uncertainty]]
+
+{{#knowledgegraph:nodes=Sequential analysis|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Sequential analysis]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
+
+== References ==
+<references />
+
+[[Category:Mathematics]]

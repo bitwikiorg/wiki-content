@@ -12,6 +12,33 @@
 
 {{:Instruction set architecture/Simple}}
 
+== Which contract should you check? ==
+Suppose an ordinary RV32I example initializes <code>x5</code> to 7 and <code>x6</code> to 5, then executes <code>add x10, x5, x6</code>. The ISA specifies that the instruction writes 12 to <code>x10</code>. If a test reports a different value, first confirm the starting registers and the instruction actually executed. The mismatch alone does not prove a hardware defect. If two implementations produce 12 but the same test takes different amounts of time, that does not contradict the ADD result specified by the ISA. Compare the measurement conditions and look for a separate timing guarantee before drawing a conclusion.<ref name="isa-contract">RISC-V International, ''The RISC-V Instruction Set Manual'', unprivileged release 20240411, [https://docs.riscv.org/reference/isa/v20240411/unpriv/intro.html “Introduction”] and [https://docs.riscv.org/reference/isa/v20240411/unpriv/rv32.html “RV32I Base Integer Instruction Set,” Integer Register-Register Operations].</ref>
+
+Now suppose an RV32I program calls a separately compiled <code>void f(int)</code>. The caller puts the sole 32-bit <code>int</code> argument in <code>a1</code>, but the callee reads it from <code>a0</code>. Under the standard RISC-V integer calling convention, that argument belongs in <code>a0</code>. Check which ABI each side actually targets. The register name <code>a0</code> corresponds to <code>x10</code>, but an ordinary instruction writing to <code>x10</code> is not itself a function return. That role comes from the calling convention and the surrounding call.<ref name="integer-abi">RISC-V International, ''RISC-V ABIs Specification'', [https://riscv-non-isa.github.io/riscv-elf-psabi-doc/#_integer_register_convention “Integer Register Convention”] and [https://riscv-non-isa.github.io/riscv-elf-psabi-doc/#_integer_calling_convention “Integer Calling Convention”].</ref>
+
+{{#mermaid:graph TD;
+ Q["What differs?"] --> A["ADD result"];
+ Q --> T["Runtime"];
+ Q --> C["Argument register"];
+ A --> I["Check ISA"];
+ T --> M["Check timing"];
+ C --> B["Check ABI"];
+}}
+
+'''Reading the diagram:''' A wrong register result points first to the instruction and its inputs. Different timing with the same result calls for measurement and timing evidence. Disagreement about the argument register calls for an ABI check.
+
+{{Instruction set architecture diagnostic case row|order=1|observation=x10 holds a value other than 12|contract=ISA|check=Confirm the instruction and initial register values}}
+{{Instruction set architecture diagnostic case row|order=2|observation=Both report 12 but take different times|contract=Implementation and measurement|check=Compare conditions and check for a separate timing guarantee}}
+{{Instruction set architecture diagnostic case row|order=3|observation=Caller uses a1 but callee reads a0|contract=ABI|check=Verify both sides target the same integer calling convention}}
+{{#cargo_query:tables=ISA_Diagnostic_Cases
+ |fields=ObservationLabel=Observation,ContractLabel=Where to look first,CheckLabel=Next check
+ |where=_pageName='Instruction set architecture'
+ |order by=CaseOrder ASC
+ |limit=3
+ |format=table
+}}
+
 == Canonical semantic relationships ==
 [[Related to::Computer architecture]] · [[Related to::Compiler]]
 
@@ -25,6 +52,9 @@
  |limit=30
  |default=''No incoming semantic relationships are recorded.''
 }}
+
+== Knowledge graph ==
+{{#knowledgegraph:nodes=Instruction set architecture|properties=Related to|depth=1|width=100%|height=350px}}
 
 == Advanced treatment ==
 [[Instruction set architecture/Technical|Technical]] presents detailed research, formal models, engineering evidence and limitations.

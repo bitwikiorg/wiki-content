@@ -1,30 +1,141 @@
-A '''polynomial-time many-one reduction''', also called a '''Karp reduction''', maps each input in polynomial time to one instance of the target decision problem, preserving both yes and no answers. It is used in [[Computational complexity|computational complexity]] to transfer algorithms and to prove hardness.<ref name="karp">Richard M. Karp, [https://www2.seas.gwu.edu/~simhaweb/champalg/tsp/papers/KarpOriginal.pdf ''Reducibility Among Combinatorial Problems''], in ''Complexity of Computer Computations'' (1972), pp. 85–103, [https://doi.org/10.1007/978-1-4684-2001-2_9 doi:10.1007/978-1-4684-2001-2_9].</ref>
+{{Knowledge object
+ |title=Polynomial-time many-one reduction
+ |entity_type=Concept
+ |domain=Computer science, Mathematics
+ |status=Established
+ |provenance=Published theoretical computer science definitions and mathematical terminology
+}}
 
-== Definition and direction ==
-Write ''A'' and ''B'' for the sets of yes-instances of two decision problems. A polynomial-time many-one reduction from ''A'' to ''B'' is a function ''f'' defined for every input, computable by a deterministic [[Algorithm|algorithm]] in time polynomial in the encoded length of ''x'', such that
+= Polynomial-time many-one reduction =
 
-: ''x'' ∈ ''A'' if and only if ''f''(''x'') ∈ ''B''.
+== Overview ==
 
-If a polynomial-time decision algorithm for ''B'' is available, a polynomial-time algorithm for ''A'' can first compute ''f''(''x'') and then call the algorithm for ''B'' on what it encodes. The output can have at most polynomial length in the usual model, since writing the output is part of computing ''f''.<ref name="karp" /><ref name="cook">Stephen A. Cook, [https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf ''The P Versus NP Problem''], Clay Mathematics Institute, sections 1–2.</ref>
+A '''polynomial-time many-one reduction''' is a formally defined relation between two decision problems. Its defining condition is that there exists a single function with a polynomial-time bound such that membership in the first problem agrees exactly with membership of the corresponding output in the second. The condition is about every input in the stated domain, not merely selected examples. Cook's official problem statement defines this relation for languages of finite strings.<ref name="pmr_cook">Stephen A. Cook. [https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf#page=4 “The P Versus NP Problem”], Clay Mathematics Institute, printed p. 4, Definition 3 only; polynomial-time many-one reducibility.</ref>
 
-This implication is directional. An efficient solver for ''A'' need not give one for ''B''. To use a known hard problem to show that a new problem is at least as hard, reduce the known hard problem '''to''' the new problem, not the reverse.<ref name="karp" />
+The name contains two ideas. A many-one reduction describes a particular kind of relationship between two sets of inputs and their membership answers. The qualification [[Polynomial time|polynomial time]] restricts the computational resources required by the function that relates them. Both requirements must be satisfied for the formal relation.
 
-== Worked example: independent set to clique ==
-In a simple undirected graph, an independent set has no edges between its members; a clique has an edge between every pair of distinct members. Given an explicit adjacency matrix for a graph ''G'' and a number ''k'', form the complement graph: flip the entries for pairs of distinct vertices and keep the diagonal at zero. Pass ''k'' through unchanged. A set of ''k'' vertices is independent in ''G'' exactly when it is a clique in the complement. Constructing the complement takes O(''n''²) operations for ''n'' vertices, polynomial in the length of this explicit encoding. The graph-complement correspondence also shows up in Karp's reductions between clique, node cover, and related problems.<ref name="karp" />
+The reduction relation is directional: a claim about the first problem reducing to the second is not automatically a claim about the second reducing to the first. The equivalence of membership answers required by a particular function should be distinguished from symmetry of the reduction relation itself.
 
-For example, take vertices ''a'', ''b'', and ''c'', with only the edge ''ab''. In the original graph, {''a'', ''c''} is independent. In the complement, it becomes a two-vertex clique because the complement contains ''ac''. For ''k'' = 3, the original graph has no independent set of size 3 and the complement has no clique of size 3. Thus the same transformation preserves both yes and no answers.
+== Formal meaning ==
 
-== Hardness, completeness, and scope ==
-A decision problem is NP-hard under these reductions if every problem in NP can be reduced to it. If it is also in NP, it is NP-complete. Polynomial-time many-one reductions compose, which lets one use an already established NP-hard problem as the starting point of a hardness proof. Such a proof is not a claim that the target problem has no polynomial-time algorithm; that conclusion would additionally require P ≠ NP.<ref name="karp" /><ref name="cook" />
+Let <math>A\subseteq\Sigma_1^*</math> and <math>B\subseteq\Sigma_2^*</math> denote two languages, that is, sets of finite strings over stated finite alphabets <math>\Sigma_1</math> and <math>\Sigma_2</math>. Here the star denotes the set of all finite strings over that alphabet, including the empty string. A string being in a language is a yes-instance of its membership question; a string not being in that language is a no-instance. The notation
 
-Other reductions allow different access to the target problem. A polynomial-time Turing reduction, for example, can make multiple queries whose choice depends on earlier answers. A many-one reduction instead computes one target instance whose yes/no answer is the original answer; the two notions should not be used interchangeably.<ref>Stephen A. Cook, [https://www.cs.toronto.edu/~sacook/homepage/1971.pdf ''The Complexity of Theorem-Proving Procedures''], ''Proceedings of the Third Annual ACM Symposium on Theory of Computing'' (1971), pp. 151–158, [https://doi.org/10.1145/800157.805047 doi:10.1145/800157.805047].</ref>
+:<math>A\leq_m^p B</math>
 
-== See also ==
-* [[Computational complexity/Technical|Technical treatment of computational complexity]]
-* [[Turing machine]]
-* [[Connectivity (graph theory)|Graph connectivity]]
+means that a total function <math>f:\Sigma_1^*\to\Sigma_2^*</math> exists, computable in deterministic polynomial time in the encoded length of its input, with the following property:
+
+:<math>x\in A\quad\Longleftrightarrow\quad f(x)\in B\qquad\text{for every }x\in\Sigma_1^*.</math>
+
+The two directions of the equivalence are both required. Every yes-instance of the source must correspond to membership in the target language, and every no-instance must correspond to non-membership. A function satisfying only an implication in one direction does not necessarily satisfy this definition. Cook's formal Definition 3 and Sutner's university text state the condition as an equivalence for every input, with a polynomial-time requirement on the function.<ref name="pmr_cook" /><ref name="pmr_sutner">Klaus Sutner. [https://www.cs.cmu.edu/~15455/pdf/060-polynomial.pdf#page=45 ''Polynomial Time''], Carnegie Mellon University, PDF p. 45 (slide 44), definition of polynomial many-one reducibility.</ref>
+
+The National Institute of Standards and Technology's dictionary gives separate entries for many-one reduction and polynomial-time reduction, distinguishing the membership correspondence from the resource-bound qualification.<ref name="pmr_nist_many">NIST Dictionary of Algorithms and Data Structures. [https://xlinux.nist.gov/dads/HTML/manyonerdctn.html “Many-one reduction”], definition.</ref><ref name="pmr_nist_poly">NIST Dictionary of Algorithms and Data Structures. [https://xlinux.nist.gov/dads/HTML/polynomtredc.html “Polynomial-time reduction”], definition.</ref>
+
+{| class="wikitable"
+! Component !! Meaning !! What does not follow from it alone
+|-
+| Source language <math>A</math> || A set defining membership for inputs in the source domain || A reverse reduction from <math>B</math> to <math>A</math>
+|-
+| Target language <math>B</math> || A second set defining membership for outputs in the target domain || That every target input is an output of the function
+|-
+| Total function <math>f</math> || One specified output for every source input || That different source inputs have different outputs
+|-
+| Membership equivalence || Source and corresponding target membership answers agree || That the function has a polynomial-time bound
+|-
+| Polynomial-time condition || A fixed polynomial running-time bound in encoded source length || That the two languages satisfy the membership equivalence
+|}
+
+The term “many-one” does not require distinct source inputs to have distinct corresponding outputs. It describes a function, so each source input has exactly one output, but the definition does not require this function to be one-to-one or onto. Nor does the relation require the source language and target language to be identical sets. It is a statement about the correspondence of membership under the specified abstract function.
+
+== Polynomial-time condition ==
+
+The running-time requirement is independent of whether membership answers agree. In the formal definition, polynomial time concerns a fixed upper bound on the number of steps as a function of the length of the encoded source input. The exponent and multiplicative constant cannot depend on the particular input. The NIST dictionary's polynomial-time entry states the fixed-exponent asymptotic bound.<ref name="pmr_nist_time">Paul E. Black (2004). [https://xlinux.nist.gov/dads/HTML/polynomialtm.html “Polynomial time”], NIST Dictionary of Algorithms and Data Structures, definition, modified 13 August 2004.</ref>
+
+The computational model matters because it specifies what is counted as an elementary step; a deterministic [[Turing machine]] is one standard formal model used in theoretical computer science. The meaning of “polynomial” should not instead be inferred from measured seconds for a few individual inputs, or from the numerical value of an input under an unspecified encoding.
+
+A claim that a relation meets the polynomial-time definition therefore includes two distinct claims: that the membership correspondence is valid for the whole domain, and that the function has a fixed polynomial bound. Establishing one does not establish the other. This distinction concerns the definition of a mathematical relationship, not a prescription for constructing the corresponding function.
+
+== Direction and equivalence ==
+
+The notation <math>A\leq_m^p B</math> distinguishes a source from a target. The biconditional inside the definition compares two membership statements, not two reduction directions. It does not imply that the reverse relation <math>B\leq_m^p A</math> holds. A reverse relationship, if it exists, would be a separate mathematical assertion with its own conditions.
+
+In [[Computational complexity|computational complexity]], one implication of the defined relation concerns the class P of decision languages with deterministic polynomial-time decision procedures. Cook states that if <math>A\leq_m^p B</math> and <math>B</math> belongs to P, then <math>A</math> belongs to P.<ref name="pmr_cook_prop">Stephen A. Cook. [https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf#page=4 “The P Versus NP Problem”], Clay Mathematics Institute, printed p. 4, Proposition 1(a) only; direction of the implication for membership in P.</ref> This is a statement about the direction of a formal implication. It does not assert its converse, give a timing comparison for actual executions, or claim that the two decision languages are the same.
+
+This property relates the definition to the study of resource requirements without identifying the computation carried out on any individual input. The broader subject of [[Computability]] concerns what can be computed in a formal framework; a computational complexity statement adds a specification of resource bounds.
+
+== Four fictional status comparisons ==
+
+The logical condition inside the definition can be illustrated with two status statements, each assigned one of two values: Yes or No. Suppose an imaginary archive lists four arbitrary labels, and each label has two stipulated statuses. There is no actual input language, function, computation or decision procedure associated with the labels; the table simply displays the four possible pairs of truth values.
+
+{{#mermaid:
+graph TD
+ A[Two statuses] --> B[Same status]
+ A --> C[Different status]
+ B --> D[Agreement]
+ C --> E[Disagreement]
+}}
+
+'''Reading the diagram:''' the arrows group possible pairs of status statements according to whether their values agree. They express the distinction between agreement and disagreement, not instructions for transforming one input into another. Agreement of a stipulated pair corresponds to the truth of a biconditional of those two statements.
+
+{{Many-one status case|order=1|label=Archive A|first=Yes|second=Yes|agreement=Agreement}}
+{{Many-one status case|order=2|label=Archive B|first=Yes|second=No|agreement=Disagreement}}
+{{Many-one status case|order=3|label=Archive C|first=No|second=Yes|agreement=Disagreement}}
+{{Many-one status case|order=4|label=Archive D|first=No|second=No|agreement=Agreement}}
+
+{{#cargo_query:
+ |tables=ManyOneStatusCases
+ |fields=ArchiveLabel=Label,FirstStatus=First status,SecondStatus=Second status,Agreement=Result
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative status records available.
+}}
+
+The first and fourth labels both exhibit agreement, even though they have different statuses. The second and third labels exhibit disagreement, with the direction of the mismatch reversed. A condition requiring equivalence excludes both kinds of disagreement, not just a case in which a Yes statement has been paired with a No statement.
+
+This toy table enumerates the truth values of two propositions, not the possible inputs of a real problem. It establishes no relation between real languages. In the definition of reducibility, the equivalence is a universal assertion about every source input and its corresponding output under the function. Agreement on some finite selection of inputs is not by itself a proof of that assertion.
+
+== Evaluating what the relation says ==
+
+The relation specifies a form of equivalence between membership answers. It does not imply that the source and target representations have the same structure, that their input domains have the same size, or that all resources used by different computations are equal.
+
+A statement about the function's computational cost is a mathematical statement about how its running time is bounded. It differs from an observation of the cost of a particular execution. An [[Algorithm|algorithm]] may be described at several levels of abstraction, but the resource statement and the universal membership assertion must refer to the same specified function and model.
+
+When reading a reducibility claim, the following distinctions help identify the actual assertion:
+
+* Which problem is the stated source and which is the stated target?
+* Are membership answers required to agree in both directions for the complete source domain?
+* Is the bound relative to the encoded length of the source input?
+* Is the polynomial bound a statement about the specified function rather than a measured timing for selected examples?
+* What [[Evidence|evidence]] establishes the universal claim, rather than just displaying a few agreeing cases?
+
+These questions concern the meaning and scope of a reducibility statement. Neither a diagram of truth values nor a finite list of example labels establishes the existence of a polynomial-time many-one reduction.
+
+== Semantic relationships ==
+
+* [[Related to::Algorithm]]
+* [[Related to::Computability]]
+* [[Related to::Computational complexity]]
+* [[Related to::Polynomial time]]
+* [[Related to::Turing machine]]
+
+{{#knowledgegraph:nodes=Polynomial-time many-one reduction|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+These records identify semantic statements asserted elsewhere about the topic. They do not independently establish that a formally defined reduction exists.
+
+{{#ask:
+ [[Related to::Polynomial-time many-one reduction]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
+
 <references />
 
 [[Category:Computer science]]

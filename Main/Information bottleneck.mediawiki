@@ -1,0 +1,53 @@
+{{Knowledge object
+ |title=Information bottleneck
+ |domain=Mathematics, Computer science
+ |provenance=Tishby, Pereira and Bialek, The Information Bottleneck Method (arXiv version, 2000), sections 3 and 3.1
+}}
+{{Reading depth|base=Information bottleneck}}
+
+The '''information bottleneck''' is a way to describe the tradeoff between compressing an observation and preserving information about a chosen target. An encoder maps observations to representations. The question is not just how much detail can be removed, but which detail can be removed without losing information about the target. The answer depends on the target and the assumed joint distribution.<ref name="tpb">Naftali Tishby, Fernando C. Pereira and William Bialek, [https://arxiv.org/pdf/physics/0004057#page=9 ''The Information Bottleneck Method''] (arXiv version, 2000), §§3–3.1, especially equation 14 and the surrounding discussion of the compression–relevance tradeoff.</ref>
+
+== What the encoder can preserve ==
+Write <math>X</math> for the observation, <math>Y</math> for the target and <math>T</math> for the code. The encoder sees <math>X</math>, not <math>Y</math> at encoding time. It can use a known or estimated joint distribution to design the representation. The [[Related to::Data-processing inequality]] bounds <math>I(Y;T)</math> by <math>I(Y;X)</math>. A representation can make relevant information easier to use without creating target information that was absent from the observation.<ref name="tpb" />
+
+== Worked example: two short labels keep different information ==
+Imagine four equally frequent kinds of classroom card: blue circle, red circle, blue square, and red square. The observation is the entire card label, including shape and color. The target is its shape. In this example, color and shape are independent: within either color, circles and squares are equally frequent.
+
+The following comparisons use [[Related to::Mutual information|mutual information]] measured in bits. The input column measures information retained about the original label; the target column measures information retained about shape. These are not measurements of how many characters a label takes to write.
+
+{{Information bottleneck card representation row|order=1|representation=Shape and color|input=2|target=1}}
+{{Information bottleneck card representation row|order=2|representation=Shape only|input=1|target=1}}
+{{Information bottleneck card representation row|order=3|representation=Color only|input=1|target=0}}
+{{Information bottleneck card representation row|order=4|representation=Constant label|input=0|target=0}}
+{{#cargo_query:tables=Information_Bottleneck_Card_Cases
+ |fields=RepresentationLabel=Representation,InputBits=Input information (bits),TargetBits=Shape information (bits)
+ |where=_pageName='Information bottleneck'
+ |order by=CaseOrder ASC
+ |limit=4
+ |format=table
+}}
+
+{{#mermaid:graph TD;
+ A["Four equally frequent classroom cards"] --> B["Keep only shape"];
+ A --> C["Keep only color"];
+ B --> D["One bit about input and one bit about shape"];
+ C --> E["One bit about input and no information about shape"];
+}}
+
+'''Reading the diagram:''' Shape-only and color-only each retain one bit about the input. Only shape-only retains the bit needed for the stated question. Learning a card's color leaves both shapes equally possible.
+
+Keeping the whole label distinguishes four equally frequent possibilities, giving two bits about the input. Shape-only distinguishes two equally frequent possibilities and determines the target exactly. Color-only also distinguishes two equally frequent possibilities, but not the target. A constant label distinguishes nothing. These values compare four stipulated representations in a toy distribution; they are not a general claim about the best representation for other tasks.
+
+== Change the target, change what survives ==
+If the target were the color of the card, the two short labels would switch roles. If shape and color were associated in a different collection, the color label could carry some information about shape. The relevance of a detail therefore belongs to the combination of a target and a distribution, not to the detail alone.
+
+[[Related to::Rate-distortion theory|Rate–distortion theory]] studies a related tradeoff using a distortion measure for differences between an input and its reconstruction. The information bottleneck instead expresses relevance in terms of the information the representation retains about the chosen target.<ref name="tpb" />
+
+== Knowledge graph ==
+{{#knowledgegraph:nodes=Information bottleneck|properties=Related to|depth=1|width=100%|height=350px}}
+
+== References ==
+<references />
+
+[[Category:Mathematics]]
+[[Category:Computer science]]

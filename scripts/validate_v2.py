@@ -168,7 +168,9 @@ def is_reading_depth_derivative(path: Path, text: str, root: Path = ROOT) -> boo
     text = executable_text(text)
     params = template_params(text, "Reading depth")
     if params is not None:
-        return params.get("current") == role and params.get("base") == base
+        # The selector uses the displayed page title as the role and checks
+        # which presentations exist. Its legacy current parameter is ignored.
+        return params.get("base") == base
     sibling = root / "Main" / base / f"{other}.mediawiki"
     if not sibling.is_file():
         return False

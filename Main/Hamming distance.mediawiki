@@ -1,0 +1,59 @@
+{{Knowledge object
+ |title=Hamming distance
+ |domain=Mathematics, Computer science
+ |provenance=Hamming (1950); illustrative repetition-code calculation
+}}
+
+{{Reading depth|base=Hamming distance}}
+
+= Hamming distance =
+
+== Overview ==
+The '''Hamming distance''' between two equal-length strings is the number of positions at which their symbols differ.<ref name="nist-alignment">National Institute of Standards and Technology, [https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/hammdist.htm Hamming Distance], ''Dataplot Reference Manual'', Description.</ref> For example, 10010 and 11011 differ at the second and fifth positions, so their distance is two. For binary strings, the distance counts the ones in their bitwise exclusive OR. On a [[Related to::Hypercube|hypercube]] it is the shortest number of edges between the two strings viewed as vertices: an edge changes exactly one bit.<ref name="hamming">Richard W. Hamming (1950), [https://doi.org/10.1002/j.1538-7305.1950.tb00463.x Error Detecting and Error Correcting Codes], ''Bell System Technical Journal'' 29(2): 147–160.</ref>
+
+== Worked example: comparing shelf labels ==
+Consider two four-letter labels, <code>PLAN</code> and <code>PLAY</code>. Align their first letters, second letters, and so on. The first three pairs match; only the fourth pair differs, <code>N</code> versus <code>Y</code>. Their Hamming distance is 1.
+
+{{#mermaid:graph TD;
+ A["PLAN compared with PLAY"] --> B["Equal length: four letters each"];
+ B --> C["Positions 1 to 3 match"];
+ B --> D["Position 4 differs: N versus Y"];
+ C --> E["One mismatch"];
+ D --> E;
+}}
+
+'''Reading the diagram:''' PLAN and PLAY differ only at position 4. Comparing PLAN with PAN is a different case: their lengths differ, so the fixed-length rule does not give a distance. Adding a placeholder or choosing an alignment would change what is being compared.
+
+{{Hamming distance alignment case row|order=1|left=PLAN|right=PLAN|alignment=All positions match|result=0}}
+{{Hamming distance alignment case row|order=2|left=PLAN|right=PLAY|alignment=Position 4 differs|result=1}}
+{{Hamming distance alignment case row|order=3|left=PLAN|right=PAN|alignment=Lengths differ|result=Not applicable}}
+{{#cargo_query:tables=Hamming_Distance_Alignment_Cases
+ |fields=LeftLabel=First string,RightLabel=Second string,AlignmentLabel=Positional comparison,DistanceLabel=Hamming distance
+ |where=_pageName='Hamming distance'
+ |order by=CaseOrder ASC
+ |limit=3
+ |format=table
+}}
+
+== Detecting and correcting changes ==
+An error-correcting code assigns messages to selected strings rather than using every available string. Suppose the only valid transmitted strings are 000 and 111, at distance three. Receiving 010 reveals an error because neither valid string equals it. The received word is one change from 000 and two from 111. If at most one bit changed in transmission, 000 is therefore the only possible original. If two bit errors are allowed, the same received word can also come from 111, so the guarantee disappears.<ref name="hamming" />
+
+For a code with minimum pairwise distance <math>d</math>, up to <math>d-1</math> changed symbols cannot carry a valid word all the way to another valid word. A detector that checks membership will flag those received strings. For guaranteed correction of up to <math>t</math> changes, a sufficient distance is <math>2t+1</math>. If two valid words were both within <math>t</math> changes of the received string, they would be at most <math>2t</math> changes apart, contradicting the minimum distance.<ref name="hamming" />
+
+== Which changes count ==
+The distance assumes the positions already correspond. If a character is inserted at the beginning, many later positions shift even if their symbols did not change. An [[Related to::Edit distance|edit distance]] can count that insertion directly instead. Hamming distance also assigns every substitution the same cost. It does not claim that a flip in the most significant bit and a flip in the least significant bit have the same numerical effect. What stays fixed is the comparison rule, not the consequences of a mismatch.
+
+== See also ==
+* [[Related to::Gray code|Gray code]]
+* [[Information theory]]
+
+== Knowledge graph ==
+The graph links the fixed-position measure to [[Edit distance|edit distance]], which can account for insertions, and to two binary examples: a [[Hypercube|hypercube]], whose edges each flip a bit, and [[Gray code]], whose successive labels differ by one bit.
+
+{{#knowledgegraph:nodes=Hamming distance|properties=Related to|depth=1|width=100%|height=350px}}
+
+== References ==
+<references />
+
+[[Category:Mathematics]]
+[[Category:Computer science]]

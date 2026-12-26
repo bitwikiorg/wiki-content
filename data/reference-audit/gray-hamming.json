@@ -1,0 +1,136 @@
+{
+  "subject": "Gray code and Hamming distance",
+  "review_date": "2026-12-12",
+  "baseline": "1467f56b384a43bc83e9dcc30f0b79cca883c7d2",
+  "scope": "Existing subjects supplemented with two reading depths; representation transitions are not fault correction. Reflected XOR inversion and parity-code examples independently enumerated.",
+  "article_paths": [
+    "Main/Gray code.mediawiki",
+    "Main/Gray code/Simple.mediawiki",
+    "Main/Gray code/Technical.mediawiki",
+    "Main/Hamming distance.mediawiki",
+    "Main/Hamming distance/Simple.mediawiki",
+    "Main/Hamming distance/Technical.mediawiki"
+  ],
+  "comparators": [
+    {
+      "name": "Wikipedia: Gray code",
+      "url": "https://en.wikipedia.org/wiki/Gray_code",
+      "outcome": "indexed",
+      "finding": "Related encoder and reflected representations; use original patent for mechanism."
+    },
+    {
+      "name": "Wikipedia: Hamming distance",
+      "url": "https://en.wikipedia.org/wiki/Hamming_distance",
+      "outcome": "indexed",
+      "finding": "Metric and error applications summarized; use original paper and enumerated code to check the bounds."
+    },
+    {
+      "name": "Scholarpedia: Metric Dimension",
+      "url": "https://www.scholarpedia.org/article/Metric_Dimension",
+      "outcome": "indexed-adjacent",
+      "finding": "Hamming graph shortest path describes a different property from error decoding."
+    },
+    {
+      "name": "PlanetMath: binary Gray code",
+      "url": "https://planetmath.org/binarygraycode",
+      "outcome": "read",
+      "finding": "The extra wrap condition is explicit in its definition. A visit-once path and a cycle are not interchangeable."
+    },
+    {
+      "name": "PlanetMath: Hamming metric",
+      "url": "https://planetmath.org/hammingmetric",
+      "outcome": "read",
+      "finding": "Defines mismatch count independent of consequences for the interpreted number."
+    },
+    {
+      "name": "Grokipedia",
+      "url": "https://grokipedia.com/",
+      "outcome": "not-accessed-policy",
+      "finding": "Blocked earlier; no retry."
+    }
+  ],
+  "references": [
+    {
+      "id": "url:us2632058a",
+      "title": "Pulse code communication",
+      "url": "https://patents.google.com/patent/US2632058A/en",
+      "verification": "page-checked: original patent, figure 2, reflected coding and purpose of adjacent one-position changes; XOR derivation separately enumerated",
+      "discovered_via": [
+        "existing BITwiki citation",
+        "original patent"
+      ],
+      "use": "cited"
+    },
+    {
+      "id": "doi:10.1002/j.1538-7305.1950.tb00463.x",
+      "title": "Error Detecting and Error Correcting Codes",
+      "url": "https://doi.org/10.1002/j.1538-7305.1950.tb00463.x",
+      "alternate_url": "https://zoo.cs.yale.edu/classes/cs323/doc/Hamming.pdf",
+      "verification": "page-checked: original paper geometric interpretation and distinct error detection/correction bounds",
+      "discovered_via": [
+        "existing BITwiki citation",
+        "original Bell System Technical Journal scan"
+      ],
+      "use": "cited"
+    }
+  ],
+  "links": [
+    {
+      "reference_id": "url:us2632058a",
+      "relation": "cited_by",
+      "target_kind": "article",
+      "target": "Gray code/Simple"
+    },
+    {
+      "reference_id": "url:us2632058a",
+      "relation": "explains_method",
+      "target_kind": "claim",
+      "target": "Gray code/Technical#Encode and decode a reflected label",
+      "claim": "Reflected coding changes one position between adjacent labels; the XOR encoding and inversion give the same ordering."
+    },
+    {
+      "reference_id": "doi:10.1002/j.1538-7305.1950.tb00463.x",
+      "relation": "cited_by",
+      "target_kind": "article",
+      "target": "Hamming distance/Simple"
+    },
+    {
+      "reference_id": "doi:10.1002/j.1538-7305.1950.tb00463.x",
+      "relation": "explains_method",
+      "target_kind": "claim",
+      "target": "Hamming distance/Technical#Minimum distance depends on the set of valid words",
+      "claim": "Distance can prevent an undetected single flip without guaranteeing unique correction."
+    },
+    {
+      "reference_id": "doi:10.1002/j.1538-7305.1950.tb00463.x",
+      "relation": "cited_by",
+      "target_kind": "article",
+      "target": "Hamming distance"
+    }
+  ],
+  "cross_validation_followup": {
+    "base": "bc26e59d62313b484c900ab18b7b81362b460665",
+    "date": "2026-12-12",
+    "scope": "Targeted representative claim and comparator verification, not full topic or runtime certification.",
+    "findings": [
+      {
+        "rule": "BITwiki:Claim validation#Critical examination; BITwiki:Sources#Locate and examine the relevant record; BITwiki:Comparative wiki research register#Research discipline",
+        "target": "Hamming distance",
+        "comparators": [
+          "https://en.wikipedia.org/w/index.php?oldid=1388362895 — Error detection and error correction; ProofWiki Hamming Distance is Distance Function §M2 and PlanetMath Hamming metric for mathematical framing, not independent measurements."
+        ],
+        "original_locator": "Hamming 1950 Part II pp.154–155; independent enumeration.",
+        "verdict": "Confirmed distances 1,1,1,3 from 001 to 000,011,101,110. Membership detection and nearest decoding differ; two flips can lead to wrong correction under a distance-three nearest decoder."
+      },
+      {
+        "rule": "BITwiki:Claim validation#Critical examination; BITwiki:Sources#Locate and examine the relevant record; BITwiki:Comparative wiki research register#Research discipline",
+        "target": "Gray code",
+        "comparators": [
+          "https://en.wikipedia.org/w/index.php?oldid=1390039053 — Position encoders and variants; PlanetMath binarygraycode definition; MaRDI oldid 62397063 metadata only."
+        ],
+        "original_locator": "Gray patent US2632058A Fig. 2 and reflected-code description; exhaustive three-bit enumeration.",
+        "verdict": "Confirmed wrap for the full reflected list, not every Gray path. Neighboring indices can differ by one bit without redundancy or protection for arbitrary transfer."
+      }
+    ]
+  }
+}

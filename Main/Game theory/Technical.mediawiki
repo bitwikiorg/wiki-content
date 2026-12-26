@@ -2,7 +2,25 @@
 {{Reading depth|base=Game theory|current=Technical}}
 = Game theory — Technical =
 
-A finite normal-form game is commonly written <pre>G = (N, (S_i), (u_i))</pre>with players N, strategy sets S_i, and payoff functions u_i. A profile s* is a Nash equilibrium if <pre>u_i(s_i*,s_-i*) ≥ u_i(s_i,s_-i*)</pre>for every player i and unilateral alternative s_i.
+A finite normal-form game is commonly written <pre>G = (N, (S_i), (u_i))</pre>with players N, strategy sets S_i, and payoff functions u_i. A profile s* is a Nash equilibrium if <pre>u_i(s_i*,s_-i*) ≥ u_i(s_i,s_-i*)</pre>for every player i and unilateral alternative s_i.<ref name="nash">[https://doi.org/10.1073/pnas.36.1.48 John Nash (1950), Equilibrium points in n-person games, pp. 48–49]</ref>
+
+== Actions, information and strategies ==
+An action is a move at one decision point. A strategy specifies what a player would do at each of its decision points, including those not reached. A normal-form payoff table describes outcomes of strategy profiles; an extensive-form model also states move order and information. The comparison against experimental play requires an operational mapping from the game’s payoffs, actions and information to the observations, plus additional behavioral assumptions if the solution is to be used as a predictive model.<ref name="or">[https://www.economics.utoronto.ca/osborne/cgt/TOC.html Osborne and Rubinstein, A Course in Game Theory, chapters 2, 6 and 8]</ref>
+
+=== Worked comparison: the value of seeing the first move ===
+Two players choose A or B. Each player earns one point when their choices match, zero otherwise. When both choose independently with an unbiased coin, the probability of matching is 1/2. This is a behavioral example, not an assertion that players have to randomize: matching on A or matching on B is also an equilibrium. Now let player 2 see player 1’s choice first. The strategy “match after A and match after B” gives both one point for either first move; player 2 would lose a point by deviating after either observed choice. The payoffs stayed the same, but the admissible responses and information changed.
+
+{{#mermaid:sequenceDiagram
+  participant F as First player
+  participant S as Second player
+  F->>S: First choice is observable
+  alt First chose A
+    S->>S: Choose A
+  else First chose B
+    S->>S: Choose B
+  end
+  Note over F,S: Both gain one point
+}}
 
 == Repeated prisoner's dilemma ==
 Let the symmetric stage payoffs be <math>T>R>P>S</math>: temptation to defect against cooperation, reward for mutual cooperation, payoff from mutual defection, and payoff to the lone cooperator, respectively. With a finite, commonly known horizon, perfect observation of past play, and no payoffs outside the game, backward induction gives mutual defection in every round of a subgame-perfect equilibrium. It does not imply that experimental participants never cooperate in fixed-length games.

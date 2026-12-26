@@ -1,19 +1,43 @@
-{{Source status|status=New source-grounded article draft|note=Technical and simple treatments remain separate source pages; expert review and live rendering pending.}}
 {{Knowledge object
  |title=Application-specific integrated circuit
  |entity_type=Concept
  |domain=Electrical engineering, Computer engineering
  |status=Established
- |provenance=OpenROAD design-flow documentation; DAC 2019; Cambridge ASIC costing; IEEE TVLSI 2025
+ |provenance=Ajayi et al. (2019), design flow; University of Cambridge, ASIC costing; Kosuge et al. (2025), structured ASIC example
 }}
-= Application-specific integrated circuit =
-
-{{:Application-specific integrated circuit/Simple}}
-
 '''Reading depth:''' [[Application-specific integrated circuit/Simple|Simple]] · [[Application-specific integrated circuit/Technical|Technical]]
 
+An '''application-specific integrated circuit (ASIC)''' is a chip designed for a particular set of jobs. Unlike a field-programmable gate array (FPGA), its main hardware connections are established during manufacture. A [[Related to::Field-programmable gate array|field-programmable gate array]] (FPGA) instead lets users configure logic functions and select among routing paths already built into the chip.<ref name="fpga">AMD, [https://docs.amd.com/r/en-US/ug1291-viv/FPGA-Architecture “FPGA Architecture”], ''Vivado Isolation Verifier User Guide'' (UG1291).</ref>
+
+== Why build one? ==
+A custom chip can avoid some overhead of general-purpose or reconfigurable hardware. It may use less energy, run faster, or occupy less silicon for a particular workload. Those benefits depend on the design and production technology; an ASIC is not automatically superior. For example, a smaller circuit core need not reduce die size when input/output pads set the chip's area. It also need not yield a comparable cost reduction when packaging is a large share of total cost.<ref name="tradeoff">Ian Kuon and Jonathan Rose (2007), [https://www.eecg.toronto.edu/~jayar/pubs/kuon/kuontcad06.pdf#page=9 “Measuring the Gap Between FPGAs and ASICs”], ''IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems'' 26(2): 203–215, §VII.A, p. 211. DOI: 10.1109/TCAD.2006.884574.</ref>
+
+== What does it take? ==
+Engineers describe and test the design, convert it to physical circuit layouts, check timing and manufacturing rules, then arrange fabrication and test the finished chips. OpenROAD documents the digital design stages that lead to a layout; a completed layout is not a test of any manufactured chip.<ref name="flow">T. Ajayi et al. (2019), [https://www.ece.umn.edu/users/sachin/conf/dac19-OR.pdf#page=1 “Toward an Open-Source Digital Flow: First Learnings from the OpenROAD Project”], ''DAC 2019''. DOI: 10.1145/3316781.3326334. See also the [https://openroad-flow-scripts.readthedocs.io/en/latest/tutorials/FlowTutorial.html OpenROAD Flow Scripts tutorial].</ref> This requires substantial upfront work. A mistake found after manufacturing can be expensive to correct.
+
+== When does it make sense? ==
+An ASIC can make economic sense when a stable design is produced in enough units to recover engineering and tooling costs. An FPGA is often attractive for prototypes, lower volumes or requirements that may change. The comparison separates one-time costs for the design from the cost of each unit and depends on the expected number of units.<ref name="cost">University of Cambridge, [https://www.cl.cam.ac.uk/research/srg/han/ACS-P35/obj-2.2/zhpb6c4869bc.html “ASIC costing”], educational design-cost model.</ref> A prototype can also share a production run: a multi-project wafer combines different designs on a shared set of masks, so the participants split certain fabrication costs. Sharing the run does not eliminate engineering and test costs or the risk of redesign.<ref name="prototype">EUROPRACTICE, [https://europractice-ic.com/services/fabrication/ “Fabrication”], General MPW Runs. See also the [https://europractice-ic.com/wp-content/uploads/2025/10/Europractice_ActivityReport2024_webversion.pdf#page=8 2024 activity report], Easy access to prototyping.</ref>
+
+== What a design check establishes ==
+{{#mermaid:graph TD;
+ A[Design evidence] --> B{Chip tested?};
+ B -- Yes --> C[Chip measurements];
+ B -- No --> D{Layout checked?};
+ D -- Yes --> E[Layout model];
+ D -- No --> F[Logic model];
+}}
+
+The diagram illustrates three kinds of evidence, not a required sequence. A logic check supports claims about specified behavior in a model. Layout and timing checks address modeled physical constraints. Testing fabricated chips measures behavior on the devices and under the conditions tested. For example, wafer sort electrically tests individual dies before packaging. A later test can detect some faults introduced during assembly. Passing either test does not guarantee how every manufactured chip will behave in use.<ref name="testing">Intel, [https://cdrdv2-public.intel.com/837950/Quality%20Volume%207%20-%20Test%20Coverage%20for%20Quality.pdf#page=6 ''Test Coverage for Quality''], p. 6, Sort Test and Class Test.</ref>
+
 == Related concepts ==
-[[Integrated circuit]] · [[Computer architecture]] · [[Semiconductor]]
+An ASIC is a type of [[Related to::Integrated circuit|integrated circuit]]. [[Computer architecture]] and [[Semiconductor|semiconductor]] technology are related areas.
+{{#knowledgegraph:nodes=Application-specific integrated circuit|properties=Related to|depth=1|width=100%|height=350px}}
+
+== References ==
+<references />
+
+== Further reading ==
+* Atsutake Kosuge et al. (2025), [https://doi.org/10.1109/TVLSI.2024.3486239 “Agile-X: A Structured-ASIC Created With a Mask-Less Lithography System Enabling Low-Cost and Agile Chip Fabrication”], ''IEEE Transactions on Very Large Scale Integration (VLSI) Systems'' 33(3): 746–756.
 
 [[Category:Electronics]]
 [[Category:Engineering]]

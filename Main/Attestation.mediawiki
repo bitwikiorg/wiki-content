@@ -1,36 +1,52 @@
-{{Source status|status=Wave 11 compiled article|note=Public concept compiled from the Wave 11 decentralized-systems context.}}
 {{Knowledge object
  |title=Attestation
  |entity_type=Concept
  |domain=Computer science, Philosophy
  |status=Established
- |provenance=V2 public corpus; Wave 11 compiled context
+ |provenance=W3C Verifiable Credentials Data Model v2.0 Recommendation (2025); IETF RFC 9334 (2023)
 }}
 {{Reading depth|base=Attestation|current=Core}}
 
 = Attestation =
 
 == Overview ==
-'''Attestation''' is a statement or assertion made by an identifiable attester about a subject, event, property, or piece of data, often accompanied by evidence that allows others to verify who made the assertion and whether it was altered.
+An '''attestation''' is a statement made by an attester about a subject, event, property or piece of data. It can be accompanied by [[Related to::Evidence|evidence]] that helps a reader assess who made the statement or what supports it. Digital attestations may use signatures, timestamps, ledger records, credentials or links to evidence. These mechanisms support different aspects of [[Related to::Provenance|provenance]] and integrity. None alone establishes whether a claim is true.<ref name="vc20">W3C, [https://www.w3.org/TR/2025/REC-vc-data-model-2.0-20250515/#terminology ''Verifiable Credentials Data Model v2.0''], Recommendation, 15 May 2025, §§1.1, 2, 4.12, 5.6 and 5.13; Appendices A.6 and A.10.</ref>
 
-Digital attestations can be signed, timestamped, anchored to a ledger, packaged in credentials, or linked to evidence. These mechanisms can establish provenance and integrity without establishing that the attested claim is factually true.
+== What verification establishes ==
+A [[Related to::Digital signature|digital signature]] authenticates the data it covers relative to a verification key. Attributing the statement to a named issuer also requires a trusted binding between that issuer and the key. It does not show that the issuer witnessed the event, was authorized to make this kind of statement, or got the facts right. [[Related to::Verification|Verification]] and a decision about whether to accept the claim therefore answer different questions.<ref name="vc20" />
 
-The verifier must evaluate both the cryptographic validity of an attestation and the authority, evidence, scope, freshness, and trustworthiness of the attester. A valid signature proves key-authorized issuance under assumptions; it does not prove the content.
+Verifiable credentials are one structured way to express claims; attestations are not limited to credentials. They can concern, for example, measurements, audit findings, transaction claims or the observed state of software. A credential may use a signature or another securing mechanism. The W3C Recommendation distinguishes verification of origin, authenticity, conformance and status where applicable from validation for a particular purpose. The latter includes asking whether the issuer is trusted for the claim and whether the claim is relevant and sufficiently current. Version 2.1 is documented separately in a Working Draft, not an adopted Recommendation.<ref name="vc20" /><ref>W3C, [https://www.w3.org/TR/2026/WD-vc-data-model-2.1-20261213/ ''Verifiable Credentials Data Model v2.1''], Working Draft, 13 December 2026.</ref>
 
-Verifiable credentials are one structured family of signed claims, but attestation is broader and can describe signed measurements, audit statements, transaction claims, software state, or other assertions.
+== Evidence, appraisal and decision ==
+In the IETF's remote-attestation architecture, an attester produces evidence about a target, a verifier appraises that evidence under a policy, and a relying party considers the resulting appraisal when making its own decision. These are distinct roles even when the same organization performs more than one. A conclusion by the verifier is not, by itself, permission to take an action. The architecture describes these roles in an Informational RFC, rather than prescribing one way to implement all attestations.<ref name="rats">Henk Birkholz et al., [https://www.rfc-editor.org/rfc/rfc9334.html ''Remote ATtestation procedureS (RATS) Architecture''], RFC 9334, Informational, January 2023, §§3–4, 6–7, 8.4–8.5 and Appendix A.1.</ref>
+
+=== Worked example: a library cart record ===
+Suppose a fictional library keeps a signed record saying that a particular book cart passed an inspection. A verified proof can support attribution and integrity, but the library must still ask what evidence supports the inspection claim, whether the issuer was responsible for that kind of inspection and whether the record identifies the right cart. Even a well-supported claim does not decide whether the cart may be lent; the library applies its lending policy separately.<ref name="vc20" />
+
+{{#mermaid:graph TD;
+ A[Signed statement] --> B{Proof valid?};
+ B -- No --> C[Do not rely];
+ B -- Yes --> D{Evidence fits?};
+ D -- No --> C;
+ D -- Yes --> E[Apply policy];
+}}
+
+In the chart, the proof check uses a key the library already trusts as belonging to the named issuer. The evidence check asks whether the evidence concerns the right cart, comes from an issuer responsible for that kind of inspection and is recent enough for the lending decision. A failed check means the statement is insufficient for this decision, not that the claim is false. The library still applies its own lending policy.
+
+Freshness also depends on the question. Suppose the record claims an observation was made on Monday. A Tuesday appraisal does not establish when the observation occurred; evidence must support the Monday date separately. Even if that date is supported, the appraisal does not make it a Tuesday observation. The record could be adequate for an archive of Monday inspections without meeting a lending policy that requires a current observation.<ref name="rats" />
 
 == Boundaries ==
-* attestation ≠ truth
-* attestation ≠ identity
-* valid signature ≠ validated claim content
+* An attestation is a claim, not independent proof that the claim is true.
+* Identifying an issuer is not the same as accepting everything the issuer asserts.
+* A valid proof does not by itself validate the content or grant permission.
 
 == Related concepts ==
-[[Provenance]], [[Evidence]], [[Verification]], [[Digital signature]], [[Identity]], [[Decentralized identity]], and [[Oracle (blockchain)]] clarify the evidence boundary.
+[[Identity]], [[Decentralized identity]], and [[Oracle (blockchain)]] are other settings in which attribution and evidence can affect whether a claim is relied on.
+
+{{#knowledgegraph:nodes=Attestation|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
-* W3C, ''Verifiable Credentials Data Model v2.0'', Recommendation, 15 May 2025.
-* W3C, ''Verifiable Credentials Data Model v2.1'', Working Draft, 5 September 2026, for current terminology evolution.
-* IETF RFC 9334, ''Remote ATtestation procedureS (RATS) Architecture'' (2023), for attester/evidence/verifier/relying-party attestation structure.
+<references />
 
 [[Category:Computer science]]
 [[Category:Philosophy]]

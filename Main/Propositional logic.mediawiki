@@ -1,69 +1,193 @@
-{{Source status|status=Wave 5 compiled article|note=Propositional-logic concept grounded in formal logic references.}}
 {{Knowledge object
  |title=Propositional logic
  |entity_type=Concept
  |domain=Philosophy, Mathematics, Computer science
  |status=Established
- |provenance=V2 public corpus; Wave 5 compiled context
+ |provenance=Formal logic, classical truth-functional semantics and proof theory
 }}
 {{Reading depth|base=Propositional logic|current=Core}}
 
 = Propositional logic =
 
 == Overview ==
-'''Propositional logic''' studies formulas built from variables representing whole propositions or sentences and operators that combine them.
 
-Classical propositional logic is one of the simplest major formal logical systems.
+'''Propositional logic''' studies sentences as wholes and how they combine to form other sentences. Its basic expressions can represent statements such as “the catalogue marks the plate blue” and “the plate is listed in Hall One”. Connectives allow these statements to be negated, combined or related by a conditional.
 
-== Atomic propositions ==
-Symbols such as:
+In classical propositional logic, a valuation assigns each atomic sentence one of two truth values: true or false. The truth value of a compound formula is then determined by its connectives and the values of its immediate components. This lets us study whether an argument preserves truth under all possible assignments, rather than whether its statements happen to be true in the actual world.
 
-<pre>
-P, Q, R
-</pre>
+The distinction between a statement being true, an argument being valid and a conclusion being derivable is central. This article concerns the usual classical, two-valued propositional system; other logics can use different connectives, semantics or notions of consequence.
 
-stand for whole propositions.
+== Syntax: atoms and formulas ==
 
-The system does not analyze their internal subject–predicate structure.
+A formal propositional language begins with sentence letters (for example, P and Q) and a specified set of connectives. The letters stand for complete propositions, rather than individual objects or predicates. The grammar specifies which combinations count as well-formed formulas, independently of what they mean.<ref name="pl_olp6">P. D. Magnus, T. Button, R. Trueman and R. Zach, [https://forallx.openlogicproject.org/html/Ch6.html ''forall x: Calgary'', Chapter 6, “Sentences of TFL”], Fall 2025 edition, §§6.1–6.2, expressions and sentence formation.</ref>
 
-== Connectives ==
-Common classical connectives include:
+A typical grammar permits any atomic sentence, the negation of a formula, and combinations of two formulas with binary connectives. Parentheses disambiguate their structure. For instance, ¬(P ∧ Q) negates a conjunction, while (¬P ∧ Q) conjoins the negation of P with Q. Their different parts matter because the interpretation is recursive.
 
-* negation: ¬P;
-* conjunction: P ∧ Q;
-* disjunction: P ∨ Q;
-* conditional: P → Q;
-* biconditional: P ↔ Q.
+A useful distinction is that the sentence letter P belongs to the object language being studied; a statement about which values P may receive belongs to the metalanguage used to describe that system. The grammar does not determine what P represents in a particular use.<ref name="pl_olp6" /><ref name="pl_cornell38" />
 
-Complex formulas are built recursively from simpler formulas.
+== Semantics: interpreting formulas ==
 
-== Truth-functional semantics ==
-In classical propositional logic, the truth value of a compound formula is determined by the truth values of its components.
+A valuation specifies which truth value each sentence letter receives. In classical truth-functional logic the values of compound formulas are recursively determined from their connectives. These are not degrees of confidence or measurements of evidence.<ref name="pl_cornell38">Cornell University, CS 2800 (Spring 2017), [https://www.cs.cornell.edu/courses/cs2800/2017sp/lectures/lec38-prop.html “Lecture 38: Propositional logic”], Semantics, Satisfaction/Validity/Entailment and implication versus entailment.</ref>
 
-Truth tables define the connectives and can test tautologies, contradictions, equivalence, and validity.
+Common truth-functional connectives include the following:<ref name="pl_olp9">Magnus et al., [https://forallx.openlogicproject.org/html/Ch9.html ''forall x: Calgary'', Chapter 9, “Characteristic truth tables”], tables and discussion for the classical connectives, in particular the material conditional.</ref><ref name="pl_mit">E. Lehman, F. T. Leighton and A. R. Meyer, [https://live.ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook2.pdf#page=52 Mathematics for Computer Science], MIT OpenCourseWare 6.042J, Spring 2015, Chapter 3, §§3.1.1–3.1.3, pp. 42–45, classical truth conditions.</ref>
 
-== Deduction ==
-Proof systems such as natural deduction or tableaux derive conclusions using formal rules.
+{| class="wikitable"
+! Formula !! Read as !! True exactly when
+|-
+| ¬P || Not P || P is false
+|-
+| P ∧ Q || P and Q || Both P and Q are true
+|-
+| P ∨ Q || P or Q || At least one is true (inclusive disjunction)
+|-
+| P → Q || If P, then Q || It is not the case that P is true and Q is false
+|-
+| P ↔ Q || P if and only if Q || P and Q have the same truth value
+|}
 
-Soundness and completeness connect derivability to truth-table/model semantics.
+The material conditional P → Q therefore has the same classical truth values as ¬P ∨ Q. The truth conditions do not establish a causal, temporal or explanatory relation between P and Q. The connective is false at precisely the assignment where its antecedent is true and its consequent is false; at assignments where the antecedent is false, the conditional is true.<ref name="pl_olp9" />
 
-== Limits ==
-Propositional logic cannot directly express:
+The notation need not use these particular symbols. What matters is the stated syntax and the interpretation assigned to them. Inclusive disjunction P ∨ Q allows both P and Q to be true; exclusive disjunction would be false in that case.<ref name="pl_mit" />
 
-* “all objects have property P”;
-* “some object has property P”;
-* relations between objects;
-* quantifier scope.
+== Truth tables and semantic distinctions ==
 
-[[First-order logic]] adds these resources.
+A truth table considers the possible valuations of the distinct sentence letters in a formula or set of formulas. With n distinct letters, an exhaustive classical truth table has 2ⁿ rows: each letter can independently receive either of two values. Rows for repeated occurrences of the same letter use the same value for that letter. Such a table provides a finite decision method for the truth-functional status of finite propositional formulas and arguments, although its row count grows exponentially with the number of distinct letters.<ref name="pl_olp11">Magnus et al., [https://forallx.openlogicproject.org/html/Ch11.html ''forall x: Calgary'', Chapter 11, “Complete truth tables”], §§11.1–11.3, row enumeration and exhaustive valuations.</ref>
 
-== Related concepts ==
-[[Logic]], [[Formal language]], [[First-order logic]], and [[Description logic]] locate propositional logic within the broader formal-language and knowledge-representation landscape.
+Several consequences of this semantics must be kept distinct:<ref name="pl_olp12">Magnus et al., [https://forallx.openlogicproject.org/html/Ch12.html ''forall x: Calgary'', Chapter 12, “Semantic concepts”], §§12.1–12.6, logical truth, contradiction, equivalence, satisfiability and entailment; conditional/entailment distinction.</ref>
+
+{| class="wikitable"
+! Concept !! Semantic condition
+|-
+| Tautology || A formula is true under every valuation
+|-
+| Contradiction || A formula is false under every valuation
+|-
+| Satisfiability || A formula, or all members of a set of formulas together, is true under at least one valuation
+|-
+| Logical equivalence || Two formulas have identical truth values under every valuation
+|-
+| Semantic consequence || Every valuation that makes all stated premises true also makes the conclusion true
+|}
+
+For example, P ∨ ¬P is a tautology, P ∧ ¬P is a contradiction, and P by itself is satisfiable but not a tautology. A formula may be called valid in the sense of being true under all valuations; an argument or inference is valid when its premises cannot all be true while its conclusion is false. These are related but different claims about different kinds of object.<ref name="pl_olp12" /><ref name="pl_cornell38" />
+
+Satisfiability is not the same as truth in the actual world. It establishes the existence of an assignment satisfying the specified conditions. When a premise set is inconsistent, there is no valuation making all its premises true; every conclusion is then a semantic consequence of that set in this classical sense, because there can be no countermodel with all premises true. This is not evidence that an arbitrary conclusion is factually true.<ref name="pl_olp12" /><ref name="pl_cornell40">Cornell University, CS 2800 (Spring 2017), [https://www.cs.cornell.edu/courses/cs2800/2017sp/lectures/lec40-sound.html “Lecture 40: Soundness and completeness”], soundness and completeness statements, proof sketches and vacuous consequence of inconsistent premises.</ref>
+
+== A worked catalogue example ==
+
+Consider a fictional museum catalogue. Let P mean “the catalogue marks the plate blue” and Q mean “the plate is listed in Hall One”. Nothing about a real plate is asserted; the two letters receive stipulated truth values in an abstract toy model.
+
+Suppose a proposed rule is expressed by P → Q. We want to compare two arguments:
+
+* Forward argument: P → Q and P; therefore Q.
+* Converse inference: P → Q and Q; therefore P.
+
+There are four valuations of the two letters. The table displays the conditional and whether all the premises of each argument are true. T means true and F means false. The column “P and rule” tests the conjunction of P and P → Q; “Q and rule” tests the conjunction of Q and P → Q. These are evaluations of the formulas, not empirical measurements.
+
+{{Propositional logic valuation|order=1|p=T|q=T|conditional=T|forward=T|converse=T}}
+{{Propositional logic valuation|order=2|p=T|q=F|conditional=F|forward=F|converse=F}}
+{{Propositional logic valuation|order=3|p=F|q=T|conditional=T|forward=F|converse=T}}
+{{Propositional logic valuation|order=4|p=F|q=F|conditional=T|forward=F|converse=F}}
+
+{{#cargo_query:
+ |tables=PropositionalLogicValuations
+ |fields=PValue=P,QValue=Q,ConditionalValue=P implies Q,ForwardPremises=P and rule,ConversePremises=Q and rule
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative valuations available.
+}}
+
+In the first argument all premises are true only in the first row, where Q is true. There is no valuation in which both P and P → Q are true and Q is false. The inference is therefore valid: it is the truth-preserving pattern known as modus ponens.<ref name="pl_olp17">Magnus et al., [https://forallx.openlogicproject.org/html/Ch17.html forall x: Calgary, Chapter 17, “Basic rules for TFL”], §17.4, conditional elimination and modus ponens.</ref>
+
+In the second argument there are two rows with all premises true: the first and the third. In the third row Q and P → Q are true but P is false. That row is a countermodel, so the second inference is invalid. This error is often called affirming the consequent.<ref name="pl_nmsu">G. Bezhanishvili and W. Fussner, [https://www.cs.nmsu.edu/historical-projects/Projects/symbolic_logic8.pdf#page=12 An Introduction to Symbolic Logic], New Mexico State University, §2.5, pp. 11–12, Exercise 16 labels the converse pattern; its truth-table countermodel is calculated in this article.</ref> Reversing the direction of the inference changes its validity even though both arguments use the same conditional and broadly similar language.<ref name="pl_olp12" />
+
+The conditional P → Q itself is contingent: it is true in three of the four rows, but false in the second. That row also refutes P ⊨ Q taken without the conditional premise. These counts describe valuations, not empirical probabilities unless a distribution over valuations is separately specified.<ref name="pl_olp12" />
+
+A reader can perform the test by considering each row in turn. Evaluate the premises and the conclusion using the same valuation. A row making all premises true and the conclusion false is a countermodel; a row with some premise false does not refute validity. The diagram represents this dependency.
+
+{{#mermaid:
+graph TD
+ A["Valuation"] --> B["Premises"]
+ A --> C["Conclusion"]
+ B --> D["Compare"]
+ C --> D
+}}
+
+'''Reading the diagram:''' one valuation supplies the truth values used to evaluate both the premises and the conclusion. Compare their results: all premises true with a false conclusion gives a countermodel. If exhaustive evaluation reveals no such assignment, the argument is valid.
+
+This example shows why accepting the stated rule and observing Q does not by itself license concluding P. Validity describes a relationship between premises and conclusion. It does not verify that the museum's rule is correct, that the catalogue accurately describes any item, or that either premise has good [[Evidence|evidence]].
+
+== From formulas to consequence ==
+
+The symbol → expresses a conditional formula within the object language. The symbol ⊨ conventionally expresses semantic consequence in the metalanguage. They serve related but not identical roles: A → B can be true under one valuation without A entailing B across all valuations.
+
+For single formulas A and B in the classical system, A ⊨ B holds exactly when A → B is a tautology. Thus the truth of one evaluation of a conditional is not enough to show consequence. The condition required is truth under every valuation.<ref name="pl_olp12" /><ref name="pl_cornell38" />
+
+A conjunction of finitely many premises can similarly be used to express the condition that all premises hold. More generally, the classical semantic deduction theorem relates Γ ⊨ (A → B) to Γ ∪ {A} ⊨ B. A countermodel to Γ ⊨ A is a satisfying valuation of Γ ∪ {¬A}; consequently, Γ ⊨ A precisely when that expanded set is unsatisfiable.<ref name="pl_olt">Open Logic Project, [https://builds.openlogicproject.org/open-logic-complete.pdf Open Logic Text, Chapter 7, “Syntax and Semantics”], §7.6, Proposition 7.21 and Theorem 7.22, semantic entailment via unsatisfiability and the semantic deduction theorem.</ref> The use of a formula to represent that condition is distinct from a claim about what is actually observed or causally connected. The catalogue example treats the stipulated rule as a premise, not as an established fact.
+
+== Deduction and proof ==
+
+Semantic consequence concerns valuations. A formal proof instead concerns an explicitly specified derivation system, with rules for constructing or transforming expressions. Natural deduction, for example, can express modus ponens through a conditional elimination rule: from P and P → Q infer Q.<ref name="pl_olp17" />
+
+The notation Γ ⊢ A indicates that A is derivable from the premise set Γ in a specified calculus. The notation Γ ⊨ A indicates that A follows semantically from Γ under a specified semantics. A [[Proof|proof]] is a derivation establishing the syntactic consequence; a truth-table countermodel establishes a semantic failure.<ref name="pl_olp22" /><ref name="pl_olp12" />
+
+For the classical truth-functional natural-deduction system specified by ''forall x: Calgary'', the following metatheoretic properties hold:<ref name="pl_olp22">Magnus et al., [https://forallx.openlogicproject.org/html/Ch22.html ''forall x: Calgary'', Chapter 22, “Soundness and completeness”], Table 22.1 and statements linking the specified TFL natural-deduction system with classical semantics.</ref><ref name="pl_cornell40" />
+
+* Soundness: if Γ ⊢ A then Γ ⊨ A. The permitted derivations do not establish conclusions that fail to be semantic consequences.
+* Completeness: if Γ ⊨ A then Γ ⊢ A. The calculus can derive each semantic consequence of its premises.
+
+These properties compare a particular proof system with a particular semantics. They do not follow from naming a system “logic” or from using conventional symbols, and they do not certify the factual truth of any premises. Completeness is not a promise that a particular proof search will immediately find a proof; not finding one during a limited search is not a countermodel.<ref name="pl_olp22" />
+
+A sound argument in the ordinary argumentative sense is a valid argument with true premises. That notion differs from soundness of a formal calculus, which is a general correspondence between derivability and semantic consequence.<ref name="pl_olp2">Magnus et al., [https://forallx.openlogicproject.org/html/Ch2.html forall x: Calgary, Chapter 2, “The scope of logic”], §§2.1–2.2 and §2.4, deductive validity and sound arguments.</ref><ref name="pl_olp22" />
+
+== Expressiveness and limits ==
+
+The atomic sentence letters of a propositional language stand for whole propositions, without analyzing their internal structure. Propositional logic can represent a quantified claim as a single sentence letter, but does not capture the internal roles of individuals, predicates and quantifiers or their associated patterns of inference.<ref name="pl_olp13">Magnus et al., [https://forallx.openlogicproject.org/html/Ch13.html forall x: Calgary, Chapter 13, “Limitations of TFL”], limitations of truth-functional representation and internal sentence structure.</ref>
+
+For example, “every plate in this collection is catalogued” and “this plate is in the collection” can each be represented by sentence letters. However, their relationship through universal quantification is not expressed merely by treating them as unrelated atoms. [[First-order logic]] introduces terms, predicates, variables and quantifiers to represent internal structure and relations explicitly.<ref name="pl_olp23">Magnus et al., [https://forallx.openlogicproject.org/html/Ch23.html ''forall x: Calgary'', Chapter 23, “Building blocks of FOL”], §23.1, the loss of internal structure and role of first-order language in analyzing sentences beyond the truth-functional language.</ref>
+
+Propositional logic is one of the simplest families within [[Logic|logic]] and an example of a [[Formal language|formal language]] with precisely defined formula formation and meaning. More expressive systems such as first-order logic and [[Description logic|description logics]] concern richer forms of description and reasoning. Their expressiveness, proof systems and semantics should be evaluated separately; the two-valued truth tables here are not a general semantics for every such system.
+
+== Interpreting a propositional claim ==
+
+When reading a formula or argument, distinguish:
+
+* Well-formedness: is it a formula permitted by the grammar?
+* Interpretation: under which valuation and truth-functional semantics is it evaluated?
+* Consequence: does the conclusion hold under all valuations satisfying the premises?
+* Derivation: what rules establish it in a specified proof calculus?
+* Evidence: what supports treating the represented statements as true of the actual world?
+
+Keeping these levels distinct prevents a contingent truth, a valid inference and a formal proof from being treated as interchangeable.
+
+== Semantic relationships ==
+
+* [[Related to::Logic]]
+* [[Related to::Formal language]]
+* [[Related to::First-order logic]]
+* [[Related to::Description logic]]
+* [[Related to::Proof]]
+
+{{#knowledgegraph:nodes=Propositional logic|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+The authored relationships connect propositional logic to neighboring formal systems and inferential concepts. They do not establish the truth of a particular proposition.
+
+{{#ask:
+ [[Related to::Propositional logic]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* Stanford Encyclopedia of Philosophy, “Propositional Logic”.
-* Open Logic Project.
-* introductory formal-logic texts.
+
+<references />
 
 [[Category:Philosophy]]
 [[Category:Mathematics]]

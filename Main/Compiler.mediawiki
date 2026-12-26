@@ -1,67 +1,72 @@
-{{Source status|status=Wave 6 compiled article|note=Compiler concept grounded in programming-language implementation literature.}}
 {{Knowledge object
  |title=Compiler
  |entity_type=Concept
  |domain=Computer science
  |status=Established
- |provenance=V2 public corpus; Wave 6 compiled context
+ |provenance=LLVM frontend and code generator documentation; Java Virtual Machine Specification, Java SE 22; Leroy 2009
 }}
 {{Reading depth|base=Compiler|current=Core}}
 
 = Compiler =
 
-== Overview ==
-A '''compiler''' transforms a source representation, usually a program, into a target representation while preserving intended behavior to the degree required by the language and implementation.
+A '''compiler''' translates a program from one representation into another. The source can be text or an already structured program. Targets include machine code, bytecode, another programming language, an intermediate representation, or a hardware description. What the translation must preserve depends on the source language and the contract of the compiler: translating a program does not mean retaining its spelling, structure, or sequence of internal steps.<ref name="leroy">Xavier Leroy (2009), [https://xavierleroy.org/publi/compcert-CACM.pdf#page=2 “Formal verification of a realistic compiler”], ''Communications of the ACM'' 52(7), pp. 107–115; the semantic preservation discussion defines observable source and target behaviors and scopes the CompCert result.</ref>
 
-Targets can include machine code, bytecode, another programming language, an intermediate representation, hardware description, or other executable/analyzable form.
+== From source to target ==
 
-== Front end ==
-A compiler front end commonly performs:
+A compiler's '''front end''' commonly turns source text into tokens, parses them into a tree, and checks constraints that grammar alone does not express, such as whether an operation has operands of permitted types. It can then lower that structure into an '''intermediate representation''' (IR) that makes operations and their operands easier for later stages to work with. LLVM's Kaleidoscope tutorial illustrates the separation by first building a parser and syntax tree and then generating LLVM IR from the tree.<ref>[https://releases.llvm.org/18.1.8/docs/tutorial/MyFirstLanguageFrontend/LangImpl02.html LLVM 18.1.8 Kaleidoscope tutorial, chapter 2, “Implementing a Parser and AST”]; [https://releases.llvm.org/18.1.8/docs/tutorial/MyFirstLanguageFrontend/LangImpl03.html chapter 3, “Code generation to LLVM IR”].</ref>
 
-* lexical analysis;
-* parsing;
-* semantic analysis;
-* type checking;
-* construction of intermediate representations.
+A '''middle end''' can analyze and rewrite the IR. Optimizations may trade off execution time, code size, memory traffic, or energy. Optimization is not necessary for translation. A '''back end''' lowers the representation toward a target; for machine code it may select instructions, choose where values live in registers or memory, schedule instructions, and emit code. These boundaries describe responsibilities, not a requirement that every compiler visits each stage once in that order.<ref>[https://releases.llvm.org/18.1.6/docs/CodeGenerator.html#the-high-level-design-of-the-code-generator LLVM 18.1.6, “The High-Level Design of the Code Generator”], especially instruction selection, scheduling, register allocation, and code emission.</ref>
 
-These stages map source text into structured program representations.
+== Example: Translation is not evaluation ==
 
-== Middle end ==
-Compiler middle ends analyze and transform intermediate representations.
+Consider a toy language with exact integers, an input named <code>x</code>, and no side effects in arithmetic. The source expression <code>x + (2 × 3)</code> has a tree whose outer operation is addition and whose right operand is a multiplication. One compiler emits the following toy stack instructions. Another first replaces the constant multiplication with <code>6</code>, a transformation called '''constant folding'''.<ref>[https://releases.llvm.org/14.0.0/docs/tutorial/MyFirstLanguageFrontend/LangImpl04.html#trivial-constant-folding LLVM Kaleidoscope tutorial, chapter 4, “Trivial Constant Folding”]. The example here uses a different, fictional language.</ref>
 
-Optimizations can improve runtime, code size, energy, memory traffic, or other properties.
+{| class="wikitable"
+! scope="col" | Translation
+! scope="col" | Target instructions, in order
+|-
+! scope="row" | Without folding
+| Load x; push 2; push 3; multiply; add.
+|-
+! scope="row" | With folding
+| Load x; push 6; add.
+|}
 
-Optimization is common but not required for compilation.
+{{#mermaid:graph TD;
+  A["Source: x plus (2 times 3)"];
+  B["Fold only 2 times 3"];
+  C["Target: load x, push 6, add"];
+  A --> B;
+  B --> C;
+}}
 
-== Back end ==
-The back end maps intermediate representations toward a target architecture or runtime.
+The diagram follows the second translation: the compiler folds the constant multiplication, but the target still loads and adds the supplied value of <code>x</code>. If a stack machine runs either instruction sequence with <code>x = 4</code>, it leaves <code>10</code> on the stack. An interpreter could instead traverse the original expression tree with the same input and directly return <code>10</code>. The two translations produce programs; running either translated program produces the result.
 
-Tasks can include instruction selection, register allocation, scheduling, and code emission.
+== Compilers and interpreters ==
 
-== Compiler and interpreter ==
-A compiler translates a program before or during execution.
-
-An interpreter directly executes or evaluates a representation.
-
-Modern systems can combine both, for example bytecode compilation followed by interpretation and just-in-time compilation.
-
-Therefore:
-
-<pre>
-compiler ≠ interpreter
-</pre>
+Compiling and interpreting describe different operations, not mutually exclusive properties of an implementation. A system can compile source into bytecode, interpret that bytecode, and compile some bytecode to machine instructions while the program is running. The Java Virtual Machine specification defines an instruction set and class-file format without requiring that a JVM interpret its instructions rather than compile them.<ref>[https://docs.oracle.com/javase/specs/jvms/se22/html/jvms-1.html#jvms-1.2 ''The Java Virtual Machine Specification'', Java SE 22, §1.2, “The Java Virtual Machine”].</ref>
 
 == Correctness ==
-Compiler correctness asks whether translation preserves source-language semantics under the intended conditions.
 
-Compiler bugs can silently change program behavior, so testing and formal verification matter.
+Compiler correctness concerns the behavior the source language permits, not whether the generated program looks like the source. In the toy example, exact arithmetic and the lack of side effects make it safe to precompute <code>2 × 3</code>. In a real language, a similar-looking rewrite must respect the applicable rules for values, errors, evaluation, and other observable effects. Tests exercise particular cases, whereas a formal proof establishes a stated property for the programs and semantics covered by the proof. Leroy's 2009 account of CompCert demonstrates machine-checked semantic preservation for its formalized translation from Clight to PowerPC assembly; this is a scoped result, not a proof about every component of every toolchain.<ref name="leroy" />
 
 == Related concepts ==
-[[Programming language]], [[Syntax]], [[Semantics]], and [[Formal language]] connect source structure and meaning to translation and implementation.
+
+* [[Related to::Programming language]] specifies the constructs that can appear in the source program.
+* [[Related to::Syntax]] concerns the structure that parsing recognizes.
+* [[Related to::Semantics]] concerns the behavior against which the translation is judged.
+* [[Formal language]] supplies models for describing and recognizing syntax.
+
+{{#knowledgegraph:nodes=Compiler|properties=Related to|depth=1|width=100%|height=350px}}
+
+A [[Programming language|programming language]] provides the constructs; its [[Syntax|syntax]] governs their structure and its [[Semantics|semantics]] governs their meaning.
 
 == References ==
-* Aho, Lam, Sethi & Ullman, ''Compilers: Principles, Techniques, and Tools''.
-* Appel, compiler texts.
-* programming-language implementation literature.
+<references />
+
+== Further reading ==
+
+* Alfred V. Aho, Monica S. Lam, Ravi Sethi, and Jeffrey D. Ullman, ''Compilers: Principles, Techniques, and Tools'', 2nd ed.
+* Andrew W. Appel, ''Modern Compiler Implementation'', textbook series.
 
 [[Category:Computer science]]

@@ -8,14 +8,83 @@
 <noinclude>
 {{DISPLAYTITLE:Semiconductor etching}}
 </noinclude>
-{{:Semiconductor etching/Simple}}
+
+= Semiconductor etching =
+
+== Overview ==
+'''Semiconductor etching''' is a family of material-removal processes used in semiconductor fabrication. Its defining role is subtraction: selected material is removed so that the remaining material or exposed surface has the intended structure. This differs from adding a film or defining a pattern.<ref name="etch">Samsung Semiconductor Global. [https://semiconductor.samsung.com/support/tools-resources/dictionary/semiconductor-glossary-etching/ Etching], official semiconductor glossary, introductory definition.</ref>
+
+The term refers to a kind of manufacturing operation, not to a particular material or a guaranteed result. The intended structure is a specification; the actual result is a separate physical state. The distinction matters because naming a process does not establish that the intended result was achieved.
+
 == Choose reading depth ==
 * [[Semiconductor etching/Simple|Simple explanation]]
 * [[Semiconductor etching/Technical|Technical explanation]]
+
+== Material removal, addition and pattern definition ==
+In [[Semiconductor fabrication|semiconductor fabrication]], several kinds of operation serve different conceptual purposes. [[Thin-film deposition|Thin-film deposition]] concerns the addition of a film to a surface, whereas etching concerns subtraction.<ref name="deposition">Samsung Semiconductor Global. [https://semiconductor.samsung.com/support/tools-resources/dictionary/semiconductor-glossary-deposition/ Deposition], official semiconductor glossary, introductory definition.</ref> [[Photolithography]] concerns defining a pattern using light.<ref name="lithography">ASML. [https://www.asml.com/en/company/about-asml About ASML], official opening description of lithography.</ref> A pattern describes an arrangement; an observed change in the material concerns what has physically happened.
+
+Wet and dry etching are broad named categories of etching. Both belong to the material-removal family. These categories do not by themselves specify an exact operation, the pattern obtained, or the quality of the result.
+
+== Intended and observed structure ==
+A [[Scientific model|scientific model]] may represent which parts of a structure should remain and which should be absent. This is an account of a desired state, not a direct observation of that state. A recorded observation concerns the condition of a particular item at a particular time and may have its own limitations.
+
+Even a correct statement of the desired pattern does not establish that material was removed. A record of absence alone may also be insufficient to distinguish removal from a part that was never present. Establishing a change requires evidence about the starting and resulting states or other appropriately supported information.
+
+== Worked example: catalogue cards ==
+Consider four fictional museum archive cards whose labels or markings are described in before and after records. These are invented observations about ordinary catalogue objects, not semiconductor measurements or experimental results. The comparison concerns the meaning of the recorded changes.
+
+Here “present” and “absent” refer to the paper label itself, not to its printed marking. The records are stipulated to describe the same card in each pair.
+
+{{Semiconductor etching museum layer illustration|order=1|card=A|before=Present|after=Absent|classification=Removal}}
+{{Semiconductor etching museum layer illustration|order=2|card=B|before=Absent|after=Present|classification=Addition}}
+{{Semiconductor etching museum layer illustration|order=3|card=C|before=Present|after=Present, marking changed|classification=Marking change}}
+{{Semiconductor etching museum layer illustration|order=4|card=D|before=Present|after=Unknown|classification=Not established}}
+{{#cargo_query:
+ |tables=SemiconductorEtchingMuseumLayerIllustration
+ |fields=CardLabel=Card,BeforeLabel=Before,AfterLabel=After,ClassificationLabel=Classification
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
+
+{{#mermaid:
+flowchart TD
+ A["Records"] --> B["Present→absent"]
+ A --> C["Absent→present"]
+ B --> D["Removal"]
+ C --> E["Addition"]
+}}
+'''Reading the diagram:''' the paired records make removal and addition distinguishable in cases A and B. This is a conceptual classification of observations, not a sequence of production steps. Card C retains a label with a different marking; the records do not establish material removal. Card D has no usable after-record, so the change is not established.
+
+The same absence could be described by an intended target without an observation. Conversely, an observed absence could be real even if it was not the intended target. Intent and observation must not be conflated.
+
+== Evidence and interpretation ==
+A [[Semiconductor|semiconductor]] structure is a physical object, while its description is a representation. [[Measurement]] concerns observations of the object under specified conditions. A name for an operation, a drawing of its intended result, and an observation of its outcome are different forms of information. An observation can also be incomplete: for example, a missing record should not be interpreted as proof of the absence of material.
+
+The fictional comparison illustrates why an assertion about material change needs [[Evidence|evidence]] beyond a process name or pattern specification. It does not establish any particular semiconductor process outcome or explain how to carry one out.
+
 == Knowledge relationships ==
-[[Related to::Semiconductor fabrication]]
-[[Related to::Photolithography]]
-[[Related to::Thin-film deposition]]
+* [[Related to::Semiconductor fabrication]]
+* [[Related to::Photolithography]]
+* [[Related to::Thin-film deposition]]
+* [[Related to::Semiconductor]]
+* [[Related to::Measurement]]
+
+{{#knowledgegraph:nodes=Semiconductor etching|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Semiconductor etching]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
+
+== References ==
+<references />
 
 [[Category:Engineering]]
 [[Category:Electronics]]

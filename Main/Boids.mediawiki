@@ -9,7 +9,7 @@
 
 = Boids =
 
-'''Boids''' is Craig Reynolds's 1987 computer model for simulating flocking-like collective motion using locally interacting virtual agents. Each simulated individual—called a '''boid'''—steers using information about nearby boids rather than following a central leader or a precomputed global trajectory.
+'''Boids''' is a computer model developed by Craig Reynolds and described in his 1987 paper for simulating flocking-like collective motion using locally interacting virtual agents. Each simulated individual—called a '''boid'''—steers using information about nearby boids rather than following a central leader or a precomputed global trajectory.
 
 Reynolds introduced the model for computer graphics to create realistic-looking flocks, herds, and schools while avoiding explicit scripting of every group movement.<ref name="reynolds">[https://doi.org/10.1145/37401.37406 Reynolds, C. W. (1987), “Flocks, Herds, and Schools: A Distributed Behavioral Model,” ''Computer Graphics'' 21(4), 25–34.]</ref>
 
@@ -249,9 +249,22 @@ If each boid has unit heading <math>\hat v_i</math>:
 
 <math>\Phi=1</math> indicates perfect alignment.
 
-Values near zero indicate disordered headings.
+Values near zero mean that the heading vectors nearly cancel when averaged over the whole group. This can occur with disordered individual headings, but it can also occur when internally aligned groups face in different directions. The same form of global measure is used for motion at equal nonzero speed in the separate Vicsek model.<ref name="vicsek">Tamás Vicsek, András Czirók, Eshel Ben-Jacob, Inon Cohen and Ofer Shochet (1995), [https://doi.org/10.1103/PhysRevLett.75.1226 “Novel Type of Phase Transition in a System of Self-Driven Particles”], ''Physical Review Letters'' 75(6), 1226–1229, [https://www.uio.no/studier/emner/matnat/fys/FYS4715/h25/ch3-5_motion/src/vicsek1995.pdf#page=2 p. 1227, equation (3)].</ref>
 
 High polarization does not necessarily mean the flock is spatially cohesive.
+
+=== Same global score, different local alignment ===
+Imagine two static animation frames with the same eight dot positions. For this example, four dots on the left and four on the right form two predefined groups. East is the unit heading <math>(1,0)</math> and west is <math>(-1,0)</math>. Each frame has four east and four west headings, so the whole-frame sum is <math>(0,0)</math> and global polarization is zero in both frames.
+
+In frame A, the left group points east and the right group points west. Each group's vector sum has length four, so both group scores are one. In frame B, each group contains two east headings and two west headings; each group's sum is zero, so both scores are zero. The positions, distances and total number of each heading are unchanged. Only the assignment of headings to positions differs. Mixed headings within a group do not establish that they arose at random.
+
+{{#mermaid:graph TD;
+  A[Global zero in both] --> B[Headings grouped];
+  A --> C[Headings mixed];
+  B --> D[Both groups one];
+  C --> E[Both groups zero];
+}}
+''The same global score can conceal different alignment within predefined groups. The comparison uses two invented frames, not a simulation run or animal observations.''
 
 == Cohesion metrics ==
 
@@ -292,7 +305,7 @@ Studying the order-disorder transition connects boids-like models with statistic
 
 == Reynolds boids versus Vicsek model ==
 
-The Vicsek model is a separate minimal model of collective motion emphasizing noisy alignment at constant speed.
+The Vicsek model is a separate minimal model of collective motion emphasizing noisy alignment at constant speed.<ref name="vicsek" />
 
 Boids combines several steering tendencies and originated in computer graphics.
 
@@ -384,6 +397,8 @@ Matching appearance is weaker than matching measured trajectories, neighbor rela
 * [[Related to::Self-organization]]
 * [[Related to::Emergent algorithm]]
 * [[Related to::Behavior]]
+
+{{#knowledgegraph:nodes=Boids|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
 

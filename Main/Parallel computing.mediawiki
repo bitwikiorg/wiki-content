@@ -2,13 +2,160 @@
  |title=Parallel computing
  |entity_type=Concept
  |domain=Computer science
- |provenance=OpenMP 5.2 and MPI standards
+ |status=Established
+ |provenance=Amdahl (1967); Gustafson (1988); OpenMP 5.2 and MPI standards; dependency-schedule model
 }}
 <onlyinclude>{{:Parallel computing/Simple}}</onlyinclude>
 
 '''Reading depth:''' [[Parallel computing/Simple|Simple]] · [[Parallel computing/Technical|Technical]]
 
-== Related concepts ==
-[[Computer architecture]] · [[Central processing unit]] · [[Graphics processing unit]] · [[Operating system kernel]] · [[Concurrency]] · [[Scaling]]
+== Overview ==
+
+'''Parallel computing''' is the execution of multiple parts of a computation simultaneously on multiple processing elements. Its purpose is to distribute computational work across available resources, while preserving the relationships among operations needed to obtain the intended result. It encompasses several organizational forms, including parallel operations within a processor, multiple cooperating cores and work shared between separate machines.
+
+The relevant distinction is between the amount of work to perform and the dependencies that restrict when work can occur. A calculation involving independent inputs can often be divided into pieces without requiring the pieces to wait for one another. In another calculation, an operation may depend on the result of a previous operation and cannot begin until that result is available. Hardware resources cannot remove a genuine dependency simply by being available.
+
+Parallel execution can reduce elapsed time, increase the number of jobs processed in a given period, or both. These are different goals. If a collection of tasks already occupies available resources, a larger workload processed in the same time may be useful even without a reduction in the time taken by any one task.
+
+== Distinguishing parallelism, concurrency and scaling ==
+
+Concurrency concerns multiple activities whose executions overlap in progress; they need not run simultaneously. For example, one worker could switch between reading two catalogue records. Both activities may be in progress at the same time, but just one is executing on that worker at any instant. With two workers, different activities might instead execute at the same instant. That is parallel execution.
+
+{| class="wikitable"
+! Concept
+! What is being described
+! Illustrative example
+|-
+| Concurrency || Organization of overlapping activities || A worker alternates between two catalogue jobs
+|-
+| Parallel execution || Simultaneous execution on multiple processing elements || Two workers process different documents at the same instant
+|-
+| Data parallelism || Related operations applied to separate pieces of data || Separate workers act on different groups of catalogue records
+|-
+| Task parallelism || Different computational activities run in parallel || One worker extracts titles while another checks dates
+|-
+| Scaling || Change in workload, resources or performance || Compare elapsed time at fixed job size as workers increase
+|}
+
+A computational design can express parallel tasks even if the eventual hardware runs them one after another. Conversely, a single conceptual program may have operations that execute concurrently or in parallel through mechanisms not represented by visibly distinct application tasks. The description depends on the level of abstraction. The operating arrangement and the processing capabilities are separate from the correctness and performance of a particular execution.
+
+[[Scaling]] concerns how a measure of performance changes when workload or resources change. Merely dividing a computation into independent operations does not establish how much faster any actual implementation will be. The idealized scheduling problem and the measured performance problem are related but distinct.
+
+== Technical explanation: work and span ==
+
+A useful model represents a computation as a directed acyclic graph. Each node is an operation with a stated execution cost, and each directed edge denotes a precedence constraint. An operation may start only after all its prerequisite operations have completed. Unconnected operations do not share a direct dependency merely because they belong to the same program.
+
+Define total work ''W'' as the sum of all operation costs. Define span ''D'' as the greatest summed cost along any directed dependency path. For a schedule running on ''p'' identical processing elements, assuming one element executes at most one of these operations at any instant and no operation is repeated, the elapsed time ''T''<sub>p</sub> satisfies the lower bound
+
+:<math>T_p\geq\max(W/p,D).</math>
+
+The first bound follows from available processing capacity: executing ''W'' units of work requires at least ''W/p'' units of elapsed time. The second follows from precedence; no two operations on a single path can overlap execution. These statements apply to the specified model and costs. For example, three indivisible operations of duration two with no dependencies have work six and span two. With two processors, the bound is three time units, but any schedule requires four because one processor must perform two operations. The maximum of the two bounds is not a guarantee that a feasible schedule reaches that time.<ref name="parworkspan">Massachusetts Institute of Technology (Fall 2018). [https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/543e419bff1ed05b1a649115c24c44b3_MIT6_172F18_lec7.pdf 6.172 Performance Engineering of Software Systems, Lecture 7], slides 20–22, 25–26, work and span model.</ref>
+
+If the model assumes that one processing element can carry out the whole task sequentially with no extra schedule-dependent overhead, ''T''<sub>1</sub> = ''W''. In this case ''W/D'' bounds the achievable speedup regardless of how many elements are available. This ratio describes the modeled computation, not a constant hardware capacity or a measurement of a real program.
+
+== Worked example: completing a fictional catalogue ==
+
+Consider a fictional computation for a museum catalogue. Task A prepares a common list, which takes two time units. Task B uses the list to index titles and takes three time units. Task C uses the list to index dates and takes four time units. These two indexing tasks share no mutable intermediate state. Task D combines their finished results in two time units. Both B and C must finish before D begins.
+
+Assume a task is executed by one processing element at a time, task durations are independent of which element runs them, and the first schedule has no additional overhead. These invented costs are time units, not benchmark observations.
+
+{{#mermaid:
+graph TD
+ A[Prep: 2] --> B[Titles: 3]
+ A --> C[Dates: 4]
+ B --> D[Join: 2]
+ C --> D
+}}
+
+'''Reading the diagram:''' the arrows denote prerequisites in the catalogue computation. Both indexing operations need the prepared list. The join requires both indexing results. Labels give the time units assumed for each task; neither branch indicates a measured performance on an actual computer.
+
+Total work is 2 + 3 + 4 + 2 = 11 time units. The title path takes 2 + 3 + 2 = 7, while the date path takes 2 + 4 + 2 = 8. The span is eight. With a single processing element, executing A, B, C and D in order takes eleven time units. With two elements, A runs from time zero to two; B and C start at time two and finish at times five and six respectively; D starts at time six and finishes at time eight. This is feasible and attains the lower bound max(11/2,8) = 8.
+
+Even with four processing elements the same lower bound is eight. There are only two indexing tasks available in the middle stage, and the others remain constrained by prerequisites. Thus increasing the number of elements beyond two cannot improve this idealized schedule under the stated operation model.
+
+The following table records several scenarios using this same task graph. The last scenario supposes there is a further nonoverlapping coordination delay of one time unit between the end of indexing and the start of D. This additional delay is a hypothesis of the example. It is not a measured communication cost or a general penalty for parallel execution. The lower-bound column preserves the original four-task graph's bound in all rows, before the delay is added.
+
+{{Parallel computing catalogue schedule|order=1|workers=1|mode=Sequential|bound=11|overhead=0|elapsed=11}}
+{{Parallel computing catalogue schedule|order=2|workers=2|mode=Ideal|bound=8|overhead=0|elapsed=8}}
+{{Parallel computing catalogue schedule|order=3|workers=4|mode=Ideal|bound=8|overhead=0|elapsed=8}}
+{{Parallel computing catalogue schedule|order=4|workers=2|mode=Join delay|bound=8|overhead=1|elapsed=9}}
+
+{{#cargo_query:
+ |tables=ParallelComputingCatalogueSchedules
+ |fields=Workers=Workers,ModeText=Scenario,BaseBound=Base bound,ExtraDelay=Extra delay,ElapsedTime=Elapsed time
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative schedules recorded.
+}}
+
+In the two-worker ideal case, speedup relative to the one-worker schedule is 11/8 = 1.375. The two-worker efficiency, speedup divided by worker count, is 11/16 = 0.6875. Four workers yield the same speedup in this model and efficiency 11/32 = 0.34375. With the stipulated delay, the two-worker schedule instead takes nine time units, giving speedup 11/9 ≈ 1.222. The original graph's lower bound still holds; enlarging the model to include the nonoverlapping delay changes the modeled critical path.
+
+This example separates three reasons elapsed time might fail to decrease in proportion to resources: dependency constraints, limited availability of simultaneous work, and additional coordination cost. The numerical values are consequences of the fictional task graph and cannot predict the speedup of unrelated problems.
+
+== Fixed-size and scaled-size performance ==
+
+The idealized fixed-workload model conventionally associated with Amdahl's law separates the one-processor time into an unchanged sequential portion of fraction ''s'' and a remaining portion that can be divided perfectly among ''p'' identical processors. Assume no extra overhead and that the baseline refers to the same total workload. Then the speedup is
+
+:<math>S_p=\frac{1}{s+(1-s)/p}.</math>
+
+If ''s'' = 0.10 and ''p'' = 8, the denominator is 0.10 + 0.90/8 = 0.2125, giving speedup 80/17 ≈ 4.706. For this model, even indefinitely increasing ''p'' cannot exceed speedup 1/''s'' = 10. Gene Amdahl's 1967 discussion emphasizes the restrictions imposed by parts of a computation that remain sequential.<ref name="paramdahl">Gene M. Amdahl (1967). [https://www.cs.cmu.edu/~18742/papers/Amdahl1967.pdf “Validity of the Single Processor Approach to Achieving Large Scale Computing Capabilities,” ''AFIPS Spring Joint Computer Conference'', 483–485], pp. 483–484. DOI: 10.1145/1465482.1465560.</ref> The formula above is the idealized fixed-workload interpretation, not a claimed measurement of any particular historical computer.
+
+A different question asks whether additional processing elements allow a larger computational problem to be addressed in the time available. Gustafson (1988) considered a scaled-workload interpretation in which the problem size can grow with resources.<ref name="pargustafson">John L. Gustafson (1988). [https://web2.qatar.cmu.edu/~msakr/15346-s13/resources/GB/Reevaluating%20Amdahl%27s%20law%20-gustafson.pdf#page=2 “Reevaluating Amdahl’s Law,” ''Communications of the ACM'' 31(5), 532–533], p. 532 and Figure 2 (p. 533). DOI: 10.1145/42411.42415.</ref> For an idealized parallel elapsed time normalized to one, let ''s'' describe the fraction of that parallel time spent doing serial work. The parallel part occupies fraction 1 − ''s'' of that wall-clock time, but would correspond to ''p'' times that work on one processor under perfect divisibility. The scaled speedup is therefore
+
+:<math>S_p=s+p(1-s)=p-s(p-1).</math>
+
+Using ''p'' = 8 and a serial fraction of 0.10 on this ''parallel-time'' baseline gives 7.3. This does not contradict the preceding result of about 4.706: the examples concern different workload comparisons and define their serial fractions relative to different times. One must not substitute the measured single-processor serial fraction into the scaled-workload formula as if it were the specified parallel-time fraction.
+
+The catalogue example is an explicit dependency model. Its critical path arises partly because tasks have unequal durations. The Amdahl and Gustafson equations isolate particular workload assumptions instead. No single equation describes all constraints on measured performance.
+
+== Processing elements and coordination ==
+
+Parallel computing can be realized at different levels of [[Computer architecture|computer architecture]]. Multiple cores in a [[Central processing unit|central processing unit]] can execute work at the same time. A [[Graphics processing unit|graphics processing unit]] can support many related operations organized around its architecture. Distributed systems can carry out different parts of a computation on separate computers. These are possible implementation settings rather than mutually exclusive definitions of the subject. An [[Operating system kernel|operating system kernel]] may schedule processes and threads and manage system resources; the existence of several schedulable activities does not itself establish simultaneous execution.
+
+Shared-memory programming allows threads to coordinate through shared state; it must define how competing accesses interact. A computation that produces the correct result in a sequential execution can be incorrect if simultaneous operations change or read shared state in an order that violates its assumptions. Correctness is thus not a substitute for performance, nor is a low elapsed time a substitute for correctness.
+
+The OpenMP API, version 5.2, specifies directives and runtime facilities for supported languages and describes an execution and memory model for parallel programs.<ref name="paropenmp">OpenMP Architecture Review Board (2021). [https://www.openmp.org/spec-html/5.2/openmpse1.html ''OpenMP Application Programming Interface'', version 5.2], §1.1, scope.</ref> Its scope states that implementations are not required to detect data conflicts, races or deadlocks.<ref name="paropenmp"/> It is an interface specification, not a prediction that any compliant program runs faster on a specified number of workers.
+
+The Message Passing Interface (MPI) specifies communication operations for cooperating processes. It encompasses point-to-point and collective operations among other facilities. That interface defines what the participating processes may communicate and how the operations behave; it does not imply that data on every participating machine can be treated as ordinary shared memory, or that communication latency will be negligible.<ref name="parmpi">MPI Forum (June 5, 2025). [https://www.mpi-forum.org/docs/mpi-5.0/mpi50-report.pdf ''MPI: A Message-Passing Interface Standard'', version 5.0], front matter and scope of point-to-point and collective communication.</ref>
+
+In the catalogue example, it is assumed that both indexing operations need the same prepared input and then return independent results. A different design that made each indexing operation depend on the other's intermediate work would alter the dependency constraints. A design that placed the inputs and workers on different devices might introduce additional transfer or waiting time. These changes would need to be accounted for before comparing their measured performance.
+
+== Performance measurements and limits ==
+
+Elapsed time, amount of useful work completed, resource use and output quality describe different properties of a computation. A benchmark that indicates better throughput may not show a reduction in the waiting time for each job. Similarly, a parallel implementation can produce a result faster by using more resources, without necessarily improving energy consumption or cost.
+
+For fixed-size scaling, compare elapsed time while holding the specified workload constant. For scaled-size comparisons, change workload in a defined way as resources change, such as increasing the number of comparable input records per worker. These answer different questions and should not be treated as directly interchangeable performance numbers. For either, the amount of work, comparison baseline, processor and memory configuration, execution costs, repeatability and result criterion determine how much can be inferred.
+
+A workload can be limited by dependencies, unequal operation durations, data movement, memory contention or coordination. A change in elapsed time after adding processors does not on its own identify which limitation dominates. In the worked example that distinction is known because every modeled operation duration and dependency was declared in advance. In actual measurements, interpreting the corresponding changes requires [[Evidence|evidence]] about the program and its execution environment.
+
+== Semantic relationships ==
+
+* [[Related to::Central processing unit]]
+* [[Related to::Computer architecture]]
+* [[Related to::Operating system kernel]]
+* [[Related to::Graphics processing unit]]
+* [[Related to::Scaling]]
+
+{{#knowledgegraph:nodes=Parallel computing|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+The table records relationships asserted elsewhere in the knowledge base. The links are navigational and descriptive rather than assertions of causality or guarantees of complete coverage.
+
+{{#ask:
+ [[Related to::Parallel computing]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
+
+== References ==
+
+<references />
+
 [[Category:Computer science]]
 [[Category:Technology]]

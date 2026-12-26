@@ -88,6 +88,35 @@ Negative feedback compares observed behavior with a target or reference and acts
 
 Positive feedback can instead reinforce an incorrect state.
 
+=== Worked example: a final check can preserve or repair a draft error ===
+Imagine preparing display labels for 100 classroom artworks. A clerk first copies each artist's card into a draft label. A second pass turns the draft into a final label. Because the second pass starts from the draft, an incorrect name can be copied forward. Where the original card is checked, a draft error can instead be corrected. These counts are invented.
+
+{{#mermaid:graph TD;
+ A["100 labels start in draft"] --> B["80 drafts correct"];
+ A --> C["20 drafts wrong"];
+ B --> D["72 final labels remain correct"];
+ B --> E["8 final labels become wrong"];
+ C --> F["5 final labels are corrected"];
+ C --> G["15 final labels remain wrong"];
+}}
+''The second pass introduces some errors and repairs others.''
+
+For a label picked uniformly from the 100, final correctness is 72/80 = 90% when the draft is correct and 5/20 = 25% when it is wrong. The final correctness rate is <code>(80/100) × (72/80) + (20/100) × (5/20) = 77/100</code>. The first product counts the 72 labels correct at both steps; the second counts the 5 repaired labels. These products use conditional rates, not two marginal accuracies or an assumption that the stages are independent.<ref name="total-probability">Dimitri P. Bertsekas and John N. Tsitsiklis, [https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/d973b10c2587781f86ca4f2aff49098f_MITRES_6_012S18_Textbook.pdf#page=5 ''Introduction to Probability'', selected textbook summary material], §§1.3–1.4, p. 4.</ref>
+
+{{Sequential label outcome row|order=1|draft=Correct|final=Correct|group=80|count=72}}
+{{Sequential label outcome row|order=2|draft=Correct|final=Wrong|group=80|count=8}}
+{{Sequential label outcome row|order=3|draft=Wrong|final=Correct|group=20|count=5}}
+{{Sequential label outcome row|order=4|draft=Wrong|final=Wrong|group=20|count=15}}
+{{#cargo_query:tables=Sequential_Label_Outcomes
+|fields=DraftStatus=Draft status,FinalStatus=Final status,DraftGroupSize=Labels in this draft group,OutcomeCount=Labels with this outcome
+|where=_pageName='Error compounding in sequential systems'
+|order by=CaseOrder ASC
+|limit=4
+|format=table
+}}
+
+The two rows for each draft status share one denominator. Add the outcome counts to get a total, not the repeated denominator values.
+
 == Agent workflows ==
 In an AI-agent trajectory, an early mistaken inference can change:
 
@@ -120,11 +149,17 @@ No single mitigation is universal.
 == Epistemic notes ==
 "Error compounding" is used across several research areas rather than as one perfectly standardized cross-disciplinary construct. The causal pattern is well established: sequential dependence allows prior errors to change future inputs and state distributions. Quantitative growth rates are architecture- and assumption-dependent; claims that error always grows exponentially are unjustified.
 
+== Knowledge graph ==
+[[Related to::Conditional probability|Conditional probability]] distinguishes outcomes for each draft group. [[Related to::Feedback]] can support correction. [[Related to::Distribution shift]] concerns a different issue: how inputs seen later can differ when earlier outputs change.
+
+{{#knowledgegraph:nodes=Error compounding in sequential systems|properties=Related to|depth=1|width=100%|height=350px}}
+
 == References ==
+<references/>
 * [https://proceedings.mlr.press/v15/ross11a.html Stephane Ross, Geoffrey Gordon, and J. Andrew Bagnell, “A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning”, AISTATS 2011.]
 * [https://research.google/pubs/scheduled-sampling-for-sequence-prediction-with-recurrent-neural-networks/ Samy Bengio, Oriol Vinyals, Navdeep Jaitly, and Noam Shazeer, “Scheduled Sampling for Sequence Prediction with Recurrent Neural Networks”, NeurIPS 2015.]
 * Arun Venkatraman, Martial Hebert, and J. Andrew Bagnell, “Improving Multi-Step Prediction of Learned Time Series Models”, AAAI 2015.
-* Florian Schmidt, Stephan Mandt, and Thomas Hofmann, “Generalization in Generation: A closer look at Exposure Bias”, INLG 2019.
+* [https://aclanthology.org/D19-5616/ Florian Schmidt, “Generalization in Generation: A closer look at Exposure Bias”, Workshop on Neural Generation and Translation, 2019.]
 * [https://en.wikipedia.org/wiki/Teacher_forcing Wikipedia — Teacher forcing.] Used as an orientation source to the historical Williams–Zipser literature.
 * [https://www.scholarpedia.org/article/Controlling_chaos Scholarpedia — Controlling chaos.] Used for the general feedback-control orientation that measurement and feedback can alter subsequent trajectories.
 

@@ -9,8 +9,35 @@
 {{:Flash memory/Simple}}
 == Reading depth ==
 [[Flash memory/Simple|Simple]] · [[Flash memory/Technical|Technical]]
+== One new bookmark label, different storage units ==
+
+Imagine changing a bookmark label in a handheld storybook reader that uses managed NAND flash. The app sees one revised label. A storage controller may record the revised data in a different available physical page and associate that page with the same logical location. That does not imply that the page previously used for the label was erased at that moment. In NAND, the region prepared for reuse by erasure is ordinarily a block, which contains multiple pages.<ref name="flash-map">Micron Technology, [https://www.micron.com/about/blog/storage/innovations/real-life-workloads-more-efficient-large-ssd-capacities “Real life workloads allow more efficient data granularity and enable very large SSD capacities”], explanation of the distinction between host logical locations and NAND pages.</ref><ref name="flash-units">Kioxia, [https://www.kioxia.com/en-jp/rd/technology/topics/topics-51.html “Rethinking the erase operation of low-latency SSDs to achieve high throughput and less long latency”], introduction, comparison of page and block operations.</ref>
+
+{{#mermaid:graph TD;
+ A["Host changes one bookmark label"] --> B["Controller maps a logical location"];
+ B --> C["Revised data may occupy a new page"];
+ D["A NAND erase block contains many pages"] --> E["Block reuse is a separate event"];
+}}
+
+A host change is not a physical erase. The label, the program page, and the erase block describe decisions at different layers; a label need not occupy exactly one page, and this example does not say when a particular controller will reuse a block.
+
+{{Flash granularity row|order=1|layer=Host change|unit=Bookmark label|meaning=The item the app sees being changed}}
+{{Flash granularity row|order=2|layer=NAND programming|unit=Page|meaning=The physical unit illustrated for recording revised data}}
+{{Flash granularity row|order=3|layer=NAND block reuse|unit=Erase block|meaning=A group of pages treated together for erasure}}
+
+{{#cargo_query:tables=Flash_Granularity_Examples
+|fields=StorageLayer=Layer,UnitLabel=Unit,Interpretation=What the unit describes
+|where=_pageName='Flash memory'
+|order by=CaseOrder ASC
+|limit=3
+|format=table
+}}
+
 == Semantic connections ==
 [[Related to::Computer architecture|Computer architecture]] · [[Related to::Semiconductor|Semiconductor]] · [[Related to::Operating system|Operating system]]
+
+{{#knowledgegraph:nodes=Flash memory|properties=Related to|depth=1|width=100%|height=350px}}
+
 == References ==
 <references/>
 

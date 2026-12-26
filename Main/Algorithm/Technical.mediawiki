@@ -64,7 +64,22 @@ An online algorithm receives input incrementally and acts before all future inpu
 == Representation and implementation ==
 An algorithm can be represented by pseudocode, mathematical definitions, state machines, flowcharts, control tables, or executable code. Implementation introduces additional details such as concrete [[Data structure/Technical|data structures]], memory layout, concurrency primitives, numerical representation, and machine architecture.
 
+== Correctness attaches to the specified input set ==
+A proof can show that a program computes the intended output for all inputs obeying its preconditions; it cannot authorize dropping those preconditions. The [[Shortest path problem/Technical|shortest-path counterexample]] isolates that distinction: finalizing the least tentative cost is justified for nonnegative weights, but a later negative edge can invalidate it. Different algorithms can satisfy the same input–output specification with different intermediate states or cost.<ref>Yuri Gurevich (2000), [https://doi.org/10.1145/343369.343384 ''Sequential Abstract-State Machines Capture Sequential Algorithms''], ''ACM Transactions on Computational Logic'' 1(1):77–111.</ref><ref>Edsger W. Dijkstra (1959), [https://doi.org/10.1007/BF01386390 ''A Note on Two Problems in Connexion with Graphs''], ''Numerische Mathematik'' 1:269–271, Problem 2.</ref>
+
+{{#mermaid:graph TD;
+ A[Input satisfies preconditions] --> B[Invariant holds initially];
+ B --> C[Each step preserves the invariant];
+ C --> D[At termination invariant implies result];
+ A --> E[Separate argument proves termination];
+ D --> F[Total correctness];
+ E --> F;
+}}
+
+'''Reading the diagram:''' a proof of the conditional result at termination is not by itself a proof that termination occurs.
+
 == References ==
+<references />
 * Paul E. Black, NIST DADS, "algorithm".
 * Cormen et al., ''Introduction to Algorithms'', 4th ed. (2022), ISBN 9780262046305.
 * Yuri Gurevich (2000), "Sequential Abstract-State Machines Capture Sequential Algorithms", DOI: 10.1145/343369.343384.

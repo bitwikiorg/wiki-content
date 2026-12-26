@@ -1,17 +1,16 @@
-{{Source status|status=Wave 2 compiled article|note=Public KR logic-family concept grounded in the Description Logic Handbook and OWL semantics.}}
 {{Knowledge object
  |title=Description logic
  |entity_type=Concept
  |domain=Computer science, Mathematics
  |status=Established
- |provenance=V2 public corpus; Wave 2 compiled context
+ |provenance=The Description Logic Handbook, chapter 2; W3C OWL 2 Direct Semantics
 }}
 {{Reading depth|base=Description logic|current=Core}}
 
 = Description logic =
 
 == Overview ==
-'''Description logics''' ('''DLs''') are a family of logic-based [[Knowledge representation|knowledge-representation]] formalisms used to describe concepts/classes, relations/roles and individuals while supporting well-defined automated reasoning tasks.
+'''Description logics''' ('''DLs''') are a family of logic-based [[Knowledge representation|knowledge-representation]] formalisms used to describe concepts/classes, relations/roles and individuals while supporting well-defined automated reasoning tasks.<ref name="dl-basics">Franz Baader and Werner Nutt, [https://doi.org/10.1017/CBO9780511711787.004 “Basic Description Logics”], in The Description Logic Handbook, second edition (2007), chapter 2, pp. 47–104.</ref>
 
 Description logics influenced ontology languages such as [[Web Ontology Language|OWL]].
 
@@ -90,11 +89,32 @@ Reasoners can compute subclass hierarchies by testing subsumption.
 This process is often called classification.
 
 == Satisfiability ==
-A concept is satisfiable if it can have at least one instance in some model of the ontology.
+An ontology is consistent if it has at least one model: an interpretation that satisfies all its axioms. A class is satisfiable relative to that ontology if there is a model in which the class has at least one member. An ontology can have a model even if one of its classes must be empty in every model.<ref name="owl-semantics">W3C, [https://www.w3.org/TR/2012/REC-owl2-direct-semantics-20121211/ ''OWL 2 Web Ontology Language Direct Semantics'', second edition] (2012), §2.2.3 Table 4 (class expressions), §2.3.1 Table 5 (class axioms), §2.3.6 Table 10 (assertions), and §2.5 (inference problems).</ref>
 
-An ontology is consistent if its axioms have at least one model.
+=== Worked example: an empty class versus no model ===
+A fictional museum keeps originals and replicas disjoint. Suppose its ontology nevertheless requires any member of the class <code>TravelingOriginal</code> to be both an original and a replica. In description-logic notation, the three rules are:
 
-A contradictory set of axioms can make a class unsatisfiable even when no individual has been asserted to belong to it.
+<pre>
+TravelingOriginal ⊑ Original
+TravelingOriginal ⊑ Replica
+Original ⊓ Replica ⊑ ⊥
+</pre>
+
+Here <code>⊥</code> denotes the empty class. The rules force <code>TravelingOriginal</code> to be empty, but they do not make the ontology inconsistent. One model has two objects: <code>u</code> is original only, <code>v</code> is replica only, and neither is a traveling original.
+
+Now add the assertion <code>TravelingOriginal(item7)</code>. Its referent would have to belong to both disjoint classes. No choice of referent can satisfy that requirement, so the augmented ontology has no model. The first case is not just missing information: the rules already rule out a member.<ref name="owl-semantics"/>
+
+{{#mermaid:graph TD;
+    A["Class must be empty"]
+    B["Just these rules"]
+    C["Assert a member"]
+    D["A model exists"]
+    E["No model exists"]
+    A --> B
+    A --> C
+    B --> D
+    C --> E
+}}
 
 == Instance checking ==
 Instance checking asks whether:
@@ -131,7 +151,7 @@ Language design therefore balances:
 == Historical lineage ==
 DLs developed from semantic-network and frame-based systems such as KL-ONE.
 
-Early systems exposed ambiguity in informal "is-a" and slot inheritance.
+KL-ONE made notions such as roles, inheritance and instantiation more explicit than in earlier representation systems.<ref name="klone">Ronald J. Brachman and James G. Schmolze, [https://doi.org/10.1207/s15516709cog0902_1 “An Overview of the KL-ONE Knowledge Representation System”], Cognitive Science 9(2), 171–216 (1985), p. 172.</ref>
 
 DL research responded by giving concept languages explicit logical semantics and reasoning procedures.
 
@@ -145,10 +165,13 @@ Description logics provide much of the formal theory behind these language choic
 == Epistemic notes ==
 A description-logic reasoner proves consequences relative to its axioms and semantics. It does not determine whether those axioms correctly describe the real domain.
 
+== Semantic relationships ==
+[[Related to::Knowledge representation| ]]
+[[Related to::Web Ontology Language| ]]
+{{#knowledgegraph:nodes=Description logic|properties=Related to|depth=1|width=100%|height=350px}}
+
 == References ==
-* Franz Baader et al. (eds.), ''The Description Logic Handbook'', Cambridge University Press.
-* W3C, ''OWL 2 Direct Semantics''.
-* Ronald J. Brachman and James G. Schmolze, "An Overview of the KL-ONE Knowledge Representation System", ''Cognitive Science'' 9(2), 171–216 (1985).
+<references />
 
 [[Category:Computer science]]
 [[Category:Mathematics]]

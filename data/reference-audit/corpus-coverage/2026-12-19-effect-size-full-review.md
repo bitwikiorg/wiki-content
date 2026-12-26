@@ -1,0 +1,9 @@
+# Effect size: article-by-article review
+
+## Scope and sourcing
+The edit preserves the baseline explanation and adds a hypothetical example of why increasing precision is different from increasing an estimated effect. Two separate balanced proofreading comparisons have identical hypothetical means 52 and 50 rubric points and within-group sample standard deviations of 4. Both estimate +2 points and standardized d = 0.50. Assuming independent normal observations and common variance, using 16 or 64 observations per group yields raw two-sided 95% intervals [−0.89, +4.89] and [+0.60, +3.40] points, respectively. Both include the predeclared +3-point practical threshold. Only the larger example excludes zero. Nothing here reports real outcomes or asserts a causal effect. Lakens 2013 equation 1 supports the standardized estimator, and NIST TN 2106 §3.1.2.1 p. 29 supports the pooled interval; the independent reviewer reproduced the numbers and limitations.
+
+The 69-row comparator includes 10 exact (including structured identity and derived reporting), 7 narrower, 2 broader, 4 adjacent, 36 bounded unconfirmed, 9 held and 1 excluded. Language editions were checked separately. Estimator-specific sources do not replace the general topic, and narrow product or power contexts do not establish actual effect magnitude. Scoped citations and source occurrences preserve the verified original locators; no adoption of universal thresholds or claims of global absence.
+
+## Post-reset acceptance: Effect size
+Separate native checks cover the reader-facing Mermaid diagram, semantic properties and RDF, the clickable KnowledgeGraph, and two real owner-scoped Cargo rows in a reader-facing table. The protected variants and pinned dependencies are unchanged. Test evidence is for private compatibility only, not production parity. The exact draft scope does not include a shared or live change.

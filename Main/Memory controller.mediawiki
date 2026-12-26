@@ -2,19 +2,67 @@
  |title=Memory controller
  |entity_type=Technology
  |domain=Computer science, Electronics, Engineering
- |provenance=JEDEC JESD79-5 and Mutlu and Moscibroda (2007)
+ |provenance=Mutlu and Moscibroda (2007); inherited reading-depth sources
 }}
+{{Reading depth|base=Memory controller|current=Core}}
+
 <onlyinclude>{{:Memory controller/Simple}}</onlyinclude>
 
 == Read at another depth ==
 * [[Memory controller/Simple|Simple]]
 * [[Memory controller/Technical|Technical]]
 
+== From a request to a command ==
+Some processors integrate the memory controller that transfers data to and from DRAM and manages device maintenance.<ref name="intel">Intel, [https://cdrdv2-public.intel.com/819636/819636_Intel_Core_Ultra_Proc_PS_Datasheet__Rev001.pdf#page=166 ''Intel Core Ultra Processor PS Series Datasheet''], rev. 001, §18.1, Integrated Memory Controller.</ref> A memory controller can receive more than one request for [[Related to::Computer memory|computer memory]]. A request might be pending even when the next command needed for it cannot yet be issued. For [[Related to::Dynamic random-access memory|DRAM]], the scheduler tracks pending requests and the state of the memory resources, then chooses among commands permitted by the timing rules. A priority rule resolves a choice; it does not make an otherwise unavailable command legal.<ref name="mutlu">Onur Mutlu and Thomas Moscibroda (2007), [https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/MICRO2007.pdf “Stall-Time Fair Memory Access Scheduling for Chip Multiprocessors”], ''40th IEEE/ACM International Symposium on Microarchitecture'', §§2.2–2.5 and §6.2; [https://doi.org/10.1109/MICRO.2007.21 DOI].</ref>
+
+{{#mermaid:
+flowchart TD
+ A["Queue"] --> B["Check commands"]
+ B -->|None| C["Wait"]
+ C --> B
+ B -->|Available| D["Choose"]
+ D --> E["Issue"]
+ E -->|More work| B
+}}
+'''Reading the diagram:''' Requests wait in a queue. The controller checks what the device can accept, then uses its scheduling rule to choose among legal commands. If none is available, it keeps the work pending. Issuing one command does not necessarily complete the whole request.
+
+== Worked example: same work, different waits ==
+Imagine one service lane with four requests ready at time zero, two each from requesters A and B. Each request takes one abstract time unit, with no overlap, gaps, or overhead. Compare a grouped order (A1, A2, B1, B2) with an alternating order (A1, B1, A2, B2). A request's wait is the time before service begins, not the time to completion.
+
+{{Memory controller toy queue row|order=1|policy=Grouped|requester=A|first=0|second=1}}
+{{Memory controller toy queue row|order=2|policy=Grouped|requester=B|first=2|second=3}}
+{{Memory controller toy queue row|order=3|policy=Alternating|requester=A|first=0|second=2}}
+{{Memory controller toy queue row|order=4|policy=Alternating|requester=B|first=1|second=3}}
+{{#cargo_query:tables=Memory_Controller_Toy_Queue
+ |fields=RuleName=Schedule,RequesterName=Requester,FirstWait=First wait,SecondWait=Second wait
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+}}
+
+Both orders finish all four requests at time 4. Across all requests, average wait stays 1.5 units and the longest wait stays 3. But A and B's average waits change from 0.5 and 2.5 units to 1 and 2 respectively: their gap shrinks from 2 units to 1. B waits less on average and A waits more. The same overall rate and mean can hide that difference, and a smaller gap does not mean every request improved.
+
+This is an invented example, not a DRAM timing model, a measured result, or a recommendation to alternate requests. Real commands can overlap or have different timing constraints. Mutlu and Moscibroda distinguish aggregate system throughput from fairness across threads; their fairness comparison uses memory-related slowdown relative to running alone, not the mean-wait gap used here.<ref name="mutlu" />
+
 == Related subjects ==
-* [[Dynamic random-access memory]]
-* [[Computer memory]]
-* [[Cache memory]]
-* [[High-bandwidth memory]]
+* [[Cache memory]] can serve some accesses without sending them to the main-memory controller.
+* [[High-bandwidth memory]] is a memory technology with a different interface from conventional DDR memory; the controller still has to organize requests and honor the applicable device constraints.
+
+== Knowledge graph ==
+{{#knowledgegraph:nodes=Memory controller|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+{{#ask:
+ [[Related to::Memory controller]]
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic links are recorded in this index.''
+}}
+
+== References ==
+<references />
+
 [[Category:Computer science]]
 [[Category:Electronics]]
 [[Category:Engineering]]

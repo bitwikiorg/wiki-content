@@ -4,68 +4,74 @@
  |entity_type=Concept
  |domain=Computer science, Mathematics, Science
  |status=Established
- |provenance=V2 public corpus; Wave 7 compiled context
+ |provenance=Cawley and Talbot (2010); Varma and Simon (2006)
 }}
-{{Reading depth|base=Model selection bias|current=Core}}
+{{Reading depth|base=Model selection bias}}
 
 = Model selection bias =
 
 == Overview ==
-'''Model selection bias''' occurs when a model, hyperparameter setting, feature set, or other configuration is chosen because it performs best on a noisy finite-sample selection criterion, causing the selected score to overestimate future performance.
+'''Model selection bias''' is a distortion that can arise when a noisy performance estimate helps choose a model or configuration and is then reported as if it were an independent evaluation of that choice. A winning validation score reflects both the quality of the candidate and the particular sample on which it won. The favorable score can be too high for a measure such as accuracy, or too low for a measure such as error.<ref name="cawley-criterion">Gavin C. Cawley and Nicola L. C. Talbot (2010), [https://www.jmlr.org/papers/volume11/cawley10a/cawley10a.pdf#page=8 On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation], ''Journal of Machine Learning Research'' 11:2079–2107, §4.1, p. 2086.</ref>
 
-It is a form of adaptive overfitting to the model-selection process.
+The effect can occur even when each fixed candidate's validation estimate is unbiased and no test labels were used in training. A search over model families, hyperparameters or feature sets can adapt to noise in the selection criterion. A small or noisy validation sample, or repeated changes in response to validation scores, can leave more opportunity for this.<ref name="cawley-criterion" /> The same distinction applies to a benchmark leaderboard: if it guides development, its scores are selection feedback, not an untouched final test. The number of candidates alone does not determine the bias; how their estimation errors move together matters, as the worked example shows.
 
-== Selection over many candidates ==
-Suppose many candidate systems have similar true performance but noisy validation estimates.
+== Worked example: two classifiers with equal true loss ==
+Suppose two fictional museum-label classifiers, A and B, each have a true error rate of 20% on new items from the same population. Each classifier's validation error is equally likely to be 10% (low) or 30% (high). An evaluator picks the lower error and breaks ties by a fixed rule. The following table varies only the dependence between the validation errors. It lists the four possible pairs of displayed outcomes, marking impossible pairs with zero chance.
 
-Selecting the highest observed score tends to select both genuine quality and favorable noise.
+{{Model selection bias case row|order=1|pair=Low / Low|min=10|independent=25|shared=50}}
+{{Model selection bias case row|order=2|pair=Low / High|min=10|independent=25|shared=0}}
+{{Model selection bias case row|order=3|pair=High / Low|min=10|independent=25|shared=0}}
+{{Model selection bias case row|order=4|pair=High / High|min=30|independent=25|shared=50}}
+{{#cargo_query:
+ |tables=ModelSelectionBiasCases
+ |fields=Pair=Pair,MinimumLoss=Min (%),IndependentChance=Independent (%),SharedChance=Shared (%)
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+}}
 
-The selected validation score is therefore optimistic on average.
+* '''Independent noise:''' the winning validation error is 10% in three of four equally likely cases. Its expected value is (10 + 10 + 10 + 30) / 4 = 15%, five percentage points below the true 20%.
+* '''Shared noise:''' A and B always move together, so the winning error is 10% or 30% with equal probability. Its expected value is (10 + 30) / 2 = 20%. In this case, selection cannot favor one candidate because of an error difference.
 
-== Validation overfitting ==
-The effect becomes stronger when:
+Each individual estimate averages to 20% under both assumptions, and the true error of whichever candidate wins remains 20%. The 15% is a repeated-sampling average in the independent-noise example, not a promise about any particular observed score or the size of bias in a real search. A fresh independent test drawn from the stipulated population can yield a different finite-sample result even when it estimates the same 20% target.
 
-* many configurations are tried;
-* validation data are small or noisy;
-* researchers repeatedly inspect results;
-* the search process adapts to prior validation outcomes;
-* benchmark leaderboards are used as development feedback.
+== Separate choosing from measuring ==
+Use a [[Related to::Validation set|validation set]] to guide choices and an independent [[Related to::Test set|test set]] to assess a frozen choice. If test scores lead to another change, the test has begun to play the validation role. A new independent evaluation can then assess the revised procedure. Prespecifying candidate comparisons where possible and reporting the search scope, data splits and uncertainty help readers tell what was actually evaluated.<ref name="cawley-evaluation">Cawley and Talbot (2010), [https://www.jmlr.org/papers/volume11/cawley10a/cawley10a.pdf#page=24 On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation], §5.3, pp. 2102–2103.</ref> A method proposed by Tibshirani and Tibshirani estimates a correction to the minimum observed cross-validation error; it does not make a reused score independent.<ref name="tibshirani">Ryan J. Tibshirani and Robert Tibshirani (2009), [https://tibshirani.su.domains/ftp/AOAS224.pdf#page=3 A bias correction for the minimum error rate in cross-validation], ''Annals of Applied Statistics'' 3(2):822–829, §§1–3 (especially pp. 824–825). [https://doi.org/10.1214/08-AOAS224 DOI: 10.1214/08-AOAS224].</ref>
 
-== Avoidance ==
-Approaches include:
+When a separate final test is unavailable, '''nested cross-validation''' repeats the full selection procedure inside each outer training partition. Inner splits choose settings using only that partition. Refit using the chosen settings on the outer training data, then score on the corresponding untouched outer holdout. Under appropriate sampling and split assumptions, the outer scores estimate the performance of the procedure that makes and fits the choice. They are not the inner best score and do not establish the exact future error of a single model fitted to all data.<ref name="varma">Sudhir Varma and Richard Simon (2006), [https://brb.nci.nih.gov/techreport/Varma-Simon-CrossValid.pdf#page=3 Bias in error estimation when using cross-validation for model selection], ''BMC Bioinformatics'' 7:91, Methods and Discussion. [https://doi.org/10.1186/1471-2105-7-91 DOI: 10.1186/1471-2105-7-91].</ref><ref name="cawley-evaluation" />
 
-* independent final testing;
-* nested cross-validation;
-* fresh validation data;
-* correction for multiple/adaptive comparisons;
-* prespecified model-selection procedures;
-* reporting uncertainty and search scope.
+{{#mermaid:
+graph TD
+ S["Outer split"] --> T["Outer train"]
+ T --> U["Tune inside"]
+ U --> R["Refit"]
+ R --> E["Evaluate"]
+ S --> H["Outer holdout"]
+ H --> E
+}}
 
-== Relation to selection bias ==
-[[Selection bias]] in statistics concerns how observations enter a sample or analysis.
+'''Reading the diagram:''' Tuning and refitting use outer training data; the outer holdout is used only to evaluate the fitted choice. The scikit-learn example illustrates this division with an inner parameter search and a distinct outer scoring loop.<ref name="sklearn-example">The scikit-learn developers, [https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html#nested-versus-non-nested-cross-validation Nested versus non-nested cross-validation], example explanation and inner and outer loops.</ref>
 
-Model selection bias concerns choosing among candidate models/configurations based on noisy performance estimates.
-
-The terms are related only at a broad statistical level.
+Nesting does not fix a poor match between evaluation and intended use. For example, if there are several images per artifact and the goal is to classify ''new artifacts'', split by artifact so views of the same one do not cross between training and evaluation.<ref name="sklearn-groups">The scikit-learn developers, [https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data Cross-validation iterators for grouped data], §3.1.2.4.</ref> Nested results can still be affected by the outer training size, the match between sampled data and the target population, and changes prompted by outer scores.<ref name="varma" /><ref name="cawley-evaluation" />
 
 == Related concepts ==
-[[Validation set]], [[Test set]], [[Overfitting]], [[Selection bias]], [[Benchmark contamination]], and [[Generalization (machine learning)]] distinguish the main evaluation failures.
+[[Selection bias]] in sampling concerns how observations enter a sample or analysis; the selection here is among model configurations, not among observations. Model selection bias can arise from [[Overfitting|overfitting]] a selection criterion even when none of the fitted candidates overfits its training data. [[Benchmark contamination]] concerns compromised evaluation examples. These are distinct reasons that a reported score may not reflect [[Generalization (machine learning)|generalization]] on the intended data.<ref name="cawley-criterion" />
 
-== Why a best-of-many score is optimistic ==
-Suppose twenty configurations have similar true performance but each produces a noisy validation estimate. Selecting the largest observed estimate tends to select both good performance and favorable sampling noise. The resulting estimate may therefore exceed the selected configuration's expected score on genuinely new data. This can occur even when no test labels are used to train the model.
+== Knowledge graph ==
+{{#knowledgegraph:nodes=Model selection bias|properties=Related to|depth=1|width=100%|height=350px}}
 
-== Evaluation design ==
-A nested cross-validation procedure performs hyperparameter optimization inside each outer training fold, then scores the chosen fit on the corresponding untouched outer fold. This evaluates a model-selection procedure rather than reusing its selection score as an independent estimate. [[Related to::Validation set|Validation data]] can guide selection; final evaluation must reflect all adaptation that occurred.
-
-== Residual uncertainty ==
-Cawley and Talbot show that variance in model-selection criteria can materially affect reported comparisons. Nested procedures help but do not cure nonrepresentative datasets, correlated subjects or adaptive reuse of outer scores. Report the search scope and uncertainty rather than a single selected score without its procedure.
+{{#ask:
+ [[Related to::Model selection bias]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relations recorded.''
+}}
 
 == References ==
-* [https://www.jmlr.org/beta/papers/v11/cawley10a.html Cawley & Talbot (2010), “On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation”, ''JMLR'' 11:2079–2107.]
-* [https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html scikit-learn — Nested versus Non-nested Cross-validation.]
-
-* Cawley & Talbot, “On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation”, ''JMLR'' 11 (2010), 2079–2107.
-* model-selection and nested-cross-validation literature.
+<references />
 
 [[Category:Computer science]]
 [[Category:Mathematics]]

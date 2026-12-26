@@ -3,7 +3,7 @@
  |entity_type=Concept
  |domain=Computer science, Engineering
  |status=Established
- |provenance=RISC-V ISA specification, Berkeley BOOM implementation documentation, and peer-reviewed speculative-execution research; design-specific behavior requires implementation evidence
+ |provenance=RISC-V ISA specification, Berkeley BOOM implementation documentation, and MIT 6.004 pipeline teaching material
 }}
 
 '''Reading versions:''' [[Microarchitecture/Simple|Simple]] · [[Microarchitecture/Technical|Technical]]
@@ -12,8 +12,36 @@
 
 {{:Microarchitecture/Simple}}
 
+== Compare the contract and the schedule ==
+The [[Computer architecture|architectural contract]] and the hardware schedule answer different questions: which results must the processor provide, and how does it organize the work? Holding the instruction rules fixed does not hold the timing or the internal organization fixed.<ref name="riscv"/> For example, BOOM documents one family of RISC-V implementations, not a pipeline required by RISC-V.<ref name="boom"/>
+
+Suppose 100 independent instructions each require five stages, each stage taking the same amount of time. A serial schedule starts the next instruction only after the current one finishes: 100 × 5 = 500 elapsed stage-times. An ideal pipeline starts one instruction each stage-time. The first finishes at the end of step 5 and the last at the end of step 104. This assumes no dependencies, stalls, or inter-stage overhead. MIT's pipeline lesson distinguishes the latency of one instruction from the rate at which completed instructions emerge; these particular counts are a classroom example, not measurements.<ref name="mit-pipeline">MIT 6.004, Spring 2017, [https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c15/c15s1/ ''15.1 Annotated Slides''], “Pipelined Beta,” introduction to pipeline overlap and the five stages.</ref>
+
+{{#mermaid:
+flowchart TD
+  A["Five stages"] --> B["No overlap"]
+  B --> C["500 elapsed"]
+  A --> D["Ideal overlap"]
+  D --> E["104 elapsed"]
+}}
+'''Reading the diagram:''' Both schedules do 500 stages of work and each instruction takes five stage-times from start to finish. Overlap reduces elapsed time for the batch, not the work or the latency of one instruction.
+
+{{Microarchitecture schedule row|order=1|schedule=Serial|elapsed=500|latency=5|work=500}}
+{{Microarchitecture schedule row|order=2|schedule=Ideal pipeline|elapsed=104|latency=5|work=500}}
+{{#cargo_query:tables=Microarchitecture_Schedules
+ |fields=Schedule,Elapsed=Elapsed stage-times,Latency=Per-item latency,Work=Total stage work
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+}}
+
+To compare two fixed-frequency executions, divide the elapsed cycles by the clock rate. The hypothetical execution above with 2 billion cycles at 2 GHz takes 1 second; 6 billion cycles at 3 GHz takes 2 seconds. A higher clock rate does not settle the comparison when the required cycle counts differ. Do not substitute the normalized stage-times in the table for measured processor cycles.
+
 == Canonical semantic relationships ==
 [[Related to::Computer architecture]] · [[Related to::Compiler]] · [[Related to::Operating system]] · [[Related to::Computational complexity]]
+
+== Knowledge graph ==
+{{#knowledgegraph:nodes=Microarchitecture|properties=Related to|depth=1|width=100%|height=350px}}
 
 == Incoming semantic relationships ==
 {{#ask:

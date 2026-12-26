@@ -1,29 +1,157 @@
-A '''random walk on a graph''' is a sequence of vertices in which each step follows a probability rule based on the current vertex. For the simple random walk on a finite undirected graph, the next vertex is chosen uniformly among the current vertex's neighbors. More general walks can weight the choices differently or allow the walker to stay put. This article uses undirected graphs and a row-vector convention for probability distributions.<ref name="doyle">Peter G. Doyle and J. Laurie Snell, [https://arxiv.org/abs/math/0001057 ''Random Walks and Electric Networks''], Mathematical Association of America (1984); reissued at arXiv:math/0001057.</ref>
+{{Source status|status=Source-grounded synthesis|note=Finite undirected graph walks, stationary distributions and exact hypothetical examples.}}
+{{Knowledge object
+ |title=Random walk on a graph
+ |entity_type=Concept
+ |domain=Mathematics, Computer science
+ |status=Established
+ |provenance=Doyle and Snell; Levin, Peres and Wilmer; Chandra et al.; Chung
+}}
 
-== Transition and stationary probabilities ==
-Suppose there are no self-loops. For nonnegative symmetric edge weights ''w''<sub>ij</sub>, let ''d''<sub>i</sub> be the sum of the weights incident on ''i'', and assume that every weighted degree ''d''<sub>i</sub> is positive. An edge of weight zero does not provide a possible step. Write ''P''<sub>ij</sub> = ''w''<sub>ij</sub>/''d''<sub>i</sub> for the probability of going from ''i'' to ''j''. Every row of ''P'' sums to 1. If ''p''<sub>t</sub> is a row vector describing the [[Probability distribution|probability distribution]] at step ''t'', then ''p''<sub>t+1</sub> = ''p''<sub>t</sub>''P''. For the unweighted simple walk, set each edge weight to 1.<ref name="doyle" />
+= Random walk on a graph =
 
-A distribution π is stationary if π''P'' = π. For the walk above, one stationary distribution is π<sub>i</sub> = ''d''<sub>i</sub>/∑<sub>j</sub> ''d''<sub>j</sub>. This works because π<sub>i</sub>''P''<sub>ij</sub> = ''w''<sub>ij</sub>/∑<sub>k</sub> ''d''<sub>k</sub> = π<sub>j</sub>''P''<sub>ji</sub>; the flow in one direction balances the reverse flow. If the positive-weight graph is connected, this distribution is unique. Existence of a stationary distribution does not by itself guarantee convergence to it from every start.<ref name="doyle" />
+== Overview ==
 
-== Worked example: a three-leaf star ==
-Take an unweighted star with center ''o'' and leaves ''a'', ''b'', and ''c''. In that order, starting at the center gives these distributions:
+A '''random walk on a graph''' is a sequence of visited vertices in which the next visit is selected according to a probability rule for the current vertex. In a simple random walk on an undirected graph, every neighbor is equally likely to be the next vertex. A weighted walk can instead assign unequal probabilities to these choices. For example, if a vertex is joined to two others by edges of weights one and two, the corresponding choices have probabilities one third and two thirds. The mathematical walk is distinct from a particular observed record of movement.<ref name="doyle">Peter G. Doyle and J. Laurie Snell, [https://arxiv.org/pdf/math/0001057 Random Walks and Electric Networks], Mathematical Association of America (1984), arXiv version 3.02 (2000), §1.3.1, pp. 29–33, including Exercise 1.3.2.</ref>
 
-<pre>
-Step 0: (1, 0,   0,   0)
-Step 1: (0, 1/3, 1/3, 1/3)
-Step 2: (1, 0,   0,   0)
-</pre>
+The probability of the next step depends on the current vertex. The graph describes which steps are possible; the transition rule describes how probable those steps are. A distribution of positions after many steps, the time until a specified vertex is first reached, and the expected duration of a round trip are different questions about that rule. The following treatment uses finite connected undirected graphs with positive symmetric edge weights, no self-loops in the ordinary walk, and unit-length discrete steps.
 
-Every leaf leads back to the center, so the distributions alternate. The degree-based stationary distribution is (1/2, 1/6, 1/6, 1/6); it is unchanged by a step even though the center-start distribution never approaches it. The graph is bipartite, and this walk has period two. A ''lazy'' walk instead stays put with probability 1/2 and otherwise takes one ordinary step. Its matrix is (''I'' + ''P'')/2. It keeps the same stationary distribution and eliminates period-two alternation. On the finite connected graph, its step distributions converge to the stationary distribution.<ref name="doyle" />
+== Transition probabilities ==
+
+Let <math>w_{ij}=w_{ji}</math> be the weight joining vertices i and j, with zero denoting the absence of an edge. Define the weighted degree as the sum of the incident weights:
+
+:<math>d_i=\sum_j w_{ij}>0.</math>
+
+The transition probability from i to j is
+
+:<math>P_{ij}=\frac{w_{ij}}{d_i}.</math>
+
+Every row of P sums to one. Even though the edge weights are symmetric, the transition matrix need not be symmetric, because the denominator depends on the source vertex. With all edge weights equal to one, the definition reduces to choosing uniformly among the current vertex's neighbors.<ref name="doyle"/>
+
+This walk is a particular [[Markov chain]]: under its specified rule, the distribution of the next vertex given the present vertex does not depend additionally on the earlier sequence. Using a row vector for a [[Probability distribution|probability distribution]] over the vertices, its update after one step is
+
+:<math>p_{t+1}=p_tP.</math>
+
+This describes the evolution of the distribution, not the unique trajectory of an individual walker. It assumes the same matrix at each step. A graph with additional time-dependent or history-dependent rules does not automatically satisfy this model.<ref name="lwp">David A. Levin, Yuval Peres and Elizabeth L. Wilmer, [https://www.stat.berkeley.edu/~aldous/260-FMIE/Levin-Peres-Wilmer.pdf Markov Chains and Mixing Times], first-edition author text, university-hosted PDF, §§1.3–1.6, theorem 4.9, §9.1 eq. 9.1 and §10.3 proposition 10.6, eq. 10.8.</ref>
+
+== Stationarity is not convergence ==
+
+A distribution <math>\pi</math> is stationary when <math>\pi P=\pi</math>: if the walk begins with that distribution, it has the same distribution after each step. Write <math>V=\sum_i d_i</math> for twice the sum of undirected edge weights. For the ordinary walk above,
+
+:<math>\pi_i=\frac{d_i}{V}.</math>
+
+This follows because the mass flowing across each edge in one direction equals the mass flowing the other way:
+
+:<math>\pi_i P_{ij}=\frac{w_{ij}}{V}=\pi_j P_{ji}.</math>
+
+Summing over source vertices proves stationarity. The equation is called detailed balance. Connectedness of the positive-weight graph makes the finite chain irreducible, and this stationary distribution is unique. Uniqueness alone does not imply convergence from each starting vertex: a periodic chain can continue alternating among sets of vertices.<ref name="doyle"/><ref name="lwp"/>
+
+=== Worked example: a three-leaf star ===
+
+Take a star with center o and leaves a, b and c, with each undirected edge weight one. The order of components in each probability vector is (o, a, b, c). Starting at the center gives:
+
+{| class="wikitable"
+! Step !! Distribution
+|-
+| 0 || (1, 0, 0, 0)
+|-
+| 1 || (0, 1/3, 1/3, 1/3)
+|-
+| 2 || (1, 0, 0, 0)
+|}
+
+Each leaf has only one neighbor, so the next distribution after step two is again the step-one distribution. All returns to a vertex occur at even step counts, and a return in two steps is possible. This is a connected chain of period two. Its stationary probability vector is (1/2, 1/6, 1/6, 1/6), obtained by dividing the degrees (3, 1, 1, 1) by six. The center-start distributions do not converge to this vector even though it is unchanged by the transition matrix.
+
+A '''lazy walk''' modifies the ordinary step rule: with probability one half the walk remains at its current vertex; otherwise it makes one ordinary step. Its matrix is
+
+:<math>Q=\frac{I+P}{2}.</math>
+
+The same stationary vector is retained, since <math>\pi Q=(\pi+\pi P)/2=\pi</math>. Positive self-transition probabilities eliminate the period-two obstruction while connectivity is preserved. The finite irreducible aperiodic chain therefore converges to its stationary distribution. In this particular star, with the particular starting vertex o, the lazy walk already has distribution (1/2, 1/6, 1/6, 1/6) after one step. This exact one-step result is not a general property of lazy walks.<ref name="lwp"/>
+
+== Worked example: weighted path ==
+
+Use the same hypothetical three-vertex path as in [[Graph Laplacian#Worked example|Graph Laplacian's worked example]]: a–b has weight one and b–c has weight two. The weighted degrees are (1, 3, 2), so the stationary distribution is (1/6, 1/2, 1/3). All nonzero one-step transition probabilities are listed below; unlisted pairs have zero probability. The records concern the ordinary, non-lazy walk.
+
+{{Random walk path illustration|order=1|from=a|to=b|weight=1|degree=1|probability=1}}
+{{Random walk path illustration|order=2|from=b|to=a|weight=1|degree=3|probability=1/3}}
+{{Random walk path illustration|order=3|from=b|to=c|weight=2|degree=3|probability=2/3}}
+{{Random walk path illustration|order=4|from=c|to=b|weight=2|degree=2|probability=1}}
+
+{{#cargo_query:
+ |tables=RandomWalkPathIllustration
+ |fields=FromVertex=Origin vertex,ToVertex=Destination vertex,EdgeWeight=Edge weight,SourceDegree=Source degree,StepProbability=Step probability
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No theoretical path records available.
+}}
+
+{{#mermaid:
+flowchart LR
+    A["a"] -->|1| B["b"]
+    B -->|1/3| A
+    B -->|2/3| C["c"]
+    C -->|1| B
+}}
+
+'''Reading the diagram:''' arrows represent conditional transition probabilities, not edge weights or an assured trajectory. At a or c, the next vertex must be b. At b, the two outgoing probabilities sum to one. The stipulated transition rule gives a theoretical result; a single observed walk is not [[Evidence|evidence]] that this model describes a real movement process.
+
+=== Hitting and commute times ===
+
+A hitting time is the number of steps until a designated vertex is first reached; it is zero when the walker starts at that vertex. Its expectation depends on the start, the target and the declared transition probabilities. The expected commute time between distinct vertices is the expected time to reach the second vertex from the first and then return. It is the sum of the two expected hitting times.<ref name="lwp"/>
+
+Starting from a in the weighted path, an attempt to reach c takes exactly two steps: a to b, then either to c (success) or back to a (failure). The probability of success on each attempt is two thirds. After a failure the process returns to the same start with the same transition rule. Thus the number of attempts until success has a geometric distribution with mean 3/2. The expected step count is
+
+:<math>H_{ac}=2/(2/3)=3.</math>
+
+Starting at c instead, the success probability is one third for reaching a in the next two steps. The mean number of attempts is three, so
+
+:<math>H_{ca}=2/(1/3)=6.</math>
+
+The expected commute time is nine steps. Neither expectation is a duration that every individual walk must take. A particularly instructive feature is that the undirected graph has symmetric weights but asymmetric one-way hitting times.
+
+For this class of finite connected undirected walks, an electrical-network analogy assigns a resistance reciprocal to each positive edge weight. The expected commute time is the product of the sum of weighted degrees and the effective resistance between the two vertices. Chandra and colleagues established the commute identity for the unweighted and weighted settings.<ref name="resistance">Ashok K. Chandra, Prabhakar Raghavan, Walter L. Ruzzo, Roman Smolensky and Prasoon Tiwari, [https://homes.cs.washington.edu/~ruzzo/papers/resist.pdf The Electrical Resistance of a Graph Captures Its Commute and Cover Times], ''Computational Complexity'' 6, 312–340 (1996/97), §2 theorems 2.1–2.2 (author-hosted original manuscript).</ref><ref name="lwp"/>
+
+For the example, the series resistances are one and one half, so the effective resistance is 3/2. The weighted degrees sum to six, giving <math>6\times(3/2)=9</math> again. The identity relates the round trip to the weighted graph. It does not equate the two one-way hitting times. No physical electrical experiment is implied.
 
 == Relation to graph structure ==
-The transition matrix is ''P'' = ''D''<sup>−1</sup>''A'', with adjacency matrix ''A'' and diagonal degree matrix ''D''. Consequently ''I'' − ''P'' is the random-walk normalization of the [[Graph Laplacian|graph Laplacian]]. A graph-derived walk describes the declared transition rule; it does not establish that observed movement follows that rule. Quantities such as the expected time to visit a vertex depend on the graph and starting vertex. For the unweighted simple walk on a finite connected undirected graph, Chandra and colleagues related the expected round trip between two vertices to the effective electrical resistance between them when each edge is treated as a unit resistor.<ref name="resistance">Ashok K. Chandra, Prabhakar Raghavan, Walter L. Ruzzo, Roman Smolensky and Prasoon Tiwari, [https://homes.cs.washington.edu/~ruzzo/papers/resist.pdf ''The Electrical Resistance of a Graph Captures Its Commute and Cover Times''], ''Computational Complexity'' 6, 312–340 (1996/97).</ref>
 
-== See also ==
-* [[Connectivity (graph theory)]]
-* [[Probability]]
+Let A be the symmetric weighted adjacency matrix and D the diagonal matrix of the positive weighted degrees. Then <math>P=D^{-1}A</math>. The combinatorial [[Graph Laplacian]] is <math>L=D-A</math>. Multiplying by the inverse degree matrix gives the random-walk Laplacian:
+
+:<math>L_{rw}=D^{-1}L=I-P.</math>
+
+A different convention is the symmetric normalized Laplacian:
+
+:<math>L_{sym}=D^{-1/2}LD^{-1/2}.</math>
+
+These two normalized matrices are related by a similarity transformation, but in general have different entries. The unnormalized combinatorial matrix and either normalized form must not be treated as interchangeable.<ref name="chung">Fan R. K. Chung, [https://fanchung.ucsd.edu/research/cbms.pdf Lectures on Spectral Graph Theory], author-hosted text, §§1.2, 1.4–1.5.</ref>
+
+The role of [[Connectivity (graph theory)|connectivity]] is that every vertex can be reached from every other through positive-weight edges under this ordinary walk. Without connectivity, more than one closed communicating class can exist. The global degree formula can still describe a stationary law when every degree is positive, but uniqueness need not hold. Stationary mass describes the distribution under a chosen mathematical rule; it does not measure intrinsic importance in an arbitrary observed graph. The [[Probability|probability]] assumptions determine what interpretation of a random walk is warranted.<ref name="doyle"/><ref name="lwp"/>
+
+== Semantic relationships ==
+
+* [[Related to::Connectivity (graph theory)]]
+* [[Related to::Graph Laplacian]]
+* [[Related to::Markov chain]]
+* [[Related to::Probability distribution]]
+
+{{#knowledgegraph:nodes=Random walk on a graph|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+The following links reflect recorded semantic annotations from other knowledge objects, not an exhaustive map of the subject.
+
+{{#ask:
+ [[Related to::Random walk on a graph]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
+
 <references />
 
 [[Category:Mathematics]]

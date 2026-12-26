@@ -1,17 +1,97 @@
-{{Source status|status=New review draft|note=Source-grounded RTL abstraction; not a claim of deployed or verified hardware.}}
+{{Source status|status=Source-grounded synthesis|note=Conceptual synchronous digital-state abstraction; no claim about built or verified hardware.}}
 {{Knowledge object
  |title=Register-transfer level
  |entity_type=Concept
  |domain=Computer science, Engineering
  |status=Established
- |provenance=IEEE Std 1800-2023; digital design literature
+ |provenance=UC Berkeley EECS151 (2025); MIT 6.004 (2017); IEEE Std 1800-2023 publisher description
 }}
+
 = Register-transfer level =
-'''Reading depth:''' [[Register-transfer level/Simple|Simple]] · [[Register-transfer level/Technical|Technical]] (current: Simple)
+
+'''Reading depth:''' [[Register-transfer level/Simple|Simple]] · [[Register-transfer level/Technical|Technical]] (current: Core)
+
 {{:Register-transfer level/Simple}}
 
+== Overview ==
+
+'''Register-transfer level''' ('''RTL''') is an [[Abstraction|abstraction]] of digital systems that describes stored state, operations on digital values, and their progression between modeled state transitions. In a synchronous description, state elements represent values retained from a preceding transition, while combinational relationships determine results from their currently supplied values. A common transition event coordinates the modeled progression of stored state. RTL concerns what values are represented and how they relate over successive states, rather than the specific physical structures or behavior at intermediate times.<ref name="berkeley">Shao and Keller (Fall 2025), [https://www-inst.eecs.berkeley.edu/~eecs151/fa25/static/lectures/lec02.pdf#page=27 EECS151 Lecture 02: Design], University of California, Berkeley, slides 27–28, register-transfer abstraction and summary of abstraction levels.</ref>
+
+A [[Hardware description language|hardware description language]] is a formal language in which digital systems can be described, but RTL is a level of description, not the name of one language. The official publisher description of IEEE Std 1800-2023 identifies SystemVerilog support for several abstraction levels, including behavioral, register-transfer and gate-level modeling. The standard identifier does not imply that a specific described system has been physically built or tested.<ref name="ieee">IEEE, [https://standards.ieee.org/ieee/1800/7743/ IEEE Std 1800-2023: IEEE Standard for SystemVerilog—Unified Hardware Design, Specification, and Verification Language], publisher description and publication record (28 February 2024); standard scope only.</ref>
+
+== Stored state and discrete transitions ==
+
+A system's current state distinguishes situations that can have different subsequent behavior despite identical current inputs. In contrast, an ideal combinational relationship has no separate stored history: its results are described by the supplied current values. In a synchronous state abstraction, the current state and input for a transition determine the modeled next state. The output can depend on both; a [[State machine|state machine]] is a common way of describing such behavior.<ref name="mit">MIT OpenCourseWare (Spring 2017), [https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1/ 6.004 Computation Structures, chapter 5, §5.1 Annotated Slides], conceptual introduction to state and sequential logic; concluding description of successive states (not implementation or physical timing).</ref>
+
+The distinction between prior and new state is essential. The values that constitute one modeled new state belong to the same transition. This does not assert that all measurable physical changes occur at the same instant. A discrete transition describes a relationship between abstract states, not the intermediate behavior of physical storage or signals.
+
+== Worked illustration: two museum trays ==
+
+Imagine a museum exhibit with two named trays, Left and Right, each showing a colored token. One fictional transition is defined as an exchange of their contents. Both trays are described using the same before-and-after snapshots. The following records contain only the stipulated symbolic occupants of the two trays:
+
+{{RTL museum state illustration|order=1|snapshot=Initial|left=Amber|right=Blue}}
+{{RTL museum state illustration|order=2|snapshot=After exchange 1|left=Blue|right=Amber}}
+{{RTL museum state illustration|order=3|snapshot=After exchange 2|left=Amber|right=Blue}}
+
+{{#cargo_query:
+ |tables=RTLMuseumStateIllustration
+ |fields=SnapshotName=Snapshot,LeftToken=Left tray,RightToken=Right tray
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative museum states available.
+}}
+
+The snapshot after the first exchange has blue on the left and amber on the right. The two new values are compared with the same preceding pair, not with a mixture of old and new observations. The second stipulated exchange returns the pair to its initial state.
+
+:<math>(\mathrm{amber},\mathrm{blue})\;\longrightarrow\;(\mathrm{blue},\mathrm{amber})\;\longrightarrow\;(\mathrm{amber},\mathrm{blue}).</math>
+
+{{#mermaid:
+flowchart TD
+    A["Before: amber, blue"] --> B["After 1: blue, amber"]
+    B --> C["After 2: amber, blue"]
+}}
+
+'''Reading the diagram:''' each node represents one complete snapshot of the fictional exhibit. The arrows represent stipulated transitions, not operations of a circuit or movements traced through physical time. The same two tokens appear in every snapshot; the distinction is their respective positions. The whole pair belongs to one state.
+
+The illustration does not specify storage technology, signal behavior or physical operation. Its purpose is to show why an abstract state is read as a whole rather than as an arbitrary mixture of observations at different transitions.
+
+== Scope of the abstraction ==
+
+A behavioral account describes what a system does at some chosen level of detail. An RTL account specifies the role of stored state and relationships between modeled transitions; a gate-level account describes a different representation in terms of lower-level logical elements. These levels can describe related behavior without being identical descriptions.<ref name="berkeley"/><ref name="ieee"/>
+
+RTL is useful in [[Computer architecture|computer architecture]] as a way to reason about a digital system's modeled behavior. Like a [[Scientific model|scientific model]], its usefulness depends on what the abstraction retains and what it deliberately leaves out. A matching sequence of abstract observations is [[Evidence|evidence]] about behavior under the stated conditions, not by itself proof of correctness for every possible state, physical reliability or actual implementation.
+
 == Technical treatment ==
+
 [[Register-transfer level/Technical|Read the technical localization.]]
+
+== Semantic relationships ==
+
+* [[Related to::Abstraction]]
+* [[Related to::State machine]]
+* [[Related to::Computer architecture]]
+* [[Related to::Hardware description language]]
+
+{{#knowledgegraph:nodes=Register-transfer level|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+The following links reflect recorded semantic annotations from other knowledge objects, not an exhaustive map of the subject.
+
+{{#ask:
+ [[Related to::Register-transfer level]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
+
+== References ==
+
+<references />
 
 [[Category:Computer science]]
 [[Category:Engineering]]

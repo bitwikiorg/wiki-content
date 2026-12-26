@@ -1,0 +1,10 @@
+# Federation (information technology): article-by-article review
+
+## Scope and sources
+The fictional example explains a shared exchange between organizations with distinct local policies. An accepted shared format or recognized claim does not imply a grant of a local permission. It uses an educational analogy rather than configuring real identities, credential flows or bypasses. The cited standards support the architecture distinction rather than the authored fictional outcomes.
+
+## Comparison
+69 comparator rows (broader: 1; exact: 6; inaccessible: 9; narrower: 7; no confirmed match: 45; out of scope: 1). The exact records include four language bodies, a derivative mirror and a structured identity. A narrower social federation, identity federation or protocol example should not replace the umbrella concept; these records are not independent original support. Ten prior locked rows were preserved byte-for-byte without new requests. A bounded non-match is not a finding of absence. Source disposition evidence: Pinned exact 69 comparator rows; standards and guideline revisions kept distinct from secondary citation discovery. There are 5 normalized works and 17 joined occurrences, including 13 comparative sightings. Discovery and orientation are distinct from support for article claims.
+
+## Post-reset acceptance: Federation (information technology)
+Private revision 41, parent 19; frozen article SHA-256 5aa52fd1e8b07dd7c4dfcda062d5d07b0e4e370802936ac31f8b4447170808b0. Native Mermaid and explanatory prose separate shared exchange from local decisions. Native Cargo exposes scoped fictional stages and excludes the decoy owner with identical rows after two real rebuilds. Native Ask, RDF and the separately interactive knowledge graph agree with the scoped related destinations. Desktop, 390px mobile and no-JavaScript reader pathways, including 3 distinct notes and 4 citation jumps, were verified against the frozen article. Depth variants were preserved. No production parity or deployment is claimed.

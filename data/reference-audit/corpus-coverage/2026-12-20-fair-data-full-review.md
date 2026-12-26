@@ -1,0 +1,10 @@
+# FAIR data: article-by-article review
+
+## Scope and sources
+The fictional case distinguishes access to metadata, permission to retrieve the data, interoperability and licensing for reuse. Describing a dataset or keeping its record findable is not the same as making its files public. Authorized retrieval does not necessarily authorize every form of reuse. The text does not describe a real dataset or offer legal or account-access guidance.
+
+## Comparison
+69 comparator rows (adjacent: 3; broader: 2; exact: 10; inaccessible: 9; no confirmed match: 44; out of scope: 1). A derivative mirror and a structured identity are not independent corroboration. The exact Spanish comparator’s lead equates FAIR with open, versus its own qualified access discussion and the original A1.2 authorization clause; the candidate preserves the source distinction. Ten prior locked rows were preserved byte-for-byte without new requests. A bounded non-match is not a finding of absence. Source disposition evidence: Pinned FAIR data comparison including retained hold rows; formal principles, institution-specific guidance, comparator sightings and examples are explicitly distinct. There are 11 normalized works and 45 joined occurrences, including 39 comparative sightings. Discovery and orientation are distinct from support for article claims.
+
+## Post-reset acceptance: FAIR data
+Private revision 41, parent 13; frozen article SHA-256 90f8b87f572570e2fa79cf3cf6b177ad9fd9eef4e98c33e8bb1bd7a478109a2f. Native Mermaid and prose distinguish discovery from authorization to retrieve data; the four scoped Cargo cases distinguish metadata, data files, field documentation and reuse terms. Cargo renders four article-scoped access cases and excludes the decoy owner; both real rebuilds agree. Native Ask, RDF and the separately interactive knowledge graph agree on the three scoped related destinations. Desktop, 390px mobile and no-JavaScript reader pathways, including 4 distinct notes and 6 citation jumps, were verified against the frozen article. Depth variants were preserved. No production parity or deployment is claimed.

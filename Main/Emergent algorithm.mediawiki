@@ -113,6 +113,32 @@ No node needs the initial values of every other node.
 
 Consensus is especially useful because the global property can often be proved mathematically rather than observed only through simulation.
 
+=== Worked example: local averages depend on who gets a turn ===
+Put three paper slips in a line, A–B–C, with the numbers 0, 8 and 16. On each turn replace the numbers on both slips of one neighboring pair with their mean, leaving the third unchanged. Update A–B and B–C alternately, starting with A–B. This exercise uses the same pairwise update as a published randomized gossip algorithm, but here the order is fixed rather than random.<ref name="boyd-gossip">Stephen Boyd, Arpita Ghosh, Balaji Prabhakar and Devavrat Shah (2006), [https://web.stanford.edu/~balaji/papers/06randomizedgossip.pdf#page=2 “Randomized Gossip Algorithms”], ''IEEE Transactions on Information Theory'' 52(6):2508–2530, p. 2509.</ref>
+
+{{#mermaid:graph TD;
+ A["Starting slips: A 0, B 8, C 16"] --> B["Average A and B"];
+ B --> C["Alternate next: average B and C"];
+ C --> B;
+ B --> D["If only A and B ever update: stuck at 4, 4, 16"];
+}}
+''Alternating the two pairs keeps passing information along the line; repeating only the first pair does not.''
+
+{{Emergent algorithm averaging row|turn=0|pair=Start|a=0|b=8|c=16|spread=16}}
+{{Emergent algorithm averaging row|turn=1|pair=A and B|a=4|b=4|c=16|spread=12}}
+{{Emergent algorithm averaging row|turn=2|pair=B and C|a=4|b=10|c=10|spread=6}}
+{{Emergent algorithm averaging row|turn=3|pair=A and B|a=7|b=7|c=10|spread=3}}
+{{Emergent algorithm averaging row|turn=4|pair=B and C|a=7|b=8.5|c=8.5|spread=1.5}}
+{{#cargo_query:tables=Emergent_Algorithm_Averaging
+|fields=TurnNumber=Turn,UpdatedPair=Pair updated,SlipA=Slip A,SlipB=Slip B,SlipC=Slip C,Spread=Largest minus smallest
+|where=_pageName='Emergent algorithm'
+|order by=TurnNumber ASC
+|limit=5
+|format=table
+}}
+
+Each update preserves the total of 24 because replacing two numbers by two copies of their mean does not change their sum. After the first turn, two slips agree. At each subsequent turn, the newly updated pair meets at the midpoint and the untouched slip stays at one old endpoint, so the difference between largest and smallest is halved. With exact arithmetic all three numbers approach 8, but none of the displayed turns has reached agreement. If only A–B ever gets a turn, the slips instead stay at 4, 4 and 16 after the first update. A connection that is never used does not carry information.
+
 == Cellular automata ==
 
 A cellular automaton updates each cell according to a local rule.
@@ -173,13 +199,13 @@ A visually convincing simulation cannot substitute for a proof of safety where s
 
 == Convergence ==
 
-A global target can be expressed as a set of acceptable configurations <math>G</math>.
+A global target can be expressed as a set of acceptable configurations ''G''.
 
 An emergent algorithm should establish whether the system:
 
-* reaches <math>G</math>;
-* remains in <math>G</math>;
-* approaches <math>G</math> probabilistically;
+* reaches ''G'';
+* remains in ''G'';
+* approaches ''G'' probabilistically;
 * oscillates among acceptable states.
 
 Convergence can be deterministic or probabilistic.
@@ -353,6 +379,9 @@ If those are absent, “emergent” explains very little.
 * [[Related to::Swarm intelligence]]
 * [[Related to::Boids]]
 * [[Related to::Conway's Game of Life]]
+* [[Related to::Distributed system|Distributed system]]
+
+{{#knowledgegraph:nodes=Emergent algorithm|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
 

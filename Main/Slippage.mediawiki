@@ -11,26 +11,76 @@
 = Slippage =
 
 == Overview ==
-'''Slippage''' is the difference between an expected or quoted trade price and the price at which the trade is actually executed.
+'''Slippage''' in a financial context denotes the discrepancy between a stated reference price and the price at which a transaction actually occurs. The term describes a comparison, not by itself an explanation of why the prices differ. The reference may be an expectation or a price recorded at a specified point; these are not necessarily the same value.
 
-Slippage can arise from market movement, limited liquidity, latency, order size, transaction ordering, or the market mechanism itself. It can be favorable or unfavorable, although the term is often used for adverse execution.
+The May 2025 IOSCO final report on open-ended funds uses the term for a difference between the price at order placement and the eventual execution price, with execution costs excluded in its stated context.<ref name="iosco">International Organization of Securities Commissions (2025), [https://www.iosco.org/library/pubdocs/pdf/IOSCOPD799.pdf#page=31 ''Guidance for Open-ended Funds for Effective Implementation of the Recommendations for Liquidity Risk Management''], final report FR/11/2025, May, printed p. 31, wording defining slippage and distinguishing market impact.</ref> A registrant's fiscal-year 2024 Form 10-K instead describes slippage in terms of expected and actual executed prices.<ref name="filing">Invesco Galaxy Ethereum ETF, [https://www.sec.gov/Archives/edgar/data/1995569/000095017025029445/qeth-20241231.htm Form 10-K], fiscal year ended 31 December 2024, printed p. 30, parenthetical definition in the registrant's filing; hosted by SEC EDGAR, not an SEC definition or endorsement.</ref> These usages show why the reference has to be identified in interpreting a reported discrepancy.
 
-In AMM interfaces, a slippage tolerance usually specifies how much execution deterioration a user is willing to accept before a transaction should fail. That tolerance is a control setting, not the same thing as observed slippage.
+== Reference and observation ==
+A reference value serves as a basis for comparison. In the separate discipline of [[Measurement|measurement]], the International Vocabulary of Metrology defines a reference quantity value in relation to other quantities of the same kind.<ref name="vim-ref">Joint Committee for Guides in Metrology, [https://jcgm.bipm.org/vim/en/5.18.html ''International Vocabulary of Metrology'' (VIM3), clause 5.18, “reference quantity value”], definition and Note 1.</ref> This illustrates the general meaning of a comparison basis, not an assertion that a financial price is a metrological reference standard or a known true value.
 
-Price impact is one cause or component of execution-price change attributable directly to the trader's own order. Slippage is broader and can include price movement caused by others between quote and execution.
+A discrepancy is dependent on which [[Reference|reference]] and observation are represented in the record. Even the same observed value can have a different discrepancy under a different reference. In the absence of either value, the discrepancy is not determined by the remaining value alone.
 
-== Boundaries ==
-* slippage ≠ price impact
-* slippage tolerance ≠ realized slippage
-* slippage ≠ fee
+== Difference and causal impact ==
+A difference between prices does not establish how much a particular transaction itself changed the price. In a 2015 speech, William C. Dudley described price impact in terms of how prices respond to transactions, separately discussing direct expenses and the comparison of execution prices with other recorded prices.<ref name="dudley">Dudley, W. C. (2015), [https://www.bis.org/speeches/20151001-regulation-and-liquidity-provision “Regulation and liquidity provision,”] remarks at the SIFMA Liquidity Forum, 30 September 2015, archived by the Bank for International Settlements; author's stated views, not a Federal Reserve or FOMC policy statement.</ref> A recorded discrepancy and a claim of causal effect therefore answer different questions. IOSCO also distinguishes market impact and recognizes uncertainty in its estimation.<ref name="iosco" />
 
-== Related concepts ==
-[[Price impact]], [[Liquidity pool]], [[Automated market maker]], [[Arbitrage]], [[Liquidity provider]], and [[Uncertainty]] provide the execution context.
+The magnitude or direction of a discrepancy does not, on its own, identify the underlying causes. [[Uncertainty]] about a cause is distinct from the arithmetic difference between two specified values. In metrology, measurement uncertainty characterizes the dispersion of quantity values attributed to a measurand on the basis of available information.<ref name="vim-unc">Joint Committee for Guides in Metrology, [https://jcgm.bipm.org/vim/en/2.26.html ''International Vocabulary of Metrology'' (VIM3), clause 2.26, “measurement uncertainty”], definition only.</ref> This distinct uncertainty concept is not a financial risk measure and is not synonymous with a single signed discrepancy.
+
+== Worked example: fictional museum catalogue ==
+Consider four invented exhibit display-count records. Each complete record has a stipulated reference count and a later recorded count. The columns describe records, not actual counted objects, prices, trades or money. For this nonfinancial example alone, the signed difference is the recorded count minus the reference count.
+
+{{Slippage museum catalogue illustration|order=1|record=A|role=10|evidence=12|limit=+2}}
+{{Slippage museum catalogue illustration|order=2|record=B|role=10|evidence=8|limit=-2}}
+{{Slippage museum catalogue illustration|order=3|record=C|role=12|evidence=12|limit=0}}
+{{Slippage museum catalogue illustration|order=4|record=D|role=Missing|evidence=12|limit=Undefined}}
+{{#cargo_query:
+ |tables=SlippageMuseumCatalogueIllustration
+ |fields=RecordLabel=ID,RoleLabel=Ref,EvidenceLabel=Count,LimitLabel=Diff
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
+
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ A["Count 12"] -->|A| B["Ref 10"]
+ A -->|C| C["Ref 12"]
+ B -->|diff| D["+2"]
+ C -->|diff| E["0"]
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' records A and C share the same recorded value, but their reference counts differ, so their signed differences differ. The arrows describe comparisons between stipulated fields, not causes or a temporal workflow.
+
+A differs by +2, B by -2, and C by zero. There are three complete pairs: their signed sum and arithmetic mean are both zero, yet the sum of their absolute differences is four. Positive and negative differences cancel in the signed aggregate; this aggregate alone does not establish that each pair agrees.
+
+Record D has no reference, so its difference remains undefined, not zero. If one draws uniformly from the four fictional records and conditions on the selected record being complete, the [[Conditional probability|conditional probability]] of a nonzero difference is 2/3. This is a statement about a stipulated finite selection, not a prediction about all four records or any external population. Neither the differences nor their aggregate identifies a causal mechanism.
+
+== Provenance and interpretation ==
+A comparison involves the meanings and origins of both values. The W3C PROV data model describes [[Provenance|provenance]] as information about the entities, activities and agents involved in producing records or other things; this can inform assessments of their quality and reliability.<ref name="prov">W3C (2013), [https://www.w3.org/TR/prov-dm/ ''PROV-DM: The PROV Data Model''], Recommendation, 30 April, abstract (provenance concept).</ref> The same numeric difference could have different interpretations if the compared records refer to different contexts. Provenance may clarify these contexts without proving a causal explanation.
+
+The fictional catalogue supplies no empirical [[Evidence|evidence]] about financial markets. A [[Scientific model|scientific model]] of the process producing observations is distinct from the descriptive comparison of two values. The definition of slippage alone does not establish the cause, the complete transaction cost, or a warranted financial decision.
+
+== Semantic relationships ==
+* [[Related to::Uncertainty]]
+* [[Related to::Measurement]]
+* [[Related to::Reference]]
+* [[Related to::Conditional probability]]
+* [[Related to::Provenance]]
+
+{{#knowledgegraph:nodes=Slippage|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Slippage]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* BIS, “Trading in the DeFi era: automated market-maker” (2021), on AMM execution and reserve-curve pricing.
-* BIS Working Paper 1227 (2024), on DEX liquidity provision and execution.
-* Uniswap Labs support documentation distinguishing price impact and execution/slippage controls, current 2026.
+<references />
 
 [[Category:Technology]]
 [[Category:Systems science]]

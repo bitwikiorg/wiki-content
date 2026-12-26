@@ -3,14 +3,61 @@
  |entity_type=Method
  |domain=Engineering, Systems science, Science
  |status=Established
- |provenance=Research synthesis of NASA mishap-investigation guidance, Leveson systems safety, and causal inference methodology; #65 cohort
+ |provenance=Source-reviewed conceptual synthesis of NASA terminology, systems explanation and causal inference
 }}
 = Root cause analysis =
 
 {{:Root cause analysis/Simple}}
 
+== Causal attribution and evidence ==
+Root cause analysis concerns explanations of an undesired outcome rather than a mere description of the outcome. Its central inferential difficulty is that several possible explanations can fit the same observation. The meaning of "root" also depends on the scope of explanation: which events and conditions are included, which causal questions are posed, and what evidence can distinguish competing accounts.
+
+NASA's NPR 8621.1D glossary describes root cause analysis as structured evaluation of an undesired outcome's causes; its own vocabulary separates proximate, intermediate, root and contributing factors, and recognizes multiple causes and the possibility of an undetermined root cause. These are definitions for that institutional context, not universal categories of causality.<ref name="nasagloss">NASA. NPR 8621.1D, [https://nodis3.gsfc.nasa.gov/displayDir.cfm?c=8621&amp;page_name=AppendixA&amp;s=1D&amp;t=NPR Appendix A: Definitions], entries Contributing Factor, Evidence, Finding, Intermediate Cause, Proximate Cause, Root Cause and Root Cause Analysis.</ref>
+
+In a systems-oriented account, interactions and organizational conditions can be relevant to explanation. Leveson's 2002 working paper argues that explanatory models should reach beyond blame and consider relevant factors including the social and organizational context. This is a conceptual proposal, not a demonstration that a particular explanation is correct.<ref name="levesonpaper">Leveson, N. G. (May 2002). A New Accident Model for Engineering Safer Systems. MIT ESD Working Papers, ESD-WP-2003-01.19. [https://dspace.mit.edu/entities/publication/03206756-4eb7-4d4b-8c44-01e8082caa2b Author abstract and record].</ref>
+
+== A finite counterexample: mismatched labels ==
+Consider a fictional museum with two records, a catalogue and a display label, whose intended reference is A. Suppose that the catalogue can show either A or B and the display can show either A or C, with A, B and C distinct labels. No real museum data are represented.
+
+Let M denote whether the two labels disagree. The value M=1 indicates disagreement; M=0 indicates agreement. Because only four pairs are stipulated, the complete list is:
+
+{{Root cause analysis evidence illustration|order=1|catalogue=A|display=A|mismatch=0|interpretation=Neither differs}}
+{{Root cause analysis evidence illustration|order=2|catalogue=B|display=A|mismatch=1|interpretation=Catalogue differs}}
+{{Root cause analysis evidence illustration|order=3|catalogue=A|display=C|mismatch=1|interpretation=Display differs}}
+{{Root cause analysis evidence illustration|order=4|catalogue=B|display=C|mismatch=1|interpretation=Both differ}}
+{{#cargo_query:
+ |tables=RootCauseAnalysisEvidenceIllustration
+ |fields=CatalogueLabel=Catalogue,DisplayLabel=Display,Mismatch=Mismatch,Interpretation=Relative to A
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
+
+The observation of disagreement alone is compatible with three pairs:
+
+:<math>M=1\quad\Longleftrightarrow\quad(c,d)\in\{(B,A),(A,C),(B,C)\}</math>
+
+where <math>c</math> and <math>d</math> denote the catalogue and display values, respectively. Under the stipulated restrictions, the inequality does not determine which record differs from the intended reference or whether both differ.
+
+{{#mermaid:
+flowchart TD
+ M["Mismatch"] --> A["Catalogue"]
+ M --> B["Display"]
+ M --> C["Both"]
+}}
+'''Reading the diagram:''' the three branches are alternative states compatible with observing disagreement. Arrows indicate compatibility, not confirmed causal mechanisms. In this example, knowing the actual pair as well as the intended reference would distinguish the three states, but would not explain how either label came to differ. The assumed distinct error labels are important; if both could take the same wrong value, agreement alone would not ensure correctness.
+
+The three possible states are not necessarily equally probable. No probability distribution or production mechanism has been stipulated. A logical possibility is not the same as an established explanation.
+
+== Association and explanation ==
+Pearl distinguishes descriptions of observed statistical association from statements about effects under changed conditions. His account emphasizes that the latter require causal assumptions beyond an observed joint distribution.<ref name="pearlcausal">Pearl, J. (2009). Causal inference in statistics: An overview. ''Statistics Surveys'' 3, 96–146. [https://ftp.cs.ucla.edu/pub/stat_ser/SS-2009-57-Sup.pdf#page=4 §§2.1–2.2, pp. 99–100], doi:10.1214/09-SS057.</ref> A proposed explanation in root cause analysis likewise needs a distinction between the observed event, the assumptions of the explanation, and the causal claim itself.
+
+A [[Scientific model|scientific model]] can articulate assumptions that connect observations with possible explanations. Additional [[Evidence|evidence]] may constrain which model is compatible with the observations, although compatibility by itself does not establish causal truth. An account of [[Robustness|robustness]] is distinct: it concerns the preservation of a property under specified variations, rather than establishing what produced an observed discrepancy.
+
 == Related concepts ==
 [[Related to::System boundary|system boundary]] · [[Related to::Causality|causal inference]] · [[Related to::Verification|verification]] · [[Related to::Validation|validation]] · [[Related to::Resilience|system resilience]]
+
+{{#knowledgegraph:nodes=Root cause analysis|properties=Related to|depth=1|width=100%|height=350px}}
 
 == Incoming semantic relationships ==
 

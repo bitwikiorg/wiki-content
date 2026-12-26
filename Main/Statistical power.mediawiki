@@ -1,0 +1,79 @@
+{{Reading depth|base=Statistical power}}
+
+= Statistical power =
+
+== Overview ==
+'''Statistical power''' is the probability that a specified statistical test rejects its null hypothesis under a specified alternative probability law. It is a property of the test and the assumed alternative, not the probability that the alternative is true given a rejection. The probability of failing to reject under that same alternative is the Type II error probability; power is its complement.<ref name="nist">NIST/SEMATECH, [https://www.itl.nist.gov/div898/handbook/eda/section3/eda35.htm ''e-Handbook of Statistical Methods'', §1.3.5 “Quantitative Techniques”,] significance-level and Type II error definitions.</ref>
+
+== Rejection probabilities and model assumptions ==
+The rejection event is the same event under different hypotheses, but its probability depends on the law describing possible observations. For a simple null and a simple alternative, rejection under the null is a Type I error; rejection under the alternative is a correct rejection. Balakrishnan explains the distinction between those two conditional probabilities in the simple-versus-simple setting.<ref name="balakrishnan">Balakrishnan, S. (2016), [https://www.stat.cmu.edu/~siva/teaching/700/lec23.pdf#page=1 ''36-700 Probability and Mathematical Statistics I'', Lecture 23,] Carnegie Mellon University, October 26, §23.2.1–23.2.2, conceptual definitions on printed p. 23-1.</ref>
+
+The four possible combinations distinguish the hypothesis assumed to be true from the decision recorded under the rule. Nonrejection under the alternative is a Type II error, while nonrejection under the null is not an error. Nonrejection does not establish that the null hypothesis is true; the conditional outcome labels refer to a particular assumed law.<ref name="openstax">OpenStax, [https://openstax.org/books/introductory-statistics-2e/pages/9-2-outcomes-and-the-type-i-and-type-ii-errors ''Introductory Statistics 2e'', §9.2 “Outcomes and the Type I and Type II Errors”,] table 9.2 and accompanying definitions.</ref>
+
+When hypotheses include more than one possible probability law, the rejection probability may vary across them. A power function expresses the rejection probability as a function of the underlying parameter in the model. At a parameter in the alternative, this is power; at a parameter in the null, it is the Type I error probability. The size of a test is the supremum of the latter probabilities over the null class (the maximum if attained). There need not be a single power value common to a composite alternative.<ref name="siegrist">Siegrist, K., [https://stats.libretexts.org/Bookshelves/Probability_Theory/Probability_Mathematical_Statistics_and_Stochastic_Processes_(Siegrist)/09:_Hypothesis_Testing/9.01:_Introduction_to_Hypothesis_Testing ''Probability, Mathematical Statistics, and Stochastic Processes'', §9.1 “Introduction to Hypothesis Testing”,] Statistics LibreTexts, error definitions, power and power-function definitions.</ref>
+
+== Worked example: fictional paper symbols ==
+An invented probability model describes four mutually exclusive and exhaustive paper symbols A, B, C and D. Their categories are stipulated: A and B are R (rejection), C and D are N (nonrejection). Three separate probability laws are printed in the table: a simple null H0, and alternatives H1a and H1b. All three columns give exact model probabilities, not frequencies or actual test observations.
+
+{{Statistical power paper symbol illustration|order=1|record=A R|role=1/10|evidence=4/10|limit=2/10}}
+{{Statistical power paper symbol illustration|order=2|record=B R|role=1/10|evidence=3/10|limit=2/10}}
+{{Statistical power paper symbol illustration|order=3|record=C N|role=4/10|evidence=2/10|limit=3/10}}
+{{Statistical power paper symbol illustration|order=4|record=D N|role=4/10|evidence=1/10|limit=3/10}}
+{{#cargo_query:
+ |tables=StatisticalPowerPaperSymbolIllustration
+ |fields=RecordLabel=Symbol,RoleLabel=H0,EvidenceLabel=H1a,LimitLabel=H1b
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
+
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ O["Event R"] -->|under H0| A["1/5"]
+ O -->|under H1a| B["7/10"]
+ O -->|under H1b| C["2/5"]
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' A single stipulated event has three different probabilities under the three laws. The links denote conditional model descriptions, not a sequence of actions.
+
+Each column sums to one. The probability of R is the sum of the probabilities of A and B; N is its complement within that column.
+
+* Under H0, R has probability 2/10 = 1/5 and N has probability 4/5. The Type I error probability for this simple null is 1/5.
+* Under H1a, R has probability 7/10 and N has probability 3/10. The power is 7/10 and the Type II error probability is 3/10.
+* Under H1b, R has probability 4/10 = 2/5 and N has probability 3/5. The power is 2/5 and the Type II error probability is 3/5.
+
+Consequently the same classification and different alternative laws produce different power values. No probabilities have been assigned to the hypotheses themselves. The probability of H1a being true given R, for example, is not established by the table. Nor does a nonrejection prove H0.
+
+These are fictional probability laws, not observed frequencies or actual tests.
+
+== Interpretation and limitations ==
+[[Probability|Probability]] and a [[Probability distribution|probability distribution]] describe the stipulated behavior of observations in a model. [[Conditional probability|Conditional probability]] distinguishes the probability of rejection under a law from the inverse question of how probable that law is in light of a rejection. Those questions are not interchangeable.
+
+Power is about the behavior of an inferential rule over possible outcomes under stated assumptions, not the practical importance of a detected difference. [[Inference|Inference]] additionally concerns the evidence supporting conclusions from particular observations; a single rejection or nonrejection does not determine the probability laws or validate the assumptions.
+
+[[Uncertainty]] about a [[Scientific model|scientific model]] and the [[Evidence|evidence]] for its assumptions remains distinct from the formally defined power under an assumed alternative.
+
+== Semantic relationships ==
+* [[Related to::Probability]]
+* [[Related to::Probability distribution]]
+* [[Related to::Conditional probability]]
+* [[Related to::Inference]]
+* [[Related to::Uncertainty]]
+
+{{#knowledgegraph:nodes=Statistical power|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Statistical power]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
+
+== References ==
+<references />
+
+[[Category:Mathematics]]

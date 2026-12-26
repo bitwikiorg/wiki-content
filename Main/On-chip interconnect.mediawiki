@@ -2,21 +2,128 @@
  |title=On-chip interconnect
  |entity_type=Technology
  |domain=Engineering, Electronics
- |provenance=SkyWater process rules and IBM published copper integration results
+ |status=Established
+ |provenance=SkyWater layer and extraction references; IBM historical wiring publications (1997–1998); MIT 6.002 lecture 13; NIST interconnect reliability research
 }}
-
-'''Reading depth:''' [[On-chip interconnect/Simple|Simple]] · [[On-chip interconnect/Technical|Technical]]
+{{Reading depth|base=On-chip interconnect}}
 
 == Overview ==
-{{:On-chip interconnect/Simple}}
+
+'''On-chip interconnect''' is the physical network of connections within an integrated circuit that joins its devices and circuit blocks. It includes conductive paths, contacts that join appropriate features, and connections between wiring levels. The connections serve several purposes: carrying electrical signals and clocks, distributing power, and providing reference and return paths. Interconnect is therefore broader than a system for moving application data.
+
+The physical wiring should be distinguished from the package that encloses or supports a die and connects it to other components. It should also be distinguished from the logical organization of communicating units. A network-on-chip, for example, describes an organized on-chip communication system that requires physical conductors (and associated circuit elements) to realize its communication paths. Not every physical connection on the die implements that kind of logical network. A conductor distributing power has a different role from a conductor carrying a data signal.
+
+=== Why wiring levels matter ===
+
+A circuit diagram shows which electrically relevant points are connected. It does not necessarily show the positions of the corresponding physical features. A three-dimensional representation of the wiring can distinguish horizontal conductors on separate levels and connections between them. An overlap in a projected drawing is not by itself sufficient evidence that the conductors touch or are electrically connected.
+
+The publicly documented layer reference for the SkyWater SKY130 process provides a concrete example of this distinction. Its tables separately identify a local interconnect level, metal wiring levels, and contact or via features that connect particular levels. It is a particular documented technology, not a universal naming system or a statement that every integrated circuit has the same layer stack.<ref name="layers">SkyWater Technology, SKY130 PDK, [https://skywater-pdk.readthedocs.io/en/main/rules/layers.html layer reference, entries for local interconnect, metal layers and contact/via layers].</ref>
+
+== Physical connectivity and its abstractions ==
+
+{| class="wikitable"
+! Aspect
+! What it represents
+! What it does not establish on its own
+|-
+| Electrical connectivity || Which terminals and nodes are electrically joined in the circuit representation || Their location, wiring level or physical response
+|-
+| On-die physical wiring || Conductors and connections within the die || The full communication protocol or transfer rate
+|-
+| Package connectivity || Connections between the die, package and the surrounding electrical assembly || The detailed wiring inside the die
+|-
+| Logical communication topology || How communicating blocks and links are organized in an architectural representation || That each depicted link is a single physical conductor
+|}
+
+These representations are useful for different questions about the same device. Logical connectivity expresses what is connected; a wiring-level description adds the physical realization. The package boundary further distinguishes intra-die paths from paths that enter or leave the die. A physical signal participates in the representation of [[Information|information]], but electrical behavior and the meaning assigned to a signal are different kinds of description.
+
+== Technical characteristics and measurement ==
+
+The interconnect is not generally an ideal, instantaneous electrical connection. Conductors and their contacts contribute resistance; interactions between conductive structures and their surroundings give rise to capacitance. The SkyWater extraction reference explicitly documents resistance and capacitance separately. This demonstrates the distinction in a specific design representation; it does not establish a single pair of values that describes all traces on a chip.<ref name="extraction">SkyWater Technology, SKY130 PDK, [https://skywater-pdk.readthedocs.io/en/main/rules/rcx.html extraction reference, Resistance Rules and Capacitance Values].</ref>
+
+Resistance is a property associated with electrical conduction and power dissipation. Capacitance relates stored charge to potential difference in the relevant circuit representation. These properties both matter when interpreting a signal response. The observed response also depends on the circuit attached to the path; an extracted property of a connection alone is not the behavior of a whole communication system.
+
+Consider the difference between response time and bandwidth. Response time refers to how long it takes for a particular response to meet a defined criterion. Bandwidth can refer to the frequency range supported by a system or, in a communication context, to a transfer-capacity measure. Neither a frequency-domain bandwidth nor a sustained data-transfer rate follows solely from the measured time for a single node to respond. The quantity being reported and the model that connects it to a physical observation must be identified.
+
+A further distinction is needed between a lumped circuit model and a distributed interconnect. In a lumped description, components represent electrical characteristics at discrete nodes. Distributed models instead account for electrical properties spread along the connection. A representation adequate for one kind of circuit question is not thereby adequate for every timing, coupling or signal-response question. The following example uses an ideal lumped circuit solely to isolate the meaning of resistance and capacitance.
+
+=== Worked example: a response constant is not a chip benchmark ===
+
+For an ideal first-order series resistance–capacitance circuit after a voltage step, the capacitor voltage approaches its final value exponentially. In the model, the time constant is the product of the lumped resistance and capacitance: <math>\tau=RC</math>. At one time constant the response has traversed <math>1-e^{-1}</math>, approximately 63.2%, of the total change between its initial and final voltage. The equation is a result for the stated ideal circuit model, rather than a complete description of wiring on an integrated circuit.<ref name="mitrc">A. Agarwal and J. Lang, MIT OpenCourseWare, ''Circuits and Electronics'' (6.002, Spring 2007), [https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/93f7f25de3c5baf4c514b8add531fa3f_6002_l13.pdf#page=2 lecture 13, p. 2, equation (1)].</ref>
+
+Consider four fictional classroom circuits. Their resistance and capacitance values are stipulated, not measured. Each circuit has an ideal step source, one series resistance, one capacitance and the same initial state. These are arbitrary classroom-scale values; their units and magnitudes are not process, device or performance data. The product of a resistance in kilohms and a capacitance in microfarads is a time in milliseconds.
+
+* The first case has a resistance of 1 kΩ and a capacitance of 1 µF, giving a time constant of 1 ms.
+* The second case has 2 kΩ and 1 µF, giving 2 ms.
+* The third case has 1 kΩ and 2 µF, also giving 2 ms.
+* The fourth case has 2 kΩ and 2 µF, giving 4 ms.
+
+{{#mermaid:
+graph TD
+ A[Response: 1 ms] --> B[Different R]
+ A --> C[Different C]
+ B --> D[Response: 2 ms]
+ C --> E[Response: 2 ms]
+}}
+
+'''Reading the diagram:''' the branches are separate hypothetical comparisons with the same reference circuit. The same time constant occurs in two different resistance–capacitance combinations. The diagram does not describe successive physical changes to a chip, recommend a design, or imply that a response measurement identifies both circuit properties. The fourth case in the table represents another independently stipulated combination, not another step along either branch.
+
+{{Interconnect RC case|order=1|resistance=1 kΩ|capacitance=1 µF|response=1 ms}}
+{{Interconnect RC case|order=2|resistance=2 kΩ|capacitance=1 µF|response=2 ms}}
+{{Interconnect RC case|order=3|resistance=1 kΩ|capacitance=2 µF|response=2 ms}}
+{{Interconnect RC case|order=4|resistance=2 kΩ|capacitance=2 µF|response=4 ms}}
+
+{{#cargo_query:
+ |tables=InterconnectRCCases
+ |fields=ResistanceText=Resistance,CapacitanceText=Capacitance,ResponseText=Time constant
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative cases recorded.
+}}
+
+The two middle cases have the same response constant in this model even though the individual resistance and capacitance differ. The final case has four times the initial case's constant. A single fitted response constant would not by itself determine the two component values independently. The explanation follows from the product in the ideal model, not from an assumption about the material or construction of a chip.
+
+The response time in this example concerns the voltage of a single ideal lumped node. Actual on-die interconnect may involve distributed effects, active driving and receiving circuitry, switching loads, interactions with adjacent conductors, and other electrical characteristics. Neither chip delay nor transfer capacity can be inferred from the illustrative numbers. No chip has been measured here.
+
+== Historical evidence and reliability ==
+
+Copper wiring is one example of why interconnect should be considered a technology in its own right rather than an incidental feature of a transistor. In a 1997 IEDM publication, Edelstein and colleagues describe several copper wiring levels integrated with a demonstrated CMOS technology. The abstract reports lower wiring resistance relative to the comparison employed by the authors and includes functionality and reliability observations. It is evidence of a particular historical demonstration, not a universal ranking of materials or a current performance comparison.<ref name="copper97">D. Edelstein et al. (1997), ''Full copper wiring in a sub-0.25 μm CMOS ULSI technology'', IEDM, DOI 10.1109/IEDM.1997.650496, [https://research.ibm.com/publications/full-copper-wiring-in-a-sub-025-mm-cmos-ulsi-technology IBM publication abstract].</ref>
+
+Heidenreich and colleagues reported another historical integration demonstration in 1998, describing copper wiring and a functioning microprocessor in that technology. The abstract provides additional evidence that multi-level wiring was experimentally integrated into functioning circuitry. It does not determine how modern interconnect is constructed, and it cannot establish the performance of a particular contemporary device.<ref name="copper98">J. Heidenreich et al. (1998), ''Copper dual damascene wiring for sub-0.25 μm CMOS technology'', IITC, [https://research.ibm.com/publications/copper-dual-damascene-wiring-for-sub-025-mm-cmos-technology IBM publication abstract].</ref>
+
+Interconnect reliability has a different evidential scope from initial electrical functionality. In the phenomenon called electromigration, atomic transport can contribute to material redistribution; void formation may impair an electrical connection. Research indexed by NIST reports electromigration phenomena in particular copper interconnect test structures. It illustrates why a functioning connection does not establish indefinite reliability. The observations apply to the reported structures and circumstances and are not a generic lifetime estimate.<ref name="reliability">R. R. Keller et al. (2011), ''Electromigration of Cu interconnects under AC, pulsed-DC and DC test conditions'', IEEE International Reliability Physics Symposium, DOI 10.1109/IRPS.2011.5784570, [https://www.nist.gov/publications/electromigration-cu-interconnects-under-ac-pulsed-dc-and-dc-test-conditions NIST publication abstract].</ref>
+
+It is important to specify which property a source actually establishes. A reported integration demonstration, a model of electrical response and a reliability observation address different claims. Establishing one does not establish the others. Historical technology-specific performance or reliability figures require the original context, measurement definition and documented comparison rather than their reuse as general interconnect properties.
 
 == Semantic relationships ==
-[[Related to::Integrated circuit]]
-[[Related to::Semiconductor fabrication]]
-[[Related to::Chemical-mechanical planarization]]
-[[Related to::Semiconductor packaging]]
+
+These links distinguish the related subject areas rather than identifying them as interchangeable: device integration, fabrication, planarization in manufacturing, packaging at the die boundary, and the organization of the circuit's functional units.
+
+* [[Related to::Chemical-mechanical planarization]]
+* [[Related to::Integrated circuit]]
+* [[Related to::Microarchitecture]]
+* [[Related to::Semiconductor fabrication]]
+* [[Related to::Semiconductor packaging]]
+
+{{#knowledgegraph:nodes=On-chip interconnect|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+The table shows recorded incoming semantic links. It is not an inventory of all circuits or technologies with interconnect.
+
+{{#ask:
+ [[Related to::On-chip interconnect]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
+
 <references />
 
 [[Category:Engineering]]

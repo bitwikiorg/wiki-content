@@ -1,19 +1,18 @@
-{{Source status|status=Wave 12 compiled article|note=Public concept compiled from the Wave 12 biology/bioinformatics bridge context.}}
 {{Knowledge object
  |title=Bioinformatics
  |entity_type=Concept
  |domain=Biology, Computer science
  |status=Established
- |provenance=V2 public corpus; Wave 12 compiled context
+ |provenance=EMBL-EBI; Duke University Herbarium; Darwin Core (TDWG); Global Biodiversity Information Facility
 }}
 {{Reading depth|base=Bioinformatics|current=Core}}
 
 = Bioinformatics =
 
 == Overview ==
-'''Bioinformatics''' is an interdisciplinary field that develops and applies computational, mathematical, and statistical methods to acquire, organize, store, retrieve, analyze, and interpret biological data.
+'''Bioinformatics''' is an interdisciplinary field that develops and applies computational, mathematical, and statistical methods to acquire, organize, store, retrieve, analyze, and interpret biological data.<ref name="ebi">European Bioinformatics Institute, [https://www.ebi.ac.uk/about/faq/ “About EMBL-EBI: frequently asked questions”], “What is bioinformatics?”</ref>
 
-Bioinformatics grew strongly around biological sequences and databases but now spans genomics, transcriptomics, proteomics, structural biology, imaging, systems biology, evolutionary analysis, clinical data, and other data-intensive life science.
+Bioinformatics grew strongly around biological sequences and databases but now spans genomics, transcriptomics, proteomics, structural biology, imaging, systems biology, evolutionary analysis, and other data-intensive life science.
 
 The field includes algorithms, databases, software, standards, workflows, visualization, statistical models, and data stewardship. Using a computer in biology is not by itself enough to define a substantive bioinformatics method.
 
@@ -27,23 +26,35 @@ Bioinformatics overlaps with computational biology. Usage varies: some communiti
 == Related concepts ==
 [[Biological sequence]], [[Sequence alignment]], [[Biological database]], [[Sequence annotation]], [[Genomics]], [[Algorithm]], and [[Database]] provide the computational-biology bridge.
 
+{{#knowledgegraph:nodes=Bioinformatics|properties=Related to|depth=1|width=100%|height=350px}}
+
 == Reproducible analytical workflow ==
-A bioinformatics result depends on the data version, quality filtering, parameters, software and reference resources. A reviewable analysis records input accessions or checksums, reference assembly or database release, computational environment, methods, statistical thresholds and outputs. Reproducible execution is necessary but not sufficient for a biologically correct interpretation.
+A bioinformatics result depends on the quality and version of the data and reference resources, as well as the software and assumptions used. A reviewable result records which versions and assumptions it depends on. Repeating an analysis with the same records does not establish that its interpretation is correct.
 
 == Sequence analysis and uncertainty ==
-[[Related to::Sequence alignment|Sequence alignment]] can propose corresponding positions across molecular sequences using scoring and gap assumptions. Similarity is not automatically proof of shared ancestry or function. Results may depend on sequence composition, search space, sampling and multiple comparisons; interpretation should preserve evidence strength and known alternatives.
+[[Related to::Sequence alignment|Sequence alignment]] concerns proposed correspondences between molecular sequences. Similarity is not automatically proof of shared ancestry or function. Results may depend on sequence composition, search space, sampling and multiple comparisons; interpretation should preserve evidence strength and known alternatives.
 
 == Scientific data infrastructure ==
 [[Related to::Biological database|Biological databases]] differ in whether records are submitted, reviewed, computationally annotated or otherwise curated. A successful query or accession lookup establishes that a record is retrievable, not that every associated annotation is experimentally validated. Analysts should distinguish archive records from expert-reviewed synthesis and predictions.
 
-== References ==
-* [https://www.ebi.ac.uk/about/faq/ EMBL-EBI FAQ — definition and role of bioinformatics resources.]
-* [https://www.ebi.ac.uk/training/online/courses/guide-to-sequence-analysis-tools/ EMBL-EBI Training — A guide to sequence analysis tools (reviewed February 2026).]
-* [https://www.ebi.ac.uk/training/online/courses/workflows-combining-tools-for-data-analysis/ EMBL-EBI Training — Workflows: Combining tools for data analysis.]
+== Specimens, identifications and data versions ==
+A specimen and a claim about its identity are different things. The Duke University Herbarium's bryophyte catalog uses a specimen barcode as its identifier and retains earlier identifications, although its public portal shows the current name. The public search displays a periodically refreshed copy of the catalog.<ref name="duke">Duke University Herbarium, [https://herbarium.duke.edu/databases/catalog-bryphytes “About Bryophyte Catalog”], “Specimen identifiers” and frequently asked questions on the web search and previous determinations.</ref> Darwin Core distinguishes an identifier for a physical specimen or other material entity from an identifier for an identification.<ref name="dwc">Biodiversity Information Standards (TDWG), ''Darwin Core List of Terms'', [https://dwc.tdwg.org/list/#dwc_materialEntityID materialEntityID] and [https://dwc.tdwg.org/list/#dwc_identificationID identificationID].</ref>
 
-* NCBI BLAST Glossary, “bioinformatics”, current Bookshelf resource.
-* EMBL-EBI, “What is bioinformatics?”, current institutional definition.
-* EMBL-EBI, Introductory Bioinformatics pathway, reviewed April 2026.
+Imagine two fictional herbarium releases with the same specimen barcode and image. Release A identifies the specimen only as a maple, while release B records a dated identification as red maple. A count of records explicitly labeled “red maple” rises from zero to one, though no specimen or field observation was added. The barcode identifies the specimen, not either identification. The dated identification entry is [[Related to::Metadata|metadata]] associated with the specimen record. The release and identification history help establish [[Related to::Provenance|provenance]]: which claim a reader saw and where it came from. They do not establish which identification is correct.
+
+{{#mermaid:graph TD;
+ A[Same specimen] --> B[Release A];
+ A --> C[Release B];
+ B --> D[Maple];
+ C --> E[Red maple];
+}}
+
+''The barcode and image stay the same across these fictional releases. Only the identification shown here changes.''
+
+A digital object identifier (DOI) for a GBIF occurrence download identifies that particular dated download. It is not a specimen identifier, an identification identifier, or a guarantee that the contents are correct.<ref name="gbif">Global Biodiversity Information Facility, [https://www.gbif.org/citation-guidelines “Citation guidelines”], “Occurrence data download through GBIF.org.”</ref>
+
+== References ==
+<references />
 
 [[Category:Biology]]
 [[Category:Computer science]]

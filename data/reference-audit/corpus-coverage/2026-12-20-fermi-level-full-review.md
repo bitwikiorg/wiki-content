@@ -1,0 +1,10 @@
+# Fermi level: article-by-article review
+
+## Scope and sources
+The worked example distinguishes the energy reference set by the chemical potential from the probability that an available state at a stated energy is occupied. A half-occupation probability at that reference does not imply that an allowed state exists there. For hypothetical allowed states one thermal unit below and above the reference, the equilibrium probabilities round to 73.1% and 26.9%; at the stipulated missing state, occupation is not applicable. These are pure model calculations, not a device specification or measurements.
+
+## Comparison
+69 comparator rows (adjacent: 1; broader: 4; exact: 9; inaccessible: 9; narrower: 2; no confirmed match: 43; out of scope: 1). The comparison distinguishes substantively equivalent mixed-title articles from narrower zero-temperature Fermi-energy treatments. A title, translation or redirect alone was not evidence of equivalence. Ten prior locked rows were preserved byte-for-byte without new requests. A bounded non-match is not a finding of absence. Source disposition evidence: Pinned comparison matrix; original lecture notes, distinct supplemental definitions and comparator-discovered works kept separate. There are 9 normalized works and 15 joined occurrences, including 9 comparative sightings. Discovery and orientation are distinct from support for article claims.
+
+## Post-reset acceptance: Fermi level
+Private revision 39, parent 17; frozen article SHA-256 9c4281c908e543efa81269c8473881be128ea130171fa606b1383458585de15b. Native Mermaid and plain prose show the distinctions in the toy occupation model. Native Cargo exposes scoped rows and excludes decoy ownership across two identical real rebuilds. Native Ask, RDF and separately interactive KnowledgeGraph agree on the typed destinations. Desktop, 390px mobile and no-JavaScript reader pathways, including 3 distinct notes and 5 citation jumps, were verified against the frozen article. Depth variants were preserved, including native Technical MathML. No production parity or deployment is claimed.

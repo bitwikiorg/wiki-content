@@ -1,71 +1,194 @@
-{{Source status|status=Wave 5 compiled article|note=Probability-distribution concept grounded in standard probability and NIST statistics references.}}
 {{Knowledge object
  |title=Probability distribution
  |entity_type=Concept
  |domain=Mathematics
  |status=Established
- |provenance=V2 public corpus; Wave 5 compiled context
+ |provenance=Probability theory and mathematical statistics
 }}
 {{Reading depth|base=Probability distribution|current=Core}}
 
 = Probability distribution =
 
 == Overview ==
-A '''probability distribution''' describes how probability is allocated across the possible values of a random variable.
 
-Distributions can be discrete, continuous, mixed, univariate, or multivariate.
+A '''probability distribution''' is the complete specification of the probabilities assigned to the possible outcomes of a random variable or random vector. It tells us not only which values a quantity may take, but how probability is allocated among sets of those values.
+
+A distribution can assign positive probability to particular values, allocate probability continuously across ranges, or contain different types of probability allocation. Different distributions can have the same mean while assigning very different probabilities to other outcomes.
+
+The concept belongs to [[Probability|probability]] theory. A distribution can describe a stipulated mathematical model, an empirical distribution of observed values, or a hypothesized law of a process. A distribution used as a model is not thereby established as a correct description of observed or future circumstances.
+
+== Distributions as probability measures ==
+
+For a real-valued random variable <math>X</math> on a probability space <math>(\Omega,\mathcal F,P)</math>, the distribution or law of <math>X</math> assigns a probability to each Borel-measurable set of real values. If <math>B</math> is such a set,
+
+:<math>P_X(B)=P(X\in B)=P(X^{-1}(B)).</math>
+
+This is the pushforward of the original probability measure by the random variable.<ref name="pd_mit4">MIT OpenCourseWare (Fall 2018). [https://ocw.mit.edu/courses/6-436j-fundamentals-of-probability-fall-2018/9797310bed4c7f5b5d40d007783eec8d_MIT6_436JF18_lec04.pdf 6.436J/15.085J, Fundamentals of Probability, Lecture 4], Definition 2, distributions on Borel sets; Theorem 3, §2.1, p. 7, properties of CDFs; Corollary 1, p. 9; Definition 5, p. 9, probability mass functions; Definition 6, pp. 10–12, and Appendix B, p. 14, continuous and singular laws.</ref> It transfers the probability specification to the space of possible values. The distribution is not the same thing as the random variable itself: distinct random variables, defined on different probability spaces, can have exactly the same distribution.
+
+All probability laws assign a probability between zero and one to measurable sets, total probability one to the entire outcome space and additive probabilities to mutually disjoint measurable sets (countably additive in the formal definition).
+
+The form of the distribution affects the useful way to describe it. A real-valued cumulative distribution function describes the probabilities below each cutoff, while mass functions and ordinary densities apply to particular kinds of distributions.
 
 == Discrete distributions ==
-For a discrete random variable X, a probability mass function assigns:
 
-<pre>
-p(x) = P(X = x)
-</pre>
+A discrete random variable has a finite or countable collection of values carrying its entire probability. Its probability mass function (PMF) is
 
-with:
+:<math>p(x)=P(X=x).</math>
 
-<pre>
-p(x) ≥ 0
-Σ p(x) = 1
-</pre>
+Every value in the support has nonnegative mass, and the masses sum to one. The probability assigned to a set of values is the sum of their masses. The mass at a single value is a probability.<ref name="pd_mit4" />
 
-Examples include Bernoulli, binomial, and Poisson distributions.
+For example, a fictional archive might follow either of two stipulated report-count laws. In the first, the count is always one. Its mean count is one, and the probability of zero is zero. In the second, the count is zero or two with equal probability. Its mean count is also one, but the probability of zero is one half. The mean does not determine the distribution.
 
-== Continuous distributions ==
-For a continuous random variable, a probability density function f(x) can satisfy:
+Common examples of discrete distributions include Bernoulli, binomial and [[Poisson distribution|Poisson]] laws. The specific assumptions under which they describe a quantity are part of their interpretation; the mere fact that a quantity is an integer does not establish which law it follows.
 
-<pre>
-P(a ≤ X ≤ b) = ∫[a,b] f(x) dx
-</pre>
+== Density and continuous distributions ==
 
-A density value is not itself the probability that X equals exactly that point.
+An absolutely continuous real-valued random variable has a nonnegative probability density <math>f(x)</math> whose integral over the real line is one. Probabilities of intervals are areas under the density. For example,
 
-== Cumulative distribution ==
-The cumulative distribution function is:
+:<math>P(a\le X\le b)=\int_a^b f(x)\,dx.</math>
 
-<pre>
-F(x) = P(X ≤ x)
-</pre>
+In such a distribution a single point has probability zero, even if the density at that point is positive. A density can exceed one, since its value is not itself a probability. For a variable expressed in a unit of measurement, the density has inverse units of that measurement; integration over a range produces a dimensionless probability.<ref name="pd_mit10">MIT OpenCourseWare (Fall 2018). [https://live.ocw.mit.edu/courses/6-436j-fundamentals-of-probability-fall-2018/12b27e5630be533e1385ac142df8a70a_MIT6_436JF18_lec10.pdf 6.436J/15.085J, Fundamentals of Probability, Lecture 10], §1, equation (1), ordinary density, and §4, Definition 1, joint and marginal distributions.</ref><ref name="pd_nist">NIST/SEMATECH. [https://www.itl.nist.gov/div898/handbook/eda/section3/eda362.htm ''e-Handbook of Statistical Methods'', §1.3.6.2, Related Distributions], cumulative and interval probabilities; the source uses its own convention for naming probability functions.</ref>
 
-Every real-valued random variable has a CDF, including discrete and continuous cases.
+For example, a uniform law over an interval of length one half has density two throughout the interior of that interval. The probability of an interior subinterval of length one tenth is two tenths. No point in the interval has probability two.
 
-== Distribution and data ==
-A theoretical distribution is a model.
+An absolutely continuous law should not be identified with every law having a continuous cumulative distribution function. There are also continuous distributions that do not have ordinary densities with respect to length (singular continuous distributions). Mixed laws may have discrete and absolutely continuous parts, and the cumulative distribution description does not require a law to fit only one of these categories.<ref name="pd_mit4" />
 
-An observed histogram or empirical distribution summarizes data.
+== The cumulative distribution function ==
 
-Fitting a named distribution does not prove that it is the true data-generating process.
+Every real-valued random variable has a cumulative distribution function (CDF),
 
-== Parameters ==
-Distribution families can have parameters controlling location, scale, shape, rate, or dependence.
+:<math>F(x)=P(X\le x).</math>
 
-Statistical inference estimates or reasons about these parameters from data.
+The CDF is nondecreasing, right-continuous, and tends to zero as the cutoff tends to negative infinity and to one as it tends to positive infinity.<ref name="pd_mit4" /> For a finite cutoff the value includes the mass, if any, at the cutoff itself.
 
-== Related concepts ==
-[[Probability]], [[Conditional probability]], and [[Bayesian inference]] connect distributions to the probability calculus and statistical updating.
+The CDF records a point mass at a value as a jump there. If <math>F(x-)</math> denotes the left limit of the CDF at <math>x</math>, then
+
+:<math>P(X=x)=F(x)-F(x-).</math>
+
+For two cutoffs with <math>a<b</math>, subtraction gives <math>P(a<X\le b)=F(b)-F(a)</math>. The inclusion or exclusion of endpoints matters when the distribution assigns positive probability to them.<ref name="pd_nist" />
+
+{| class="wikitable"
+! Representation !! What it gives !! Interpretation
+|-
+| Probability mass function || Probability of an individual value || Applicable to mass at discrete values
+|-
+| Probability density || Probability per unit of value || Integrate over a range; height is not probability
+|-
+| Cumulative distribution function || Probability of being at or below a cutoff || Describes any real-valued law, including jumps
+|-
+| Lower quantile || First cutoff at which a specified probability has been reached || Several probability levels may have the same cutoff
+|}
+
+== A fictional mixed distribution ==
+
+Consider an invented nonnegative abstract quantity <math>X</math> in a museum catalogue model. Its distribution assigns mass one quarter to zero. The remaining three quarters of the probability are allocated uniformly to the open interval from zero to one half. The values are stipulated mathematical quantities, not observations, measurements of a real collection, or data from a process.
+
+The continuous component, considered by itself and normalized to have total probability one, has density two over that interval. Its contribution to the full distribution has density <math>(3/4)\times 2=3/2</math>. The integral of this contribution is three quarters; the remaining quarter is the point mass. The full law is not described by this ordinary density alone.
+
+{{#mermaid:
+graph TD
+ A["Mixed law"] --> B["Mass at 0: 1/4"]
+ A --> C["Interval mass: 3/4"]
+ B --> D["CDF jump"]
+ C --> E["CDF rise"]
+ D --> F["Total mass: 1"]
+ E --> F
+}}
+
+'''Reading the diagram:''' the point mass produces the jump in the cumulative distribution, while the probability distributed over the positive interval produces a continuous rise. Together those contributions account for the entire probability of one. Neither the jump nor the height of the density alone describes the full law.
+
+For this model, at a cutoff <math>x</math> the CDF is zero if <math>x<0</math>. It is <math>1/4+(3/2)x</math> for <math>0\le x\le 1/2</math>, and it is one for <math>x>1/2</math>.
+
+The following values describe different locations in the same CDF. The entries are exact, using fractions rather than rounded decimal values.
+
+{{Probability distribution case|order=1|cutoff=−1|point=0|interval=0|cumulative=0}}
+{{Probability distribution case|order=2|cutoff=0|point=1/4|interval=0|cumulative=1/4}}
+{{Probability distribution case|order=3|cutoff=1/6|point=1/4|interval=1/4|cumulative=1/2}}
+{{Probability distribution case|order=4|cutoff=1/4|point=1/4|interval=3/8|cumulative=5/8}}
+{{Probability distribution case|order=5|cutoff=1/2|point=1/4|interval=3/4|cumulative=1}}
+{{Probability distribution case|order=6|cutoff=1|point=1/4|interval=3/4|cumulative=1}}
+
+{{#cargo_query:
+ |tables=ProbabilityDistributionCases
+ |fields=CutoffLabel=Cutoff,IncludedPointMass=Point mass included,IncludedIntervalMass=Interval mass included,CDFValue=CDF
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative distribution records available.
+}}
+
+At cutoff zero, the included point mass and CDF are both one quarter, while none of the positive interval contribution has been included. At cutoff one quarter, the included continuous probability is three eighths, and addition of the point mass gives five eighths. The probability that the quantity is strictly above zero and at most one quarter is three eighths. The probability that it is at least zero and at most one quarter is five eighths. The difference is precisely the mass at zero.
+
+The value one for the CDF at both one half and one does not mean that there is positive probability at either cutoff. It means all probability lies at or below both cutoffs.
+
+== Quantiles and jumps ==
+
+For a probability level <math>0<p<1</math>, the lower quantile of a real-valued distribution is the generalized inverse of its CDF:
+
+:<math>Q(p)=\inf\{x:F(x)\ge p\}.</math>
+
+It gives the lowest cutoff at which the cumulative probability reaches or exceeds the specified level. Right-continuity implies <math>F(Q(p))\ge p</math>; equality is not guaranteed. In particular, the cumulative probability can jump past the stated level at a value carrying positive point mass.<ref name="pd_eh">Paul Embrechts and Marius Hofert (2013). [https://people.math.ethz.ch/~embrecht/ftp/generalized_inverse_springer.pdf “A note on generalized inverses”, ''Mathematical Methods of Operations Research'' 77, 423–432], §2, Definition 1, equation (1), Remark 1, and Proposition 1 (4–5), generalized inverse; DOI: 10.1007/s00186-013-0436-7.</ref><ref name="pd_ucb">Aditya Guntuboyina (2018). [https://www.stat.berkeley.edu/~aditya/resources/AllLectures2018Fall201A.pdf University of California, Berkeley, STAT 201A lecture notes], p. 21, equations (16)–(18), lower quantile convention and bounds for CDF at the quantile.</ref>
+
+In the fictional mixed model, the lower quantile for probability 0.10 is zero, and so is the quantile for probability 0.25. At both levels the first qualifying cutoff is zero, where the cumulative probability is already one quarter. The lower quantile for probability 0.50 is one sixth, since the CDF there is exactly one half.
+
+The equality of two quantile values does not mean that the corresponding probability levels are equal. It describes a property of the law's CDF. Similarly, the 10th percentile being zero does not imply that exactly one tenth of the law has value zero; the mass there is one quarter in the example.
+
+== Joint, marginal and conditional laws ==
+
+A joint distribution describes how probability is allocated among simultaneous values of two or more quantities. A marginal distribution of one quantity describes the probabilities for that quantity alone, without specifying its simultaneous relationships to the others.<ref name="pd_mit10" />
+
+Suppose two imaginary quantities each take values zero or two with equal probability. In one joint law both quantities are zero together or two together, with probability one half for each pair. Their sum is then zero or four with equal probability. In another joint law the pairs are (0,2) and (2,0), again with equal probability. Their sum is always two. The two laws have identical separate marginals, and identical means for the sum, but different laws for the sum because their dependence differs.
+
+The concept of [[Conditional probability|conditional probability]] concerns probabilities given stated information or within a stipulated event. For an event with positive probability, a conditional law can differ from the unconditional law. A relationship described for a conditioned set of cases cannot automatically be attributed to every case in the larger population.
+
+== Families, parameters and empirical evidence ==
+
+A distribution family is a collection of laws indexed by parameters that govern mathematically defined features of its members. Parameters can describe location, spread, shape, rate, or dependence in different families. For example, an [[Exponential distribution|exponential]] law is indexed by a rate parameter, with a corresponding mean under its stated convention.
+
+A parameter and a statistic calculated from observations are distinct. A theoretical model assigns probabilities to outcomes not necessarily present in a finite sample. An empirical distribution describes observed outcomes by allocating mass to their values according to their observed frequency; an observed histogram summarizes counts in intervals and can depend on how the intervals are defined.
+
+Representations that agree on a mean or a few other summaries need not agree on other events or quantiles. Fitting a named distribution to observations does not establish that it is the true law. A distributional interpretation depends on what is observed, how the observations relate to the modeled population, and which aspects of the law are relevant to the claim.
+
+[[Bayesian inference]] distinguishes probability distributions representing prior information, the probability law of observations conditional on model parameters, and posterior probability after conditioning under the chosen model. These distributions describe different variables and information conditions; they are not interchangeable merely because they use the same mathematical notation.
+
+== Interpreting a distribution ==
+
+The questions a distribution can answer depend on the quantity and the probability statement that is specified.
+
+* Does the claim concern a probability of a point, a probability over a range, a density value, or a cumulative probability?
+* Does the law allocate mass to points, or use an absolutely continuous component, or include more than one kind of allocation?
+* Is an asserted quantile a cutoff at which probability is reached or exceeded, rather than an exact fraction of mass?
+* Are the probabilities conditional on particular information, joint over multiple quantities, or marginal over just one?
+* Is the distribution a stipulated model or a description of observations, and what [[Evidence|evidence]] supports connecting it to a population?
+
+Distinguishing these questions preserves the numerical meaning of probability statements and prevents the assumptions of a distributional model from being mistaken for established properties of observations.
+
+== Semantic relationships ==
+
+* [[Related to::Bayesian inference]]
+* [[Related to::Conditional probability]]
+* [[Related to::Exponential distribution]]
+* [[Related to::Poisson distribution]]
+* [[Related to::Probability]]
+
+{{#knowledgegraph:nodes=Probability distribution|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+These authored relationships identify connected mathematical concepts. They do not establish that a particular distributional family describes observed data.
+
+{{#ask:
+ [[Related to::Probability distribution]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* NIST/SEMATECH Engineering Statistics Handbook, “Probability Distributions”.
-* standard probability and statistics texts.
+
+<references />
 
 [[Category:Mathematics]]

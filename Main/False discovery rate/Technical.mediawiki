@@ -1,0 +1,21 @@
+{{Reading depth|base=False discovery rate}}
+
+For <math>R</math> rejections and <math>V</math> rejected true null hypotheses, the '''false discovery rate''' is <math>\mathbb E[V/\max(R,1)]</math>. When all null hypotheses are true, every nonempty selected list has proportion one and every empty list has proportion zero. In that case FDR equals <math>\Pr(R>0)</math>, without requiring independence for that identity.<ref name="bh">Yoav Benjamini and Yosef Hochberg, [https://doi.org/10.1111/j.2517-6161.1995.tb02031.x ''Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing''], ''Journal of the Royal Statistical Society: Series B'' 57, 289–300 (1995).</ref>
+
+== Largest passing rank ==
+For the same four p-values used in [[Multiple testing/Technical|the Holm example]], compare the ordered values (0.010, 0.026, 0.031, 0.110) to the four cutoffs (0.0125, 0.025, 0.0375, 0.050) for FDR target 0.05. The largest passing rank is three, so the first three null hypotheses are rejected. In particular rank two is rejected even though its p-value exceeds its own rank cutoff. The rule is step-up, not a series of stop-on-failure comparisons.<ref name="bh" />
+
+{{#mermaid:sequenceDiagram
+ participant P as Ordered p-values
+ participant C as Rank cutoffs
+ participant S as Selection rule
+ P->>S: Supply four ordered values
+ C->>S: Supply rank-specific cutoffs
+ Note over S: Find the last rank that passes
+ S-->>P: Reject all ranks through three
+}}
+
+'''Reading the diagram:''' this is a mechanical illustration, not evidence that the assumptions hold in a particular study. Independence suffices for the original Benjamini–Hochberg result under valid tests; certain positive dependence conditions also suffice. Other guarantees and adjustments require their own assumptions. Do not interpret a p-value, or a cutoff based on it, as an individual probability of being a false discovery.<ref>Yoav Benjamini and Daniel Yekutieli, [https://doi.org/10.1214/aos/1013699998 ''The Control of the False Discovery Rate in Multiple Testing under Dependency''], ''Annals of Statistics'' 29, 1165–1188 (2001).</ref>
+
+== References ==
+<references />

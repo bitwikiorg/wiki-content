@@ -1,21 +1,20 @@
-{{Source status|status=Wave 11 compiled article|note=Public concept compiled from the Wave 11 decentralized-systems context.}}
 {{Knowledge object
  |title=Blockchain
  |entity_type=Concept
  |domain=Computer science, Technology
  |status=Established
- |provenance=V2 public corpus; Wave 11 compiled context
+ |provenance=Yaga, Mell, Roby and Scarfone, NIST IR 8202 (2018); Nakamoto, Bitcoin white paper (2008)
 }}
 {{Reading depth|base=Blockchain|current=Core}}
 
 = Blockchain =
 
 == Overview ==
-'''Blockchain''' is a distributed digital ledger in which validated records are grouped into ordered blocks that are cryptographically linked and replicated across a network according to established consensus rules.
+A '''blockchain''' is a digital ledger maintained by a [[Related to::Distributed system|distributed system]]. Accepted records are grouped into ordered blocks, cryptographically linked and replicated across the network. Consensus rules determine which proposed updates become part of an accepted ledger history.<ref name="nist-blockchain">Dylan Yaga, Peter Mell, Nik Roby and Karen Scarfone (2018), [https://doi.org/10.6028/NIST.IR.8202 ''Blockchain Technology Overview''], NIST IR 8202, §§3.1, 3.3, 3.7, 4, 7.1 and 8.1.</ref>
 
-Cryptographic links make past records tamper-evident and, depending on the protocol and adversary assumptions, increasingly difficult to rewrite. Consensus rules determine which proposed state transitions become part of the accepted ledger history.
+A block after the first typically contains the [[Related to::Hash function|cryptographic hash]] of the preceding block’s header, linking it to earlier blocks. This link helps detect changes to the linked content when checked against an accepted record. A [[Related to::Digital signature|digital signature]], where used, ties the signed entry to the corresponding signing key; it does not establish that a statement in the entry is true. Resistance to revision depends on the system's rules and assumptions. Tamper-evident does not mean impossible to change.<ref name="nist-blockchain" />
 
-Blockchains can be permissionless or permissioned and may support payments, general computation, asset registries, identity systems, or other applications. A blockchain is not synonymous with cryptocurrency.
+Blockchains can be permissionless or permissioned and may support payments, general computation, asset registries, identity systems, or other applications. A blockchain is not synonymous with cryptocurrency. The 2008 Bitcoin paper is an early published design for a cryptocurrency that uses such a ledger, not a definition of every blockchain.<ref>Satoshi Nakamoto (2008), [https://bitcoin.org/bitcoin.pdf#page=1 “Bitcoin: A Peer-to-Peer Electronic Cash System”], abstract.</ref>
 
 Not every distributed ledger is a blockchain. Other replicated-ledger structures may order or reconcile records without grouping them into a cryptographically linked chain of blocks.
 
@@ -24,13 +23,25 @@ Not every distributed ledger is a blockchain. Other replicated-ledger structures
 * blockchain ≠ every distributed ledger
 * tamper-resistant ≠ absolutely immutable
 
+== The recorded report and the physical count ==
+Imagine a library inventory ledger that accepts a report stating that a cabinet contains 12 notebooks. It later accepts a correction stating that the cabinet contains 10. The ledger now records two assertions in order: the original report and the later correction. A reader can see that the correction was recorded after the report without treating the original assertion as erased.<ref name="nist-blockchain" />
+
+Agreement among copies of the ledger supplies no independent count. Even if an entry has a valid signature, the ledger alone does not show whether there were 12 or 10 notebooks, whether anyone counted them, or when such a count occurred. Both reports concern something outside the ledger. Their reliability requires evidence about the cabinet, not just agreement about what entries the network accepted.<ref>Dylan Yaga et al. (2018), [https://nvlpubs.nist.gov/nistpubs/ir/2018/NIST.IR.8202.pdf#page=47 ''Blockchain Technology Overview''], NIST IR 8202, §7.3, p. 36, on external data.</ref>
+
+{{#mermaid:graph TD;
+  A[Two questions] --> B[Ledger history];
+  A --> C[Physical count];
+  B --> D[Two entries];
+  C --> E[Not verified];
+}}
+''The ledger shows a report of twelve followed by a correction to ten. Neither entry independently establishes the physical count.''
+
 == Related concepts ==
 [[Distributed system]], [[Consensus mechanism]], [[Hash function]], [[Digital signature]], [[Smart contract]], and [[Network]] provide the system context.
+{{#knowledgegraph:nodes=Blockchain|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
-* NIST IR 8202, ''Blockchain Technology Overview'' (2018; NIST page updated 2026).
-* NIST CSRC glossary, “blockchain”, derived from NIST IR 8202.
-* Satoshi Nakamoto, “Bitcoin: A Peer-to-Peer Electronic Cash System” (2008), as a historically important implementation design.
+<references />
 
 [[Category:Computer science]]
 [[Category:Technology]]

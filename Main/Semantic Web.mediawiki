@@ -11,170 +11,100 @@
 = Semantic Web =
 
 == Overview ==
-The '''Semantic Web''' is a family of Web standards and architectural ideas for publishing, linking and interpreting machine-readable data using global identifiers, shared vocabularies and explicit [[Semantics|semantics]].
+The '''Semantic Web''' is a family of Web standards and architectural ideas for representing, linking and interpreting structured data using named resources, shared vocabularies and explicit [[Semantics|semantics]]. The aim is to enable software to process and exchange selected meanings, not to make computers understand every aspect of the Web as humans do.
 
-Its central technologies include:
-* [[Resource Description Framework|RDF]];
-* RDF Schema;
-* [[Web Ontology Language|OWL]];
-* SPARQL;
-* SKOS;
-* related Linked Data practices.
+A document link can connect a reader to another document. Structured Web data can instead name resources and express particular relationships among them: for example, the stated class of a museum object, the organization responsible for a catalogue, or the relationship between two classes. A common representation makes certain forms of reuse possible, while a shared vocabulary supplies the meaning of the relationships.
 
-The goal is not to make computers understand the Web exactly as humans do. It is to make more meaning explicit enough for interoperable software to process.
+== Identifiers and graph representation ==
+The Resource Description Framework (RDF) supplies an abstract graph model. The RDF 1.1 specification defines an RDF graph as a set of triples, each comprising a subject, predicate and object. Subjects are IRIs or blank nodes, predicates are IRIs, and objects can be IRIs, blank nodes or literals. The three positions within a triple are distinct; the triples in the graph themselves are not ordered.<ref name="rdfconcepts">W3C. [https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/ RDF 1.1 Concepts and Abstract Syntax], W3C Recommendation, 25 February 2014, §§3–4.</ref>
 
-== Web of data ==
-Traditional Web pages primarily link documents.
+An IRI is an Internationalized Resource Identifier. Identifiers give statements a way to refer to resources, but naming is distinct from [[Identity|identity]]. Two different names do not necessarily identify different real-world objects. Similarly, identical display labels do not imply identical references. The abstract graph is distinct from any particular textual serialization of its contents.
 
-Semantic Web technologies can link data about things.
+RDF datasets organize graphs, including a default graph and optionally named graphs. Graph names do not by themselves establish who created the graph, where the information originated, whether sources are independent, or whether their assertions are correct.
 
-Example:
+== Vocabularies and formal semantics ==
+RDF Schema (RDFS) specifies vocabulary terms for classes, instances, subclass and subproperty relations, and property domains and ranges.<ref name="rdfs">W3C. [https://www.w3.org/TR/2014/REC-rdf-schema-20140225/ RDF Schema 1.1], W3C Recommendation, 25 February 2014, §§3.1–3.5.</ref> These relations have semantic consequences. A statement that an object belongs to a class, combined with a statement that the class is a subclass of another, implies membership in the broader class under RDFS semantics.
 
-<pre>
-resource: Mars
-type: Planet
-orbits: Sun
-</pre>
+The RDF 1.1 Semantics Recommendation describes entailment in terms of satisfying interpretations. A conclusion is entailed when every interpretation satisfying the premises also satisfies it, under the applicable semantic conditions. The specification's RDFS conditions include entailment of class membership through subclass membership.<ref name="rdfsemantics">W3C. [https://www.w3.org/TR/2014/REC-rdf11-mt-20140225/ RDF 1.1 Semantics], W3C Recommendation, 25 February 2014, §§5.2–5.3, 9 and 9.2.1.</ref> Domain and range statements can imply class membership rather than simply act as validation rules rejecting missing type assertions.
 
-If identifiers and vocabularies are shared, independently published data can connect across sources.
+The Web Ontology Language (OWL) provides richer ontology modeling constructs, including equivalence, disjointness, class expressions, restrictions and explicit identity relationships. OWL 2 does not require a unique-names assumption: different identifiers may denote one individual unless their difference follows from the information supplied. An omitted statement may remain possible under its open-world semantics.<ref name="owlprimer">W3C. [https://www.w3.org/TR/2012/REC-owl2-primer-20121211/ OWL 2 Web Ontology Language Primer (Second Edition)], W3C Recommendation, 11 December 2012, informative introduction, §§2–4.7.</ref> The OWL 2 Direct Semantics separately defines formal models, consistency and entailment for that semantics. It should not be conflated with every way of interpreting an RDF graph.<ref name="owldirect">W3C. [https://www.w3.org/TR/2012/REC-owl2-direct-semantics-20121211/ OWL 2 Web Ontology Language Direct Semantics (Second Edition)], W3C Recommendation, 11 December 2012, §§2.4–2.5.</ref>
 
-== Global identifiers ==
-Semantic Web systems commonly use IRIs to identify:
-* entities;
-* concepts;
-* properties;
-* classes;
-* vocabularies.
+== Worked example: asserted and entailed information ==
+Consider a fictional museum catalogue. Its premise graph contains exactly the following three explicit statements:
 
-Global identifiers reduce name collisions.
+* VaseA is an instance of Ceramic.
+* Ceramic is a subclass of Artifact.
+* BowlB is an instance of Artifact.
 
-They do not automatically solve [[Identity|identity]].
+The names are shorthand labels for IRIs; “instance of” and “subclass of” stand for the RDF and RDFS vocabulary relations respectively. They do not assert that two differently named physical objects must be distinct.
 
-Two IRIs may refer to the same thing, and one poorly governed IRI may be ambiguous.
+The table describes four candidate statements. The subclass premise above is assumed in each comparison and is not a separate row. “Explicit” means recorded as a statement in the stipulated graph. “RDFS consequence” means entailed from the stated premises under RDFS semantics.
 
-== RDF ==
-[[Resource Description Framework|RDF]] provides the basic graph data model.
+{{Semantic Web museum statement illustration|order=1|subject=VaseA|class=Ceramic|explicit=Yes|consequence=Yes}}
+{{Semantic Web museum statement illustration|order=2|subject=BowlB|class=Artifact|explicit=Yes|consequence=Yes}}
+{{Semantic Web museum statement illustration|order=3|subject=VaseA|class=Artifact|explicit=No|consequence=Yes}}
+{{Semantic Web museum statement illustration|order=4|subject=VaseA|class=Painting|explicit=No|consequence=Not established}}
+{{#cargo_query:
+ |tables=SemanticWebMuseumStatementIllustration
+ |fields=SubjectLabel=Subject,ClassLabel=Class,ExplicitLabel=Explicit,ConsequenceLabel=Consequence
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
-Information is expressed as triples:
+{{#mermaid:
+flowchart TD
+ A["VaseA Ceramic"] --> C["RDFS"]
+ B["Subclass premise"] --> C
+ C --> D["VaseA Artifact"]
+}}
+'''Reading the diagram:''' Two explicitly supplied premises jointly support the additional class membership under RDFS. The conclusion depends on those premises and the entailment regime, not on an independent observation of the vase.
 
-<pre>
-subject — predicate — object
-</pre>
+BowlB has an explicitly recorded Artifact type. VaseA does not, but its Artifact membership is entailed by the first two premises. A comparison for Artifact membership among the two specified names therefore has one explicitly recorded match and two entailed named matches. That is not a count of distinct real-world objects.
 
-Triples combine into graphs and datasets.
+The premises do not entail that VaseA is a Painting. A satisfying interpretation could include or omit that membership; the graph contains no premise establishing disjointness between Painting and Ceramic. Not establishing the statement does not establish its negation.
 
-RDF itself supplies a minimal semantic foundation.
+These are fictional statements, not actual added triples or executed queries. The table stores descriptions of the illustrative comparisons.
 
-== RDF Schema ==
-RDF Schema adds basic vocabulary modeling:
-* classes;
-* subclass relationships;
-* properties;
-* subproperties;
-* domain;
-* range.
+== Query languages and services ==
+SPARQL 1.1 Query Language defines query semantics for RDF data, including graph patterns and different forms of output.<ref name="sparqlquery">W3C. [https://www.w3.org/TR/2013/REC-sparql11-query-20130321/ SPARQL 1.1 Query Language], W3C Recommendation, 21 March 2013, abstract.</ref> The separate Entailment Regimes specification distinguishes ordinary graph-pattern matching from matching under semantic entailment, where additional consequences may enter the answer. A SPARQL query does not automatically imply complete OWL reasoning: the regime defines the applicable semantics and scope.<ref name="sparqlentailment">W3C. [https://www.w3.org/TR/2013/REC-sparql11-entailment-20130321/ SPARQL 1.1 Entailment Regimes], W3C Recommendation, 21 March 2013, abstract.</ref>
 
-It supports semantic inference beyond raw triples.
+The SPARQL Protocol is a distinct specification for communication with a SPARQL processing service.<ref name="sparqlprotocol">W3C. [https://www.w3.org/TR/2013/REC-sparql11-protocol-20130321/ SPARQL 1.1 Protocol], W3C Recommendation, 21 March 2013, abstract.</ref> The availability of RDF documents does not establish that an associated query service exists.
 
-== OWL ==
-[[Web Ontology Language|OWL]] adds richer ontology semantics.
+== Knowledge organization and Linked Data ==
+SKOS, the Simple Knowledge Organization System, represents concept schemes, such as thesauri, taxonomies and subject headings, with identifiers, labels and relationships. Its concepts are modeled as individuals carrying facts about a knowledge organization scheme, rather than automatically as OWL classes. In particular, a direct broader-than concept relation in SKOS is not the same as an RDFS subclass axiom. SKOS distinguishes direct broader relations from their transitive counterpart and can be used alongside OWL.<ref name="skos">W3C. [https://www.w3.org/TR/2009/REC-skos-reference-20090818/ SKOS Simple Knowledge Organization System Reference], W3C Recommendation, 18 August 2009, abstract, §§1.3 and 8.6.6.</ref>
 
-It can represent:
-* class expressions;
-* equivalence;
-* disjointness;
-* identity;
-* property characteristics;
-* cardinality restrictions.
+Linked Data is a related practice of naming and connecting data resources on the Web so that humans and software can discover further relevant information. Berners-Lee's 2006 design note, last changed in 2009, describes architectural expectations for linked data and explicitly identifies itself as a personal view rather than a normative Recommendation.<ref name="linkeddata">Tim Berners-Lee. [https://www.w3.org/DesignIssues/LinkedData.html Linked Data], 27 July 2006, last changed 18 June 2009, personal design note, introduction.</ref> The practice is distinct from requiring rich OWL ontologies everywhere.
 
-OWL enables stronger automated reasoning at greater complexity.
+== Evidence, provenance and historical context ==
+A machine-readable statement can be wrong, stale or incomplete. A logical entailment is conditional on its premises and semantics; it does not independently establish those premises. [[Provenance]] concerns the history and sources of information, while [[Evidence|evidence]] concerns its support for a claim. Publishing or linking a graph does not by itself establish either.
 
-== SPARQL ==
-SPARQL is a query language/protocol family for RDF data.
+In 2001, Tim Berners-Lee, James Hendler and Ora Lassila presented the vision of a Web with content more meaningful to computers in ''Scientific American''.<ref name="history">Tim Berners-Lee, James Hendler and Ora Lassila (2001). “The Semantic Web.” [https://www.scientificamerican.com/article/the-semantic-web/ Scientific American, 284(5), May 2001, official article title, subtitle and byline].</ref> The vision is historical context, not evidence that every proposed capability is available in current systems.
 
-A graph pattern can retrieve resources whose triples match a query.
+The Semantic Web is infrastructure for explicit representations and defined relationships, not a claim that software processing those relationships has human-like understanding. Systems can use symbolic representations alongside learned methods, but the ability to calculate consequences from defined premises is distinct from statistical prediction or the correctness of the represented information.
 
-SPARQL queries do not necessarily imply full OWL reasoning; the active entailment regime matters.
+== Related knowledge objects ==
+* [[Related to::Resource Description Framework]]
+* [[Related to::Web Ontology Language]]
+* [[Related to::Ontology]]
+* [[Related to::Knowledge graph]]
+* [[Related to::Semantic MediaWiki]]
 
-== Linked Data ==
-'''Linked Data''' is a related publishing practice emphasizing Web identifiers and links among datasets.
+{{#knowledgegraph:nodes=Semantic Web|properties=Related to|depth=1|width=100%|height=350px}}
 
-A Linked Data system can use RDF without using rich OWL ontologies.
-
-Linked Data is therefore part of the Semantic Web ecosystem, not synonymous with the entire Semantic Web.
-
-== SKOS ==
-SKOS represents lighter-weight knowledge organization systems such as:
-* thesauri;
-* taxonomies;
-* subject headings.
-
-It deliberately avoids requiring the full formal commitments of OWL.
-
-This lets publishers represent concept schemes without converting every broader/narrower relation into logical subclasshood.
-
-== Open-world assumption ==
-Semantic Web ontology systems often operate under an open-world assumption.
-
-If a graph does not say that Alice has a phone number, the system does not normally infer that she has none.
-
-This differs from closed-world database applications where absence can sometimes be treated as false or invalid.
-
-== Decentralization ==
-The Semantic Web is designed for decentralized publication.
-
-Different organizations can define vocabularies and publish graphs independently.
-
-This creates both power and difficulty:
-* global linking;
-* vocabulary reuse;
-* conflicting claims;
-* identity alignment;
-* versioning;
-* trust/provenance.
-
-No central database resolves every disagreement.
-
-== Trust and provenance ==
-Machine-readable semantics does not guarantee trustworthy content.
-
-Semantic Web data still needs:
-* [[Provenance|provenance]];
-* source evaluation;
-* versioning;
-* signatures/attestations where appropriate;
-* conflict handling.
-
-A logically valid inference from false premises remains untrustworthy.
-
-== Semantic Web and AI ==
-Semantic Web technologies can support AI by providing explicit symbolic structure.
-
-Modern systems can combine:
-* RDF/OWL knowledge;
-* search;
-* machine learning;
-* embeddings;
-* language models.
-
-The symbolic layer provides explicit semantics; learned models provide statistical generalization.
-
-They should not be conflated.
-
-== Historical vision ==
-The term became widely known through Tim Berners-Lee, James Hendler and Ora Lassila's 2001 Scientific American article describing a Web where machine agents could combine structured information from multiple sources.
-
-The standards evolved considerably after that vision.
-
-Current explanations should focus on actual W3C technologies rather than assuming the original illustrative scenarios are the present architecture.
-
-== Epistemic notes ==
-"Semantic Web" does not mean that every Web resource has formal semantics or that software achieves human-level understanding. It is an infrastructure for making selected meanings machine-processable.
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Semantic Web]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* W3C RDF, RDF Schema and OWL specifications.
-* W3C SKOS.
-* Tim Berners-Lee, James Hendler, Ora Lassila, "The Semantic Web", ''Scientific American'' (2001).
+<references />
 
 [[Category:Computer science]]
 [[Category:Technology]]

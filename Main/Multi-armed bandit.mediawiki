@@ -1,0 +1,81 @@
+{{Knowledge object
+ |title=Multi-armed bandit
+ |entity_type=Concept
+ |domain=Mathematics, Computer science
+ |status=Established
+ |provenance=Lattimore and Szepesvári; Even-Dar, Mannor and Mansour; Lai and Robbins
+}}
+{{Reading depth|base=Multi-armed bandit}}
+
+A '''multi-armed bandit''' models repeated decisions in which the decision maker observes the outcome of the option chosen, but not the outcomes of the options left unchosen. An ''arm'' is one available option. A ''policy'' is a rule for choosing an arm using information available at that round. In a basic '''stochastic bandit''', each arm has a fixed but initially unknown reward distribution. Earlier choices and their observed outcomes can inform later choices.<ref name="bandit">Tor Lattimore and Csaba Szepesvári (2020), [https://tor-lattimore.com/downloads/book/book.pdf ''Bandit Algorithms''], author-hosted corrected edition, §§1.1, 4.1–4.5, 18.1 and 33.1–33.3.</ref>
+
+== The feedback is partial ==
+One choice produces one new observation. An unchosen option has not been observed in that round; it has neither an observed success nor an observed failure. Unlike a setting in which the outcomes of all options are recorded on every round, a bandit provides only selected feedback.
+
+For the basic stochastic model, the [[Conditional probability|conditional probability]] distribution of the current reward, given the chosen arm and earlier history, is the fixed distribution belonging to that arm. This assumption does not imply that earlier observations are irrelevant: they help the learner choose the arm. The choices themselves can depend on earlier results. A contextual bandit also provides observable information about the current situation before a choice. If choices alter the future state or the available options, the basic fixed-arm model can omit important dynamics.<ref name="bandit" />
+
+== Worked example: four classroom trials ==
+Imagine a classroom exercise with three closed boxes, A, B and C. On each round a pupil chooses one box and draws a counter, observing whether it has a star. For this illustration, a star counts as one success and any other counter as zero; counters are replaced. The pupil does not see what a draw from either unchosen box would have returned. The following four rounds are invented observations, not measurements of real boxes: A yields star, plain, star on its three selected rounds; B yields star on its one selected round; C is never selected.
+
+{{Multi-armed bandit trial count|order=1|option=A|observed=3|success=2|unknown=1}}
+{{Multi-armed bandit trial count|order=2|option=B|observed=1|success=1|unknown=3}}
+{{Multi-armed bandit trial count|order=3|option=C|observed=0|success=0|unknown=4}}
+
+{{#cargo_query:
+ |tables=MultiArmedBanditTrialCounts
+ |fields=OptionName=Box,ObservedCount=Trials observed,SuccessCount=Successes,UnknownCount=Not observed
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No trial counts recorded.
+}}
+
+{{#mermaid:
+graph TD
+ R[One round] --> A[Choose A]
+ A -->|Selected| O[Observe A]
+ A -->|Not selected| U[B/C unknown]
+}}
+
+'''Reading the diagram:''' The chart shows a round in which A is chosen: an outcome is recorded for A, while outcomes for B and C remain unknown.
+
+There are four observations and three observed successes. The observed rates are 2/3 for A and 1/1 for B; C's rate is undefined because its denominator is zero. A's rate is not 2/4, because A was selected only three times. B's one success gives it a higher observed rate in this example, but does not establish a greater underlying success probability. The three box counts of unobserved rounds (1, 3 and 4) are not failed draws. The exercise distinguishes a sample rate from the unknown distribution that produced its observations.
+
+== Choose a goal before choosing a policy ==
+One goal is to accumulate useful outcomes during a sequence of decisions. Another is to use the sequence to select one option for the future. A design for the second goal can deliberately gather more observations of less promising options than a design for the first. The [[Exploration–exploitation tradeoff]] names the tension between gaining information and acting on current information; the bandit specifies the choices and feedback that create it.<ref name="evendar">Eyal Even-Dar, Shie Mannor and Yishay Mansour (2006), [https://jmlr.org/papers/v7/evendar06a.html Action Elimination and Stopping Conditions for the Multi-Armed Bandit and Reinforcement Learning Problems], ''Journal of Machine Learning Research'' 7:1079–1105, introduction and §2.</ref>
+
+In the finite fixed-arm stochastic model with finite arm means, expected cumulative regret is the difference between the expected total from always choosing an arm with the greatest mean and the policy's expected total over the same number of rounds. It is not an observation of the rewards from unchosen arms or a comparison with the greatest realized outcome after the fact. Simple regret instead evaluates the expected gap between the greatest arm mean and the mean of the arm recommended at the end.<ref name="bandit" />
+
+In a separate fictional two-box model, suppose the true means happen to be 3/5 for A and 2/5 for B, not inferred from the four observations above. A fixed allocation of five draws to each box has expected total 5 × 3/5 + 5 × 2/5 = 5 successes in ten rounds. Always choosing an arm with the greater mean has expected total 10 × 3/5 = 6 successes. The expected cumulative regret of the first allocation is therefore 1. Recommending A at the end has a terminal mean gap of zero; recommending B has a terminal mean gap of 1/5. An expected simple regret would additionally average that terminal gap over possible recommendations. The recommendation and allocation are different aspects of the same trial.
+
+A fixed-confidence identification problem specifies a target probability of success and considers the number of observations needed to reach it; e.g., a probably approximately correct formulation can require the recommended mean to be within a specified tolerance of the best mean. A fixed-budget identification problem fixes the number of observations and can evaluate the probability of recommending a suboptimal arm. That probability and the expected terminal mean gap need not agree as measures, because the latter depends on how far inferior the recommended arm is.<ref name="evendar" /><ref name="bandit" />
+
+== Model boundaries ==
+Lai and Robbins established an asymptotic logarithmic lower bound for cumulative regret under their particular stochastic model, technical regularity conditions and a requirement that the allocation rule behave well across problem instances.<ref name="lai">T. L. Lai and Herbert Robbins (1985), [https://www.sciencedirect.com/science/article/pii/0196885885900028 Asymptotically Efficient Adaptive Allocation Rules], ''Advances in Applied Mathematics'' 6(1):4–22, equations 1.3 and 1.6–1.11 and Theorem 1, DOI 10.1016/0196-8858(85)90002-8.</ref> That bound is not a finite-trial prediction for a particular policy or a stopping guarantee for the final recommendation.
+
+The basic model separates the unknown but fixed arm distributions from the learner's changing information. A changing environment can make older observations less relevant, and delayed observations change which results are available at decision time. Those circumstances need additional assumptions. A model's usefulness depends on how its feedback, objectives and time dependence match the actual problem.
+
+== Related knowledge objects ==
+Decision theory locates the bandit among models of sequential choice. Exploration–exploitation tradeoff connects the information-gathering and outcome objectives; probability distribution connects observed draws to the stochastic model's uncertain outcomes. These are related subjects, not synonyms.
+
+* [[Related to::Decision theory]]
+* [[Related to::Exploration–exploitation tradeoff]]
+* [[Related to::Probability distribution]]
+
+{{#knowledgegraph:nodes=Multi-armed bandit|properties=Related to|depth=1|width=100%|height=350px}}
+
+{{#ask:
+ [[Related to::Multi-armed bandit]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relations recorded.''
+}}
+
+== References ==
+<references />
+
+[[Category:Mathematics]]
+[[Category:Computer science]]

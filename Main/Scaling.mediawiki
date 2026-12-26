@@ -11,11 +11,68 @@
 
 '''Read the complete [[Scaling/Simple|Simple]] or [[Scaling/Technical|Technical]] treatment.''' These are the only maintained explanatory localizations of this canonical subject.
 
+== Comparisons and invariants ==
+A statement about scaling describes how a property changes as a specified quantity changes, under stated conditions. The quantity that is varied may be size, workload, number of participants or another parameter. The response may concern elapsed time, work performed, a count or a quantity with physical dimensions. Different scaling comparisons may deliberately hold different properties constant.
+
+Scalability is a related concept concerning behavior when the scale of a system or activity changes. It cannot be established merely by increasing an input quantity; the relevant output and the conditions under which it is compared must also be identified.
+
+== Mathematical example: fixed and larger reading workloads ==
+Consider two fictional museum catalogue reading tasks. Their durations are stipulated in abstract time units, not measured. The original task has an unchanged shared portion of 2 units and a divisible portion of 8 units. The larger task has the same shared portion and a divisible portion of 16 units. For each case, compare an imagined one-reader reference with a purely idealized two-reader division of the divisible portion. All other conditions are assumed unchanged, including the absence of additional coordination time.
+
+{{Scaling workload illustration|order=1|workload=Original|shared=2|divisible=8|single=10|elapsed=6|ratio=5/3}}
+{{Scaling workload illustration|order=2|workload=Larger|shared=2|divisible=16|single=18|elapsed=10|ratio=9/5}}
+{{#cargo_query:
+ |tables=ScalingWorkloadIllustration
+ |fields=WorkloadLabel=Workload,SharedTime=Shared,DivisibleTime=Divisible,SingleTime=Reference,ElapsedTime=Elapsed,RatioText=Ratio
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
+
+The original workload has a same-work comparison ratio of
+
+:<math>\frac{2+8}{2+8/2}=\frac{10}{6}=\frac53.</math>
+
+The larger workload takes the same stipulated elapsed time as the original one-reader reference, but its own one-reader reference is different:
+
+:<math>\frac{2+16}{2+16/2}=\frac{18}{10}=\frac95.</math>
+
+{{#mermaid:
+flowchart TD
+ R["Original"] --> A["Same work"]
+ R --> B["Larger work"]
+ A --> C["Time changes"]
+ B --> D["Work changes"]
+}}
+'''Reading the diagram:''' the first comparison holds the workload constant and asks about elapsed time. The second changes the workload while matching a reference elapsed time. The two ratios use different one-reader workload references. The values describe only the stipulated arithmetic, not the performance of a real system.
+
+Amdahl's 1967 argument emphasizes the limitation imposed by a sequential component when other work can be completed more quickly.<ref name="amdahlbody">Amdahl, G. M. (1967). Validity of the Single Processor Approach to Achieving Large Scale Computing Capabilities. ''AFIPS Spring Joint Computer Conference'' 30, 483–485. [https://www.cs.cmu.edu/~18742/papers/Amdahl1967.pdf#page=1 Original paper], p. 483, conceptual sequential component discussion, doi:10.1145/1465482.1465560.</ref> Gustafson's 1988 comparison distinguishes the fixed-workload question from the scaled-workload question; his Figure 2 contrasts the reference times used for the two cases.<ref name="gustafsonbody">Gustafson, J. L. (1988). Reevaluating Amdahl's Law. ''Communications of the ACM'' 31(5), 532–533. [https://web2.qatar.cmu.edu/~msakr/15346-s13/resources/GB/Reevaluating%20Amdahl%27s%20law%20-gustafson.pdf#page=2 Original article], pp. 532–533, Figure 2a–b and accompanying comparison, doi:10.1145/42411.42415.</ref> The fraction attributed to the shared portion differs with the choice of reference duration. It is not valid to treat differently normalized fractions as if they were the same measured quantity.
+
+== Rates, elapsed time and average number ==
+Little's original queueing theorem relates a long-run average number of items in a defined system, denoted by <math>L</math>, to the arrival rate <math>\lambda</math> for those items and the mean time <math>W</math> that the items spend in that system:
+
+:<math>L=\lambda W.</math>
+
+The 1961 theorem has assumptions including finite means, strict stationarity and a metrically transitive interarrival process with positive mean interarrival time. Little specifically emphasizes that the three quantities must concern the same system boundary and population.<ref name="littlebody">Little, J. D. C. (1961). A Proof for the Queuing Formula: L = λW. ''Operations Research'' 9(3), 383–387. [https://bpb-us-e1.wpmucdn.com/sites.mit.edu/dist/9/2055/files/2020/05/ContentServer.pdf#page=1 Original article], p. 383, Theorems 1–2 and Discussion p. 387, doi:10.1287/opre.9.3.383.</ref>
+
+Suppose purely hypothetical matched averages are two items per unit of time and three time units per item in the system; the corresponding mean number is six. A different hypothetical case of three items per unit and two time units also gives six. Equal occupancy alone therefore does not determine either the arrival rate or elapsed time. Nor does the identity imply that changing one quantity would leave another unchanged. The examples are relationships between stipulated averages, not a capacity estimate or operational recommendation.
+
+== Geometric and dimensional scaling ==
+Geometric scaling can concern an independently defined transformation of a shape. For mathematically similar shapes scaled by a length factor <math>k</math>, corresponding lengths scale by <math>k</math>, areas by <math>k^2</math>, and volumes by <math>k^3</math>. For example, the side length of a mathematical cube doubling multiplies its face area by four and its volume by eight. These are properties of geometric similarity, not laws for computational or organizational performance.
+
+The International Vocabulary of Metrology defines quantity dimension using products of powers of base quantities, and notes that quantities with the same dimension are not necessarily of the same kind.<ref name="vimdim">Joint Committee for Guides in Metrology. JCGM 200:2012 (VIM3), [https://jcgm.bipm.org/vim/en/1.7.html §1.7, quantity dimension], definition and Notes 1–4.</ref> Dimensional consistency alone therefore neither determines a particular scale-response relation nor demonstrates that a model applies at a different scale.
+
+== Evidential limits ==
+Measurements of one workload or one scale are not automatically evidence about another. Concepts from [[Computer architecture|computer architecture]] and [[Distributed system|distributed systems]] concern the organization of systems, while a scaling claim refers to how stated properties vary under specified changes. Additional [[Evidence|evidence]] is needed to establish whether a model's assumptions continue to hold at another scale. The mathematical example above makes those assumptions explicit but provides no empirical validation of any actual system.
+
 == Semantic relationships ==
 
 * [[Related to::Optimization]]
 * [[Related to::Scientific model]]
 * [[Related to::Robustness]]
+* [[Related to::Computational complexity]]
+
+{{#knowledgegraph:nodes=Scaling|properties=Related to|depth=1|width=100%|height=350px}}
 
 == Incoming semantic relationships ==
 

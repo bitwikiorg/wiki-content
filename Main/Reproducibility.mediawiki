@@ -1,166 +1,118 @@
-{{Source status|status=Wave 1 compiled article|note=Public scientific-practice concept using the National Academies 2019 convention while explicitly preserving field-specific terminology differences.}}
+{{Source status|status=Source-grounded synthesis|note=Computational reproducibility, measurement vocabulary, and fictional museum ledger illustration.}}
 {{Knowledge object
  |title=Reproducibility
  |entity_type=Concept
  |domain=Science, Technology
  |status=Established
- |provenance=V2 public corpus; Wave 1 compiled context
+ |provenance=NASEM (2019); JCGM VIM3; Wilson et al. (2017)
 }}
 {{Reading depth|base=Reproducibility|current=Core}}
 
 = Reproducibility =
 
 == Overview ==
-'''Reproducibility''' describes the ability to obtain consistent results when a study, computation, measurement, or analytical procedure is repeated under specified conditions.
 
-The term is used differently across disciplines.
+'''Reproducibility''' concerns whether a result can be obtained again under specified conditions. Which inputs are reused, which conditions may change, and what counts as agreement vary across fields. This article follows the 2019 National Academies of Sciences, Engineering, and Medicine (NASEM) convention for computational reproducibility: obtaining consistent results using the original input data, computational methods and analysis conditions. A study addressing the same scientific question with newly obtained data instead tests replicability under this convention.<ref name="nasem3">National Academies of Sciences, Engineering, and Medicine (2019), [https://www.nationalacademies.org/read/25303/chapter/6 Reproducibility and Replicability in Science], National Academies Press, DOI 10.17226/25303, chapter 3, Table 3-1, definitions discussion pp45–46 and Conclusion 3-1.</ref>
 
-For clarity, this article uses the influential National Academies of Sciences, Engineering, and Medicine (NASEM) 2019 convention for computational science as its main modern distinction:
+The [[Reproducibility/Simple|Simple presentation]] and [[Reproducibility/Technical|Technical presentation]] provide other reading depths.
 
-'''Reproducibility''' — obtaining consistent computational results using the same input data, computational steps, methods, code, and conditions of analysis.
+== What question is being tested? ==
 
-NASEM distinguishes this from [[Replication|replication]], which uses new data or a new study to address the same scientific question.
+* '''Computational reproducibility:''' Can the reported computational result be obtained using the specified original data, processing and analysis conditions?
+* '''Replication:''' Do studies collecting their own data provide consistent results addressing the same question, given their uncertainties? The identity of the investigators alone does not distinguish reproduction from replication.
+* '''Generalizability:''' Do the findings apply in other settings or populations?
 
-Other fields use the words differently, so technical claims should define their convention.
+These are distinct questions. A second investigator can reuse the original input data without performing a new-data study, and the original investigators can conduct a replication using new observations. Other research traditions have assigned the words reproducibility and replicability differently. Naming the materials and conditions is therefore more informative than relying on the label alone.<ref name="nasem3"/>
 
-== Computational reproducibility ==
-A computational result is reproducible when another researcher can use the relevant materials and procedures to obtain a consistent result.
+== Data, methods and conditions ==
 
-This can require:
-* original input data;
-* source code;
-* software versions;
-* dependencies;
-* random seeds where relevant;
-* parameter settings;
-* preprocessing;
-* execution order;
-* hardware/runtime details when behavior depends on them.
+A computational analysis involves more than its final displayed number. The original data or an adequate description of the input, processing steps, methods, versioned computational artifacts, parameters and environment help specify which calculation is being reconsidered. The NASEM report recommends documenting these materials while recognizing that access to some data may be legitimately restricted. It also distinguishes information about the availability of data and code from direct assessments that actually rerun the computation.<ref name="nasem4">National Academies of Sciences, Engineering, and Medicine (2019), [https://www.nationalacademies.org/read/25303/chapter/7 Reproducibility and Replicability in Science], National Academies Press, DOI 10.17226/25303, chapter 4, Recommendation 4-1, assessment pp59–60, Findings 4-3 and 4-5, Conclusion 4-1.</ref>
 
-Simply publishing source code may be insufficient.
+In their 2017 perspective on scientific computing, Wilson and colleagues recommend retaining original data where feasible, documenting transformations, identifying dependencies and recording changes. They also recommend examples with known inputs and expected results to check whether a computation behaves as anticipated. These are practice recommendations, not measured guarantees of correctness or reproducibility.<ref name="wilson">Greg Wilson et al. (2017), [https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005510 Good enough practices in scientific computing], ''PLOS Computational Biology'' 13(6):e1005510, DOI 10.1371/journal.pcbi.1005510, Box 1, Data management and Software (items 1a, 1e, 2g, 2i).</ref>
 
-== Provenance ==
-[[Provenance]] is central to reproducibility.
+== Worked example: the museum ledger ==
 
-To rerun an analysis, a researcher may need to know:
+Consider a fictional museum ledger with three preserved counts of catalogue entries: 3, 4 and 5. The stated quantity is the total of all three counts. The correct total under these assumptions is
 
-<pre>
-raw data
-→ cleaning
-→ transformation
-→ analysis
-→ figures/tables
-→ reported claim
-</pre>
+:<math>S=3+4+5=12.</math>
 
-If an intermediate transformation is undocumented, the final result may be impossible to reproduce even if the last analysis script is available.
+Suppose the original calculation omitted the final row and reported 7. A recomputation using the same mistaken procedure also gives 7. The number agrees exactly with the reported result, but the calculation is still wrong for the intended total. Rechecking the intended sum using all the original rows instead gives 12, a difference of 5 from the original result. This is a correction using the same data, not a replication using new observations.
 
-== Version control ==
-[[Version control]] helps reproduce computational work by recording exact revisions of code, configuration, and documentation.
+The following table also includes a separate illustration of declared numerical agreement. Suppose a reference mean is 4.000 and an assessment compares alternative reported results with that number using an illustrative absolute tolerance of 0.010. These values and the tolerance are stipulated, not obtained from a real computing system.
 
-However, a repository commit does not automatically capture:
-* external datasets;
-* package versions;
-* container images;
-* cloud services;
-* generated files;
-* secrets;
-* runtime state.
+{{Reproducibility museum rerun illustration|order=1|case=Exact sum rerun|ref=7|observed=7|diff=0|criterion=Exact numerical|result=Matches reported sum}}
+{{Reproducibility museum rerun illustration|order=2|case=Corrected sum|ref=7|observed=12|diff=5|criterion=Exact numerical|result=Different procedure}}
+{{Reproducibility museum rerun illustration|order=3|case=Numerical comparison A|ref=4.000|observed=4.004|diff=0.004|criterion=Tolerance 0.010|result=Within tolerance}}
+{{Reproducibility museum rerun illustration|order=4|case=Numerical comparison B|ref=4.000|observed=4.020|diff=0.020|criterion=Tolerance 0.010|result=Outside tolerance}}
+{{Reproducibility museum rerun illustration|order=5|case=Unavailable result|ref=4.000|observed=Unavailable|diff=Not assessed|criterion=Tolerance 0.010|result=Not compared}}
 
-Reproducibility requires the complete relevant execution context.
+{{#cargo_query:
+ |tables=ReproducibilityMuseumRerunIllustration
+ |fields=CaseLabel=Activity,ReferenceValue=Reference,ObservedValue=Result,AbsoluteDifference=Difference,CriterionLabel=Criterion,OutcomeLabel=Assessment
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative comparison rows available.
+}}
 
-== Reproducibility and correctness ==
-A reproducible result can still be wrong.
+{{#mermaid:
+flowchart TD
+    D["Original counts"] --> P["Omitted-row calculation"]
+    P --> A["Reported 7"]
+    P --> B["Rerun 7"]
+    D --> C["All-row total 12"]
+}}
 
-For example:
-* the code can contain a bug;
-* the data can be mislabeled;
-* the statistical model can be inappropriate;
-* the same mistaken preprocessing can be repeated exactly.
+'''Reading the diagram:''' both computations of the omitted-row rule give the same incorrect total. The independent arithmetic check of all three preserved rows addresses the intended quantity rather than just equality with the previous result. No additional observation was collected.
 
-Reproducibility verifies that the reported computational process can be repeated. It does not by itself [[Validation|validate]] the scientific conclusion.
+== Agreement is not always bitwise identity ==
 
-== Reproducibility and replication ==
-Under the NASEM convention:
+For a particular numerical outcome x and reference r, one possible comparison is an absolute difference against a declared tolerance ε:
 
-<pre>
-Reproducibility:
-same data + same analysis → consistent result
+:<math>|x-r|\leq\varepsilon.</math>
 
-Replication:
-new study/data + same scientific question → consistent finding
-</pre>
+In the stipulated table, the differences are 0.004 and 0.020. The former is within the declared 0.010 tolerance while the latter is outside it. If an output is not available, no numerical difference can be calculated. The tolerance applies only to this illustration: it does not establish a universal acceptance threshold or justify an error by selecting a tolerance after observing it.
 
-The first tests transparency and computational traceability.
+Bitwise identity is more restrictive than agreement of displayed decimal values. In many computational settings exact reproduction is reasonable; in others, numerical or stochastic variation may legitimately change outputs while preserving consistency within a justified criterion. The NASEM assessment emphasizes understanding the sources of variation when relaxing exact agreement. It also notes that rerunning mistaken source code can consistently reproduce the same incorrect result. Thus an agreement check is not by itself a validation of the underlying analysis.<ref name="nasem4"/>
 
-The second provides stronger evidence about whether a result generalizes beyond the original dataset or execution.
+== Measurement reproducibility ==
 
-Both are important.
+Measurement science uses the term differently from the NASEM computational convention. In the Joint Committee for Guides in Metrology (JCGM) vocabulary, reproducibility conditions include changes of location, operator and measuring system, with replicate measurements of the same or similar objects; measurement procedures may also differ. The conditions changed and retained should be specified where practical.<ref name="vim24">Joint Committee for Guides in Metrology, [https://jcgm.bipm.org/vim/en/2.24.html International Vocabulary of Metrology (VIM3), §2.24], JCGM 200:2012, reproducibility condition of measurement, notes 1–2.</ref>
 
-== Reproducible environments ==
-Tools that support reproducible computing include:
-* dependency lock files;
-* containers;
-* virtual environments;
-* workflow systems;
-* notebooks;
-* build systems;
-* data-versioning systems;
-* package snapshots;
-* deterministic/random-seed control.
+Measurement reproducibility is the precision observed under such conditions.<ref name="vim25">Joint Committee for Guides in Metrology, [https://jcgm.bipm.org/vim/en/2.25.html International Vocabulary of Metrology (VIM3), §2.25], JCGM 200:2012, measurement reproducibility.</ref> Precision concerns agreement among repeated measured values under stated conditions, and can be expressed using measures of spread such as variance or standard deviation.<ref name="vim15">Joint Committee for Guides in Metrology, [https://jcgm.bipm.org/vim/en/2.15.html International Vocabulary of Metrology (VIM3), §2.15], JCGM 200:2012, measurement precision, notes 1–4.</ref> As the distinction between [[Accuracy and precision|accuracy and precision]] illustrates, close agreement does not exclude a shared systematic error.
 
-These tools reduce uncontrolled environmental differences but cannot guarantee reproducibility if hidden dependencies remain.
+== Interpreting missing materials and disagreements ==
 
-== Randomized and nondeterministic computation ==
-Some computations are intentionally stochastic or nondeterministic.
+An available artifact has not necessarily been executed successfully. An unavailable artifact or incompatible environment may preclude the comparison altogether; it does not establish a conflicting output. A completed calculation with an inconsistent result is a different observation from a blocked or unperformed attempt. The NASEM report found that indirect assessments of artifact availability were more common than direct reruns and that studies used varying criteria; it did not identify one universal rate of non-reproducibility.<ref name="nasem4"/>
 
-A result need not be bit-for-bit identical to be scientifically reproducible.
+Reproducibility creates an opportunity to inspect a result and its provenance, not a guarantee of truth. A reproduced error, an inaccessible artifact and an independently measured disagreement require different explanations. [[Reproducible computational research]] concerns the broader practice of preserving and communicating computational artifacts, while new-data [[Replication|replication]] and other investigations can supply additional [[Evidence|evidence]] relevant to the claim.
 
-The appropriate criterion might instead be:
-* same statistical distribution;
-* same qualitative conclusion;
-* result within numerical tolerance;
-* consistent benchmark metric.
+== Semantic relationships ==
 
-The expected equivalence must be specified.
+* [[Related to::Replication]]
+* [[Related to::Reproducible computational research]]
+* [[Related to::Measurement]]
+* [[Related to::Scientific method]]
 
-== Numerical reproducibility ==
-Floating-point calculations can vary across:
-* hardware;
-* compiler;
-* operation order;
-* parallel scheduling;
-* math libraries.
+{{#knowledgegraph:nodes=Reproducibility|properties=Related to|depth=1|width=100%|height=350px}}
 
-A rigorous reproducibility claim should therefore specify whether exact binary identity or scientifically equivalent numerical output is required.
+== Incoming semantic relationships ==
 
-== Metrology terminology ==
-Metrology uses "reproducibility" differently.
+The following links reflect recorded semantic annotations from other knowledge objects, not an exhaustive map of the subject.
 
-'''Measurement reproducibility''' concerns [[Accuracy and precision|precision]] under reproducibility conditions, where specified measurement conditions such as operators, laboratories, instruments, or locations differ.
-
-This established meaning should not be conflated with computational reproducibility.
-
-== Open science ==
-Reproducibility is supported by:
-* accessible data where legally/ethically possible;
-* executable code;
-* documented environments;
-* machine-readable workflows;
-* persistent identifiers;
-* provenance;
-* complete methods.
-
-Openness helps others attempt reproduction, but openness alone does not guarantee that the work is correct.
-
-== Epistemic notes ==
-"Reproducible" is incomplete unless the relevant conditions and equivalence criterion are stated. Different fields legitimately use the word differently.
+{{#ask:
+ [[Related to::Reproducibility]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* National Academies of Sciences, Engineering, and Medicine, ''Reproducibility and Replicability in Science'' (2019). https://doi.org/10.17226/25303
-* [https://nap.nationalacademies.org/catalog/25303/reproducibility-and-replicability-in-science National Academies — Reproducibility and Replicability in Science]
-* JCGM 200:2012, ''International Vocabulary of Metrology (VIM)''.
-* [https://www.w3.org/TR/prov-overview/ W3C PROV Overview]
+
+<references />
 
 [[Category:Science]]
 [[Category:Technology]]

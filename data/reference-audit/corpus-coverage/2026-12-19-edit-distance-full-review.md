@@ -1,0 +1,9 @@
+# Edit distance: article-by-article review
+
+## Scope and sourcing
+The main article now gives a small transcription comparison: four spellings require one insertion, while a fifth requires two. It keeps the operation definition, prefix-based method, existing examples and document links; it distinguishes an edit-count tie from the proofreader's context-based decision. All inputs are invented plain-text examples, not model output, observed errors, or measured probabilities. The source for the definition is Wagner and Fischer (1974). The separate spelling application in Kernighan, Church and Gale (1990), §§2–3, reports ranking by word-frequency prior and typing-error channel. Neither source supplied the toy sentence or the five values. Independent editorial review checked the exact Main and scoped template, recalculated the distances, and verified that distinction.
+
+The ordered 69-source matrix has 5 exact topical or identity records, 15 narrower, 1 broader, 1 adjacent, 37 bounded no-confirmed matches, and the ten untouched rows (nine holds, one exclusion). Classical Levenshtein articles are narrower than the edit-distance family. Identity and derived sources do not count as independent support. No locked row was probed, and bounded searches do not establish a global absence.
+
+## Post-reset acceptance: Edit distance
+Exact private MediaWiki r42 parent r31 confirms the article, five owner-scoped native results, an independent semantic readback and protected depths. The reader chart illustrates the four equal-cost candidates and provides a prose fallback. KnowledgeGraph is distinct and uses Hamming distance and Measurement as typed targets. Desktop, 390px and no-JavaScript readers separately check the real results table, citation links, navigation, and fallback. The private fixture does not establish live parity. The eight-file scope excludes any protected depths, shared changes, merge or live deployment.

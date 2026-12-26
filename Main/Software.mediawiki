@@ -11,104 +11,84 @@
 = Software =
 
 == Overview ==
-'''Software''' is the non-physical computational artifact layer that directs computing systems to perform useful work. It includes [[Program (computing)|programs]] and, depending on context, associated libraries, configuration, data definitions, documentation, models, interfaces, deployment artifacts, and other information required for operation or maintenance.
+'''Software''' is the informational part of a computing system that represents programs and associated instructions, data, rules and documentation. Its scope depends on the context: a narrow description may refer to computer programs and associated data, whereas a broader description can also cover the procedures and documents associated with a software product. The NIST glossary collects definitions reflecting both of these usages from different technical sources.<ref name="software">National Institute of Standards and Technology, [https://csrc.nist.gov/glossary/term/software “Software,”] CSRC glossary, program-and-data definitions and broader documentation-inclusive definition, including the NISTIR 7695 entry from ISO/IEC 19770-2; source-specific terminology.</ref>
 
-Software is usually contrasted with '''hardware''', the physical components of a computing system. The boundary is useful but not always sharp: firmware, programmable hardware, microcode, and embedded systems combine physical and logical layers closely.
+Software is distinct from the physical hardware in which it is stored or by which it is executed. The distinction is between informational artifacts and physical components, not between things that have a physical representation and things that lack one.
 
-== Software and program ==
-A program is an executable or interpretable expression of behavior. Software is the broader engineered artifact or system.
+== Historical context ==
+The historical vocabulary of computing distinguished software as the instructions and program-related artifacts of electronic computation from its physical equipment. Nelson H. F. Beebe's bibliography of John W. Tukey reproduces a passage from Tukey's 1958 article “The Teaching of Concrete Mathematics,” in which Tukey distinguishes the software of computational routines and compilers from hardware.<ref name="tukey">Beebe, N. H. F. (2026), [https://ftp.math.utah.edu/pub/bibnet/authors/t/tukey-john-w.pdf#page=134 ''A Bibliography of Publications of John W. Tukey''], version 1.114, University of Utah, printed p. 134, entry Tukey:1958:TCM, citing Tukey (1958), ''American Mathematical Monthly'' 65(1), 1–9, p. 2; bibliographic reproduction, not direct examination of the original article.</ref> This records an early published use of the terminology, not an established claim of who coined the word or its first occurrence.
 
-A small utility may consist largely of one program. A browser, operating system, cloud service, or database can contain many programs plus libraries, configuration, schemas, assets, interfaces, tests, build logic, deployment definitions, and external dependencies.
+Software engineering subsequently developed a substantial body of concepts concerning requirements, representation, behavior, maintenance and evidence of correctness. The history of software includes not merely the creation of programs, but the problem of reasoning about what those programs do.
 
-== What belongs to software? ==
-Standards and engineering practice do not always draw the same boundary.
+== Programs, source code and data ==
+A program is a representation of instructions intended to describe a computation. Source code is a program expressed in a source language, whereas the general term code can include both source representations and translated representations. NIST's glossary includes a computer-specific definition covering both kinds.<ref name="code">National Institute of Standards and Technology, [https://csrc.nist.gov/glossary/term/code “Code,”] CSRC glossary, computer-instruction definition, CNSSI 4009-2022 entry adapted from ISO/IEC/IEEE 24765:2017.</ref> Software can also include artifacts that accompany programs, so it is not necessarily equivalent to source code alone.
 
-Depending on purpose, "software" may include:
+[[Computation]] concerns the processing and transformation represented by programs. The information to which those computations refer may be described as data. In this sense, a record of an object and a program that processes or represents such records have different roles. NIST's context-specific definitions describe data as information represented in forms suitable for interpretation or processing.<ref name="data">National Institute of Standards and Technology, [https://csrc.nist.gov/glossary/term/data “Data,”] CSRC glossary, representational definitions including the NIST SP 800-160v1r1 entry.</ref> Program text is itself a form of represented information and can be treated as data in another context. Thus, program and data are useful functional distinctions, not universally disjoint classes of physical representation.
 
-* source and executable programs;
-* libraries and frameworks;
-* configuration;
-* schemas and data definitions;
-* installation/deployment artifacts;
-* tests;
-* build definitions;
-* operational scripts;
-* documentation;
-* generated artifacts.
+Firmware is a term for software associated with the functioning of hardware devices. Some definitions distinguish firmware by restrictions on modification while programs are executing.<ref name="firmware">National Institute of Standards and Technology, [https://csrc.nist.gov/glossary/term/firmware “Firmware,”] CSRC glossary, source-specific definitions including CNSSI 4009-2022 and NIST SP 800-37 Rev. 2.</ref> These definitions do not make firmware physical hardware, nor do they establish that every kind of firmware is permanently unchangeable.
 
-The [[System boundary|system boundary]] should therefore be stated when a claim depends on exactly what is included.
+== Requirements, implementation and behavior ==
+The IEEE Computer Society's 2014 ''Guide to the Software Engineering Body of Knowledge'' (SWEBOK), version 3.0, describes software requirements in terms of needs and constraints and properties the software is expected to exhibit.<ref name="swebok-req">Bourque, P. and Fairley, R. E. (eds.) (2014), [https://ieeecs-media.computer.org/media/education/swebok/swebok-v3.pdf#page=32 ''Guide to the Software Engineering Body of Knowledge'', v3.0], IEEE Computer Society, printed pp. 1–1–1–2, requirements introduction and section 1.1.</ref>
 
-== Major forms ==
-Common categories include:
+A requirement is a statement of intended properties. An implementation is an artifact associated with realizing that intention. Observed behavior is evidence about what happened on a particular occasion. These are distinct: a stated requirement is not evidence that an artifact satisfies it, and an observation does not by itself specify every behavior the artifact can exhibit.
 
-'''System software''' — foundational services for other software, such as operating systems and runtimes.
+Different versions of software can be associated with the same requirements, and a version identifier alone does not establish that a given observation belongs to that version. [[Metadata]] and [[Provenance|provenance]] help distinguish such documentary roles and identify the artifact to which a claim refers.
 
-'''Application software''' — software intended to perform user or organizational tasks.
+== Testing and correctness ==
+Edsger W. Dijkstra's 1969 working document on structured programming distinguishes claims about the effects of possible computations from evidence obtained by sampling a limited subset of them. In its discussion of program correctness, he argues that evidence from a sample of executions cannot establish the absence of all faults across the broader set of possible computations.<ref name="dijkstra">Dijkstra, E. W. (August 1969), [https://www.cs.utexas.edu/~EWD/transcriptions/EWD02xx/EWD268.html “Structured programming,”] EWD268, section 2.0–2.2, original document transcription, University of Texas at Austin.</ref>
 
-'''Embedded software''' — software running within a larger physical device or machine.
+The historical SWEBOK v3.0 guide describes testing as comparing observed behavior with expected behavior in selected, finite cases. It also notes that faults may remain after extensive testing.<ref name="swebok-test">Bourque, P. and Fairley, R. E. (eds.) (2014), [https://ieeecs-media.computer.org/media/education/swebok/swebok-v3.pdf#page=82 ''Guide to the Software Engineering Body of Knowledge'', v3.0], IEEE Computer Society, printed pp. 4–1–4–2, testing introduction; same work as the requirements chapter.</ref> A matching observation can support a scoped claim, while a discrepancy can contradict a claim for the specified case. A finite set of observations cannot alone establish claims about cases outside its scope. This does not rule out exhaustive demonstration for a genuinely finite, fully specified domain under suitable assumptions.
 
-'''Libraries and frameworks''' — reusable software components used to construct other systems.
+== Worked example: fictional museum catalogue ==
+Four invented records describe expected and recorded object labels for two hypothetical catalogue artifact versions. The same requirement associates card A with Vase and card B with Bowl in both versions. No program exists or was executed; the values are stipulated documentary records.
 
-'''Services''' — network-accessible software components, often composed into distributed systems.
+{{Software museum catalogue illustration|order=1|record=A|role=v1|evidence=Vase|limit=Vase}}
+{{Software museum catalogue illustration|order=2|record=B|role=v1|evidence=Bowl|limit=Bowl}}
+{{Software museum catalogue illustration|order=3|record=A|role=v2|evidence=Vase|limit=Vase}}
+{{Software museum catalogue illustration|order=4|record=B|role=v2|evidence=Bowl|limit=Cup}}
+{{#cargo_query:
+ |tables=SoftwareMuseumCatalogueIllustration
+ |fields=RecordLabel=Card,RoleLabel=Version,EvidenceLabel=Expected,LimitLabel=Recorded
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
-These categories overlap and should not be treated as mutually exclusive natural kinds.
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ A["Records"] -->|version| B["v1"]
+ A -->|version| C["v2"]
+ B -->|matches| D["2 of 2"]
+ C -->|matches| E["1 of 2"]
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' the arrows classify the stipulated records by version and summarize their agreement with the given requirements. They are documentary relationships, not executable steps.
 
-== Software engineering ==
-Software engineering applies systematic engineering practices to software development, operation, maintenance, and evolution.
+Both records for v1 agree with the expected labels. Only one of the two records for v2 agrees. The aggregate is three matches out of four records. That pooled count does not establish correctness for either version in all possible cases. Nor does it identify the reason that card B's label differs in v2: the example contains no implementation or real execution.
 
-Important concerns include:
+A [[System boundary|system boundary]] distinguishes the part of a system being described from the broader context in which it operates. A [[Knowledge representation|knowledge representation]] can express intended labels or other properties, but it does not prove that they will appear in actual observations. A [[Scientific model|scientific model]] can likewise express assumptions about behavior without guaranteeing them. The stipulated readbacks illustrate the distinction between the content of a claim and the [[Evidence|evidence]] relevant to it.
 
-* requirements;
-* architecture and design;
-* implementation;
-* verification and testing;
-* configuration and [[Version control|version control]];
-* security;
-* reliability and safety;
-* performance;
-* usability;
-* deployment and operations;
-* maintenance and evolution.
+== Semantic relationships ==
+* [[Related to::System boundary]]
+* [[Related to::Computation]]
+* [[Related to::Metadata]]
+* [[Related to::Provenance]]
+* [[Related to::Knowledge representation]]
 
-The SWEBOK Guide organizes generally accepted software-engineering knowledge into a set of knowledge areas and is useful as a field map, not as the sole definition of software.
+{{#knowledgegraph:nodes=Software|properties=Related to|depth=1|width=100%|height=350px}}
 
-== Software complexity ==
-Software can embody highly complex conceptual structures even when its physical storage is inexpensive to reproduce.
-
-Brooks's "No Silver Bullet" distinguished essential complexity arising from the conceptual problem from accidental complexity introduced by particular tools or representations. The distinction remains influential even though specific technologies continue to change.
-
-== Dependencies and environment ==
-Modern software is layered. A program may depend on:
-
-* libraries;
-* package ecosystems;
-* operating systems;
-* runtimes;
-* network protocols;
-* databases;
-* containers or virtual machines;
-* external services;
-* hardware capabilities.
-
-This reuse makes complex systems feasible but also creates supply-chain, compatibility, security, and reproducibility risks.
-
-== Lifecycle and evolution ==
-Software is rarely static. It is revised as requirements, environments, dependencies, threats, and users change.
-
-[[Version control]] records revision history, but maintenance also requires issue tracking, testing, release management, migration, observability, documentation, and configuration management.
-
-== Software as part of a larger system ==
-A software product often participates in a sociotechnical or cyber-physical system that includes people, organizations, devices, policies, networks, and external services.
-
-Calling all of those surrounding elements "software" can hide important boundaries. Conversely, treating software as only source code can ignore the dependencies and operational information required for real behavior.
-
-== Epistemic notes ==
-"Software" is established terminology, but its exact extension is contextual. BITwiki should explicitly state the relevant artifact set when making claims about provenance, security, reproducibility, licensing, or failure.
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Software]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* ISO/IEC/IEEE 24765:2017, ''Systems and software engineering — Vocabulary''.
-* IEEE Computer Society, ''Guide to the Software Engineering Body of Knowledge (SWEBOK Guide) V4.0'' (2024).
-* Frederick P. Brooks Jr., "No Silver Bullet—Essence and Accidents of Software Engineering", ''Computer'' 20(4), 10–19 (1987). DOI: 10.1109/MC.1987.1663532.
-* [https://csrc.nist.gov/glossary/term/software NIST CSRC — Software]
+<references />
 
 [[Category:Computer science]]

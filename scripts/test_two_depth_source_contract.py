@@ -61,6 +61,18 @@ class TwoDepthSourceTests(TestCase):
             self.write(role, f"{{{{Reading depth|base=Example|current={role}}}}}")
         self.assertTrue(self.directory())
 
+    def test_selector_base_only_matches_runtime_contract(self):
+        for role in ("Simple", "Technical"):
+            self.write(role, "{{Reading depth|base=Example}}")
+            self.assertTrue(self.derivative(role))
+        self.assertTrue(self.directory())
+
+    def test_selector_ignores_legacy_current_and_missing_presentation(self):
+        self.write("Simple", "{{Reading depth|base=Example|current=Core}}")
+        (self.depth / "Technical.mediawiki").unlink()
+        self.assertTrue(self.derivative("Simple"))
+        self.assertTrue(self.directory())
+
     def test_legacy_wrong_base_rejected(self):
         self.write("Simple", "{{Reading depth|base=Other|current=Simple}}")
         self.assertFalse(self.derivative("Simple"))

@@ -1,10 +1,9 @@
-{{Source status|status=Wave 7 compiled article|note=Bias–variance concept grounded in statistical learning with modern double-descent caveat.}}
 {{Knowledge object
  |title=Bias–variance tradeoff
  |entity_type=Concept
  |domain=Computer science, Mathematics
  |status=Established
- |provenance=V2 public corpus; Wave 7 compiled context
+ |provenance=Geman, Bienenstock and Doursat (1992); Hastie, Tibshirani and Friedman (2009); Belkin et al. (2019)
 }}
 {{Reading depth|base=Bias–variance tradeoff|current=Core}}
 
@@ -13,7 +12,16 @@
 == Overview ==
 The '''bias–variance tradeoff''' is a framework for analyzing prediction error by separating systematic error from sensitivity to variation in the training sample.
 
-Under squared-error regression and standard assumptions, expected prediction error can be decomposed into bias, variance, and irreducible noise.
+For squared-error regression, expected prediction error at a fixed input can be decomposed into squared bias, prediction variance, and test-response noise. Fix an input <math>x</math> and write the test response as <math>Y=f(x)+\varepsilon</math>, where <math>f(x)</math> is the mean response at that input. Assume finite second moments and that the fresh test noise <math>\varepsilon</math> has mean zero and is independent of the trained prediction <math>\widehat f_S(x)</math> at that input. The subscript <math>S</math> denotes a random training sample for a fixed fitting procedure.<ref name="geman">Stuart Geman, Elie Bienenstock and René Doursat (1992), [https://doi.org/10.1162/neco.1992.4.1.1 “Neural Networks and the Bias/Variance Dilemma”], ''Neural Computation'' 4(1), 1–58; [https://www.dna.caltech.edu/courses/cns187/references/geman_etal.pdf#page=9 §3.1, pp. 9–10].</ref>
+
+:<math>\begin{aligned}
+\mathbb E[(Y-\widehat f_S(x))^2\mid X=x]
+&=(\mathbb E_S[\widehat f_S(x)]-f(x))^2\\
+&\quad+\operatorname{Var}_S(\widehat f_S(x))\\
+&\quad+\operatorname{Var}(Y\mid X=x).
+\end{aligned}</math>
+
+The first term is squared bias, the second measures variation across training samples, and the third measures variation among fresh responses at the same input. The last term is shared by predictors evaluated at that input and can differ across inputs. Hastie, Tibshirani and Friedman give the constant-noise-variance form of the decomposition.<ref name="esl">Trevor Hastie, Robert Tibshirani and Jerome Friedman (2009), [https://doi.org/10.1007/978-0-387-84858-7 ''The Elements of Statistical Learning''], 2nd ed., §7.3, equation (7.9).</ref>
 
 == Bias ==
 Bias measures systematic deviation between the learner's average prediction and the target relationship.
@@ -25,17 +33,27 @@ Variance measures how much the learned prediction changes across different train
 
 High variance indicates sensitivity to finite-sample variation.
 
+== Same error, different sources ==
+In an invented example at one fixed input, a fresh response is 9 or 11 with equal probability, independently of training. The mean response is 10, and the response variance is 1. One predictor always gives 12: its squared bias is 4 and its prediction variance is 0. A second predictor gives 8 or 12 with equal probability across training samples: its mean is 10, its squared bias is 0, and its prediction variance is 4. With response variance included, the first predictor's expected squared error is 4 + 0 + 1 = 5, and the second's is 0 + 4 + 1 = 5.
+
+{{#mermaid:graph TD;
+  A[Always 12] --> C[Bias squared 4];
+  B[8 or 12] --> D[Variance 4];
+  C --> E[Add shared noise 1];
+  D --> E;
+  E --> F[Error 5 for each];
+}}
+''Two predictors can have the same expected squared error for different reasons. The response noise is the same for both.''
+
 == Classical tradeoff ==
-In many classical settings, increasing flexibility can reduce bias while increasing variance.
+In many classical settings, increasing flexibility can reduce squared bias while increasing prediction variance.<ref name="esl" />
 
 This yields the familiar picture of an intermediate complexity with best expected test error.
 
-That picture is useful but not universal.
+That picture is useful but not universal. The decomposition itself does not require either term to move in a particular direction as model flexibility changes.
 
 == Modern qualification ==
-Overparameterized models can interpolate training data and still generalize well.
-
-Belkin et al. described '''double descent''', in which test error can rise near an interpolation threshold and then fall again as model capacity increases.
+An overparameterized model can fit its training data exactly and still generalize in some settings. Belkin and colleagues documented cases of '''double descent''': measured test error rose near the capacity needed to interpolate the training set and declined again at higher capacity. Their Figure 2 shows measured risk curves for a random Fourier feature model on MNIST, not direct estimates of the individual bias and variance terms.<ref>Mikhail Belkin, Daniel Hsu, Siyuan Ma and Soumik Mandal (2019), [https://doi.org/10.1073/pnas.1903070116 “Reconciling Modern Machine-Learning Practice and the Classical Bias–Variance Trade-Off”], ''PNAS'' 116(32), 15849–15854; [https://www.cs.columbia.edu/~djhsu/papers/biasvariance-pnas.pdf#page=3 Figure 2].</ref>
 
 Therefore:
 
@@ -46,12 +64,14 @@ bias–variance analysis ≠ universal single U-shaped complexity curve
 The decomposition and the empirical complexity curve are related but not identical claims.
 
 == Related concepts ==
-[[Overfitting]], [[Underfitting]], [[Generalization (machine learning)]], [[Inductive bias]], [[Probability]], and [[Model selection bias]] provide the surrounding learning-theory context.
+[[Related to::Overfitting]] and [[Related to::Underfitting]] describe different ways a model can fit poorly for the purpose of [[Related to::Generalization (machine learning)|generalization]]. Neither is synonymous with a single error term. [[Inductive bias]] concerns modeling assumptions, not just statistical prediction bias. [[Probability]] and [[Model selection bias]] provide related context.
+
+{{#knowledgegraph:nodes=Bias–variance tradeoff|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
-* Hastie, Tibshirani & Friedman, ''The Elements of Statistical Learning''.
-* Belkin et al., “Reconciling Modern Machine-Learning Practice and the Classical Bias–Variance Trade-Off”, ''PNAS'' (2019).
-* Shalev-Shwartz & Ben-David.
+<references />
+
+''Further reading:'' Shai Shalev-Shwartz and Shai Ben-David (2014), [https://doi.org/10.1017/CBO9781107298019 ''Understanding Machine Learning: From Theory to Algorithms''], Cambridge University Press, ch. 5.
 
 [[Category:Computer science]]
 [[Category:Mathematics]]

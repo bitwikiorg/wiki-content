@@ -1,0 +1,26 @@
+{{Reading depth|base=Zero-sum game|current=Technical}}
+
+For a finite two-player '''zero-sum game''', payoffs are <math>(A_{ij},-A_{ij})</math>. One player's objective is to maximize expected Row payoff and the other's is to minimize it. With independent mixes <math>x,y</math>, write <math>f(x,y)=x^{\mathsf T}Ay</math>. The maximin and minimax values agree over the two probability simplexes. Any pair of strategies that secures the common value <math>v</math> satisfies
+:<math>f(x,y^*)\le f(x^*,y^*)=v\le f(x^*,y)</math>
+for all feasible <math>x,y</math>. These saddle inequalities also characterize a [[Nash equilibrium]] in this setting; they are not a characterization for general-sum games.<ref name="vn">John von Neumann (1928), [https://cs.uwaterloo.ca/~y328yu/classics/vonNeumann.pdf ''On the Theory of Games of Strategy''], English translation of the original, §§2–3, the two-player case.</ref><ref name="nash">John F. Nash Jr. (1950), [https://doi.org/10.1073/pnas.36.1.48 “Equilibrium Points in N-Person Games”], pp. 48–49, discussion of two-person zero-sum games.</ref>
+
+== Certificates against all pure replies ==
+Use Row's payoff matrix <math>A=\begin{pmatrix}3&0\\1&2\end{pmatrix}</math>. The pure lower bound (best row minimum) is 1 and the pure upper bound (smallest column maximum) is 2. If Row uses its first option with probability <math>p</math>, the expected payoffs against Column's two pure options are <math>1+2p</math> and <math>2-2p</math>. At <math>p=1/4</math> they both equal <math>3/2</math>; every Column mixture therefore gives Row that expectation. If Column uses its first option with probability <math>q</math>, the two Row options earn <math>3q</math> and <math>2-q</math>. At <math>q=1/2</math> they also both equal <math>3/2</math>. Each player has a certificate valid against either pure reply and hence against every mixture. Equality of the two certificates pins down the game value. This calculation is a BITwiki illustration, not an empirical result or a premise that every game has an interior solution.<ref name="vn" />
+
+{{#mermaid:
+sequenceDiagram
+    participant L as Row lower bound
+    participant V as Common value
+    participant U as Column upper bound
+    L->>V: Choose row one with 1/4, so both columns yield 3/2
+    U->>V: Choose column one with 1/2, so both rows yield 3/2
+    Note over L,U: Any opposing mix averages its pure reply payoffs
+}}
+
+To diagnose a false solution, test Row using a fair draw. Its expected payoff against the second column is then <math>2-2(1/2)=1</math>, below the value. Equal weights are not a general prescription. If the column player can observe the realized row first, it can choose the minimizing column separately for each row. Row then secures at most 1, the best row minimum. The matrix did not change; the order of information did.<ref>Gabriele Farina, [https://web.mit.edu/~gfarina/www/6S890/lecture3.pdf ''Two-player Zero-Sum Games''], MIT lecture slides, minimax theorem and interpretation.</ref>
+
+== Which payoffs count? ==
+In a two-player constant-sum game, subtracting the same fixed half-total from both payoffs converts it to zero-sum without changing either player's preference ordering or unilateral-deviation gains. That transformation is not valid when the total varies across outcomes, for instance because the fixed prize leaves out costs that depend on strategy. With three or more players, a zero total still allows two players to gain together at another's expense; the proof for two opposing decision makers does not apply directly.<ref name="vn" />
+
+== References ==
+<references />

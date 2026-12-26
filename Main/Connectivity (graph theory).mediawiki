@@ -99,7 +99,7 @@ Networks with cycles can provide alternate routes and thereby reduce bridge depe
 
 The '''vertex connectivity''' <math>\kappa(G)</math> is the minimum number of vertices whose removal disconnects the graph or reduces it to a trivial graph, under standard conventions.
 
-A graph is <math>k</math>-vertex-connected if at least <math>k</math> vertices must be removed to disconnect it.
+A graph is <math>k</math>-vertex-connected if it has more than <math>k</math> vertices and deleting fewer than <math>k</math> vertices always leaves it connected. With this convention, the complete graph <math>K_n</math> has vertex connectivity <math>n-1</math>.<ref name="diestel-connectivity">Reinhard Diestel, [https://link.springer.com/book/10.1007/978-3-662-53622-3 ''Graph Theory''], 5th ed., Springer, 2017, §1.4, pp. 11–12, including Proposition 1.4.2.</ref>
 
 Higher vertex connectivity indicates greater resilience to node loss in the topological model.
 
@@ -113,17 +113,35 @@ For connected simple graphs with at least two vertices,
 
 <math>\kappa(G)\le\lambda(G)\le\delta(G),</math>
 
-where <math>\delta(G)</math> is the minimum vertex degree.<ref name="diestel">[https://link.springer.com/book/10.1007/978-3-662-53622-3 Diestel, R., ''Graph Theory'', 5th ed., Springer.]</ref>
+where <math>\delta(G)</math> is the minimum vertex degree.<ref name="diestel-connectivity" />
+
+=== Worked example: two triangles with a shared vertex ===
+
+The triangles <math>ABC</math> and <math>CDE</math> share only vertex <math>C</math>. Each line in the diagram is one undirected edge.
+
+{{#mermaid:graph TD;
+    A["A"];
+    B["B"];
+    C["C"];
+    D["D"];
+    E["E"];
+    A --- B;
+    A --- C;
+    B --- C;
+    C --- D;
+    C --- E;
+    D --- E;
+}}
+
+Deleting <math>C</math> leaves two separate edges, <math>AB</math> and <math>DE</math>. The graph starts connected, so <math>\kappa(G)=1</math>. No single edge deletion disconnects it: every edge belongs to a triangle that provides an alternate route. But deleting <math>AC</math> and <math>BC</math> separates <math>A,B</math> from <math>C,D,E</math>, so <math>\lambda(G)=2</math>.
+
+Between <math>A</math> and <math>D</math>, the paths <math>A-C-D</math> and <math>A-B-C-E-D</math> have no edges in common but both pass through <math>C</math>. There can be at most two edge-disjoint paths because only two edges leave <math>A</math>, and at most one internally vertex-disjoint path because every route must pass through <math>C</math>. Menger's theorem links these two path counts to the corresponding minimum separators.
 
 == Menger's theorem ==
 
-Menger's theorem links cut size with disjoint paths.
+Menger's theorem connects two ways of measuring redundancy: the number of independent routes and the size of a smallest separator. It traces back to Menger's 1927 work.<ref>Karl Menger (1927), [https://doi.org/10.4064/fm-10-1-96-115 ''Zur allgemeinen Kurventheorie''], ''Fundamenta Mathematicae'' 10:96–115.</ref>
 
-Informally, the minimum number of vertices needed to separate two nonadjacent vertices equals the maximum number of internally vertex-disjoint paths between them.
-
-An analogous edge version equates minimum edge cut size with the maximum number of edge-disjoint paths.
-
-This is one of the central structural results connecting resilience and path redundancy.
+In a finite undirected graph, for two distinct nonadjacent vertices, the smallest number of other vertices that can be removed to separate them equals the largest number of paths that share no internal vertex. The edge version works for any two distinct vertices, including neighbors: the fewest edges to remove equals the largest number of paths that share no edge.<ref>Reinhard Diestel, [https://link.springer.com/chapter/10.1007/978-3-662-53622-3_3 ''Graph Theory: Connectivity''], 5th ed., Springer, 2017, §3.3, Corollary 3.3.5, p. 71.</ref> See [[Maximum flow problem]] for the related capacity-and-cut result.
 
 == Local versus global connectivity ==
 
@@ -365,11 +383,15 @@ Applications should state which graph the connectivity claim refers to and wheth
 
 == Semantic relationships ==
 
+Related topics include [[Network|networks]] and [[Distributed system|distributed systems]].
+
 * [[Related to::Network]]
 * [[Related to::Computer network]]
 * [[Related to::Distributed system]]
 * [[Related to::Knowledge graph]]
 * [[Related to::Multi-agent system]]
+
+{{#knowledgegraph:nodes=Connectivity (graph theory)|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
 

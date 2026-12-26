@@ -1,0 +1,10 @@
+# Halo effect: article-by-article review
+
+## Scope and sources
+An authored classroom evaluation example distinguishes an unrelated presentation impression from unchanged evidence being evaluated. No scores, effect sizes or empirical results are fabricated.
+
+## Comparison
+69 comparator rows (exact: 12; inaccessible: 9; narrower: 3; no confirmed match: 43; out of scope: 2). The register separates the subject from broader and narrower topics and different adjacent concepts. A title, translation or redirect alone was not evidence of equivalence. Ten prior locked rows were preserved byte-for-byte without new requests. A bounded non-match is not a finding of absence. Source disposition evidence: Two original works directly located by their original scans and joined to their two exact inherited Simple DOI citations, not separate works; no measured results in the authored classroom case. There are 3 normalized works and 18 joined occurrences, including 14 comparative sightings. Discovery and orientation are distinct from support for article claims.
+
+## Post-reset acceptance: Halo effect
+Private revision 52, parent 28; frozen article SHA-256 ae6488b77010c70271b3f4f49fb7d47366e39fe6f1f5f01899a28eb4e734bf3c. Native Mermaid and plain prose illustrate what is held fixed in the evaluation comparison. Native Cargo exposes scoped rows and excludes decoy ownership across two identical real rebuilds. Native Ask, RDF and separately interactive KnowledgeGraph agree on the typed destinations. Desktop, 390px mobile and no-JavaScript reader pathways, including 4 distinct notes and 4 citation jumps, were verified against the frozen article. The canonical page retains the exact Simple transclusion and both protected depth pages remained unchanged. Both depth routes verified two sibling links each and browser Back to the exact canonical revision; neither protected depth has a canonical backlink. Technical rendered 33 native MathML elements. The existing incoming query and its explicit limited-fixture empty state were verified; this is not a statement about the production graph. No production parity or deployment is claimed.

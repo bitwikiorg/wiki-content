@@ -8,7 +8,7 @@
 
 = Elastic modulus =
 
-An '''elastic modulus''' relates stress to reversible deformation. Stress measures force per area and strain measures relative deformation, so a modulus has units of pressure, usually pascals. A higher modulus means that a given change in the specified stress produces less elastic strain. It does not necessarily mean the material can bear a higher stress before yielding or breaking.<ref name="nist-guide">National Institute of Standards and Technology. [https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication960-11.pdf ''NIST Recommended Practice Guide: Data Evaluation Theory and Practice for Materials Properties''], SP 960-11, section on elastic constants.</ref><ref name="e111">ASTM International. [https://store.astm.org/standards/e111 “Standard Test Method for Young's Modulus, Tangent Modulus, and Chord Modulus.”] ASTM E111, scope and significance.</ref>
+An '''elastic modulus''' relates stress to reversible deformation. Stress measures force per area and strain measures relative deformation, so a modulus has units of pressure, usually pascals. A higher modulus means that a given change in the specified stress produces less elastic strain. It does not necessarily mean the material can bear a higher stress before yielding or breaking.<ref name="nist-guide">Ronald G. Munro (2003), [https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication960-11.pdf#page=67 ''Data Evaluation Theory and Practice for Materials Properties''], NIST Recommended Practice Guide SP 960-11, §6.3.1.4, pp. 49–51.</ref><ref name="e111">ASTM International. [https://store.astm.org/standards/e111 “Standard Test Method for Young's Modulus, Tangent Modulus, and Chord Modulus.”] ASTM E111, scope and significance.</ref>
 
 == Which modulus? ==
 
@@ -22,7 +22,31 @@ These moduli are not interchangeable. In a linearly elastic isotropic solid, two
 
 Suppose a uniform bar elongates by 0.050 mm over an original length of 100 mm when its axial stress increases by 100 MPa within the linear elastic range. The strain increase is 0.00050, so the slope is 100 MPa / 0.00050 = 200 GPa. These inputs are illustrative, not a measured value for a named material.<ref name="e111" />
 
-Now consider another bar of the same material and cross-sectional area but twice the length. Under the same tensile force it has the same stress and strain, yet its absolute elongation doubles. Young's modulus is unchanged; the second bar has half the axial stiffness. For a uniform straight bar in this approximation, stiffness (force divided by elongation) is ''EA/L'', where ''A'' and ''L'' are its cross-sectional area and original length.<ref name="nist-guide" />
+Now consider another bar of the same material and cross-sectional area but twice the length. Under the same tensile force it has the same stress and strain, yet its absolute elongation doubles. Young's modulus is unchanged; the second bar has half the axial stiffness. For a uniform straight bar in this approximation, stiffness (force divided by elongation) is ''EA/L'', where ''A'' and ''L'' are its cross-sectional area and original length.<ref name="roylance"/>
+
+=== Same extension, different force ===
+Give both bars an original cross-sectional area of 10 mm² and the same Young's modulus of 200 GPa. This time, hold the extension at 0.050 mm rather than holding the force fixed. The 100 mm bar stretches by 0.050% of its original length and requires 1,000 N. The 200 mm bar stretches by only 0.025% of its original length and requires 500 N. To reach 1,000 N in the longer bar, double its extension to 0.100 mm. The calculated axial stiffnesses are 20,000 and 10,000 N/mm, respectively, while the modulus stays 200 GPa.<ref name="roylance">David Roylance (2000), [https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/e8b60e8a1efb6e7275372cc77f23ae9b_MIT3_11F99_elas_1.pdf#page=6 ''Introduction to Elasticity''], MIT OpenCourseWare, pp. 5–6, Fig. 6 and Eqs. 6–8.</ref>
+
+{{#mermaid:graph TD;
+ A["Both bars extend by 0.050 mm"] --> B["100 mm bar: 1,000 N"];
+ A --> C["200 mm bar: 500 N"];
+ B -->|Remove force| D["Both return to their original lengths in the model"];
+ C -->|Remove force| D;
+}}
+''The longer bar needs less force for the same extension, though both bars have the same Young's modulus.''
+
+These three rows are calculations for uniform bars in ideal linear elastic tension, not measurements or load ratings. Removing the force returns each bar to its own starting length in this model. Neither that recovery nor the elastic slope tells us the yield or breaking stress.<ref name="nist-guide" /><ref name="roylance"/>
+
+{{Elastic modulus bar row|order=1|length=100|extension=0.050|force=1000|strain=0.050|stress=100|stiffness=20000}}
+{{Elastic modulus bar row|order=2|length=200|extension=0.050|force=500|strain=0.025|stress=50|stiffness=10000}}
+{{Elastic modulus bar row|order=3|length=200|extension=0.100|force=1000|strain=0.050|stress=100|stiffness=10000}}
+{{#cargo_query:tables=Elastic_Modulus_Bars
+|fields=BarLength=Length (mm),Extension=Extension (mm),TensileForce=Force (N),StrainPercent=Strain (%),TensileStress=Stress (MPa),AxialStiffness=Stiffness (N/mm)
+|where=_pageName='Elastic modulus'
+|order by=CaseOrder ASC
+|limit=3
+|format=table
+}}
 
 == Measurement and interpretation ==
 
@@ -32,6 +56,11 @@ For a nonlinear elastic response, the '''tangent modulus''' is the local slope a
 * [[Measurement]]
 * [[Uncertainty]]
 * [[Crystal defect]]
+
+== Knowledge graph ==
+[[Measurement]] connects the elastic slope to observed stress and strain. [[Related to::Uncertainty|Uncertainty]] matters when a small extension is comparable to the resolution of the displacement measurement.<ref name="roylance"/>
+
+{{#knowledgegraph:nodes=Elastic modulus|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
 <references />

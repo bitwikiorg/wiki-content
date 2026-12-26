@@ -17,18 +17,47 @@ The suite includes IP for network-layer packet delivery, transport protocols suc
 
 The suite is often called TCP/IP, but it contains far more than TCP and IP. It is a protocol family, not the Internet as an institutional or physical whole.
 
+== Worked example: a catalogue request crosses two links ==
+A fictional library client asks a catalogue service for a book listing. The client and an IP router share one link; the router and the service share another. This example uses HTTP/1.1 over TCP. It does not assume that HTTP/1.1 always uses TCP.<ref name="suite-http-example">IETF, [https://www.rfc-editor.org/rfc/rfc9112.html#section-3.2.1 RFC 9112, §3.2.1], an HTTP/1.1 example over TCP; [https://www.rfc-editor.org/rfc/rfc9112.html#section-9.6 §9.6] distinguishes HTTP/1.1 from its transport.</ref>
+
+The application request asks for a listing. TCP carries the application's bytes in order between the endpoints; delivering those bytes does not mean the catalogue found the book.<ref name="suite-tcp-stream">IETF, [https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2 RFC 9293, §2.2], TCP’s reliable, in-order byte stream and carriage in IP.</ref> IP forwards traffic toward the service across the router. Local delivery happens separately on each link: first from client to router, then from router to service.<ref name="suite-layer-scopes">IETF, [https://www.rfc-editor.org/rfc/rfc1122.html#section-1.1.3 RFC 1122, §1.1.3, pp. 8–9], four Internet protocol layers and the directly connected scope of the link layer.</ref>
+
+{{#mermaid:graph TD;
+ C["Client"] -->|Link 1| R["IP router"];
+ R -->|Link 2| S["Catalogue"];
+}}
+
+'''Reading the diagram:''' The router connects two local links. The catalogue request and TCP exchange still concern the client and service, not two separate catalogue requests.
+
+{{Internet protocol suite layer case row|order=1|layer=Application|job=Ask for a book listing|scope=Client and catalogue service}}
+{{Internet protocol suite layer case row|order=2|layer=Transport|job=Carry ordered application bytes with TCP|scope=Client and service endpoints}}
+{{Internet protocol suite layer case row|order=3|layer=Internet|job=Forward traffic with IP toward the service|scope=Across both links via the router}}
+{{Internet protocol suite layer case row|order=4|layer=Link|job=Deliver traffic on the directly connected link|scope=Client to router, then router to service}}
+{{#cargo_query:tables=Internet_Protocol_Suite_Layer_Cases
+ |fields=LayerLabel=Layer,JobLabel=Job in this example,ScopeLabel=Where it applies
+ |where=_pageName='Internet protocol suite'
+ |order by=CaseOrder ASC
+ |limit=4
+ |format=table
+}}
+
 == Boundaries ==
 * Internet protocol suite ≠ Internet itself
 * TCP/IP ≠ TCP and IP only
 * protocol layer ≠ implementation layer
 
 == Related concepts ==
-[[Internet]], [[Protocol (computing)]], [[Computer network]], [[Domain Name System]], [[Hypertext Transfer Protocol]] provide neighboring concepts.
+[[Internet]], [[Related to::Protocol (computing)|Protocol (computing)]], [[Related to::Computer network|Computer network]], [[Domain Name System]], [[Related to::Hypertext Transfer Protocol|Hypertext Transfer Protocol]] provide neighboring concepts.
+
+== Knowledge graph ==
+{{#knowledgegraph:nodes=Internet protocol suite|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
 * IETF RFC 1122, ''Requirements for Internet Hosts — Communication Layers'' (1989).
 * IETF RFC 1123, ''Requirements for Internet Hosts — Application and Support'' (1989).
 * IETF RFC 8200, ''Internet Protocol, Version 6 (IPv6) Specification'' (2017).
+
+<references />
 
 [[Category:Computer science]]
 [[Category:Technology]]

@@ -1,0 +1,10 @@
+# Hardware description language: article-by-article review
+
+## Scope and sources
+A classroom indicator example separates the logic being described, observations that modeled checks can support, and what a mapped implementation can establish. No physical measurement, verification guarantee or implementation for restricted use is claimed.
+
+## Comparison
+69 comparator rows (adjacent: 1; broader: 1; exact: 11; inaccessible: 9; narrower: 3; no confirmed match: 43; out of scope: 1). The register separates the subject from broader and narrower topics and different adjacent concepts. A title, translation or redirect alone was not evidence of equivalence. Ten prior locked rows were preserved byte-for-byte without new requests. A bounded non-match is not a finding of absence. Source disposition evidence: Direct language and tool documentation is distinguished from comparative sightings and from the authored classroom logic case. There are 7 normalized works and 8 joined occurrences, including 4 comparative sightings. Discovery and orientation are distinct from support for article claims.
+
+## Post-reset acceptance: Hardware description language
+Private revision 46, parent 25; frozen article SHA-256 d9c380014a108ad5c7448118b96fa3a2dcefdcab62fe5f52075dee24edea1e20. Native Mermaid and plain prose illustrate the distinction among description, test, and mapped components. Native Cargo exposes scoped rows and excludes decoy ownership across two identical real rebuilds. Native Ask, RDF and separately interactive KnowledgeGraph agree on the typed destinations. Desktop, 390px mobile and no-JavaScript reader pathways, including 4 distinct notes and 4 citation jumps, were verified against the frozen article. The canonical page retains the exact Simple transclusion and both protected depth pages remained unchanged. Both protected depths verified one real sibling link each and browser Back to the exact canonical revision; no canonical backlinks were claimed. Technical rendered six native MathML elements. No production parity or deployment is claimed.

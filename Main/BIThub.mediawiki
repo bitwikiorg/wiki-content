@@ -2,53 +2,45 @@
  |entity_type=Project
  |domain=Computer science
  |status=Established
- |provenance=BITwiki V2 ecosystem documentation and public BIThub documentation
+ |provenance=BITwiki project documentation: System model, Ecosystem, Editorial protocol and Programmable knowledge substrate
 }}
 
 = BIThub =
 
-'''BIThub''' is the collaboration, discourse, active-inference, and workflow layer of the BITwiki ecosystem. It is built on [[Discourse]] and is designed as an interactive workspace where humans and AI systems can discuss, research, coordinate, test ideas, run workflows, and refine material before durable publication.
+'''BIThub''' is the discussion and collaboration space in the BITwiki ecosystem. The project's public documentation identifies [[Discourse]] as its forum software and describes BIThub as a place for people and AI systems to discuss questions, coordinate research, and develop proposals. The project also names active inference and contribution workflows as design roles for this layer. That terminology does not establish a deployed feature or a specific active-inference method. Discourse is an open-source discussion platform, not the project's canonical wiki record.<ref name="model">BITwiki, [https://github.com/bitwikiorg/wiki-content/blob/0a03f5fa25ca7a2ef9d4e76c7e37096f004ca2fd/README.md#system-model “System model”], project README. See also [[Discourse#Discourse in BIThub|Discourse in BIThub]].</ref><ref>Discourse, [https://www.discourse.org/open-source “Open source”], upstream project documentation.</ref>
 
 == Structured relationships ==
 
 * Depends on: [[Depends on::Discourse]]
 * Related to: [[Related to::BITwiki]]
 
-The dependency describes the current BIThub application substrate. The BITwiki relation records the ecosystem connection without pretending the two systems share the same authority role.
+The first relationship records BIThub's documented software platform. The second connects BIThub with the wiki without giving the two the same editorial role.<ref name="model" />
 
 == Relationship to BITwiki ==
 
-[[BITwiki]] and BIThub have different authority roles.
+BIThub supports discussion and proposals. [[BITwiki#Relationship to BIThub|BITwiki]] keeps the maintained, revisioned reference record, with citations and, where applicable, semantic relationships. Under the documented editorial model, technical access to edit does not confer editorial authority. A discussion note, an approved draft, or a staging result is not itself a published revision. A supported claim enters the maintained record only when an authorized workflow publishes the reviewed revision.<ref name="ecosystem">BITwiki, [https://github.com/bitwikiorg/wiki-content/blob/0a03f5fa25ca7a2ef9d4e76c7e37096f004ca2fd/BITwiki/Ecosystem.mediawiki#L57-L65 “Ecosystem”], example workflow and publication boundary.</ref><ref name="editorial">BITwiki, [https://github.com/bitwikiorg/wiki-content/blob/0a03f5fa25ca7a2ef9d4e76c7e37096f004ca2fd/BITwiki/Editorial%20protocol.mediawiki#L9-L17 “Editorial protocol”], distinction between editorial authority and access.</ref>
 
-<pre>
-BIThub
-conversation · research · coordination · workflow · active inference
-        ↕
-explicit integration / publication boundary
-        ↕
-BITwiki
-canonical knowledge · semantic state · revisions · provenance · computed views
-</pre>
+{{#mermaid:graph TD;
+ A[Discussion claim] --> Q{Reviewed and published?};
+ Q -- No --> B[No new wiki revision];
+ Q -- Yes --> C[Open wiki revision];
+ C --> D[Check cited source];
+}}
 
-A BIThub post is not automatically canonical knowledge. Stable findings can become BITwiki pages, properties, relationships, requests, or other reviewed wiki state through explicit workflows.
-
-Conversely, BIThub should be able to consume canonical BITwiki state without recreating the knowledge graph inside Discourse. MediaWiki pages, semantic queries, Cargo workflow records, and deterministic Lua projections can support context cards, agent context, contribution workflows, related-knowledge views, and other interaction-native interfaces.
+Suppose a BIThub discussion gives two publication dates for a fictional exhibition catalogue. The discussion records the competing claims; the catalogue's title page supplies evidence about the date. If a reviewer checks that evidence, but the correction is still a draft, no new wiki revision has been published. Once an approved correction is published, a reader can open that revision and follow its citation. The permanent link identifies the wording at a particular revision; it does not independently establish the date.<ref>MediaWiki, [https://www.mediawiki.org/wiki/Help:PermanentLink “Help:PermanentLink”], identifying an exact revision.</ref>
 
 == Programmable knowledge interface ==
 
-BITwiki's Scribunto/Lua layer acts inside MediaWiki as a deterministic compiler/projection layer. BIThub sits outside that sandbox as the user/agent interaction plane.
+In the documented design, BIThub could display material from an identified wiki revision and link to that revision and its sources. For example, a context card could quote the catalogue entry without publishing it again. This is a derived view, not a separate editorial decision or new evidence. Discussions can refer to the view without becoming part of the wiki record.<ref name="substrate">BITwiki, [[BITwiki:Programmable knowledge substrate#Interoperability|“Programmable knowledge substrate,” Interoperability]] and [[BITwiki:Programmable knowledge substrate#Architectural boundaries|Architectural boundaries]]; see also [[BITwiki#Substrate|BITwiki substrate]].</ref>
 
-The transport boundary should use authenticated MediaWiki/Discourse APIs, plugins, services, or agents. Lua itself should not contain cross-service credentials or become an HTTP daemon.
+The design describes MediaWiki pages, semantic queries, structured records such as Cargo data, and deterministic Scribunto/Lua projections as possible sources for views. It places cross-service communication outside the wiki's Lua layer and at explicitly authorized interfaces. This describes an architectural boundary, not a claim that a particular integration, card, or automated workflow is deployed.<ref name="model" /><ref name="substrate" />
 
-This separation allows BIThub to be adaptive and conversational while BITwiki remains independently inspectable, durable, revisioned, and semantically governed.
+{{#knowledgegraph:nodes=BIThub|properties=Depends on,Related to|depth=1|width=100%|height=350px|show-property-type=true}}
 
 == References ==
+<references />
 
+== External links ==
 * [https://hub.bitwiki.org/ BIThub]
-* [[BITwiki]]
-* [[Discourse]]
-* [[MediaWiki]]
-* [[Lua]]
-* [[BITwiki:Programmable knowledge substrate]]
 
 [[Category:Computer science]]

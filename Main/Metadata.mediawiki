@@ -11,171 +11,75 @@
 = Metadata =
 
 == Overview ==
-'''Metadata''' is structured information about resources that supports description, discovery, management, preservation, interpretation, rights, provenance or use.
+'''Metadata''' is structured information about a resource that helps people or software find, interpret, manage, preserve, or use it. The shorthand “data about data” is useful, but the resource need not be digital or itself be data: a catalog can describe a physical map, a person, a scientific specimen, a service, or a concept.<ref name="niso">Jenn Riley (2017), [https://www.niso.org/publications/understanding-metadata-2017 ''Understanding Metadata: What Is Metadata, and What Is It For?''], National Information Standards Organization, “Types of Metadata.”</ref>
 
-A common shorthand is "data about data", but this is incomplete.
+== What metadata does ==
+{| class="wikitable"
+! Function !! Question !! Example
+|-
+| Descriptive || How can I identify or find it? || Title, creator, subject, abstract, or language
+|-
+| Structural || How do its parts fit together? || Page sequence in a digitized book or files in a dataset package
+|-
+| Administrative || How should it be managed? || File format, access terms, rights, or retention policy
+|-
+| Preservation || What helps keep it usable over time? || Migration history, software dependencies, or fixity hashes
+|-
+| Provenance || Where did it come from, and how did it change? || A source record, a conversion, a resulting version, or a responsible agent
+|}
+These roles can overlap. A file format can help someone open a resource today and help an archive plan a future migration. Preservation, rights, and technical information can all support administration.<ref name="niso"/>
 
-Metadata can describe:
-* books;
-* images;
-* people;
-* physical objects;
-* datasets;
-* software;
-* services;
-* scientific samples;
-* concepts.
+== Vocabulary, record, and encoding ==
+A vocabulary defines the meanings of reusable properties such as title, creator, or license. An application profile combines selected terms with requirements for a particular use, such as which properties are mandatory or which values are allowed. A metadata record contains statements about a particular resource. A [[Related to::Schema|schema]] can specify structure or validation constraints; passing those checks does not establish that the statements are true.<ref name="profile">Dublin Core Metadata Initiative, [https://www.dublincore.org/specifications/dublin-core/singapore-framework/ ''The Singapore Framework for Dublin Core Application Profiles''], §3.2, “Components of a Dublin Core Application Profile.”</ref>
 
-The resource being described does not have to be "data."
+Encoding is a separate decision. For example, two JSON records can put an identically formatted date string under different properties. To interpret the date, the reader or software needs to know what each property means. Metadata can be embedded in a resource, as with document properties, or stored outside it, as in a catalog record, sidecar file, database, or RDF graph. Embedded metadata travels only if the format and export preserve it; external metadata needs a reliable way to stay connected to the right resource and version.
 
-== Descriptive metadata ==
-'''Descriptive metadata''' helps identify and discover a resource.
+== Worked example: two dates for one map ==
+A museum's fictional record says a map was created on 1930-05-12 and formally issued on 1931-01-15. A mapping between metadata vocabularies is called a '''crosswalk'''. In Dublin Core Terms, <code>created</code> and <code>issued</code> describe those different events; the broader <code>date</code> can describe a point or period associated with an event in the resource's lifecycle without naming which event.<ref name="dcmi">Dublin Core Metadata Initiative, [https://www.dublincore.org/specifications/dublin-core/dcmi-terms/#section-2 ''DCMI Metadata Terms''], §2: [https://www.dublincore.org/specifications/dublin-core/dcmi-terms/#terms-created created], [https://www.dublincore.org/specifications/dublin-core/dcmi-terms/#terms-issued issued], and [https://www.dublincore.org/specifications/dublin-core/dcmi-terms/#terms-date date].</ref>
 
-Examples:
-* title;
-* creator;
-* subject;
-* abstract;
-* keywords;
-* language.
+{{Metadata crosswalk row|order=1|event=Creation|value=1930-05-12|specific=created|generic=date}}
+{{Metadata crosswalk row|order=2|event=Formal issuance|value=1931-01-15|specific=issued|generic=date}}
+{{#cargo_query:tables=Metadata_Crosswalk
+ |fields=SourceEvent=Source event,DateText=Date value,SpecificProperty=Specific property,GenericProperty=Generic property
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+}}
 
-Library catalogs are classic metadata systems.
+{{#mermaid:
+flowchart TD
+ A["Created"] --> C["Date"]
+ B["Issued"] --> C
+ C --> D["Event lost"]
+}}
+'''Reading the diagram:''' Both properties can be mapped to the broader field without changing either date string. If the export retains only the broader property and the value, without an event label or separate mapping record, the export alone no longer identifies which date answers “When was it formally issued?”
 
-== Structural metadata ==
-'''Structural metadata''' describes how components fit together.
+If the receiving catalog needs to answer that question, use event-specific properties if it supports them. If it accepts only a generic date, retain the original record and document the mapping so the distinction can be checked later. The fact that the export was derived from the museum record is a [[Related to::Provenance|provenance]] claim, separate from who is responsible for the export and whether the dates are historically correct.<ref name="prov">Timothy Lebo, Satya Sahoo, and Deborah McGuinness, eds. (2013), [https://www.w3.org/TR/prov-o/#description-starting-point ''PROV-O: The PROV Ontology''], W3C Recommendation, §3.1 and §4.2 entries on derivation and attribution.</ref>
 
-Examples:
-* page order in a digitized book;
-* chapters in a document;
-* files in a dataset package;
-* relationships among media tracks.
+== Metadata quality and knowledge graphs ==
+Check completeness against the task, accuracy against evidence, and consistency against the vocabulary and its version. A record can be complete and parse correctly while reporting a stale value, describing the wrong object, or having lost a distinction during a crosswalk. Check the original when provenance or field meaning matters.
 
-It helps systems reconstruct compound objects.
+A [[Related to::Knowledge graph|knowledge graph]] can represent catalog statements such as who created a map, what rights apply, or which record an export was derived from. These statements are metadata when the map or export is the resource being described, but can be the primary data for a study of cataloging practices.
 
-== Administrative metadata ==
-Administrative metadata supports management.
+== Knowledge graph ==
+{{#knowledgegraph:nodes=Metadata|properties=Related to|depth=1|width=100%|height=350px}}
 
-Examples:
-* owner;
-* access permissions;
-* license;
-* file format;
-* creation date;
-* retention policy.
-
-It may include technical, rights and preservation information.
-
-== Preservation metadata ==
-Preservation metadata records information needed to keep resources usable over time.
-
-It can include:
-* file formats;
-* fixity hashes;
-* migrations;
-* preservation actions;
-* hardware/software dependencies;
-* custody history.
-
-This overlaps strongly with [[Provenance|provenance]].
-
-== Provenance metadata ==
-Provenance metadata records how a resource originated and changed.
-
-Examples:
-* source dataset;
-* processing activity;
-* responsible agent;
-* transformation;
-* version.
-
-W3C PROV is one formal model for provenance metadata.
-
-== Metadata schema ==
-A metadata schema or vocabulary defines which properties are available and what they mean.
-
-Dublin Core includes widely reused terms such as:
-* title;
-* creator;
-* subject;
-* date;
-* identifier;
-* rights.
-
-The metadata schema is different from a particular metadata record.
-
-== Embedded and external metadata ==
-Metadata can be embedded in the resource.
-
-Examples:
-* EXIF in an image;
-* document properties;
-* HTML metadata.
-
-Or it can be stored externally:
-* catalog record;
-* sidecar file;
-* database row;
-* RDF graph.
-
-Each approach has persistence and synchronization trade-offs.
-
-== Machine-readable metadata ==
-Machine-readable metadata uses structured formats and identifiers that software can process reliably.
-
-Examples include:
-* JSON;
-* XML;
-* RDF;
-* schema.org markup.
-
-Machine-readable does not mean semantically correct.
-
-The values and vocabulary still need interpretation and quality control.
-
-== Metadata quality ==
-Metadata can be:
-* missing;
-* stale;
-* inconsistent;
-* duplicated;
-* incorrectly mapped;
-* overly broad.
-
-Useful metadata quality dimensions include:
-* completeness;
-* accuracy;
-* consistency;
-* timeliness;
-* provenance;
-* vocabulary control.
-
-== Metadata and schema ==
-[[Schema]] defines structure.
-
-Metadata is information that populates/describes resources using such structures.
-
-A metadata vocabulary can itself be represented by a schema or ontology.
-
-== Metadata and knowledge graphs ==
-A [[Knowledge graph]] can treat metadata as ordinary graph assertions.
-
-For example:
-
-<pre>
-Dataset42 creator Alice
-Dataset42 license CC-BY
-Dataset42 derivedFrom Dataset10
-</pre>
-
-The difference between "metadata" and "domain data" can therefore depend on perspective.
-
-== Epistemic notes ==
-Metadata is not automatically authoritative. A metadata claim such as "created by Alice" still requires provenance and can be wrong.
+== Incoming semantic relations ==
+{{#ask:
+ [[Related to::Metadata]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relations have yet been recorded.''
+}}
 
 == References ==
-* NISO, ''Understanding Metadata''.
-* [https://www.dublincore.org/resources/metadata-basics/ Dublin Core Metadata Initiative — Metadata Basics]
-* W3C PROV specifications.
+<references/>
+
+== Further reading ==
+* [https://www.dublincore.org/resources/metadata-basics/ Dublin Core Metadata Initiative: Metadata Basics]
 
 [[Category:Computer science]]
 [[Category:Technology]]

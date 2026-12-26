@@ -1,36 +1,49 @@
-{{Source status|status=Wave 11 compiled article|note=Public concept compiled from the Wave 11 decentralized-systems context.}}
 {{Knowledge object
  |title=Concentrated liquidity
  |entity_type=Concept
  |domain=Technology, Mathematics
  |status=Established
- |provenance=V2 public corpus; Wave 11 compiled context
+ |provenance=Adams et al., Uniswap v3 Core (2021), section 2; Uniswap Developers, Concentrated Liquidity
 }}
 {{Reading depth|base=Concentrated liquidity|current=Core}}
 
 = Concentrated liquidity =
 
 == Overview ==
-'''Concentrated liquidity''' is a market-making design in which liquidity providers allocate capital to selected price intervals rather than supplying the same liquidity across the entire possible price range.
+'''Concentrated liquidity''' is a market-making design that assigns a liquidity position to a specified price range instead of making it available at every price. The position contributes trading depth while the pool price is in its range. Uniswap v3 is one implementation of the design, not the definition of the concept.<ref name="v3">Hayden Adams, Noah Zinsmeister, Moody Salem, River Keefer and Dan Robinson, [https://app.uniswap.org/whitepaper-v3.pdf#page=2 ''Uniswap v3 Core''], March 2021, §2, Figure 2 and equation (2.2), including footnote 1.</ref>
 
-Liquidity inside the active price range can create greater depth per unit of capital than uniformly distributed liquidity. When market price leaves a position's range, that position stops contributing active liquidity under the range-based design.
+== Active liquidity and reserves ==
+In the Uniswap v3 model, a position can provide the same trading depth over a specified interval as a full-range constant-product position while holding fewer reserves. The comparison is about trading depth in that interval, not profitability. Outside its range, the position supplies no active depth, and its principal reserves consist of one asset. Other positions can still be active, and the inactive position can become active again if the price returns to its range.<ref name="v3" /><ref>Uniswap Developers, [https://developers.uniswap.org/docs/get-started/concepts/liquidity-providers/concentrated-liquidity ''Concentrated Liquidity''], explanation of active liquidity in v3 and v4.</ref>
 
-Concentration increases provider choice but also makes positions more path- and range-dependent. Providers may need to select ranges, rebalance, and manage the risk of ending with more of one asset as prices move.
+A position's accrued swap fees depend on the swaps that took place while it was active, not just on the final price. A change in the pool price does not move a position's bounds; placing liquidity at different bounds requires a separate position-management action.<ref name="v3" /><ref>Matteo Aquilina, Sean Foley, Leonardo Gambacorta and William Krekel, [https://www.bis.org/publications/working-paper-1227-decentralised-dealers-examining-liquidity-provision-decentralised-exchanges ''Decentralised dealers? Examining liquidity provision in decentralised exchanges''], BIS Working Paper 1227 (2024), §2.2.1.</ref>
 
-Uniswap v3 introduced a widely used implementation of this idea for decentralized exchanges, but the general concept should not be defined as the Uniswap product itself.
+== Example: three prices for one position ==
+Let the pool price be measured in units of asset Y per unit of asset X. Consider a hypothetical position with lower and upper bounds of 1 and 9 in that price convention. At a price of ¼, the position is below its range: it holds X only and contributes no active depth. At 4, it is inside the range: it holds both X and Y and contributes active depth. At 16, it is above the range: it holds Y only and again contributes no active depth. These cases describe principal reserves, not separately accrued fees, and none is exactly at a boundary.<ref name="v3" />
 
-== Boundaries ==
-* concentrated liquidity ≠ Uniswap by identity
-* capital efficiency ≠ guaranteed LP profitability
-* out-of-range position ≠ vanished assets
+{{#mermaid:graph TD;
+    A["¼: X only"];
+    B["4: X and Y"];
+    C["16: Y only"];
+    A --> B;
+    B --> C;
+}}
+
+The arrows order the three hypothetical prices from low to high. They do not show how a price moves over time.
 
 == Related concepts ==
-[[Automated market maker]], [[Liquidity provider]], [[Liquidity pool]], [[Price impact]], [[Arbitrage]], and [[Constant-product market maker]] provide the range-liquidity context.
+An [[Automated market maker]] can combine positions in a [[Liquidity pool]], so one [[Liquidity provider]]'s range need not coincide with another's. The [[Constant-product market maker]] supplies a comparison for the local curve. [[Price impact]] concerns how trades move prices given available depth. [[Arbitrage]] concerns price differences across markets, rather than the definition of a liquidity position.
+
+* [[Related to::Automated market maker]]
+* [[Related to::Liquidity pool]]
+* [[Related to::Constant-product market maker]]
+
+{{#knowledgegraph:nodes=Concentrated liquidity|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Further reading ==
+* [https://www.bis.org/publications/working-paper-1227-decentralised-dealers-examining-liquidity-provision-decentralised-exchanges ''Decentralised dealers? Examining liquidity provision in decentralised exchanges''], BIS Working Paper 1227 (2024). An empirical study of liquidity provision on Uniswap v3.
 
 == References ==
-* Uniswap v3 Core whitepaper (2021), section 2, concentrated liquidity.
-* Uniswap Developers, “Concentrated Liquidity”, current v3/v4 concept documentation.
-* BIS Working Paper 1227 (2024), empirical study of concentrated liquidity provision on Uniswap v3.
+<references />
 
 [[Category:Technology]]
 [[Category:Mathematics]]

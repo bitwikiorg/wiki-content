@@ -1,0 +1,52 @@
+{{Knowledge object
+ |title=Exponential distribution
+ |domain=Mathematics, Engineering
+ |provenance=NIST/SEMATECH e-Handbook exponential lifetime model
+}}
+{{Reading depth|base=Exponential distribution}}
+
+The '''exponential distribution''' is a continuous probability law for a nonnegative quantity, often a waiting time. With positive rate <code>λ</code>, the probability of exceeding elapsed time <code>t ≥ 0</code> is <span class="nowrap">S(t) = e<sup>−λt</sup></span>. This is called the '''survival function'''. The mean is <code>1/λ</code>; a larger rate means a shorter average wait. If time is measured in hours, the rate is measured per hour. The unshifted distribution has constant '''hazard''': given that the event has not occurred, its instantaneous rate of occurrence is the same at every elapsed time.<ref name="nist">NIST/SEMATECH, [https://www.itl.nist.gov/div898/handbook/apr/section1/apr161.htm “Exponential”], ''e-Handbook of Statistical Methods'', §8.1.6.1, survival function, mean and hazard.</ref>
+
+== When elapsed time does not change the remaining wait ==
+If the time to the next signal follows an exponential distribution, learning that no signal has occurred yet leaves the distribution of the ''additional'' wait unchanged. This is called '''memorylessness'''. At elapsed time <code>s</code>, the probability of waiting at least another <code>t</code> is the probability of waiting past <code>s + t</code> divided by the probability of reaching <code>s</code> without a signal. The ratio <span class="nowrap">S(s + t) / S(s)</span> equals <code>S(t)</code>, because the factor for the time already spent waiting cancels.<ref name="gallager">Robert G. Gallager, [https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/3a19ce0e02d0008877351bfa24f3716a_MIT6_262S11_chap02.pdf#page=4 “Poisson Processes”], ''Discrete Stochastic Processes'', MIT OpenCourseWare, 6.262 (Spring 2011), ch. 2, §§2.2.1–2.2.4; eq. (2.5) states the conditional waiting-time identity.</ref>
+
+=== Worked example: two questions about minute 90 ===
+An imagined display waits for a random signal with a fixed exponential rate of two per hour. At the start, the chance of seeing no signal in the next 30 minutes is <span class="nowrap">e<sup>−1</sup> ≈ 36.8%</span>. If the display is ''already known'' to have waited 60 minutes without a signal, the chance of no signal in the next 30 minutes is still about 36.8%. That is different from asking at the start for the chance of no signal by minute 90: the full wait is then 1.5 hours, giving <span class="nowrap">e<sup>−3</sup> ≈ 5.0%</span>.
+
+{{#mermaid:graph TD;
+ A["Start at minute 0"] --> C["Another 30 minutes"];
+ B["Still waiting at minute 60"] --> C;
+ C --> D["36.8% without a signal"];
+}}
+
+Both diagram paths concern a 30-minute window. The path starting at minute 60 includes the information that the signal has not occurred by that minute; it does not give the probability of reaching minute 60 in the first place.
+
+{{Exponential wait comparison row|order=1|age=0|end=30|conditional=36.8|absolute=36.8}}
+{{Exponential wait comparison row|order=2|age=30|end=60|conditional=36.8|absolute=13.5}}
+{{Exponential wait comparison row|order=3|age=60|end=90|conditional=36.8|absolute=5.0}}
+
+{{#cargo_query:tables=Exponential_Wait_Comparisons
+|fields=AgeMin=Already waited,EndMin=End minute,ConditionalPct=Given no signal (%),AbsolutePct=Unconditional (%)
+|where=_pageName='Exponential distribution'
+|order by=CaseOrder ASC
+|limit=3
+|format=table
+}}
+
+All times in the table are minutes from the start. Both percentage columns refer to no signal by the end minute. The first uses the stated event-free wait as information; the second does not. These are model calculations rounded to one decimal place, not measured arrival frequencies.
+
+== When the model applies ==
+In a homogeneous [[Poisson process]], the gaps have an exponential distribution. The count of events in a specified time window instead has a [[Poisson distribution]]. One measures time and the other counts events.<ref name="gallager" />
+
+A scheduled event or a changing arrival rate need not be memoryless. For an event fixed at minute 90, the time remaining at minute 60 is 30 minutes, not a new random wait with the same distribution as at the start. The same caution applies when a component's hazard changes with its age. Memorylessness is a property of the model, not of waiting in general.
+
+== Knowledge graph ==
+A [[Related to::Probability distribution|probability distribution]] assigns probabilities to ranges of waiting times. [[Related to::Conditional probability]] distinguishes the remaining wait from a wait measured at the start. A homogeneous [[Related to::Poisson process|Poisson process]] gives a setting in which the gap distribution is exponential.
+
+{{#knowledgegraph:nodes=Exponential distribution|properties=Related to|depth=1|width=100%|height=350px}}
+
+== References ==
+<references />
+
+[[Category:Mathematics]]
+[[Category:Engineering]]

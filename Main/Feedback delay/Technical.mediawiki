@@ -1,0 +1,47 @@
+{{Source status|status=Technical depth derivative|note=Mathematical models and measurement checks for [[Feedback delay]].}}
+{{Reading depth|base=Feedback delay}}
+
+= Feedback delay — Technical =
+
+A '''feedback delay''' changes the relationship between a present state and a correction based on an earlier state. This page compares a discrete sample delay with a continuous pure delay and distinguishes a modeled stability limit from a diagnosis in real data.
+
+== Discrete example: one sample of measurement age ==
+Let e[n] be error from a fixed target, k > 0 a dimensionless gain, and d the nonnegative number of sample intervals by which the reported error lags the current error. In an ideal accumulator with no other dynamics,
+<math display="block">e[n+1]=e[n]-k\,e[n-d].</math>
+
+If d = 0, the multiplier is 1 − k, so asymptotic stability requires 0 < k < 2. If d = 1, solve r² − r + k = 0. For 0 < k ≤ 1/4 the two real roots are inside the unit circle; for k > 1/4 they are conjugates of magnitude √k. Thus 0 < k < 1 gives asymptotic stability in the delayed case; k = 1 permits nondecaying oscillation. These are exact results for the stated model, not general gain settings. The unit-circle criterion applies to the characteristic roots of a discrete linear model.<ref name="discrete">California Institute of Technology, [https://murray.cds.caltech.edu/CDS_212%2C_Homework_5%2C_Fall_2010 <i>CDS 212, Homework 5, Fall 2010</i>], unit-circle condition for discrete linear systems.</ref>
+
+{| class="wikitable"
+|+ Example at k = 1.2 and e[−1] = e[0] = 1
+! Measurement age !! e[0] !! e[1] !! e[2] !! e[3] !! e[4]
+|-
+| Current || 1 || −0.2 || 0.04 || −0.008 || 0.0016
+|-
+| One sample old || 1 || −0.2 || −1.4 || −1.16 || 0.52
+|}
+The second correction is larger in the delayed case because it still subtracts from a positive reading after the current error has become negative. For a dynamical system the model must include the needed history or delay state; the current error alone is insufficient to predict the next one.
+
+== Continuous example: phase but no magnitude change ==
+A pure delay τ multiplies a continuous-time loop transfer function by e<sup>−sτ</sup>. At angular frequency ω, the factor has unit magnitude and adds phase −ωτ radians. A loop with a single gain crossover at ω<sub>c</sub> and phase margin φ radians loses that margin when the added phase lag is φ, at τ = φ/ω<sub>c</sub> under the standard assumptions for the delay-margin calculation. If there are multiple crossover frequencies or unstable open-loop poles, use the full stability criterion instead of a single phase-margin shortcut.<ref name="am">Karl J. Åström and Richard M. Murray, [https://www.cds.caltech.edu/~murray/books/AM05/pdf/am08-analysis_04Mar10.pdf <i>Feedback Systems</i>, ch. 9], §9.3, gain and phase margins and delay margin.</ref><ref>Harry Nyquist (1932), [https://doi.org/10.1002/j.1538-7305.1932.tb02344.x Regeneration Theory], <i>Bell System Technical Journal</i> 11(1):126–147.</ref>
+
+For example, the undelayed open loop k/s with k > 0 crosses unity gain at ω<sub>c</sub> = k and has phase margin π/2. At k = 2 s<sup>−1</sup> it reaches the first marginal-stability point at τ = π/4 seconds, about 0.785 seconds. Unlike a pure delay, a first-order lag 1/(1 + sτ) also changes the magnitude as frequency rises. Equal values of τ do not make the effects of these two factors equivalent.<ref name="am" />
+
+{{#mermaid:graph LR;
+L["Undelayed open loop"] --> D["Pure delay: multiplies by exp minus s tau"];
+D --> M["Same magnitude and gain crossover"];
+D --> P["Additional phase lag grows with frequency"];
+M --> B["Check phase margin at crossover"];
+P --> B;
+}}
+''Magnitude alone cannot show the extra phase lag. The figure refers to a pure delay, not a gradual response.''
+
+== Diagnosis and limits ==
+Align stimulus, sensed value, timestamps, controller state and measured response. A slow plant can respond immediately but gradually. With a pure transport delay, the new input has no effect before it arrives. Noise, sampling granularity, time synchronization and unmeasured internal states can hide the difference. A stable or unstable classification in either idealized example does not account for disturbance spectra, actuator saturation or a changed operating point.
+
+== Related reading ==
+* [[Feedback/Technical|Feedback — Technical]]
+* [[Feedback delay/Simple|Feedback delay — Simple]]
+* [[Sampling theorem]]
+
+== References ==
+<references />

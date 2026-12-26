@@ -9,8 +9,23 @@
 [[Computer memory/Simple|Simple]] · [[Computer memory/Technical|Technical]]
 {{:Computer memory/Simple}}
 
+== Example: the order of memory reads ==
+A [[Cache memory|cache]] keeps copies of some blocks of data so that a later read of the same block can use its local copy. Whether a read hits the cache depends in part on which blocks earlier reads have left there.<ref>Alan Jay Smith. [https://doi.org/10.1145/356887.356892 “Cache Memories.”] ''ACM Computing Surveys'' 14(3), 1982, pp. 473–530, especially the introduction on pp. 473–474.</ref>
+
+Suppose the cache starts empty, holds just one block, and fetches the requested block when absent. Ignore prefetching and compare four reads.<ref>ACM, IEEE Computer Society and AAAI. [https://doi.org/10.1145/3664191 ''Computer Science Curricula 2023''], §3, Architecture and Organization: AR-Memory, pp. 104–105.</ref> In order <code>A, A, B, B</code>, the first reads of A and B each miss, while the repeats hit. In order <code>A, B, A, B</code>, each read displaces the other block after the initial fill, so all four reads miss. Both sequences read each block twice, but the second causes twice as many fetches in this model. These are counts, not measured timings. In a multi-level hierarchy, a miss in one cache may be served by another cache rather than by main memory.<ref>Intel. [https://www.intel.com/content/www/us/en/docs/vtune-profiler/user-guide/2025-1/cpu-metrics-reference.html ''Intel VTune Profiler User Guide'', version 2025.1: CPU Metrics Reference], “L2 Hit Bound.”</ref>
+
+{{#mermaid:graph TD;
+    A["Four reads"] --> B["AABB: 2 misses"];
+    A --> C["ABAB: 4 misses"];
+}}
+
 == Related knowledge ==
 [[Related to::Computer architecture|Computer architecture]] describes the complete system; [[Related to::Operating system|operating systems]] manage virtual address spaces and allocation; [[Related to::Information|information]] is independent of its physical medium. The existing [[Memory]] article concerns psychological memory and is a distinct homonym, not an ontology parent.
+
+== Knowledge graph ==
+{{#knowledgegraph:nodes=Computer memory|properties=Related to|depth=1|width=100%|height=350px}}
+
+The graph connects memory to [[Computer architecture]], [[Operating system|operating systems]] and the wider concept of [[Information|information]].
 
 == Incoming semantic relationships ==
 {{#ask:

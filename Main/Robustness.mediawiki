@@ -1,61 +1,89 @@
-{{Source status|status=Wave 9 compiled article|note=Robustness concept grounded in systems, engineering, and complex-network literature.}}
+{{Source status|status=Source-reviewed synthesis|note=General robustness concepts, statistical criteria and illustrative finite records.}}
 {{Knowledge object
  |title=Robustness
  |entity_type=Concept
  |domain=Systems science, Engineering, Science
  |status=Established
- |provenance=V2 public corpus; Wave 9 compiled context
+ |provenance=Scoped published sources and explicit illustrative criteria
 }}
 {{Reading depth|base=Robustness|current=Core}}
 
 = Robustness =
 
 == Overview ==
-'''Robustness''' is the ability of a system, model, network, or process to maintain specified structure or function under perturbations, faults, uncertainty, or variation.
+'''Robustness''' is the extent to which a specified property of a system, model or process is preserved under a specified kind of variation. A result can remain stable even when its underlying representation changes. Conversely, unchanged output can conceal important changes that the chosen measurement does not describe.
 
-A robustness claim is incomplete unless both the perturbation and the preserved function are identified.
+The term does not denote one universal score. The property, reference conditions, permitted variations and meaning of preservation must be stated. See [[Robustness/Simple|Simple]] and [[Robustness/Technical|Technical]] for other reading depths.
 
-== Perturbation-specific property ==
-A system can be robust to one disturbance and fragile to another.
+== What a robustness claim means ==
+A claim about robustness is conditional on a description of the object, the variation considered and the property being compared. For example, a numerical summary can be insensitive to some changes in a collection of records while the collection itself is not unchanged. Exact equality, an interval around a reference and a probability of meeting a criterion are distinct statements. An observed case of equality does not establish that all possible variations preserve the property.
 
-Examples include robustness to:
+In interconnected systems, the description of the system and its scale matter. The review by Artime and colleagues concerns robustness and resilience of complex networks, including the relationship between disturbances and macroscopic properties. That broad scope does not establish a universal metric or prove that any individual network preserves a given property.<ref name="artime">Artime et al. (2024). Robustness and resilience of complex networks. ''Nature Reviews Physics'' 6, 114–131. [https://pure.ul.ie/en/publications/robustness-and-resilience-of-complex-networks/ Published author abstract, affiliated university record], doi:10.1038/s42254-023-00676-y.</ref> A change in the distribution of inputs ([[Distribution shift|distribution shift]]) may also be relevant to a model's stated performance criterion.
 
-* random component failure;
-* targeted attack;
-* parameter variation;
-* noise;
-* environmental change;
-* missing data;
-* distribution shift.
+== Worked example: catalogue summaries ==
+Consider fictional museum catalogue records, represented only by their identifier labels. The reference list is A, B, C. Compare the count of record occurrences with the number of distinct identifiers. The stipulated criterion for each quantity is exact equality to its own reference value of three.
 
-There is no single universal robustness score.
+{{Robustness criterion illustration|order=1|case=Reference|rows=3|distinct=3|rowcriterion=Pass|distinctcriterion=Pass}}
+{{Robustness criterion illustration|order=2|case=Repeated label|rows=4|distinct=3|rowcriterion=Fail|distinctcriterion=Pass}}
+{{Robustness criterion illustration|order=3|case=Missing label|rows=2|distinct=2|rowcriterion=Fail|distinctcriterion=Fail}}
+{{Robustness criterion illustration|order=4|case=Changed membership|rows=3|distinct=3|rowcriterion=Pass|distinctcriterion=Pass}}
+{{#cargo_query:
+ |tables=RobustnessCriterionIllustration
+ |fields=CaseLabel=Case,RowCount=Rows,DistinctCount=Distinct,RowCriterion=Row test,DistinctCriterion=Distinct test
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
-== Robustness and resilience ==
-Robustness often emphasizes maintaining function during perturbation.
+The repeated-label list A, B, C, B changes the row count to four but preserves the distinct count at three. Removing B leaves A, C, which fails both criteria. The list A, C, D passes both count criteria but has different membership from the reference. In symbols, for distinct identifier sets:
 
-Resilience often emphasizes recovery, reorganization, or restoration after disturbance.
+:<math>|\{A,B,C\}|=|\{A,C,D\}|=3,\qquad \{A,B,C\}\ne\{A,C,D\}.</math>
 
-The terms overlap in some fields but are not identical.
+{{#mermaid:
+flowchart TD
+ R[Reference] --> A[Repeat]
+ R --> B[Missing]
+ R --> C[Replace]
+ A --> D[Count same]
+ C --> D
+ B --> E[Count changes]
+}}
+'''Reading the diagram:''' the same reference is compared with three imagined variations. Two preserve the distinct count, but only the repeated-label case also preserves the original distinct identifier membership. The diagram concerns counts and sets, not whether the identifiers refer to real objects or whether catalogue records are correct.
 
-== Robustness and reliability ==
-Reliability concerns probability of performing required function over time/conditions.
+== Robust statistics ==
+In statistics, robustness may concern a statistical procedure's behavior when its assumptions do not hold exactly. The NIST/SEMATECH handbook separates robustness of validity, such as interval coverage, from robustness of efficiency under departures from normality. It also distinguishes measures of location based on ranks from the arithmetic mean's sensitivity to extreme values.<ref name="nistloc">NIST/SEMATECH. ''e-Handbook of Statistical Methods'', [https://itl.nist.gov/div898/handbook/eda/section3/eda351.htm §1.3.5.1, Measures of Location], definitions, tail sensitivity and robustness discussion.</ref>
 
-Robustness concerns insensitivity or maintained performance under specified perturbations.
+For the invented observations 9, 10, 11, both mean and median are 10. For 9, 10, 41, the mean is 20 and the median remains 10. For 19, 20, 21, both are 20. Thus the median preserves its reference value under the first change but not the second. The mean and median can describe different aspects of a distribution. Stability does not imply accuracy, and this example is not evidence that a changed observation is erroneous or should be excluded.
 
-A system can be reliable under normal conditions but not robust to unusual disturbances.
+== Robustness, resilience and reliability ==
+A useful local distinction is retained function during a variation versus recovery or continuing adaptation after a disturbance. Woods describes four uses of resilience: rebound, robustness, graceful extensibility and sustained adaptability. This illustrates why the terms overlap and why field-specific definitions are necessary.<ref name="woods">Woods, D. D. (2015). Four concepts for resilience and the implications for the future of resilience engineering. ''Reliability Engineering &amp; System Safety'' 141, 5–9. [https://www.sciencedirect.com/science/article/pii/S0951832015000848 Abstract and opening], doi:10.1016/j.ress.2015.03.018.</ref> See [[Resilience|resilience]] for the related concept.
 
-== Networks ==
-In network science, robustness can concern persistence of connectivity or dynamics when nodes/edges fail.
+Reliability describes performance over stated conditions and time. In a particular survival-time formulation, the reliability function is the probability of survival beyond time <math>t</math> and equals one minus the failure-time cumulative distribution function.<ref name="nistreliability">NIST/SEMATECH. ''e-Handbook of Statistical Methods'', [https://www.itl.nist.gov/div898/handbook/apr/section1/apr122.htm §8.1.2.2, Reliability or survival function].</ref> Neither the finite catalogue example nor its one-time comparison estimates that probability or establishes recovery, reliability or persistence over a time interval.
 
-Topology, interdependence, degree distribution, spatial structure, and dynamics can all affect network robustness.
+== Evidential limits ==
+Evidence for robustness must be interpreted against the stated reference and criterion. An invariant summary can conceal changes in the object it describes; an apparent change can also arise from a changed measurement definition. A [[Scientific model|scientific model]] can represent specified variations without establishing that its assumptions cover the world. [[Verification|Verification]] and [[Validation|validation]] concern different questions about a result and its intended interpretation. A single example supplies limited [[Evidence|evidence]] and does not establish robustness across unspecified conditions.
 
-== Related concepts ==
-[[Complex system]], [[Network]], [[Feedback]], [[Adaptation (systems)]], [[Distribution shift]], [[Verification]], and [[Validation]] provide the perturbation/performance context.
+== Related knowledge objects ==
+* [[Related to::Complex system]]
+* [[Related to::Feedback]]
+* [[Related to::Adaptation (systems)]]
+* [[Related to::Network]]
+
+{{#knowledgegraph:nodes=Robustness|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming relationships ==
+Relationships recorded by other knowledge objects in the available scope:
+{{#ask: [[Related to::Robustness]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* Artime et al., “Robustness and resilience of complex networks”, ''Nature Reviews Physics'' 6 (2024).
-* Albert, Jeong & Barabási, “Error and attack tolerance of complex networks”, ''Nature'' 406 (2000).
-* engineering/systems robustness literature.
+<references />
 
 [[Category:Systems science]]
 [[Category:Engineering]]

@@ -1,0 +1,15 @@
+# Conway's Game of Life: article review
+
+## Post-reset acceptance: Conway's Game of Life
+
+The canonical article now compares three ways to take the first step from the same 3×3 seed under B3/S23, with a fixed-dead exterior. Reading the old generation throughout produces a vertical blinker. Writing in place produces two different and incorrect outcomes for two opposite scan orders. The board table and the trace of the mistaken top-right birth explain why the update rule must read the old generation throughout. Prior reports of this failure mode are noted in the comparison evidence; the three-board calculation is a worked illustration for this article, not a claim to have discovered the failure mode.
+
+Gardner's 1970 account supports the simultaneous-update rule; the worked board outputs were calculated independently. The canonical text also distinguishes crossing a wraparound boundary from collision, explains exactly which sites a sparse implementation needs to consider, and avoids equating a fixed finite board with the unbounded model when discussing universality. The formal rule, both protected reading-depth versions and the existing typed relationships were preserved.
+
+The comparison records 69 dispositions: 19 exact-scope records including indexes and a concept record, 4 narrower, 1 broader, 3 adjacent, 32 bounded non-confirmations, 9 access holds, and 1 exclusion. Exact matches are not all independent sources. The scoped evidence includes 53 bibliography records and 127 occurrences; this includes selected source sightings and unresolved entries, not 127 verified citations. Four canonical citation calls resolve to two notes. Protected Technical has one inline citation and two separate printed bibliography entries.
+
+In private MediaWiki, the exact revised canonical article displayed the board table and a distinct semantic graph. It preserved its five outgoing typed relationships; the scoped incoming relation from Artificial life was checked separately from ordinary backlinks. The six ordinary explanatory links include Artificial life; they are not six typed graph edges.
+
+Private reader validation used the exact revised canonical page with both protected versions unchanged. At 1440 px and 390 px, including 390 px with JavaScript disabled, all 20 table cells remained visible without clipping or horizontal overflow and used at least 16 px text. Each reader lane completed four citation round trips, six ordinary article visits, ten reading-depth clicks, and three category round trips. Twelve peer-depth pages per lane also loaded. All five typed graph destinations opened in both JavaScript-enabled views; the narrow graph required zoom and pan. Without JavaScript the six ordinary article routes worked independently of the graph. Scoped query and RDF checks confirmed the typed assertions. The private test blocked background semantic maintenance requests; the reader routes did not depend on those requests.
+
+No production configuration or live rollout was tested.

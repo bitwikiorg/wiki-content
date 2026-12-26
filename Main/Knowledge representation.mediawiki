@@ -1,10 +1,9 @@
-{{Source status|status=Wave 2 compiled article|note=Public AI/KR concept grounded in Davis-Shrobe-Szolovits and Brachman-Levesque.}}
 {{Knowledge object
  |title=Knowledge representation
  |entity_type=Concept
  |domain=Computer science
  |status=Established
- |provenance=V2 public corpus; Wave 2 compiled context
+ |provenance=Davis, Shrobe and Szolovits (1993); Brachman and Levesque (2004)
 }}
 {{Reading depth|base=Knowledge representation|current=Core}}
 
@@ -37,13 +36,37 @@ representation ≠ represented thing
 Errors in the representation can produce incorrect reasoning even if the reasoning algorithm is flawless.
 
 == Ontological commitments ==
-Davis, Shrobe and Szolovits emphasize that every representation makes '''ontological commitments'''.
+Davis, Shrobe and Szolovits describe five roles for a knowledge representation: it stands in for a domain, selects what to model, guides reasoning, supports practical computation, and gives people a way to express what they know.<ref name="dss">[https://groups.csail.mit.edu/medg/ftp/psz/k-rep.html Randall Davis, Howard Shrobe and Peter Szolovits, "What Is a Knowledge Representation?", ''AI Magazine'' 14(1), 17–33 (1993)], Abstract and Role II (printed p. 19); [https://doi.org/10.1609/aimag.v14i1.1029 DOI].</ref> Their term '''ontological commitments''' concerns what kinds of things a representation treats as relevant.
 
 Choosing objects, processes, classes, time points, events or causal links determines what the system is prepared to notice and reason about.
 
 A representation is therefore not neutral.
 
 Its primitives encode a view of the world.
+
+=== Worked example: recording a museum loan ===
+
+Suppose a museum lends a vase to a library. A single ''lent to'' link is enough to look up the named borrower, but it does not carry a date or distinguish two loans of the same vase to that library. If staff need to ask when a particular loan is due, they can instead represent a loan as a separate event, with its own identifier, object, borrower and due date. To answer when the vase was recorded as returned, the model also needs an actual return date distinct from the due date. This fictional example illustrates Davis, Shrobe and Szolovits's point that a model makes some aspects of the world explicit and leaves others out.<ref name="dss" />
+
+{{#mermaid:graph TD;
+ A["Loan record"] --> B["Borrower link"];
+ A --> C["Loan event"];
+ B --> D["Named borrower"];
+ C --> E["Due date"];
+ C --> F["Return date"];
+}}
+
+'''Reading the diagram:''' A borrower link identifies the borrower. A loan event can carry both the due date and the date of a recorded return. These are different fields: a planned return is not evidence of an actual return.
+
+{{Knowledge representation loan case row|order=1|form=Borrower link|answer=The library is named as borrower|limit=No due date or loan identity}}
+{{Knowledge representation loan case row|order=2|form=Loan event with due date|answer=Loan L7 is due on 12 May|limit=A due date does not report return}}
+{{Knowledge representation loan case row|order=3|form=Loan event with return date|answer=Loan L7 is recorded as returned on 14 May|limit=Record accuracy is not proved by the model}}
+{{#cargo_query:tables=Knowledge_Representation_Loan_Case
+ |fields=CaseLabel=Representation,AnswerLabel=Answer in the record,LimitLabel=Limit
+ |where=_pageName='Knowledge representation'
+ |order by=CaseOrder ASC
+ |format=table
+}}
 
 == Theory of reasoning ==
 A representation also suggests which inferences are important and legitimate.
@@ -180,8 +203,17 @@ A knowledge graph can use symbolic facts plus embeddings or learned completion m
 
 These layers should remain distinguishable because their semantics and uncertainty differ.
 
+== Semantic relationships ==
+
+* [[Related to::Ontology]]
+* [[Related to::Inference]]
+* [[Related to::Knowledge graph]]
+
+{{#knowledgegraph:nodes=Knowledge representation|properties=Related to|depth=1|width=100%|height=350px}}
+
 == References ==
-* Randall Davis, Howard Shrobe, Peter Szolovits, "What Is a Knowledge Representation?", ''AI Magazine'' 14(1), 17–33 (1993). DOI: 10.1609/aimag.v14i1.1029.
+
+<references />
 * Ronald J. Brachman and Hector J. Levesque, ''Knowledge Representation and Reasoning'', Morgan Kaufmann (2004).
 * Franz Baader et al. (eds.), ''The Description Logic Handbook''.
 

@@ -1,13 +1,89 @@
-{{Source status|status=New article draft|note=Primary references IEEE 802.3-2022 and Linux kernel documentation; two-depth validation and human review pending.}}
+{{Reading depth|base=Network interface controller}}
+
 {{Knowledge object
  |title=Network interface controller
  |entity_type=Concept
  |domain=Computer science, Computer engineering
- |status=Established
- |provenance=IEEE 802.3-2022; Linux kernel NAPI and DMA documentation
+ |provenance=IEEE Std 802.3-2022 (publisher scope); Linux kernel documentation (NAPI, network devices)
 }}
+
 = Network interface controller =
-{{:Network interface controller/Simple}}
-<p>'''Reading depth:''' [[Network interface controller/Simple|Simple]] · [[Network interface controller/Technical|Technical]]</p>
+
+== Overview ==
+A '''network interface controller''' (NIC), also called a network adapter, is hardware that connects a host computer to a communication network. It moves information between the host and a particular network link. In a wired Ethernet implementation the adapter handles link-layer frames and cooperates with the physical signaling circuitry that transmits and receives them. This circuitry may be integrated into the same device or implemented separately. IEEE 802.3 specifies Ethernet operation at selected rates, a common media-access-control specification and physical-layer interfaces for different media.<ref name="ieee">IEEE, ''IEEE Std 802.3-2022: IEEE Standard for Ethernet'', [https://standards.ieee.org/ieee/802.3/10422/ publisher record], scope description.</ref> Other link technologies need not have the same implementation.
+
+The controller is not synonymous with the whole [[Computer network|computer network]] or with the software that manages the device. A [[Device driver|device driver]] is the host software interface to its control and data-transfer facilities. A separate network stack handles communication protocols above the hardware interface. A router, by contrast, is a system that forwards traffic between networks; it may contain multiple network interfaces. An adapter can be built into a [[Motherboard|motherboard]] or installed separately without changing this conceptual distinction.
+
+== Division of work ==
+The media access control (MAC) function concerns link-layer frame handling. The physical layer (PHY) concerns how information is represented and carried across the physical medium. On the host side, hardware and software divide responsibility for data movement, temporary storage and processing notifications. The IEEE Ethernet standard's public scope describes the link layers; it should not be read as a universal specification for every adapter's host implementation.<ref name="ieee" />
+
+Linux provides one illustration of the host-side distinction. Its NAPI mechanism handles notifications and packet-processing work for the networking stack; its documented processing abstraction is distinct from hardware queues and need not have a fixed one-to-one association with them.<ref name="napi">Linux kernel development community, [https://docs.kernel.org/6.4/networking/napi.html NAPI (Linux 6.4 documentation)], introduction and “Instance to queue mapping”.</ref> This is a Linux-specific example, not a requirement on all NICs or operating systems.
+
+{{#mermaid:
+graph TD
+ A[Application] --> B[Host software]
+ B -->|Frame data| C[NIC hardware]
+ C -->|Link signals| D[Network link]
+}}
+
+'''Reading the diagram:''' This is a simplified outbound path for a conventional Ethernet host. The host software includes the network stack and driver. The NIC provides the local link interface; the link carries signals toward another device. Incoming information traverses the conceptual path in the reverse direction. The diagram separates responsibilities, not mandatory chip boundaries or a universal implementation sequence.
+
+== Nominal rate and useful data ==
+The nominal data rate is not the rate at which an application receives useful bytes. Some link capacity is occupied by information other than the application content, and a transfer may be limited elsewhere in the system. For example, the Linux network device documentation distinguishes its maximum transfer unit (MTU) from link-layer protocol overhead; these are different quantities, not interchangeable byte counts.<ref name="mtu">Linux kernel development community, [https://docs.kernel.org/networking/netdevices.html Network Devices, the Kernel, and You!], section “MTU”.</ref>
+
+For a fictional one-direction transfer, let R be the line rate in decimal megabits per second (Mb/s), and let f describe the stipulated fraction of that link capacity available for the useful content being counted. The corresponding idealized upper bound in decimal megabytes per second (MB/s) is
+
+: <math>G_{\mathrm{bound}}=\frac{R f}{8}.</math>
+
+A byte has eight bits. Here, 1 Mb/s means one million bits per second and 1 MB/s means one million bytes per second. The bound assumes a fixed capacity and a consistent definition of useful content. It does not imply a realized throughput, a latency or a particular protocol's efficiency.
+
+== Worked example: sharing a library image ==
+Imagine a classroom illustration of sending a digitized library illustration over a link. Three hypothetical cases use decimal rates of 100 or 1,000 Mb/s and stipulated useful-content shares of 80% or 60%. These shares are invented for the arithmetic; they are not measurements of Ethernet framing or a recommendation for a network setup.
+
+{{Network interface controller rate case|order=1|rate=100|share=80|ceiling=12.5|bound=10.0}}
+{{Network interface controller rate case|order=2|rate=1000|share=80|ceiling=125.0|bound=100.0}}
+{{Network interface controller rate case|order=3|rate=1000|share=60|ceiling=125.0|bound=75.0}}
+
+{{#cargo_query:
+ |tables=NetworkInterfaceControllerRateCases
+ |fields=LineRate=Rate (Mb/s),ContentShare=Content (%),ByteCeiling=All bits (MB/s),ContentBound=Useful bound (MB/s)
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No rate cases recorded.
+}}
+
+The first case converts 100 Mb/s to 12.5 MB/s and applies the assumed 0.8 share, giving a useful-data bound of 10 MB/s. The second and third have the same advertised rate and hence the same 125 MB/s byte conversion, but their stipulated useful-data bounds differ: 100 versus 75 MB/s. Actual transfer performance can fall below these numbers because of other constraints, and the example cannot tell us how much queueing delay a real transfer incurs. An adapter specification therefore describes only one part of system-level performance.
+
+== Scope and distinctions ==
+Different devices can implement comparable link behavior while distributing responsibilities differently between hardware, firmware and the host. A local link being active does not establish successful delivery to a remote application, because the rest of the communication path still matters. Likewise, a nominal rate does not establish that a host can process data at that rate. These distinctions keep hardware capability, link operation and application-level outcomes separate.
+
+== Related knowledge objects ==
+A computer network provides the larger communication system in which network interfaces operate; the device driver provides the corresponding host software role.
+
+* [[Related to::Computer network]]
+* [[Related to::Device driver]]
+
+{{#knowledgegraph:nodes=Network interface controller|properties=Related to|depth=1|width=100%|height=350px}}
+
+{{#ask:
+ [[Related to::Network interface controller]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relations recorded.''
+}}
+
+== See also ==
+* [[Computer network]]
+* [[Device driver]]
+* [[Motherboard]]
+* [[Operating system]]
+
+== References ==
+<references />
+
 [[Category:Computer science]]
 [[Category:Technology]]

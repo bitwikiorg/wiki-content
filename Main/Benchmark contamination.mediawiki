@@ -1,10 +1,9 @@
-{{Source status|status=Wave 7 compiled article|note=Benchmark-contamination concept grounded in evaluation and contamination literature.}}
 {{Knowledge object
  |title=Benchmark contamination
  |entity_type=Concept
  |domain=Computer science, Science
  |status=Established
- |provenance=V2 public corpus; Wave 7 compiled context
+ |provenance=Brown et al. (2020); Dekoninck, Müller and Vechev (2024); White et al. (2025); Bordt et al. (2025); Choi et al. (2025)
 }}
 {{Reading depth|base=Benchmark contamination|current=Core}}
 
@@ -37,7 +36,7 @@ Contamination can inflate benchmark performance by turning an intended test of g
 
 The size of the effect depends on model, training regime, exposure frequency, similarity, and forgetting.
 
-Contamination does not imply that every affected score is completely meaningless.
+Contamination does not make every affected score meaningless, but it can limit what the score establishes. In controlled experiments, Bordt and colleagues found that earlier exposure could have a smaller effect on measured performance after subsequent training. That does not show that the item was never seen or that the influence of exposure always disappears.<ref>Sebastian Bordt, Suraj Srinivas, Valentyn Boreiko and Ulrike von Luxburg (2025), [https://proceedings.mlr.press/v267/bordt25a.html “How Much Can We Forget about Data Contamination?”], ''Proceedings of the 42nd International Conference on Machine Learning'', PMLR 267, 4998–5016, §4 and Appendix A.2.</ref>
 
 == Other benchmark failures ==
 A benchmark can be poor without being contaminated.
@@ -45,25 +44,38 @@ A benchmark can be poor without being contaminated.
 Problems such as construct mismatch, annotation errors, narrow coverage, saturation, or metric gaming are separate validity threats.
 
 == Related concepts ==
-[[Data leakage (machine learning)]], [[Test set]], [[Model selection bias]], [[Overfitting]], [[Generalization (machine learning)]], and [[Verification]] define the evaluation context.
+[[Related to::Data leakage (machine learning)|Data leakage]] is the broader problem. Contamination limits what a score can establish about [[Related to::Generalization (machine learning)|generalization]]. [[Model selection bias]], [[Overfitting]], and [[Verification]] describe related but distinct issues.
+
+{{#knowledgegraph:nodes=Benchmark contamination|properties=Related to|depth=1|width=100%|height=350px}}
 
 == Public benchmarks and adaptive use ==
-A benchmark can start as a held-out evaluation but gradually become familiar to a model developer through released answers, prompt examples, synthetic paraphrases or repeated leaderboard submissions. When a design is repeatedly changed in response to public scores, the score is no longer a wholly independent estimate of future performance even without direct training on exact benchmark items.
+A benchmark can start as a held-out evaluation but gradually become familiar to a model developer through released answers, prompt examples, synthetic paraphrases or repeated leaderboard submissions. When a design is repeatedly changed in response to public scores, the score is no longer a wholly independent estimate of future performance even without direct training on exact benchmark items.<ref>[https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets Google Machine Learning Crash Course, “Dividing datasets”], on validation and repeated use of test data.</ref>
 
 == Detection cannot prove universal absence ==
 Exact substring overlap and near-duplicate searches can uncover some training contamination. They do not identify all semantic paraphrases, memorized solutions, indirect feedback or inaccessible pretraining records. Therefore a claim of “contamination free” should be interpreted relative to an explicit threat model and available evidence, not as a universal guarantee.
 
+Choi and colleagues assessed a statistical indicator under controlled conditions with known exposure. Such indicators can be informative under the conditions studied, but a detector score is not a record of which material an arbitrary model saw.<ref>Hyeong Kyu Choi, Maxim Khanov, Hongxin Wei and Yixuan Li (2025), [https://proceedings.mlr.press/v267/choi25b.html “How Contaminated Is Your Benchmark? Measuring Dataset Leakage in Large Language Models with Kernel Divergence”], ''Proceedings of the 42nd International Conference on Machine Learning'', PMLR 267, 10666–10682.</ref>
+
+A lower score on a fresh benchmark is not proof of earlier exposure either. ConStat's authors distinguish an unusually high score from direct evidence about what the model saw, and discuss how results depend on the reference benchmark and the reference models. The fresh questions may simply be harder or measure a different aspect of the task. A gap must be interpreted in light of those differences and statistical uncertainty.<ref>Jasper Dekoninck, Mark Niklas Müller and Martin Vechev (2024), [https://proceedings.neurips.cc/paper_files/paper/2024/hash/a7f89793b9e6f8c6568dbbb6ff727b9b-Abstract-Conference.html “ConStat: Performance-Based Contamination Detection in Large Language Models”], ''Advances in Neural Information Processing Systems'' 37; [https://proceedings.neurips.cc/paper_files/paper/2024/file/a7f89793b9e6f8c6568dbbb6ff727b9b-Paper-Conference.pdf §§2 and 6].</ref>
+
+=== A public match is not proof of exposure ===
+
+In their audit of reading-comprehension benchmarks, Brown and colleagues found that the matches they inspected contained the source passage but not the accompanying question and answer. The distinction mattered for what the evidence could establish about exposure to a whole test item.<ref>Tom B. Brown et al. (2020), [https://arxiv.org/pdf/2005.14165#page=32 “Language Models are Few-Shot Learners”], ''Advances in Neural Information Processing Systems'' 33, §4, pp. 32–33.</ref>
+
+In a fictional benchmark, the question asks what color a kite is, based on “The square kite is yellow.” A public practice handout contains the same sentence, question and answer. The match shows the item was available, not that it was used to train this model. Reliable records linking the item to training of the evaluated version would support prior exposure. Even then, a correct answer does not show whether the model recalled the item or read the supplied sentence, and does not measure how exposure affected the score.
+
+{{#mermaid:graph TD;
+  A[Public match] --> B{Training use verified?};
+  B -- Yes --> C[Exposure supported];
+  B -- No --> D[Exposure unresolved];
+}}
+''Without verification, exposure remains unresolved. Even confirmed exposure does not measure its effect on the score.''
+
 == Example of a mitigation strategy ==
-The [[Related to::Test set|test-set]] role motivates changing or withholding portions of evaluation items. White and colleagues proposed LiveBench, with frequently refreshed questions and objectively checkable answers, to limit some contamination and judge-dependence risks. Frequent updates reduce exposure opportunities; they do not prove that any particular model had zero related training material.
+The [[Related to::Test set|test-set]] role motivates changing or withholding portions of evaluation items. White and colleagues proposed LiveBench, with frequently refreshed questions and objectively checkable answers, to limit some contamination and judge-dependence risks. Frequent updates can reduce opportunities for prior exposure; they do not prove that a particular model had no related training material. The paper also notes that some items drew on older or lightly modified material.<ref>Colin White et al. (2025), [https://proceedings.iclr.cc/paper_files/paper/2025/hash/e4a46394ba5378b3f9a186a5b4c650d1-Abstract-Conference.html “LiveBench: A Challenging, Contamination-Limited LLM Benchmark”], ''International Conference on Learning Representations''; [https://proceedings.iclr.cc/paper_files/paper/2025/file/e4a46394ba5378b3f9a186a5b4c650d1-Paper-Conference.pdf §6 and Appendix A.7].</ref>
 
 == References ==
-* [https://proceedings.iclr.cc/paper_files/paper/2025/hash/e4a46394ba5378b3f9a186a5b4c650d1-Abstract-Conference.html White et al., “LiveBench: A Challenging, Contamination-Limited LLM Benchmark”, ICLR 2025.]
-* [https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets Google Machine Learning Crash Course — Dataset Splits and Repeated Evaluation.]
-
-* White et al., “LiveBench: A Challenging, Contamination-Limited LLM Benchmark”, ICLR 2025.
-* Bordt et al., “How Much Can We Forget about Data Contamination?”, ICML 2025.
-* Choi et al., “How Contaminated Is Your Benchmark?”, ICML 2025.
-* benchmark-contamination and adaptive-evaluation literature.
+<references />
 
 [[Category:Computer science]]
 [[Category:Science]]

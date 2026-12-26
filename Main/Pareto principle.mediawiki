@@ -3,8 +3,9 @@
  |entity_type=Concept
  |domain=Systems science, Mathematics, Science
  |status=Established
- |provenance=Historical analysis of Pareto income distribution and Joseph Juran quality-engineering generalization; empirical ratio is not universal
+ |provenance=Juran (1974); ranked empirical concentration; model-specific Pareto distribution properties
 }}
+
 = Pareto principle =
 
 [[Pareto principle/Simple|Simple]] · [[Pareto principle/Technical|Technical]]
@@ -13,11 +14,133 @@
 
 {{:Pareto principle/Simple}}
 
+When one hundred incidents are classified across one hundred possible categories, some categories can be empty. If all one hundred categories are instead required to be observed, nonempty and mutually exclusive, there must be one incident in each category; the top twenty then account for exactly twenty incidents. The category denominator and whether empty categories are included therefore matter for interpreting an 80/20 claim.
+
+== What a concentration claim measures ==
+
+The observation underlying the Pareto principle is an uneven allocation of a measured quantity among a defined set of contributors. It is sometimes summarized by a pair of proportions, such as 20% of categories accounting for 80% of recorded incidents. Both proportions need a denominator: the first concerns how many categories there are, while the second concerns the amount assigned to them.
+
+A concentration claim does not require exactly 80% or exactly 20%. In a uniform collection of positive equal contributions, the largest fifth contributes exactly a fifth whenever the number of items is divisible by five. At another extreme, a single category can contain nearly all the recorded quantity. A concentration statistic distinguishes those cases by describing the distribution of values, rather than by assuming that any particular ratio holds.
+
+Joseph M. Juran's own historical account distinguishes Vilfredo Pareto's investigation of unequal distributions and the subsequent generalization of concentration to quality management and other settings. Juran reports that he mistakenly attributed that broader generalization to Pareto and named the principle while preparing his 1951 handbook. Juran regarded broad concentration phenomena as useful across domains; his historical account does not demonstrate an exact 80/20 law for every domain.<ref name="ppjuran1974">Joseph M. Juran (1974). [https://www.juran.com/wp-content/uploads/2021/03/The-Non-Pareto-Principle-1974.pdf ''The Non-Pareto Principle; Mea Culpa''], p. 1, “Setting the record straight,” and p. 3, numbered summary.</ref> A later historical study by Gianfranco Tusset examines the context of Pareto's income-distribution research of 1896–1897.<ref name="pptusset">Gianfranco Tusset (2024). [https://doi.org/10.1007/s12232-024-00458-7 “Pareto and probability distributions,” ''International Review of Economics'' 71, 521–535], §1.</ref> This distinction is important: a finding about income distributions does not imply that every collection of tasks, errors or observations must show similar numerical proportions. As a practical descriptive approach, ranking measured categories is useful precisely because the shape can be examined rather than presupposed.
+
+== Technical explanation: ranked and cumulative shares ==
+
+Suppose ''n'' categories form a specified partition of a collection, and each category has a nonnegative measured amount. Let ''x''<sub>1</sub>, …, ''x''<sub>n</sub> be these amounts, with total ''S'' greater than zero. Arrange them in descending order so that ''x''<sub>(1)</sub> is the largest. Define the cumulative share of the largest ''k'' categories as
+
+:<math>C_n(k)=\frac{\sum_{i=1}^{k}x_{(i)}}{\sum_{i=1}^{n}x_i}.</math>
+
+The horizontal quantity is the fraction of categories, ''k/n'', and the vertical quantity is the fraction of their aggregated amount, ''C''<sub>n</sub>(''k''). This expresses concentration in terms of ranks and totals. It does not require the amounts to follow a particular probability distribution.
+
+For ties, the cumulative sum at a fixed rank is unchanged by interchanging equally valued categories, although the identities selected at the boundary can differ. If ''n'' is not divisible by five, there is no unique integer representing exactly 20% of the categories. A report can specify its actual fraction, choose a documented rounding convention, or clearly define an interpolation. Those quantities describe different operations, so the exact rank and denominator should remain visible.
+
+The median category size, the largest category's proportion and the cumulative share of the top fifth describe different properties of a distribution. One point on a concentration curve cannot show how the residual amount is divided among the remaining categories. A graph of the full sequence of ranked cumulative shares provides more information than a single 80/20 statement.
+
+A Pareto chart ordinarily arranges category amounts from largest to smallest, often with a line representing the cumulative share. The terms ranked share and cumulative share refer to the underlying measurements whether they appear in a bar chart, table or numerical summary. A graph of a single proportion without the rest of the rankings is not the entire Pareto chart. The American Society for Quality describes the procedure of selecting a measure and categories, collecting values and plotting descending bars, with calculation and display of cumulative percentages as optional additions.<ref name="ppasq">American Society for Quality. [https://asq.org/quality-resources/pareto ''Pareto Chart''], “Pareto chart procedure,” steps 1–9.</ref>
+
+== Worked example: recorded catalogue defects ==
+
+Consider a fictional museum catalogue examined over a specified week. Each of one hundred flagged records is assigned exactly one primary defect category, according to a fixed coding rule. The collection is deliberately simple: there are five categories, all included in the count, and there are no records assigned to more than one category. The category names and numbers below are invented, not results of a study of any real museum.
+
+Of the 100 flagged records, 80 have a missing title, eight have an incorrect display date, six have a duplicate record, four have an incorrect label tag, and two have an incomplete index. Their proportions are 80%, 8%, 6%, 4% and 2%. Ordered from largest to smallest, the cumulative shares are 80%, 88%, 94%, 98% and 100%.
+
+{{#mermaid:
+graph TD
+ A[100 records] --> B[One type: 80]
+ A --> C[Four types: 20]
+}}
+
+'''Reading the diagram:''' the two branches partition all one hundred flagged records by whether they belong to the largest category or to the other four categories. The largest category represents one of five categories, or 20%, while containing eighty of the hundred records. The branches summarize a descriptive ratio and do not assert that one cause generated those eighty records.
+
+The following table records the five category amounts in descending order of event count, along with the cumulative share and a hypothetical measure of effort to correct the listed records. The effort column is obtained by multiplying the number of records by an invented constant number of minutes per record for the relevant category. It is not an observed measure of work or a recommendation about interventions.
+
+{{Pareto principle catalogue case|order=1|category=Missing title|count=80|cum=80|minutes=1|total=80}}
+{{Pareto principle catalogue case|order=2|category=Display date|count=8|cum=88|minutes=2|total=16}}
+{{Pareto principle catalogue case|order=3|category=Duplicate record|count=6|cum=94|minutes=5|total=30}}
+{{Pareto principle catalogue case|order=4|category=Label tag|count=4|cum=98|minutes=10|total=40}}
+{{Pareto principle catalogue case|order=5|category=Incomplete index|count=2|cum=100|minutes=50|total=100}}
+
+{{#cargo_query:
+ |tables=ParetoPrincipleCatalogueCases
+ |fields=CategoryText=Category,RecordCount=Records,CumulativeShare=Cumulative (%),MinutesPerRecord=Minutes per record,TotalMinutes=Total minutes
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative catalogue records stored.
+}}
+
+Because every event contributes one equal unit to the count and every category is included, one category contributes 80% of the total. The second-ranked category contributes eight more percentage points, and the first two categories together contribute 88%. This is an exact 80/20 pattern in the invented category-count data, not a finding that applies to museums, information systems or catalogue errors in general.
+
+== Sensitivity to category definitions and measurement ==
+
+The category fraction depends on the partition. Suppose that, without changing any observed record, the missing-title category is split into two subtypes of forty records each. There are now six categories with counts 40, 40, 8, 6, 4 and 2. The largest category contributes 40% of the total, while the two largest contribute 80%. They are two of six categories, or one third, rather than 20%. The collection and its hundred flagged records have not changed.
+
+The choice of unit also matters. In the original five-category table, the invented correction effort totals 80 + 16 + 30 + 40 + 100 = 266 minutes, with the largest effort amount corresponding to incomplete indices rather than missing titles. In that ordering, the greatest share is 100/266, about 37.6%. The original count leader accounts for 80/266, about 30.1% of the hypothetical effort. Even the two largest effort categories together account for 180/266, about 67.7%, not 88% as in the count ordering.
+
+{| class="wikitable"
+! Comparison
+! First category or groups
+! Fraction of categories
+! Share of measured quantity
+|-
+| Original event counts || Missing title || 1/5 (20%) || 80/100 (80%)
+|-
+| Counts after splitting largest category || Either forty-record subtype || 1/6 (about 16.7%) || 40/100 (40%)
+|-
+| Counts after splitting largest category || Both forty-record subtypes || 2/6 (about 33.3%) || 80/100 (80%)
+|-
+| Hypothetical effort, original categories || Incomplete index || 1/5 (20%) || 100/266 (about 37.6%)
+|}
+
+The examples illustrate two distinct measurement issues: changing the categories changes the contributor denominator, while changing the weighting measure changes the measured total and potentially the ranking. Neither change by itself implies that the physical events became more or less concentrated in every possible sense. A report of concentration must identify which quantity and partition support its interpretation.
+
+If categories overlap, summing their counts can exceed the number of records. In that setting the share of category assignments and the share of distinct records are different statistics. There can be valid reasons to count multiple attributes of a record, but the denominator and the interpretation must reflect those multiple assignments rather than silently treating them as mutually exclusive incidents.
+
+These are problems of [[Measurement|measurement]]. Categories and weights are parts of the observation protocol rather than properties that can automatically be read from a slogan. A count of errors in a selected subset is also not the rate of errors among all catalogue records without a record of the relevant total population.
+
+== Descriptive concentration and causal explanation ==
+
+A frequency ranking is not a causal attribution. In the fictional catalogue, a missing title is a recorded symptom; it does not identify the process that produced the symptom. Two independent kinds of omission could appear under the same category label. Conversely, one defect in a data-entry process might produce several different recorded symptoms.
+
+The total number of records assigned a label does not by itself specify how many future defects would disappear after an intervention. That conclusion would require additional [[Evidence|evidence]] addressing [[Causality|causality]], the proposed changes and their consequences. The observed distribution can direct attention to what occurred in the measured interval; the counterfactual question of what would occur under a different process is distinct.
+
+The choice to investigate the largest count is also different from choosing what to do. In the example, the effort measure gives another ordering. Neither the event count nor the effort measure incorporates every objective that a museum might have. Some rare records could contain essential information; an incident count alone would not measure importance. A ranking is best understood as a description of one chosen objective or observation, rather than proof of a uniquely best decision.
+
+== The Pareto distribution and the 80/20 heuristic ==
+
+The Pareto principle should be distinguished from a mathematically specified Pareto [[Probability distribution|distribution]]. A distribution model defines probabilities for values across a range. A statement about one ranked share at one category fraction does not specify a full distribution.
+
+For an untruncated Pareto Type I random variable with lower bound ''x''<sub>m</sub> greater than zero and shape ''α'' greater than zero, the upper-tail probability for ''x'' at least ''x''<sub>m</sub> is (''x''<sub>m</sub>/''x'')<sup>α</sup>. If ''α'' is greater than one, the mean is finite. The population share contributed by the largest fraction ''q'' then follows from one minus the Lorenz curve at population fraction 1 − ''q'':<ref name="pppareto2005">E. I. Abdul-Sathar, E. S. Jeevanand and K. R. Muraleedharan Nair (2005). [https://rivista-statistica.unibo.it/article/download/85/81/332#page=1 “Bayesian estimation of Lorenz curve, Gini-index and variance of logarithms in a Pareto distribution,” ''Statistica'' 65(2), pp. 193–194], equations 1–6.</ref>
+
+:<math>q^{(\alpha-1)/\alpha}.</math>
+
+The finite-mean assumption matters. If ''α'' is at most one, the untruncated Type I population mean is infinite, so this normalized finite-mean concentration formula does not apply. It does not follow that every finite sample lacks a defined total.
+
+Under the finite-mean model, the ratio 80/20 requires a particular shape. Solving 0.2<sup>(α−1)/α</sup> = 0.8 gives α = 1/[1 − ln(0.8)/ln(0.2)] ≈ 1.160964. For α = 2 the largest fifth contributes the square root of 0.2, about 44.7%, rather than 80%. These are model-specific mathematical results, not estimates of an actual distribution. The [[Pareto principle/Technical|technical presentation]] derives this share from its probability model and explains the assumptions in detail.
+
+A [[Scientific model|scientific model]] can be evaluated using far more information than a single point on a cumulative share curve. A finite collection might have the same top-fifth share as a Type I model despite coming from a completely different process. Conversely, a finite sample drawn from a specified distribution need not exhibit exactly its population concentration shares. Thus a single exact 80/20 count does not establish a power law or identify a statistical distribution.
+
+== Pareto efficiency is a separate idea ==
+
+In [[Optimization|optimization]] involving several objectives, a choice may be called Pareto efficient or nondominated if no feasible alternative improves at least one objective without worsening another (with the directions of improvement fixed). An efficient option need not maximize any one objective independently, and the definition contains no prescribed split of contribution shares.
+
+Consider two fictional catalogue layouts evaluated by two distinct criteria, clarity and completeness, both scored so larger values are preferable. Layout A scores (8,4), layout B scores (6,7), and layout C scores (5,3). If these are the only feasible alternatives, C is dominated by both A and B. Neither A nor B dominates the other: A has greater clarity and B greater completeness. They are nondominated in this set. These scores define a toy comparison, not actual measures of catalogue quality.
+
+This example concerns the relation among alternative decisions and objectives. The concentration example concerns how a measured total is divided among recorded categories. The shared historical name does not imply that one mathematically entails the other, or that an 80/20 distribution is a condition for Pareto efficiency.
+
 == Semantic relationships ==
 
-[[Related to::Causality|Causality]] is relevant to interpreting observational concentration; a ranked category is not necessarily an intervention target.
+* [[Related to::Causality]]
+* [[Related to::Measurement]]
+* [[Related to::Optimization]]
+* [[Related to::Probability distribution]]
+* [[Related to::Scientific model]]
+
+{{#knowledgegraph:nodes=Pareto principle|properties=Related to|depth=1|width=100%|height=350px}}
 
 == Incoming semantic relationships ==
+
+The table records relationships asserted elsewhere in the knowledge base. These links are navigational and descriptive, not evidence of a causal effect or a complete list of relevant concepts.
 
 {{#ask:
  [[Related to::Pareto principle]]
@@ -34,6 +157,7 @@
 [[Pareto principle/Technical|Technical treatment]] develops rank shares, Lorenz curves, distributional assumptions and empirical limits.
 
 == References ==
+
 <references/>
 
 [[Category:Systems science]]

@@ -1,92 +1,48 @@
-{{Source status|status=Wave 5 compiled article|note=Conditional-probability concept grounded in standard probability theory.}}
 {{Knowledge object
  |title=Conditional probability
  |entity_type=Concept
  |domain=Mathematics, Philosophy
  |status=Established
- |provenance=V2 public corpus; Wave 5 compiled context
+ |provenance=MIT 18.05, Class 3, and Pearl (2009) on conditioning and intervention
 }}
 {{Reading depth|base=Conditional probability|current=Core}}
 
 = Conditional probability =
 
 == Overview ==
-'''Conditional probability''' is the probability assigned to an event when another event or body of information is taken as given.
+'''Conditional probability''' is the probability of an event when another event is taken as given. For events A and B with <code>P(B) &gt; 0</code>, the elementary rule is <code>P(A | B) = P(A ∩ B) / P(B)</code>. Here <code>A ∩ B</code> means that both events occur. Reversing the condition uses <code>P(A)</code> as the denominator instead, and requires <code>P(A) &gt; 0</code>. If <code>P(B) = 0</code>, the elementary ratio for <code>P(A | B)</code> is undefined; this is not a claim that every kind of conditional distribution on a null event is impossible.<ref name="mit">MIT OpenCourseWare, [https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class03-prep.pdf ''18.05, Reading 3: Conditional Probability, Independence and Bayes’ Theorem''], Spring 2022, §2, p. 2, and the sections on independence and Bayes’ theorem.</ref>
 
-It is written:
+== Example: one overlap, two questions ==
+A library lists 12 hypothetical events. Six are in the evening, four are intended for families, and three satisfy both descriptions. Choose one event uniformly from the list. Let E mean evening and F mean intended for families. Among evening events, the probability of a family event is <code>P(F | E) = 3/6 = 1/2</code>. Among family events, the probability of an evening event is <code>P(E | F) = 3/4</code>. Both numerators count the same three events. Only the denominator, the group named after the bar, changes.<ref name="mit" />
 
-<pre>
-P(A | B)
-</pre>
+{{#mermaid:graph TD;
+    A["Overlap: 3"];
+    B["Evening: 3/6"];
+    C["Family: 3/4"];
+    A --> B;
+    A --> C;
+}}
 
-read as “the probability of A given B”.
+The branches show which group supplies the denominator. The arrows do not indicate time order or causation.
 
-== Basic definition ==
-When P(B) > 0:
+== Independence and reversing the condition ==
+Two events are independent if <code>P(A ∩ B) = P(A)P(B)</code>. When <code>P(B) &gt; 0</code>, this is equivalent to <code>P(A | B) = P(A)</code>. Bayes’ theorem relates the two directions: when both denominators are positive, <code>P(A | B) = P(B | A)P(A) / P(B)</code>.<ref name="mit" />
 
-<pre>
-P(A | B) = P(A ∩ B) / P(B)
-</pre>
+Taking an event as given changes what is being counted or modeled. It does not change the events themselves. In causal analysis, the probability after observing a condition need not equal the probability under an intervention that sets it.<ref>Judea Pearl, [https://doi.org/10.1214/09-SS057 ''Causal inference in statistics: An overview''], ''Statistics Surveys'' 3 (2009), pp. 96–146, §§2.1–2.3, pp. 99–101.</ref>
 
-Conditioning restricts attention to cases in which B occurs.
-
-== Direction matters ==
-Conditional probability is asymmetric in general:
-
-<pre>
-P(A | B) ≠ P(B | A)
-</pre>
-
-Confusing the two is a common reasoning error.
-
-== Independence ==
-Events A and B are independent when learning B does not change the probability of A:
-
-<pre>
-P(A | B) = P(A)
-</pre>
-
-when the conditional is defined.
-
-Equivalent formulations use factorization:
-
-<pre>
-P(A ∩ B) = P(A)P(B)
-</pre>
-
-== Bayes' theorem ==
-Conditional probabilities in opposite directions are related by Bayes' theorem:
-
-<pre>
-P(A | B)
-= P(B | A)P(A) / P(B)
-</pre>
-
-when the denominator is nonzero.
-
-This identity is central to [[Bayesian inference]].
-
-== Conditioning and causation ==
-Conditioning is an observational/probabilistic operation.
-
-A causal intervention asks what would happen if a variable were actively set.
-
-Therefore:
-
-<pre>
-P(Y | X=x)
-≠ causal effect of setting X=x
-</pre>
-
-without additional assumptions.
+The [[Conditional probability/Simple|Simple presentation]] uses cards to illustrate the two directions. The [[Conditional probability/Technical|Technical presentation]] develops conditional distributions, the chain rule and the consequences of analyzing only selected records.
 
 == Related concepts ==
-[[Probability]], [[Causality]], and [[Bayesian inference]] distinguish observational conditioning from causal and inferential use.
+[[Probability]] supplies the underlying measure. [[Bayesian inference]] uses conditioning to update uncertainty under an explicit model. [[Causality]] distinguishes observing a condition from imposing it.
+
+* [[Related to::Probability]]
+* [[Related to::Bayesian inference]]
+* [[Related to::Causality]]
+
+{{#knowledgegraph:nodes=Conditional probability|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
-* standard probability textbooks.
-* OpenStax probability material.
-* Bayesian/statistical inference texts.
+<references />
 
 [[Category:Mathematics]]
 [[Category:Philosophy]]

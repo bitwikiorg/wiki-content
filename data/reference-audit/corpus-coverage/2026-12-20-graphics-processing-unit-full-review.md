@@ -1,0 +1,10 @@
+# Graphics processing unit: article-by-article review
+
+## Scope and sources
+An idealized reader example distinguishes independent rendering work from a result that depends on other work. It is descriptive, not a benchmark or universal performance claim.
+
+## Comparison
+69 comparator rows (adjacent: 2; broader: 1; exact: 17; inaccessible: 9; narrower: 2; no confirmed match: 37; out of scope: 1). The register separates the subject from broader and narrower topics and different adjacent concepts. A title, translation or redirect alone was not evidence of equivalence. Ten prior locked rows were preserved byte-for-byte without new requests. A bounded non-match is not a finding of absence. Source disposition evidence: Four newly cited official direct documents and the previously exact two Simple-transcluded notes are tracked separately from comparative sightings; the simple grid is hypothetical with no actual performance claim. There are 12 normalized works and 15 joined occurrences, including 7 comparative sightings. Discovery and orientation are distinct from support for article claims.
+
+## Post-reset acceptance: Graphics processing unit
+Private revision 66, parent 65; frozen article SHA-256 416bbd0eddb19cb2187b077bc9ec585eb2f12fa1aa080703f6a89cfdcde14985. Native Mermaid and plain prose illustrate the rendering work distinction. Native Cargo exposes scoped rows and excludes decoy ownership across two identical real rebuilds. Native Ask, RDF and separately interactive KnowledgeGraph agree on the typed destinations. Desktop, 390px mobile and no-JavaScript reader pathways, including 6 distinct notes and 8 citation jumps, were verified against the frozen article. The canonical page now exposes both depth links while retaining the exact Simple transclusion and untouched depth pages; 26 Technical MathML elements rendered, and the protected sibling navigation resolved after a private cache refresh in each lane before returning to the exact canonical revision. The existing incoming query and its explicit limited-fixture empty state were verified; this is not a statement about the production graph. No production parity or deployment is claimed.

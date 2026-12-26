@@ -11,34 +11,54 @@
 = Incentive =
 
 == Overview ==
-'''Incentive''' is a feature of an environment, rule, or consequence that changes the relative attractiveness of actions to an agent.
+An '''incentive''' is a feature of an environment, rule, or consequence that changes the relative attractiveness of an option. It need not be money, and it need not be a reward: a change can make an option less attractive as well as more attractive.
 
-Incentives may be monetary or non-monetary, positive or negative, explicit or implicit, immediate or delayed. They operate through the preferences, constraints, expectations, and information of the actor.
+An incentive changes an aspect of the comparison; it does not decide the comparison for everyone. Two people can face the same prices and available options but value their time differently. Someone may not know about an incentive or be able to act on it.
 
-The effect of an incentive is empirical and context-dependent. A nominal reward does not guarantee more of the targeted behavior, and poorly designed incentives can produce substitution, gaming, crowding effects, or attention to measurable proxies.
+== Worked example: a cheaper packet, an extra trip ==
+Imagine an optional paper packet for a classroom workshop. It costs $4 at the usual pickup time and $3 at an earlier pickup time. The packet is identical either way. The earlier pickup requires a separate trip during time the reader would otherwise spend reading.
 
-In strategic systems, incentives interact with information and the behavior of others. Mechanism design and principal–agent theory formalize important subsets of this problem.
+In the three fictional cases below, the readers value that forgone reading time at $0.50, $1.00, or $1.50. These are stipulated dollar equivalents, not observed prices or records of what anybody chose. The value of the best forgone use of that time is an [[Related to::Opportunity cost|opportunity cost]]. CORE Econ places opportunity cost and relative prices alongside one another when introducing economic incentives.<ref name="core">CORE Econ, [https://www.core-econ.org/te2-0-micro-guide/ ''The Economy 2.0: Microeconomics'', teaching guide], Unit 2, “Topic 1: Economic incentives,” corresponding to textbook §2.2.</ref>
 
-== Boundaries ==
-* incentive ≠ reward only
-* stated incentive ≠ actual behavioral effect
-* incentive alignment ≠ identical interests
+{{Incentive pickup comparison case row|order=1|case=A|cost=0.50|advantage=0.50}}
+{{Incentive pickup comparison case row|order=2|case=B|cost=1.00|advantage=0.00}}
+{{Incentive pickup comparison case row|order=3|case=C|cost=1.50|advantage=-0.50}}
+{{#cargo_query:tables=Incentive_Pickup_Comparison_Cases
+ |fields=CaseLabel=Case,ExtraCost=Extra time cost (USD),NetAdvantage=Early pickup advantage (USD)
+ |where=_pageName='Incentive'
+ |order by=CaseOrder ASC
+ |limit=3
+ |format=table
+}}
+
+{{#mermaid:graph TD;
+ A["Early pickup saves 1 USD"] --> C["Subtract the stated time cost"];
+ B["Earlier pickup uses time otherwise spent reading"] --> C;
+ C --> D["Positive, zero, or negative advantage"];
+}}
+
+'''Reading the diagram:''' Subtract the value of the forgone reading time from the one-dollar saving. The discount is the same in all three cases; the difference after including time is not.
+
+Case A favors early pickup on these terms. Case B is a tie on the stated terms, not proof that the person has no preference. In case C the discount improves the early option relative to leaving its price unchanged, but does not offset the stipulated time cost. The table compares two pickup options; it does not establish that buying the packet at all is worthwhile.
+
+== Incentive, choice, and outcome ==
+A stated incentive is not a measured effect on behavior. The discount changes the cash difference between the options, but a reader could still choose either pickup time or buy no packet. [[Related to::Decision theory|Decision theory]] separates the available options, their consequences, and how those consequences are valued. An observation of which option a person chose is a separate kind of information from the arithmetic of the comparison.
+
+The same distinction matters when people have different interests. A consequence can make one action more attractive for more than one person without making their goals identical. In strategic settings, what others are expected to do can also change the consequences of an option.
+
+== Incentive compatibility ==
+In [[Related to::Mechanism design|mechanism design]], participants may have different objectives and know things the other participants or the designer do not. A model distinguishes what each participant knows, what they can report or do, and how the possible outcomes matter to them. Nisan and Ronen study this distinction in distributed settings where participants cannot simply be assumed to follow a prescribed rule.<ref name="nisan-ronen">Noam Nisan and Amir Ronen (2001), [https://cs.uwaterloo.ca/~klarson/teaching/F06-886/papers/nisan01.algorithmic.pdf#page=1 “Algorithmic Mechanism Design”], ''Games and Economic Behavior'' 35(1–2):166–196, abstract on p. 166. DOI: 10.1006/game.1999.0790.</ref>
+
+An incentive-compatibility claim concerns whether following the designated reporting or action rule is in a participant's interest under a stated model of choice. For example, saying that a truthful report is a best response is a claim about how the model ranks the available reports under its assumptions. It does not mean every participant will report truthfully in practice. Adding a reward alone does not establish incentive compatibility.
 
 == Related concepts ==
-[[Utility (decision theory)]], [[Decision theory]], [[Game theory]], [[Mechanism design]], [[Principal–agent problem]], [[Reputation system]], and [[Governance]] are closely related.
+[[Utility (decision theory)]], [[Game theory]], [[Principal–agent problem]], [[Reputation system]], and [[Governance]] provide neighboring concepts.
 
-== Algorithmic mechanism design and agent objectives ==
-In a distributed algorithm, participants may choose actions using private information or objectives that differ from the designer's. An '''incentive-compatible mechanism''' specifies a strategic setting in which following a designated reporting or action rule is advantageous under the exact assumed solution concept; it is not a synonym for “adding rewards”.
-
-For example, a protocol may depend on agents reporting estimates of a value, performing work or contributing a resource. To study whether incentives align with desired behavior, specify each actor's action space, information, utility or cost model, allocation rule and feedback or payment rules. Then analyze deviation incentives and the computational cost of obtaining an outcome. Real behavior can depart from a mathematical equilibrium when assumptions fail.
-
-This makes incentives directly relevant to [[Related to::Mechanism design|mechanism design]], [[Game theory]] and multi-agent software. Incentive design is an algorithmic and economic problem that requires clear assumptions and verification; it is not proof that any particular token, reward system or governance policy works.
+== Knowledge graph ==
+{{#knowledgegraph:nodes=Incentive|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
-* [https://doi.org/10.1006/game.1999.0790 Nisan and Ronen (2001), ''Algorithmic Mechanism Design'', Games and Economic Behavior 35:166–196.]
-* Bengt Holmström, “Moral Hazard and Observability” (1979).
-* Royal Swedish Academy of Sciences, 2016 Prize materials on contract theory.
-* mechanism-design and behavioral-economics literature on incentives.
+<references />
 
 [[Category:Systems science]]
 [[Category:Philosophy]]

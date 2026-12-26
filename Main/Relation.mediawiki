@@ -1,181 +1,133 @@
-{{Source status|status=Wave 2 compiled article|note=Public logic/ontology concept grounded in formal logic, RDF Schema, OWL, and BITwiki relation-model separation.}}
+{{Source status|status=Source-grounded synthesis|note=Mathematical relations and formal knowledge representation; fictional finite relation examples.}}
 {{Knowledge object
  |title=Relation
  |entity_type=Concept
  |domain=Philosophy, Computer science, Mathematics
  |status=Established
- |provenance=V2 public corpus; Wave 2 compiled context
+ |provenance=Open Logic Project; Codd (1970); W3C RDF 1.1, RDFS 1.1 and OWL 2
 }}
 {{Reading depth|base=Relation|current=Core}}
 
 = Relation =
 
 == Overview ==
-A '''relation''' is a connection that holds among two or more things.
 
-Examples:
-* "Alice is parent of Bob";
-* "Paris is located in France";
-* "5 is greater than 3";
-* "Module A depends on Module B".
+A '''relation''' specifies how objects are connected or how a statement applies to a collection of objects in specified roles. For example, “is next to” may describe two museum rooms, while “is shelved in” describes an artifact and its shelf. These relations have different meanings and need not obey the same rules about direction or inference. In mathematics and [[Logic|logic]], relations can be described precisely by the ordered tuples for which they hold.<ref name="logic">Richard Zach (remix), [https://slc.openlogicproject.org/slc-screen.pdf#page=51 Sets, Logic, Computation: An Open Introduction to Metalogic], Open Logic Project, Fall 2025, §§1.5, 2.1–2.2 and 2.7, especially Definitions 2.3–2.7 and 2.38.</ref>
 
-Relations are central to logic, mathematics, [[Ontology|ontology]], databases and [[Knowledge representation|knowledge representation]].
+The [[Relation/Simple|Simple presentation]] and [[Relation/Technical|Technical presentation]] provide other reading depths.
 
-== Arity ==
-The number of arguments a relation connects is its '''arity'''.
+== Arity and extension ==
 
-A unary predicate concerns one thing.
+The arity of a relation is the number of argument positions it has. A unary predicate has one argument, a binary relation two, and a ternary relation three. In an extensional mathematical treatment, an n-ary relation over specified sets is a subset of their Cartesian product:
 
-A binary relation connects two things.
+:<math>R\subseteq A_1\times A_2\times\dots\times A_n.</math>
 
-A ternary relation connects three.
+Each member of R is an ordered n-tuple with an entry from the corresponding set. In particular, a binary relation over A and B is a subset of their ordered pairs. Exchanging the two positions can produce a different pair when the objects differ. Even if two sets of arguments contain the same objects, their roles may differ. A one-place predicate can be treated extensionally as a unary relation or subset of the domain under the usual identification of one-element tuples with elements. Ordinary linguistic or philosophical usage sometimes reserves “relation” for connections between two or more things, distinguishing them from properties of individual things.<ref name="codd">E. F. Codd (1970), [https://course.ccs.neu.edu/cs3200sp18s3/ssl/readings/codd.pdf#page=3 A Relational Model of Data for Large Shared Data Banks], ''Communications of the ACM'' 13(6), 377–387, DOI 10.1145/362384.362685, §1.3 (relation, degree, and array representation).</ref>
 
-Examples:
+The extension of a relation specifies the tuples that satisfy it in a particular interpretation. Its predicate name and intended meaning are distinct from that extension. Two predicates may have the same extension in one interpretation without being stipulated to have the same meaning or extension in all interpretations. A relation is also distinct from a statement asserting that a particular tuple is among its members.
 
-<pre>
-ParentOf(Alice, Bob)
-Between(A, B, C)
-</pre>
+== Properties of binary relations ==
 
-Many knowledge systems emphasize binary relations because graphs represent them naturally as edges.
+Consider a binary relation R on one set A. Write R(x,y) to mean that the pair (x,y) belongs to R. Several different mathematical properties quantify over all relevant elements of A:
 
-== Relation type and relation instance ==
-A relation type such as "parent of" is different from one particular relation instance such as:
+* '''Reflexivity''': every element is related to itself.
+* '''Symmetry''': whenever a pair belongs to the relation, its reversed pair belongs too.
+* '''Transitivity''': whenever a first element is related to a second and the second to a third, the first is also related to the third.
+* '''Antisymmetry''': if two elements are related in both directions, they are the same element.
 
-<pre>
-Alice parentOf Bob
-</pre>
+For example, symmetry and transitivity are the distinct conditions
 
-The first gives the kind of connection.
+:<math>\forall x,y\in A\; (R(x,y)\Rightarrow R(y,x)),</math>
+:<math>\forall x,y,z\in A\; ((R(x,y)\land R(y,z))\Rightarrow R(x,z)).</math>
 
-The second asserts that the connection holds between specific relata.
+Antisymmetry is not the same as absence of symmetry; a relation can be both symmetric and antisymmetric, as the identity relation on a set is. An equivalence relation is reflexive, symmetric and transitive. These properties are requirements about a relation on a specified set, not properties that follow merely from naming it.<ref name="logic"/>
 
-== Mathematical relation ==
-In mathematics, an n-ary relation can be represented extensionally as a set of n-tuples.
+== Worked example: adjacent museum rooms ==
 
-For binary relation R over sets A and B:
+Let three distinct fictional rooms A, B and C make up the set S. Define a binary relation R by stipulating that A is adjacent to B and B is adjacent to C, in both directions, with no other ordered pairs in R. This is the complete definition of this hypothetical relation, not an incomplete list of observations.
 
-<pre>
-R ⊆ A × B
-</pre>
+:<math>S=\{A,B,C\},\qquad R=\{(A,B),(B,A),(B,C),(C,B)\}.</math>
 
-This extensional view specifies exactly which ordered pairs stand in the relation.
+{{Relation museum pair illustration|order=1|from=A|to=B}}
+{{Relation museum pair illustration|order=2|from=B|to=A}}
+{{Relation museum pair illustration|order=3|from=B|to=C}}
+{{Relation museum pair illustration|order=4|from=C|to=B}}
 
-Other theories also care about intensional meaning: what the relation means, not only which pairs currently satisfy it.
+{{#cargo_query:
+ |tables=RelationMuseumPairIllustration
+ |fields=FirstRoom=First room,SecondRoom=Second room
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative ordered pairs available.
+}}
 
-== Relation and property ==
-A [[Property]] can be treated as a special kind of relation in some formalisms.
+{{#mermaid:
+flowchart TD
+    A["Room A"] --> B["Room B"]
+    B --> A
+    B --> C["Room C"]
+    C --> B
+}}
 
-For example, "hasColor" relates an object to a color value.
+'''Reading the diagram:''' each directed arrow represents one ordered pair in the stipulated relation. Every arrow has a corresponding reverse arrow. A and B are adjacent, and B and C are adjacent, but the stipulated relation contains no direct arrow from A to C. A path through existing arrows need not itself be an edge of the original relation.
 
-Philosophically, properties and relations are sometimes distinguished by arity or metaphysical role.
+There are four pairs in R out of nine possible ordered pairs in S×S. R is symmetric because reversing each of its four pairs produces another pair in R. It is not transitive because (A,B) and (B,C) belong to R but (A,C) does not. It is irreflexive because no element has a self-pair.
 
-In RDF, a property is specifically used as the predicate of a binary subject–object relation.
+The mathematical inverse of a binary relation is
 
-The terms therefore overlap without being universally identical.
+:<math>R^{-1}=\{(y,x):(x,y)\in R\}.</math>
 
-== Direction ==
-Many relations are directional.
+For this symmetric room relation, the inverse equals the original relation. In a different fictional relation, “artifact 7 is shelved in shelf 2,” reversing the argument roles would instead give “shelf 2 contains artifact 7.” The inverse of shelved-in is not a second shelved-in statement with the arguments reversed. A stored assertion and a derived inverse assertion are also distinct as records; the latter may follow logically without having been separately entered.<ref name="logic"/>
 
-<pre>
-A dependsOn B
-</pre>
+== Relations in information systems ==
 
-does not mean:
+Codd used mathematical n-ary relations as the basis of a relational view of data. A table can represent a relation by letting rows stand for distinct tuples. In the mathematical representation the order of rows is immaterial; the positions or roles of the entries in a row matter. A table is a representation of a relation, not a description of the physical layout of storage. This does not imply that every implemented database table necessarily has set semantics or contains complete factual information.<ref name="codd"/>
 
-<pre>
-B dependsOn A
-</pre>
+A [[Knowledge graph|knowledge graph]] often represents a binary relation by labeled edges. The relation is not determined by a label alone; its interpretation is needed to justify further inferences. The RDF 1.1 semantics distinguishes a property from its relational extension: in a simple interpretation a ground triple is true when its predicate denotes a property and the interpreted subject-object pair belongs to that property's extension. Assertions in an RDF graph need not exhaust the pairs in the interpreted relation.<ref name="rdf">W3C (25 February 2014), [https://www.w3.org/TR/rdf11-semantics/ RDF 1.1 Semantics], W3C Recommendation, §§5, 5.2 and 9–9.2 (simple interpretations, entailment and RDFS semantic conditions).</ref>
 
-Direction should be explicit when the inverse relation has a different meaning.
+A [[Property|property]] in RDF connects subject and object resources; this is not a general metaphysical identification of all properties with binary relations. In a formal [[Ontology|ontology]], the relations and their axioms define the conditions that interpretations must satisfy.
 
-== Symmetry ==
-A relation R is symmetric when:
+== Domain, range and inference ==
 
-<pre>
-R(a,b) → R(b,a)
-</pre>
+A domain declaration in RDFS states the class to which subjects using a property belong. A range declaration states the class to which the corresponding objects belong. For instance, suppose a fictional property ShelvedIn has domain Artifact and range Shelf. Given the assertion ShelvedIn(artifact7,shelf2), an RDFS interpretation entails the corresponding class memberships Artifact(artifact7) and Shelf(shelf2), even if they were not asserted separately. Multiple domain declarations constrain subjects to belong to all of their stated classes, not just one of them.<ref name="rdfs">W3C (25 February 2014), [https://www.w3.org/TR/rdf-schema/ RDF Schema 1.1], W3C Recommendation, §§3.1–3.2 (range and domain), §3.5 (subproperty).</ref>
 
-"Is sibling of" is often modeled symmetrically.
+Such declarations impose semantic conditions on interpretations; they are not by themselves a closed-world test that rejects a record because a separate type statement is absent. Additional axioms or datatype conditions can cause inconsistency.<ref name="rdf"/> In OWL 2 Direct Semantics, declarations of symmetric, transitive or inverse object properties have precise satisfaction conditions. For example, declaring Contains and ShelvedIn to be inverses relates their pair sets through reversal. Inference is justified by the relevant stated axioms, not merely by how a relation name sounds.<ref name="owl">W3C (11 December 2012), [https://www.w3.org/TR/owl2-semantics/ OWL 2 Web Ontology Language Direct Semantics (Second Edition)], W3C Recommendation, §2.3.2 Table 6; §2.3.6 Table 10; model entailment definitions.</ref>
 
-"Is parent of" is not.
+== A missing assertion is not a negative fact ==
 
-Symmetry is a semantic characteristic and should not be assumed from natural-language appearance.
+The exact finite museum example differs from an incomplete set of reported adjacency assertions. Suppose only the four positive assertions are recorded, room names denote distinct rooms, and the relation is declared symmetric. One interpretation can contain just those four pairs. Another can include those four and the additional pairs (A,C) and (C,A). Both satisfy the same recorded positive assertions and symmetry. They disagree on whether A is adjacent to C.
 
-== Transitivity ==
-A relation is transitive when:
+The positive assertion about A and C is therefore not entailed by those assertions and the symmetry axiom, but neither is its negation. This contrasts with the exact mathematical definition in the worked example, whose extension was stipulated completely. Under OWL 2 Direct Semantics a negative object-property assertion imposes nonmembership on the interpreted pair; simply omitting a positive assertion does not impose that condition.<ref name="owl"/>
 
-<pre>
-R(a,b) ∧ R(b,c) → R(a,c)
-</pre>
+A system of [[Knowledge representation|knowledge representation]] consequently distinguishes the relation itself, the assertions it contains and the further statements entailed by its axioms. An inference about the represented world must be distinguished from [[Evidence|evidence]] that its input assertions are accurate.
 
-"Greater than" is transitive.
+== Semantic relationships ==
 
-Many real-world relations are not.
+* [[Related to::Ontology]]
+* [[Related to::Property]]
+* [[Related to::Knowledge graph]]
+* [[Related to::Logic]]
 
-Generic "causes", "related to" or "supports" should not automatically be made transitive.
+{{#knowledgegraph:nodes=Relation|properties=Related to|depth=1|width=100%|height=350px}}
 
-== Inverses ==
-A relation can have an inverse.
+== Incoming semantic relationships ==
 
-<pre>
-parentOf ↔ childOf
-</pre>
+The following links reflect recorded semantic annotations from other knowledge objects, not an exhaustive map of the subject.
 
-A system may store one direction and derive the other for display or query.
-
-Derived inverse presentation is not necessarily a second stored fact.
-
-== Domain and range ==
-A relation can declare intended source and target types.
-
-For example:
-
-<pre>
-bornIn:
-  domain Person
-  range Place
-</pre>
-
-In formal languages such as RDFS, domain/range statements can trigger inference rather than act as ordinary validation constraints.
-
-This distinction matters.
-
-== Part–whole relations ==
-"Part of" is not one simple relation in every domain.
-
-Physical componenthood, membership, ingredient, phase, region and organizational inclusion can obey different rules.
-
-Mereology studies part–whole structure formally.
-
-A knowledge graph should avoid pretending all forms of "part of" support identical transitive inference.
-
-== Causal relations ==
-[[Causality|Causal relations]] connect causes and effects.
-
-They are stronger than association and may be conditional, probabilistic or mediated.
-
-Encoding a "causes" edge is therefore an epistemic claim requiring evidence, not merely a graph-design choice.
-
-== Relationships in knowledge graphs ==
-In a [[Knowledge graph]], relations are often represented as labeled edges.
-
-The usefulness of the graph depends heavily on relation semantics.
-
-A graph where every edge is simply "related to" can aid navigation but supports little precise reasoning.
-
-Specific, documented edge meanings improve queries and inference.
-
-== BITwiki application ==
-BITwiki defines a small local set of relations at [[BITwiki:Relationships]] such as Implements, Part of, Depends on, Supports, Contradicts, Refines and Derived from.
-
-Those are project-specific relation types, not a universal list.
+{{#ask:
+ [[Related to::Relation]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* W3C, ''RDF Schema 1.1''.
-* W3C, ''OWL 2 Web Ontology Language''.
-* Standard first-order logic and relation-theory texts.
+
+<references />
 
 [[Category:Philosophy]]
 [[Category:Computer science]]
-[[Category:Mathematics]]

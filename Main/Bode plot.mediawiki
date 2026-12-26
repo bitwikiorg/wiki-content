@@ -1,0 +1,53 @@
+{{Knowledge object
+ |title=Bode plot
+ |entity_type=Method
+ |domain=Engineering, Physics
+ |status=Established
+ |provenance=H. W. Bode (1940), attenuation and phase in feedback amplifiers; Åström and Murray, Feedback Systems
+}}
+{{Reading depth|base=Bode plot}}
+
+A '''Bode plot''' shows a system's [[Related to::Frequency response|frequency response]] in two aligned plots: magnitude, usually in decibels, and phase angle, both against a logarithmic frequency axis. The same horizontal position in each panel represents the same frequency. A magnitude decrease does not itself specify a phase change, and the two traces answer different questions.<ref name="bode">Hendrik W. Bode (1940), [https://doi.org/10.1002/j.1538-7305.1940.tb00839.x ''Relations Between Attenuation and Phase in Feedback Amplifier Design''], ''Bell System Technical Journal'' 19:421–454.</ref><ref name="am">Karl J. Åström and Richard M. Murray, [https://www.cds.caltech.edu/~murray/books/AM08/pdf/am08-xferfcns_28Sep12.pdf ''Feedback Systems''], ch. 8, [https://www.cds.caltech.edu/~murray/books/AM08/pdf/am08-xferfcns_28Sep12.pdf#page=25 §8.4, pp. 253–254, Figure 8.13(b)].</ref>
+
+== Read the axis before interpreting the curve ==
+Equal horizontal intervals represent equal frequency ratios, such as 10 to 100 and 100 to 1000. Zero frequency itself does not appear on a logarithmic axis; a DC gain can be indicated as a limit. Positive decibels report magnitude gain relative to a reference, not a positive phase. For an amplitude ratio, 0 dB means equal input and output amplitudes in the specified normalization. [[Related to::Dimensional analysis|Dimensional analysis]] clarifies these scales: frequency positions are compared by positive frequency ratios, and the logarithm for decibels takes a magnitude relative to a reference in the same units.<ref name="am" />
+
+Bode's historical study of [[Related to::Feedback|feedback]] amplifiers connected attenuation and phase for specified network assumptions. It does not allow one to infer arbitrary phase behavior from the magnitude of any measured response. A delay can leave the magnitude unchanged while adding phase shift.<ref name="bode" /><ref name="am" />
+
+== Same limiting slopes, different readings ==
+Consider two normalized second-order mathematical responses. Let <math>r=\omega/\omega_0</math>, with positive natural angular frequency <math>\omega_0</math>, and let <math>\zeta</math> denote the damping ratio. Their response has the form:<ref name="am" /><ref name="mit-bode">MIT OpenCourseWare, [https://ocw.mit.edu/courses/2-161-signal-processing-continuous-and-discrete-fall-2008/a9a6fa4c4c56513e2d5df392df6123ee_bode.pdf#page=11 ''Sinusoidal Frequency Response of Linear Systems''], course 2.161, §5.2, pp. 10–11, equations (33)–(37) and Figure 8.</ref>
+
+:<math>H_\zeta(i\omega)=\frac{1}{1-r^2+i\,2\zeta r}.</math>
+
+For <math>\zeta=0.25</math> and <math>\zeta=1</math>, the magnitude tends to 0 dB as <math>r</math> tends to zero, and the high-frequency magnitude approaches a slope of −40 dB per decade in both cases. These limits do not determine the readings at intermediate frequencies. At <math>r=1</math>, the denominator is purely imaginary, so both phases are −90°, but the amplitude ratios are 2 and 1/2, respectively. The readings below follow from direct substitution, using <math>20\log_{10}\left|H_\zeta\right|</math> for the normalized magnitude.
+
+{| class="wikitable"
+! Ratio ''r'' !! Damping ''ζ'' !! Magnitude (dB) !! Phase (°)
+|-
+| 0.5 || 0.25 || +2.041 || −18.435
+|-
+| 0.5 || 1 || −1.938 || −53.130
+|-
+| 1 || 0.25 || +6.021 || −90
+|-
+| 1 || 1 || −6.021 || −90
+|}
+
+{{#mermaid:graph TD;
+  A[At natural frequency] --> B[Lower damping];
+  A --> C[Higher damping];
+  B --> D[Above zero dB];
+  C --> E[Below zero dB];
+}}
+''At the natural frequency both phases are minus ninety degrees, but one magnitude is above zero decibels and the other is below. The diagram compares readings at one frequency; it is not a Bode curve.''
+
+The phases no longer agree at <math>r=0.5</math>. The natural frequency identifies the normalization point, not necessarily a peak or a specified attenuation point.
+
+== Related concepts ==
+{{#knowledgegraph:nodes=Bode plot|properties=Related to|depth=1|width=100%|height=350px}}
+
+== References ==
+<references />
+
+[[Category:Engineering]]
+[[Category:Physics]]

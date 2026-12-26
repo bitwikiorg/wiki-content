@@ -1,202 +1,124 @@
-{{Source status|status=Wave 2 compiled article|note=Public W3C RDF concept. Stable data-model treatment with dated RDF 1.2 Candidate Recommendation status as of 2026.}}
+{{Source status|status=Source-grounded synthesis|note=RDF 1.1 Recommendations and separately dated RDF 1.2 Candidate Recommendation Drafts.}}
 {{Knowledge object
  |title=Resource Description Framework
  |entity_type=Concept
  |domain=Computer science, Technology
  |status=Established
- |provenance=V2 public corpus; Wave 2 compiled context
+ |provenance=W3C RDF 1.1 Concepts and Semantics (2014); RDF Schema 1.1; RDF 1.2 dated drafts (2026)
 }}
 {{Reading depth|base=Resource Description Framework|current=Core}}
 
 = Resource Description Framework =
 
 == Overview ==
-The '''Resource Description Framework''' ('''RDF''') is a W3C framework and data model for representing information as graphs of statements.
 
-An RDF statement is usually expressed as a triple:
+The '''Resource Description Framework''' ('''RDF''') is a W3C data model for expressing information about resources as graphs of statements. Each statement has three roles: a subject, a predicate and an object. The predicate expresses a directed relationship from the subject to the object. RDF separates the logical structure of these statements from the particular file representation used to exchange them. It is a foundation of the [[Semantic Web|Semantic Web]] and can be used in a [[Knowledge graph|knowledge graph]].
 
-<pre>
-subject — predicate — object
-</pre>
+The [[Resource Description Framework/Simple|Simple presentation]] and [[Resource Description Framework/Technical|Technical presentation]] provide other reading depths.
 
-Example:
+== Terms, triples and graphs ==
 
-<pre>
-Mars — orbits — Sun
-</pre>
+RDF 1.1 Concepts and Abstract Syntax defines a graph as a set of triples. In an ordinary RDF 1.1 triple the subject may be an internationalized resource identifier (IRI) or blank node, the predicate must be an IRI, and the object may be an IRI, blank node or literal. The predicate represents a [[Property|property]]. These three roles are ordered within each triple; the graph consisting of triples is not ordered.<ref name="concepts11">W3C (25 February 2014), [https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/ RDF 1.1 Concepts and Abstract Syntax], Recommendation, §§1.8, 3–3.6 and 4.</ref>
 
-Collections of triples form RDF graphs.
+An IRI is an identifier of a resource. A resource identifier is distinct from a human-readable descriptive label and does not by itself establish the truth of a claim about that resource. RDF 1.1 uses IRIs; the older URI terminology relates to a narrower identifier syntax. A literal has a lexical form and datatype IRI, and may have an appropriate language tag. For example, the strings “1” and “01” with datatype xsd:integer represent the same integer value but are different literal RDF terms because their lexical forms differ. An IRI and a literal with the same sequence of characters are likewise different term kinds.
 
-RDF is a foundation of the [[Semantic Web]] and is widely used for linked data, metadata and [[Knowledge graph|knowledge graphs]].
+Blank nodes are distinct RDF nodes whose concrete syntax identifiers are local, not necessarily persistent identifiers across documents or stores. They may be used to represent resources without providing an IRI for them. In simple semantics, blank nodes are interpreted with existential assignments, rather than assertions that their referents lack real identifiers.<ref name="semantics11">W3C (25 February 2014), [https://www.w3.org/TR/2014/REC-rdf11-mt-20140225/ RDF 1.1 Semantics], Recommendation, §§3, 5–5.3, 9–9.2.1 and 10.</ref>
 
-== RDF terms ==
-RDF uses several kinds of terms.
+== Worked example: a museum catalogue graph ==
 
-'''IRI''' — globally scoped identifier for resources and properties.
+Imagine a fictional museum catalogue with three records. The names VaseA, GalleryB, Ceramic and locatedIn stand for distinct IRIs; rdf:type denotes the standard RDF property for class membership. The table is an illustration of record occurrences, not an executable RDF serialization.
 
-'''Literal''' — value such as a string, number or date.
+{{RDF museum triple illustration|order=1|subject=VaseA|predicate=locatedIn|object=GalleryB|status=Distinct triple}}
+{{RDF museum triple illustration|order=2|subject=VaseA|predicate=locatedIn|object=GalleryB|status=Repeated record}}
+{{RDF museum triple illustration|order=3|subject=VaseA|predicate=rdf:type|object=Ceramic|status=Distinct triple}}
 
-'''Blank node''' — locally scoped node without a global IRI.
+{{#cargo_query:
+ |tables=RDFMuseumTripleIllustration
+ |fields=SubjectLabel=Subject,PredicateLabel=Predicate,ObjectLabel=Object,StatusLabel=Occurrence
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative catalogue records available.
+}}
 
-RDF 1.2 additionally defines triple terms for referring to triples within RDF data.
+Let the first and third triples be denoted by t₁ and t₂. The record sequence has three occurrences, but its set of distinct triples has cardinality two:
 
-== Subject, predicate, object ==
-In a triple:
+:<math>G=\{t_1,t_1,t_2\}=\{t_1,t_2\},\qquad |G|=2.</math>
 
-<pre>
-s p o
-</pre>
+{{#mermaid:
+flowchart TD
+    V["VaseA"] -->|locatedIn| G["GalleryB"]
+    V -->|rdf:type| C["Ceramic"]
+}}
 
-the subject identifies/describes a resource.
+'''Reading the diagram:''' a directed edge represents one distinct triple from its subject to its object, with the predicate written on that edge. The repeated record does not produce a third graph member.
 
-The predicate is an RDF [[Property|property]].
+The catalogue table retains three record occurrences; the RDF graph has only two distinct triples. These are different representations. Changing the ordering of records does not change the ground triple set, and an identical repeated triple does not carry extra evidential weight merely by appearing twice. The graph structure itself does not record which source produced each occurrence.
 
-The object is another resource, blank node, literal or, in RDF 1.2, permitted triple-term form under the specification.
+== Graph identity and datasets ==
 
-A graph is a set of such triples.
+For graphs without blank nodes, equality of the triple sets suffices for equality of the abstract graph, irrespective of order or file syntax. When blank nodes are present, graph isomorphism also allows their identity-preserving renaming: a bijection maps blank nodes to blank nodes, fixes IRIs and literals, and preserves the triples. It does not permit arbitrary merging of two distinct blank nodes. Graph isomorphism describes structure, while logical equivalence concerns mutual entailment under a specified semantic regime.<ref name="concepts11"/>
 
-== RDF graph ==
-An RDF graph is not ordered.
+An RDF 1.1 dataset contains exactly one unnamed default graph, which may be empty, and zero or more named graphs. Each named graph pairs a unique name within the dataset (an IRI or blank node) with a graph. Blank nodes may be shared across graphs in a dataset. An application may adopt a convention that a graph name identifies a source, but this is not a standardized meaning of graph names in RDF. Nor must the default graph be the union of all named graphs.
 
-Two serializations containing the same triples represent the same abstract graph even if line order differs.
+For instance, two fictional named graphs called CatalogueA and CatalogueB may be paired with the same content or different content. Pairing content with these names alone proves neither its provenance nor the independence or correctness of those records. The 2014 RDF 1.1 Primer, a W3C Working Group Note, explicitly distinguishes such an assumed source convention from the data model itself.<ref name="primer11">W3C (24 June 2014), [https://www.w3.org/TR/2014/NOTE-rdf11-primer-20140624/ RDF 1.1 Primer], Working Group Note, §§3.1, 3.5 and 5.</ref>
 
-Graph semantics depends on identifiers and blank-node structure, not on presentation order.
+== Interpretation, inference and validation ==
 
-== RDF dataset ==
-An RDF dataset contains:
+The formal [[Semantics|semantics]] of RDF specifies relationships between represented statements and their interpretations. Under a specified entailment regime, a premise graph entails a conclusion graph if every interpretation satisfying the premise also satisfies the conclusion. This relation concerns preservation of truth under the stated interpretation conditions; it is not proof that the premise's assertions accurately describe the real world.<ref name="semantics11"/>
 
-* one default graph;
-* zero or more named graphs.
+RDF Schema 1.1 extends the vocabulary with concepts such as classes, class inclusion, subproperties, domain and range. Suppose the fictional catalogue graph gains the triple stating that Ceramic is a subclass of Artifact. Under RDFS semantics, the type of VaseA as Ceramic then entails that VaseA is an Artifact. If the property locatedIn has domain Artifact and range Gallery, the location triple supports the additional type entailments that VaseA is an Artifact and GalleryB is a Gallery. These are conclusions conditional on the asserted statements and the RDFS regime, not independently measured facts.
 
-Named graphs associate graph content with graph names.
+RDFS domain and range declarations therefore describe semantic relationships: they can imply class membership for subjects and objects. They are not by themselves rules rejecting a graph for failing to contain an explicit prior type assertion.<ref name="schema11">W3C (25 February 2014), [https://www.w3.org/TR/2014/REC-rdf-schema-20140225/ RDF Schema 1.1], Recommendation, §§3.1–3.5.</ref>
 
-Applications use datasets for source separation, provenance, access control and other purposes, but the meaning of graph names depends on application/specification conventions.
+Validation addresses a distinct question. The Shapes Constraint Language (SHACL) defines conditions against which a data graph can be evaluated. For example, a catalogue convention may require a specified field to be present; conformance to that condition is not the same as logical entailment of its value or proof that the value is true.<ref name="shacl">W3C (20 July 2017), [https://www.w3.org/TR/2017/REC-shacl-20170720/ Shapes Constraint Language (SHACL)], Recommendation, Abstract.</ref>
 
-== Serialization ==
-RDF is a data model, not one file syntax.
+Ordinary RDF's positive assertions do not equate absence with negation. If the toy graph lacks any statement that VaseA is displayed in GalleryC, there can be interpretations consistent with its other statements in which this relationship holds and interpretations in which it does not. Absent a distinguishing premise, the lack of that triple establishes neither possibility as the actual one. Additional axioms may entail an otherwise absent assertion, and application validation can impose requirements on available records. These are separate from assuming that the world contains only stated facts.
 
-Common serializations include:
-* Turtle;
-* N-Triples;
-* TriG;
-* JSON-LD;
-* RDF/XML.
+The [[Web Ontology Language|Web Ontology Language]] (OWL) provides richer ontology semantics within the RDF-related ecosystem. Using ontology vocabulary in an RDF graph is not itself the same as applying the corresponding stronger entailment regime.
 
-The same graph can be serialized in several formats.
+== Abstract data and concrete syntax ==
 
-Therefore:
+RDF is a data model rather than a single document grammar. RDF 1.1 uses several syntaxes, including Turtle, N-Triples, RDF/XML and JSON-LD. Some syntaxes, such as TriG and N-Quads, can represent datasets. The abstract graphs represented by two different concrete documents may be the same even when their textual representations differ. The RDF 1.1 Primer introduces these separate syntax families as examples of writing RDF rather than defining RDF as a file format.<ref name="primer11"/>
 
-<pre>
-RDF ≠ Turtle
-RDF ≠ RDF/XML
-RDF ≠ JSON-LD
-</pre>
+== Version-specific developments: RDF 1.2 ==
 
-== RDF semantics ==
-RDF has a formal [[Semantics|semantics]].
+The W3C RDF 1.1 Concepts and Semantics documents were Recommendations on 25 February 2014. The latest published RDF 1.2 Concepts and Abstract Data Model checked in December 2026 was a Candidate Recommendation Draft dated 16 November 2026. RDF 1.2 Semantics was separately a Candidate Recommendation Draft dated 17 December 2026. These are drafts intended for further Recommendation-track development, not Candidate Recommendation Snapshots or completed Recommendations.<ref name="concepts12">W3C (16 November 2026), [https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261116/ RDF 1.2 Concepts and Abstract Data Model], Candidate Recommendation Draft, Status, Abstract, §§1.5, 1.10, 2.1, 3.1, 3.4 and 3.6.</ref><ref name="semantics12">W3C (17 December 2026), [https://www.w3.org/TR/2026/CRD-rdf12-semantics-20261217/ RDF 1.2 Semantics], Candidate Recommendation Draft, Status and §5 Simple Interpretations.</ref>
 
-An interpretation assigns denotations to RDF terms and extensions to properties.
+In the cited RDF 1.2 Concepts draft, the ordinary triple grammar retains IRI or blank node subjects and IRI predicates. It expands the object position to allow a triple term in addition to IRIs, blank nodes and literals. The triple used as an object may itself contain another triple term. A triple's occurrence as a term is distinguished from its independent assertion as a member of the graph.
 
-A graph G '''entails''' graph E when every relevant interpretation satisfying G also satisfies E.
+The same draft introduces directional language-tagged strings, which carry a base direction as well as a lexical form and language tag, to indicate the initial direction for presentation. It defines version labels and mechanisms for communicating the RDF data version; “1.2-basic” excludes triple terms while using RDF 1.2 semantics. These are features of the cited dated draft, not an assumption about the capabilities of a given application.<ref name="concepts12"/>
 
-Different entailment regimes add different vocabulary semantics.
+== Evidence and represented claims ==
 
-== RDF Schema ==
-RDF Schema (RDFS) adds vocabulary for:
+RDF enables explicit representation of statements, relationships and inferences under formal conditions. It does not supply [[Evidence|evidence]] that an assertion is correct solely because it is encoded as a well-formed triple. Source identity, provenance, observation, interpretation, validation and logical consequence are related but distinct questions.
 
-* classes;
-* properties;
-* subclass;
-* subproperty;
-* domain;
-* range.
+== Semantic relationships ==
 
-These have inferential meaning.
+* [[Related to::Semantic Web]]
+* [[Related to::Knowledge graph]]
+* [[Related to::Property]]
+* [[Related to::Web Ontology Language]]
 
-For example:
+{{#knowledgegraph:nodes=Resource Description Framework|properties=Related to|depth=1|width=100%|height=350px}}
 
-<pre>
-Dog rdfs:subClassOf Mammal
-Fido rdf:type Dog
-</pre>
+== Incoming semantic relationships ==
 
-can entail:
+The following links reflect recorded semantic annotations from other knowledge objects, not an exhaustive map of the subject.
 
-<pre>
-Fido rdf:type Mammal
-</pre>
-
-under RDFS semantics.
-
-== RDF and OWL ==
-[[Web Ontology Language|OWL]] builds on the Semantic Web/RDF ecosystem to express richer ontology axioms.
-
-RDF itself does not supply all OWL semantics.
-
-An RDF graph can contain OWL vocabulary, but reasoning requires the corresponding OWL semantics/entailment regime.
-
-== Open-world behavior ==
-RDF/OWL knowledge systems are commonly interpreted under an open-world assumption.
-
-If the graph does not contain:
-
-<pre>
-Alice hasEmail ...
-</pre>
-
-that does not entail that Alice has no email.
-
-Missing information remains unknown unless explicit semantics say otherwise.
-
-== Blank nodes ==
-Blank nodes identify graph-local existential resources.
-
-A blank node should not automatically be interpreted as:
-* a secret entity;
-* an entity lacking any real identifier;
-* a stable identifier across datasets.
-
-Its formal role is local within RDF graph/dataset semantics.
-
-== RDF and validation ==
-RDF syntax/semantics does not by itself enforce every application constraint.
-
-For example, a data model may require every Person to have exactly one birth date.
-
-Constraint languages such as SHACL are commonly used to validate such requirements.
-
-This differs from ontology inference.
-
-== RDF 1.2 ==
-As of 2026, W3C RDF 1.2 Concepts and RDF 1.2 Semantics are Candidate Recommendation Snapshots.
-
-RDF 1.2 extends RDF 1.1 with features including:
-* triple terms;
-* directional language-tagged strings;
-* version-signaling mechanisms described by the specification suite.
-
-The stable RDF graph/dataset model remains recognizable across RDF 1.1 and 1.2.
-
-Because RDF 1.2 is still in the Candidate Recommendation process, version-specific deployment claims should state the implementation/specification version.
-
-== RDF and knowledge graphs ==
-RDF is commonly used for [[Knowledge graph|knowledge graphs]] because:
-* identifiers are globally scoped;
-* triples form a graph;
-* vocabularies can be shared;
-* formal semantics support inference;
-* SPARQL can query graph patterns.
-
-But not every RDF graph is usefully called a knowledge graph, and knowledge graphs can use other graph models.
-
-== Epistemic notes ==
-An RDF triple is a represented assertion. Its presence in a graph does not make the assertion true. Truth, evidence and provenance remain separate from syntactic/semantic well-formedness.
+{{#ask:
+ [[Related to::Resource Description Framework]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* [https://www.w3.org/TR/rdf12-concepts/ W3C — RDF 1.2 Concepts and Abstract Data Model]
-* [https://www.w3.org/TR/rdf12-semantics/ W3C — RDF 1.2 Semantics]
-* [https://www.w3.org/TR/rdf-schema/ W3C — RDF Schema]
-* [https://www.w3.org/TR/rdf-primer/ W3C — RDF 1.1 Primer]
+
+<references />
 
 [[Category:Computer science]]
 [[Category:Technology]]

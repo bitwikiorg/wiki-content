@@ -1,18 +1,18 @@
-{{Source status|status=Simple depth derivative|note=Plain-language surface of [[Validation set]].}}
-{{Reading depth|base=Validation set|current=Simple}}
-= Validation set — Simple =
+{{Reading depth|base=Validation set}}
 
-A '''validation set''' is data used while developing a machine-learning system.
+A '''validation set''' is data used to make choices while developing a model. The training examples fit each candidate; the validation examples help choose among them. If you use a validation result to pick a model, change a threshold or decide when to stop training, that result is part of development. It is no longer an independent check of the selected choices.<ref>Gavin C. Cawley and Nicola L. C. Talbot, [https://www.jmlr.org/papers/v11/cawley10a.html ''On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation''], ''Journal of Machine Learning Research'' 11 (2010).</ref>
 
-The model does not normally learn its main parameters directly from these examples.
+{{#mermaid:graph LR;
+ A[Training examples] --> B[Fit alternatives];
+ C[Validation examples] --> D[Choose settings or stopping time];
+ B --> D;
+ D --> E[Freeze the selection procedure];
+ E --> F[Assess on data not used to choose];
+}}
 
-Instead, developers use validation results to choose settings, models, thresholds, or when to stop training.
+'''Reading the diagram:''' fitting and choosing are both parts of development. If a final test changes which system you pick, treat that test as another development input and report the reuse.
 
-Because developers look at validation results many times, they can accidentally overfit to the validation set.
+A team can learn from a test score without seeing any test examples. If it submits many versions and uses a published leaderboard to decide what to try next, that feedback is now part of development. An untouched test answers a different question: how the chosen version performs on data that did not guide those changes.<ref>Avrim Blum and Moritz Hardt (2015), [https://proceedings.mlr.press/v37/blum15.html ''The Ladder: A Reliable Leaderboard for Machine Learning Competitions''], ''Proceedings of Machine Learning Research'' 37:1006–1014.</ref>
 
-That is why a separate test set is useful for final evaluation.
-
-== Sources ==
-* machine-learning evaluation texts.
-* Cawley & Talbot (2010).
-* [[Validation set|Canonical article]]
+== References ==
+<references />

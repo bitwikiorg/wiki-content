@@ -25,7 +25,7 @@ In epistemology, evidence is closely connected to [[Justification|justification]
 * whether all justification depends on evidence;
 * how strongly a given body of evidence supports a proposition.
 
-An evidentialist theory may hold that what a person is justified in believing depends on their evidence. Other theories allow non-evidential factors such as process reliability to contribute to epistemic standing.
+An evidentialist theory may hold that what a person is justified in believing depends on their evidence.<ref name="evidentialism">Richard Feldman and Earl Conee (1985), [https://joelvelasco.net/teaching/4330/feldmanconee85-evidentialism.pdf#page=2 “Evidentialism”], Philosophical Studies 48(1), pp. 15–34; the thesis is stated on p. 15. DOI: [https://doi.org/10.1007/BF00372404 10.1007/BF00372404].</ref> Other theories allow non-evidential factors such as process reliability to contribute to epistemic standing.
 
 == What can count as evidence? ==
 Depending on context, evidence can include:
@@ -97,6 +97,37 @@ A synthesis should therefore ask:
 * Are multiple sources descendants of one original claim?
 * Do different methods converge?
 
+=== Worked example: a copy is not a second draw ===
+In an invented classroom demonstration, a teacher selects one of two bags with equal chance and hides which one. Bag A has eight blue and two yellow counters; bag B has two blue and eight yellow. A counter is drawn uniformly. The claim to assess is ''bag A was selected''.
+
+If the first draw is blue, that result is four times as likely from A as from B: <code>(8/10) ÷ (2/10) = 4</code>. This is a '''likelihood ratio''' comparing how well the two bags predict the result. With equal starting probabilities, it gives a '''posterior probability''' of <code>4/5</code> for A. It does not establish that A was selected.<ref name="mit-probability">Dimitri P. Bertsekas and John N. Tsitsiklis, [https://live.ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/d973b10c2587781f86ca4f2aff49098f_MITRES_6_012S18_Textbook.pdf#page=5 ''Introduction to Probability: Selected Textbook Summary Material''], MIT OpenCourseWare, §§1.3–1.5, printed pp. 4–5. See also the course's [https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/pages/part-i-the-fundamentals/ lectures 2–3] for Bayes' rule and conditional independence.</ref>
+
+* '''Copy the record.''' A second sheet copies the first draw's result exactly and tells us nothing else about the bag. There are two sheets but just one observation. The probability stays <code>4/5</code>.
+* '''Draw again.''' Return the first counter to the same bag, mix well, and make a new uniform draw. The outcomes are independent given the bag. If the second draw is also blue, the ratio is <code>(8/10)² ÷ (2/10)² = 16</code>, and the probability for A becomes <code>16/17</code>. Without the stated assumptions, those numbers need not hold.
+
+{{#mermaid:graph TD;
+ A["One blue draw"] --> B["Same draw copied"];
+ A --> C["Second fresh blue draw"];
+ B --> D["Still one observation"];
+ C --> E["Two observations"];
+}}
+
+The diagram compares two ways of obtaining a second record. Only a new draw produces a second observation. The results below use equal starting probabilities and compare A with B.
+
+{{Evidence draw comparison row|order=1|variant=One blue draw|draws=1|ratio=4|posterior=4/5}}
+{{Evidence draw comparison row|order=2|variant=Same draw copied|draws=1|ratio=4|posterior=4/5}}
+{{Evidence draw comparison row|order=3|variant=Two fresh blue draws|draws=2|ratio=16|posterior=16/17}}
+
+{{#cargo_query:tables=Evidence_Draw_Comparisons
+|fields=Variant=What happened,DistinctDraws=Draws,LikelihoodRatio=Likelihood ratio,Posterior=Probability of A
+|where=_pageName='Evidence'
+|order by=CaseOrder ASC
+|limit=3
+|format=table
+}}
+
+The practical check is to trace each report to the observation it describes before combining results. This does not make checks on the same observations worthless. A new analysis can reveal a mistake or show that a result is not sensitive to one choice of method without supplying new observations. In research, one related distinction is between reproducing a computation from the same inputs and testing a finding with newly collected data.<ref name="nas">National Academies of Sciences, Engineering, and Medicine (2019), [https://www.nationalacademies.org/read/25303/chapter/6 ''Reproducibility and Replicability in Science''], chapter 3, pp. 45–46, Conclusion 3-1. DOI: [https://doi.org/10.17226/25303 10.17226/25303].</ref>
+
 == Evidence and uncertainty ==
 Evidence can narrow [[Uncertainty]] without eliminating it.
 
@@ -114,9 +145,16 @@ Good evidence assessment states what the evidence supports and where its support
 BITwiki has a project-specific framework at [[BITwiki:Evidence]]. That framework applies the general concept of evidence to a public knowledge system and should not be confused with the philosophical definition itself.
 
 == Epistemic notes ==
-The ontology of evidence is contested. Some views identify evidence with propositions or known facts; others include experiences or mental states. BITwiki should present the family of positions rather than silently fixing one theory.
+The ontology of evidence is contested. Some views identify evidence with propositions or known facts; others include experiences or mental states. For instance, Timothy Williamson argues that a person’s total evidence is what that person knows.<ref name="williamson">Timothy Williamson (2002 edition), [https://academic.oup.com/book/12538/chapter-abstract/162297831 “Evidence”], Knowledge and its Limits, Oxford University Press, chapter 9, pp. 184–208, abstract. DOI: [https://doi.org/10.1093/019925656X.003.0010 10.1093/019925656X.003.0010].</ref> This view distinguishes knowing that a report was made from knowing that its content is true. Not all accounts require knowledge in order for an experience to have evidential standing.
+
+== Knowledge graph ==
+[[Related to::Conditional probability]] describes how the same observation can have different probabilities under competing hypotheses. [[Related to::Provenance]] helps trace copies or transformations to their original observations. [[Related to::Justification]] concerns what warrants accepting a claim, and not merely which sources mention it.
+
+{{#knowledgegraph:nodes=Evidence|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
+<references/>
+
 * [https://plato.stanford.edu/entries/evidence/ Stanford Encyclopedia of Philosophy — Evidence]
 * [https://plato.stanford.edu/entries/science-theory-observation/ Stanford Encyclopedia of Philosophy — Theory and Observation in Science]
 * [https://plato.stanford.edu/entries/justep-intext/ Stanford Encyclopedia of Philosophy — Internalist vs. Externalist Conceptions of Epistemic Justification]

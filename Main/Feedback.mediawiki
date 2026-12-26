@@ -4,9 +4,9 @@
  |entity_type=Concept
  |domain=Systems science, Engineering
  |status=Established
- |provenance=V2 public corpus; Wave 9 compiled context
+ |provenance=Wiener, Cybernetics; Maxwell, On Governors; Åström and Murray, Feedback Systems
 }}
-{{Reading depth|base=Feedback|current=Core}}
+{{Reading depth|base=Feedback}}
 
 = Feedback =
 
@@ -16,20 +16,41 @@
 Feedback is central to control theory, cybernetics, biology, engineering, and many complex systems.
 
 == Closed loop ==
-A feedback structure can be represented as:
 
-<pre>
-system → output/state
-   ↑         ↓
-   └── feedback ──
-</pre>
+Imagine a reading club asking members to submit book suggestions. A fixed weekly invitation stays the same regardless of what members submit. It may affect the list, but if nothing about the list changes the next invitation, this path is not a feedback loop.
 
-The returned signal affects later inputs, control actions, or internal state.
+In a second version, the organizer checks how many suggestions have arrived and sends an extra reminder only while the list is below its goal. If reminders bring in suggestions, the shortfall shrinks and the club needs fewer reminders: the path is balancing. In a third version, each new suggestion gets showcased. If seeing suggestions prompts more submissions, the new submissions give the organizer more to showcase: the path is reinforcing. Both loops are hypothetical; the results depend on how members actually respond.
+
+{{#mermaid:graph TD;
+ A["Fixed invitation"] --> B["Suggestions collected"];
+ B --> C["No change to next invitation"];
+ D["Check how many are missing"] --> E["Extra reminder if below goal"];
+ E --> F["More suggestions reduce the shortfall"];
+ F --> D;
+ G["Suggestions shown to members"] --> H["Members submit more suggestions"];
+ H --> G;
+}}
+
+The return path is what makes it feedback. In the balancing case, a shortfall prompts an action that can reduce that shortfall; in the reinforcing case, submissions can help generate more submissions. A reinforcing loop is not necessarily useful, and a balancing loop does not necessarily settle.
+
+{{Feedback loop example row|order=1|case=Fixed invitation|signal=None in this path|response=Same invitation each week|effect=No feedback}}
+{{Feedback loop example row|order=2|case=Shortfall reminder|signal=Number of suggestions below goal|response=An extra reminder while the list is short|effect=Balancing if reminders reduce the shortfall}}
+{{Feedback loop example row|order=3|case=Suggested books showcased|signal=New submissions to showcase|response=Display new suggestions to members|effect=Reinforcing if the display prompts submissions}}
+
+{{#cargo_query:tables=Feedback_Loop_Examples
+|fields=CaseLabel=Case,ReturnedSignal=Returned signal,LaterAction=Later action,LoopEffect=Loop effect
+|where=_pageName='Feedback'
+|order by=CaseOrder ASC
+|limit=3
+|format=table
+}}
+
+A feedback loop requires a return path. The output may reach the next decision through a sensor or through another causal interaction. The same output can feed back through multiple paths. Some paths can oppose a deviation while others amplify it. An observation of the combined trajectory does not, on its own, identify the separate paths.<ref name="am">Karl J. Åström and Richard M. Murray, [https://www.cds.caltech.edu/~murray/books/AM05/pdf/am08-complete_22Feb09.pdf ''Feedback Systems: An Introduction for Scientists and Engineers''], first edition, ch. 1, §§1.1 and 1.4.</ref>
 
 == Negative feedback ==
 Negative feedback tends to oppose deviations from a reference, equilibrium, or target condition.
 
-It can stabilize systems, though delay or excessive gain can also produce oscillation or instability.
+It can stabilize systems, though [[Related to::Feedback delay|delay]] or excessive gain can also produce oscillation or instability.
 
 “Negative” describes the loop effect, not whether the result is bad.
 
@@ -54,12 +75,17 @@ Feedback specifically requires that consequences of prior system behavior influe
 == Evidence and limits ==
 A feedback claim needs a causal loop linking an effect back to a later cause; correlations, food-web arrows and coincident trends are not sufficient. Dynamic observations or interventions can help test a proposed loop. Under some gains and delays, even nominally negative feedback can oscillate or destabilize the modeled system.
 
+== Knowledge graph ==
+Explore how feedback connects to regulation, ecosystem dynamics, and the effect of delays.
+
+{{#knowledgegraph:nodes=Feedback|properties=Related to|depth=1|width=100%|height=350px}}
+
 == References ==
+<references />
 * [https://openstax.org/books/biology-2e/pages/46-1-ecology-of-ecosystems OpenStax, ''Biology 2e'', §46.1 — interactions and ecosystem models.]
 
-* Norbert Wiener, ''Cybernetics'' (1948; 2nd ed. 1961).
-* Karl J. Åström & Richard M. Murray, ''Feedback Systems: An Introduction for Scientists and Engineers'' (2008).
-* standard control-systems literature.
+* Norbert Wiener, [https://mitpress.mit.edu/9780262537841/cybernetics-or-control-and-communication-in-the-animal-and-the-machine/ ''Cybernetics''], MIT Press (1948; second edition 1961).
+* James Clerk Maxwell, [https://webhomes.maths.ed.ac.uk/~v1ranick/papers/maxwell1.pdf#page=1 ''On Governors''] (1868), for an early dynamical analysis of regulator stability.
 
 [[Category:Systems science]]
 [[Category:Engineering]]

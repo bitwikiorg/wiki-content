@@ -1,0 +1,10 @@
+# Fatigue (materials): article-by-article review
+
+## Scope and sources
+This educational article distinguishes repeated loading and the limits of what can be inferred from an observation or a stopped specimen. A result without observed failure by a stated endpoint does not by itself establish unlimited life. The fictional latch distinguishes survival of one event, evidence consistent with fatigue, and observed propagation of an existing crack. Those observations answer different questions and furnish no engineering recommendations. Catalog pages and the original research abstract are recorded at their verified access depth; full test procedures are not claimed.
+
+## Comparison
+69 comparator rows (adjacent: 1; broader: 2; exact: 13; inaccessible: 9; narrower: 1; no confirmed match: 42; out of scope: 1). Identity and derivative records are not independent source support. Comparator findings on material fatigue are distinct from general organismal fatigue or other broader meanings. Ten prior locked rows were preserved byte-for-byte without new requests. A bounded non-match is not a finding of absence. Source disposition evidence: Pinned complete comparative matrix; exact publication editions, catalog-only provenance and original findings are kept separate. There are 8 normalized works and 16 joined occurrences, including 12 comparative sightings. Discovery and orientation are distinct from support for article claims.
+
+## Post-reset acceptance: Fatigue (materials)
+Private revision 31, parent 13; frozen article SHA-256 0e6ff307c8dff02018dc195b5982014cc4dd772cf6baf075c3dcd66b50392bd8. The native Mermaid and plain prose explain distinct reader paths through the worked example; Cargo exposes the scoped conceptual cases after two matching rebuilds. Native Ask, RDF and separately interactive KnowledgeGraph agree on the article's sole Fracture toughness relationship. Desktop, 390px mobile and no-JavaScript reader pathways, including 4 distinct notes and 10 citation jumps, were verified against the frozen article. No Simple or Technical route exists on the exact baseline tree; none was created. No production parity or deployment is claimed.

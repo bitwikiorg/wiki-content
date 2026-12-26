@@ -1,0 +1,7 @@
+# Sensitivity and uncertainty · 2026-12-13
+
+Base: `87c111e25d263feca7af783506aabe0ec076417e`. Four Main sources checked, three edited. No new pages or full reviews.
+
+- **Sensitivity analysis:** Wikipedia's general article separates Morris screening and variance-based methods; its elementary-effects article covers only the screening method. Retain BITwiki's exact Sobol interaction example and the original Morris (1991) and Sobol (2001) references. Verify Campolongo, Cariboni and Saltelli (2007), §3.2, for the absolute-mean screening statistic, and add this source along with a small signed-cancellation example. Correct the local derivative expansion: differentiability alone implies a little-o remainder of first order, not a quadratic big-O bound. The existing Simple explanation already distinguishes local from global analysis and was not changed.
+- **Propagation of uncertainty:** Wikipedia's correlation section motivates making the covariance term concrete; Wikibooks' radioisotope geochronology chapter is a narrower example of why separating uncertainty sources matters. Rechecked the existing NIST guidance (Appendix A) and computed the exact plus/minus cases for the same correlated pair. Keep JCGM 100 and 101 for first-order propagation and propagation of distributions, respectively. Add an article-body cross-link from Sensitivity analysis and keep the distinction between sensitivity and a quantified input uncertainty.
+- These are targeted comparisons, not an exhaustive bibliography or a runtime test.

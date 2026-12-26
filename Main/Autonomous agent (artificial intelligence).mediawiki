@@ -1,94 +1,51 @@
-{{Source status|status=Wave 8 compiled article|note=Autonomous-agent concept grounded in classical agent theory and modern autonomous-agent literature.}}
 {{Knowledge object
  |title=Autonomous agent (artificial intelligence)
  |entity_type=Concept
  |domain=Computer science, Systems science
  |status=Established
- |provenance=V2 public corpus; Wave 8 compiled context
+ |provenance=Wooldridge and Jennings (1995) on intelligent agents; Parasuraman, Sheridan and Wickens (2000) on types and levels of automation; Bradshaw et al. (2013) on autonomy
 }}
 {{Reading depth|base=Autonomous agent (artificial intelligence)|current=Core}}
 
 = Autonomous agent (artificial intelligence) =
 
 == Overview ==
-An '''autonomous agent''' in artificial intelligence is an agent that can select and execute actions over time with limited immediate external control, using its own policy or deliberation and environmental feedback within defined objectives and constraints.
-
-Autonomy is a degree rather than an all-or-nothing property.
+An '''autonomous agent''' in artificial intelligence is an [[Related to::Intelligent agent|intelligent agent]] that can select and carry out some actions over time without a person or external controller specifying each next action. It acts under objectives and constraints, using a policy or deliberation and, where available, observations of what its actions changed. Autonomy is a matter of degree: it can differ by task, kind of action or decision, and how much immediate oversight the system requires.<ref name="wj">Michael Wooldridge and Nicholas R. Jennings (1995), [https://www.cs.ox.ac.uk/people/michael.wooldridge/pubs/ker95.pdf#page=2 Intelligent agents: theory and practice], ''The Knowledge Engineering Review'' 10(2): 115–152, §1.1.1, p. 116. DOI: 10.1017/S0269888900008122.</ref><ref name="bradshaw">Jeffrey M. Bradshaw et al. (2013), [https://www.jeffreymbradshaw.net/publications/IS-28-03-HCC_1.pdf#page=2 The Seven Deadly Myths of “Autonomous Systems”], ''IEEE Intelligent Systems'' 28(3): 54–61, Myth 1. DOI: 10.1109/MIS.2013.70.</ref>
 
 == Operational autonomy ==
-An autonomous agent can perform some sequence of decisions without a person specifying each next action.
-
-Autonomy can include:
-
-* choosing among actions;
-* adapting to observations;
-* planning or replanning;
-* deciding when to use tools;
-* maintaining state;
-* recovering from some failures;
-* deciding when to stop or request help.
+Autonomy can include choosing an action, adapting to observations, planning or replanning, deciding when to use tools, maintaining task state and tracking progress, recovering from some failures, and deciding when to stop or ask for help. [[Related to::Feedback|Feedback]] lets an agent use observed outcomes to inform later decisions. But the ability to suggest a decision does not imply the ability to carry it out: a person can retain control at either stage.<ref name="wbook">Michael Wooldridge (2009), [https://www.cs.ox.ac.uk/people/michael.wooldridge/pubs/imas/IMAS2e.html ''An Introduction to MultiAgent Systems''], 2nd ed., Wiley, ch. 2.</ref><ref name="parasuraman">Raja Parasuraman, Thomas B. Sheridan and Christopher D. Wickens (2000), [https://www.cs.uml.edu/~holly/91.550/papers/sheridan-autonomy.pdf#page=2 A model for types and levels of human interaction with automation], ''IEEE Transactions on Systems, Man, and Cybernetics—Part A'' 30(3): 286–297. DOI: 10.1109/3468.844354.</ref>
 
 == Boundaries ==
-An autonomous agent can still operate under:
+An autonomous agent can work inside explicit objectives, [[Related to::Authorization|authorization]] limits, safety policies, budgets, a sandbox, a restricted tool set or approval checkpoints. To describe its autonomy, ask which decisions and actions are left to the agent and which are reserved for people or other controls. A limited grant can leave meaningful choices open without giving the agent unrestricted authority.<ref name="bradshaw" /><ref name="parasuraman" /> A 2026 NIST concept paper identifies defining the bounds of delegated authorization for software and AI agents as an open design question, not a finalized requirement.<ref>NIST National Cybersecurity Center of Excellence (2026), [https://www.nccoe.nist.gov/sites/default/files/2026-02/accelerating-the-adoption-of-software-and-ai-agent-identity-and-authorization-concept-paper.pdf#page=5 ''Accelerating the Adoption of Software and AI Agent Identity and Authorization''], concept paper, “Authorization” and “Challenge Overview.”</ref>
 
-* explicit goals;
-* permission limits;
-* safety policies;
-* budgets;
-* sandbox constraints;
-* allowed tool sets;
-* approval checkpoints.
+=== Worked example: draft captions for an exhibit ===
+Suppose a fictional school has a captioning helper. In advice-only mode it suggests a caption for a picture chosen by the teacher, who decides whether to add it. In draft mode it uses the same captioning capability, but the teacher has assigned it to choose an uncaptioned picture and add a proposed caption to a private draft. The second arrangement delegates both a choice and a draft edit. Neither arrangement permits the helper to publish anything.<ref name="parasuraman" />
 
-Therefore:
+{{#mermaid:graph TD;
+ A[Proposed action] --> Q{In approved scope?};
+ Q -- Yes --> B[Work in draft];
+ Q -- No or unsure --> C[Leave it undone];
+ C --> D[Ask for review];
+}}
 
-<pre>
-autonomous ≠ unconstrained
-</pre>
+The chart shows the rules for draft mode. The helper may choose among actions that are clearly within its assignment. It leaves an unclear or unauthorized action undone and refers it for review. Asking is not approval, and publication stays outside the assignment.
 
 == Autonomy and learning ==
-An agent can be autonomous without learning.
-
-It can follow a fixed policy or planner.
-
-Likewise, a learning system is not automatically autonomous.
-
-Thus:
-
-<pre>
-autonomous agent ≠ unsupervised-learning system
-</pre>
+An agent can act autonomously using a fixed policy or planner; it need not learn during operation. Conversely, a system can learn from examples while leaving decisions and actions to people. Unsupervised learning describes a kind of learning problem, not who controls actions.<ref name="wbook" />
 
 == Autonomy and AI agents ==
-[[AI agent]] is a contemporary implementation term.
-
-Some AI agents are highly autonomous; others require frequent human approval or operate only within narrow workflows.
-
-The label “agent” alone should not be used to infer autonomy level.
+[[AI agent]] is a contemporary implementation term. Some systems described as AI agents independently choose and execute many actions; others follow narrow workflows or require frequent approval. Surveys of agents built around language models describe different architectures, uses of tools and ways of coordinating decisions. The label alone does not establish how autonomous an implementation is.<ref>Lei Wang et al. (2024), [https://doi.org/10.1007/s11704-024-40231-1 A survey on large language model based autonomous agents], ''Frontiers of Computer Science'' 18: 186345.</ref><ref>Chowa et al. (2026), [https://doi.org/10.1007/s10462-025-11471-9 From language to action: a review of large language models as autonomous agents and tool users], ''Artificial Intelligence Review''.</ref>
 
 == Risks and evaluation ==
-Greater operational autonomy can increase the importance of:
-
-* monitoring;
-* permission control;
-* safe action spaces;
-* rollback;
-* error recovery;
-* audit logs;
-* intervention mechanisms;
-* evaluation over long trajectories.
-
-Reliability depends on the whole system, not only the decision model.
+Reliability depends on the whole system, not just the model choosing an action. Evaluation can examine whether the system stays within permitted actions, remains reliable across a sequence of decisions, and responds to failures. Monitoring, action limits, audit records, recovery and rollback, and ways for a person to intervene or stop the system matter where the task calls for them. An evaluation should say which system and permissions it tested and which oversight was in place.<ref>National Institute of Standards and Technology (2023), [https://doi.org/10.6028/NIST.AI.100-1 ''Artificial Intelligence Risk Management Framework (AI RMF 1.0)''], MAP 3.5, MEASURE 2.3–2.6 and MANAGE 2.4 and 4.1.</ref>
 
 == Related concepts ==
-[[Intelligent agent]], [[AI agent]], [[Planning (artificial intelligence)]], [[Tool use (artificial intelligence)]], [[Multi-agent system]], [[System boundary]], and [[Verification]] define the autonomy boundary.
+[[Planning (artificial intelligence)|Planning]], [[Tool use (artificial intelligence)|tool use]], [[Multi-agent system|multi-agent systems]], [[System boundary|system boundaries]] and [[Verification|verification]] describe related capabilities and constraints. [[Adaptation (systems)|Adaptation]] can change policy or behavior across conditions, but is not required for every form of autonomy.
 
-[[Feedback]] enables closed-loop action and [[Adaptation (systems)]] captures changes in policy or behavior across conditions; both can support autonomy without defining it.
+{{#knowledgegraph:nodes=Autonomous agent (artificial intelligence)|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
-* Michael Wooldridge, ''An Introduction to MultiAgent Systems''.
-* Lei Wang et al., LLM-based autonomous-agent survey (2024).
-* NIST, Agentic AI (2026).
-* Chowa et al., autonomous-agent review (2026).
+<references />
 
 [[Category:Computer science]]
 [[Category:Systems science]]

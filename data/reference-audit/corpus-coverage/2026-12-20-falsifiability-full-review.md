@@ -1,0 +1,10 @@
+# Falsifiability: article-by-article review
+
+## Scope and sources
+The educational case distinguishes a testable claim, a possible counterexample, and a test that does not find one. A verified blue card is compatible with the claim; a yellow card with uncertain box membership is not yet a counterexample; a yellow card verified in the stated box and time contradicts the universal wording. These fictional cards do not constitute experimental evidence. Whether a reported observation constitutes a contradiction depends on stated measurement and sorting assumptions. The article does not generalize falsifiability into a single uncontested criterion of science.
+
+## Comparison
+69 comparator rows (adjacent: 2; broader: 6; exact: 12; inaccessible: 9; no confirmed match: 39; out of scope: 1). Broader discussions of falsificationism do not make every comparator an exact definition of falsifiability. Identity records and derivative coverage do not create independent corroboration. Ten prior locked rows were preserved byte-for-byte without new requests. A bounded non-match is not a finding of absence. Source disposition evidence: Pinned exact comparison; original sources and distinct editions are marked separately from retained orientation and comparative discoveries. There are 9 normalized works and 29 joined occurrences, including 22 comparative sightings. Discovery and orientation are distinct from support for article claims.
+
+## Post-reset acceptance: Falsifiability
+Private revision 41, parent 16; frozen article SHA-256 8424cb0692f9d730f39fa24d56474df5a902565e75b06f5d76a07d346cafc734. The native Mermaid path separates testability from finding an actual counterexample; native Cargo renders the scoped fictional claim-check rows, excludes the decoy owner and agrees across two real rebuilds. Native Ask, RDF and the separately interactive knowledge graph agree on the scoped related destinations. Desktop, 390px mobile and no-JavaScript reader pathways, including 3 distinct notes and 5 citation jumps, were verified against the frozen article. Depth variants were preserved. No production parity or deployment is claimed.

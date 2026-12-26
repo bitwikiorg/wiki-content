@@ -1,0 +1,30 @@
+{{Source status|status=Technical depth derivative|note=Reading of [[Spaced repetition]].}}
+{{Reading depth|base=Spaced repetition|current=Technical}}
+= Spaced repetition — Technical =
+
+== A memory model is not a schedule ==
+At a review opportunity, a scheduling policy chooses an available item (or chooses not to review) from prior exposures, elapsed time and the intended outcome. A fixed rule can spread reviews without estimating recall; an adaptive rule can update item priorities based on evidence. Pavlik and Anderson modeled a tradeoff between gains from more widely spaced practice and time costs when retrieval failed. Their maximization objective was estimated long-term gain per unit of practice time under their model, not a policy guaranteed to be optimal for every task or horizon.<ref name="pavlik">[https://doi.org/10.1037/1076-898x.14.2.101 Pavlik and Anderson (2008), Using a model to compute the optimal schedule of practice, abstract and optimization objective]</ref>
+
+== Worked forecast: same delay, different estimated stability ==
+Settles and Meeder’s half-life regression modeled recall probability as <math>p=2^{-\Delta/h}</math>, where <math>\Delta</math> is elapsed time and <math>h</math> is an estimated half-life on the same time scale. If two items have estimated half-lives of 2 and 8 days and both were last seen 4 days ago, the model gives 0.25 and about 0.707 respectively. A policy that simply chooses the lower predicted recall would choose the first item. Another policy maximizing expected improvement at a test under a time budget need not make the same choice. The two item values are constructed examples, not estimates from the study.<ref name="hlr">[https://aclanthology.org/P16-1174/ Settles and Meeder (2016), A Trainable Spaced Repetition Model for Language Learning, §3 and Table 2]</ref>
+
+{{#mermaid:sequenceDiagram
+ participant L as Learner
+ participant P as Review policy
+ participant M as Recall model
+ P->>L: Present selected item
+ L->>P: Record observed response
+ P->>M: Provide updated history and elapsed time
+ M-->>P: Return estimated recall
+ Note over P: Use objective and budget for the next choice
+}}
+
+== Compare a policy, not just a forecast ==
+Prediction error on recorded attempts tells how well a recall model forecasts those attempts. It does not identify how much a different schedule would improve later recall: an existing scheduler selected which items and delays appear in the records. In the Settles and Meeder historical logs, half-life regression had a lower mean absolute error than the study’s Leitner comparison (0.128 versus 0.235), but not a higher area under the ROC curve (0.538 versus 0.542). The model ranking therefore depends on the metric. Neither result measures delayed learning gains under a new schedule.<ref name="hlr"/>
+
+Evaluate policies with explicitly assigned schedules, comparable exposure or time, and a later test that measures the same outcomes. A fair comparison also specifies what happens after errors and who or what is counted when results are averaged.
+
+Lindsey and colleagues compared time-matched review policies in a school course. They reported relative gains on the second cumulative exam for personalized review of 16.5% versus massed study and 10.0% versus their common spaced schedule. These are relative improvements against different baselines, not percentage-point increases, and not evidence about transfer to unrelated tasks.<ref name="lindsey">[https://doi.org/10.1177/0956797613504302 Lindsey, Shroyer, Pashler and Mozer (2014), Improving students’ long-term knowledge retention through personalized review, abstract and cumulative exam comparison]</ref>
+
+== References ==
+<references />

@@ -13,7 +13,7 @@
 == Overview ==
 '''Falsifiability''' is the property of a claim, hypothesis, or theory that it could conflict with some possible observation, event, or [[Counterexample|counterexample]].
 
-The concept is strongly associated with Karl Popper's philosophy of science, where falsifiability served as a proposed criterion for distinguishing scientific theories from non-scientific or pseudoscientific systems.
+The concept is strongly associated with Karl Popper's philosophy of science, where falsifiability served as a proposed criterion for distinguishing scientific theories from non-scientific or pseudoscientific systems.<ref name="popper">Karl Popper, [https://philomatica.org/wp-content/uploads/2023/03/Popper1934.pdf#page=95 ''The Logic of Scientific Discovery''], Routledge Classics edition (2002; first English edition 1959), §§6, 21–22 and chapter 6.</ref>
 
 A falsifiable claim is not a false claim. It is a claim that takes a risk: some possible state of affairs would count against it.
 
@@ -35,9 +35,7 @@ Popper generalized this asymmetry into a methodology of severe testing.
 == Falsifiable versus falsified ==
 '''Falsifiable''' means capable of being contradicted by possible evidence.
 
-'''Falsified''' means judged to have actually failed a relevant test.
-
-These are different.
+'''Falsified''' means an outcome actually established under a relevant test counts against the claim strongly enough to reject it. Popper distinguished the logical possibility of contradiction from the rules for judging a theory falsified, and did not treat an unreproduced anomaly by itself as decisive for an empirical theory.<ref name="popper" />
 
 A scientific theory can be highly falsifiable and survive many tests.
 
@@ -64,9 +62,34 @@ In real science, a failed prediction may be caused by:
 * data-processing error;
 * a mistaken interpretation of the theory.
 
-This is related to the Duhem–Quine problem: tests typically confront a network of assumptions rather than one isolated hypothesis.
+This is related to the Duhem–Quine problem: tests typically confront a network of assumptions rather than one isolated hypothesis. Pierre Duhem argued that when a prediction depends on a theory and auxiliary assumptions, disagreement with observation does not by itself identify which part of that combination is wrong.<ref name="duhem">Pierre Duhem, [https://matthewjbrown.net/teaching-files/hps/duhem.pdf#page=3 “Physical Theory and Experiment”], excerpt from ''The Aim and Structure of Physical Theory'', translated by Philip P. Wiener, Princeton University Press (1954), pp. 183–190, §2.</ref> A reliable observation of the predicted outcome's failure can rule out the combination without immediately forcing rejection of the entire theory.
 
-So one anomalous observation does not automatically force immediate rejection of an entire theory.
+=== Worked example: the yellow card ===
+Suppose a classroom inventory claims: “Every card in Box A at noon is blue.” The claim is falsifiable before anyone inspects the box. A single non-blue card that really belonged to Box A at noon would refute it. A photo of a yellow card might prompt a check, but if it is unclear which box the card came from, the photo has not established a counterexample.
+
+{{#mermaid:graph TD;
+ A["Report of a non-blue card"] --> B["Check membership and color"];
+ B --> C["Both verified"];
+ B --> D["Either uncertain"];
+ C --> E["Counterexample in scope"];
+ D --> F["Not yet a counterexample"];
+}}
+
+A report is not yet a counterexample. In this example both the color and membership in the named box at the named time must be established. An observed blue card is compatible with the claim; it says nothing decisive about cards that were not checked.
+
+{{Falsifiability card check row|order=1|observation=Blue card|scope=Verified in Box A at noon|implication=Compatible; does not establish the claim}}
+{{Falsifiability card check row|order=2|observation=Yellow card|scope=Box membership uncertain|implication=Not yet a counterexample}}
+{{Falsifiability card check row|order=3|observation=Yellow card|scope=Verified in Box A at noon|implication=Refutes the stated claim}}
+
+{{#cargo_query:tables=Falsifiability_Card_Checks
+|fields=Observation=Observation,ScopeCheck=Scope check,Implication=What follows
+|where=_pageName='Falsifiability'
+|order by=CaseOrder ASC
+|limit=3
+|format=table
+}}
+
+The box label, the timestamp and the ability to discriminate colors are auxiliary assumptions of a photo-based check; they are not conclusions of the inventory claim. A monochrome photo that cannot distinguish blue and yellow is a weak test of the color claim, even if the box is correctly identified. Deborah Mayo's account of severe testing makes this distinction about the test rather than just the claim: passing is informative against a particular error only insofar as the procedure would probably have detected that error if present.<ref name="mayo">Deborah G. Mayo (2018), [https://assets.cambridge.org/97811076/64647/frontmatter/9781107664647_frontmatter.pdf#page=10 ''Statistical Inference as Severe Testing: How to Get Beyond the Statistics Wars''], Cambridge University Press, preface, explanation of severity.</ref> The classroom cases are illustrative, not an application of a formal statistical severity calculation.
 
 == Statistical claims ==
 Probabilistic hypotheses cannot usually be falsified by one outcome that had nonzero probability.
@@ -78,9 +101,7 @@ Such an outcome may be surprising evidence against fairness, but it is not a log
 Testing statistical hypotheses requires probability models, error rates, likelihoods, or other inferential rules.
 
 == Degrees of testability ==
-Popper later emphasized degrees of testability rather than treating every claim as simply falsifiable or unfalsifiable.
-
-A theory that rules out many possible outcomes makes stronger empirical commitments than one compatible with nearly everything.
+Popper considered degrees of testability as well as whether a claim was falsifiable at all. If two claims are compared against the same possible observations and one rules out every outcome the other rules out plus additional outcomes, it makes a stronger empirical commitment in that comparison.<ref name="popper" />
 
 Precision can therefore increase testability by making clearer which observations would conflict with the claim.
 
@@ -110,11 +131,16 @@ This is the difference between logical falsifiability and practical scientific f
 == Epistemic notes ==
 "Falsifiable" should not be used as a synonym for "scientific," "true," or "good." It identifies one important relation between claims and possible counterevidence.
 
+== Knowledge graph ==
+A [[Related to::Hypothesis|hypothesis]] can say which observations would contradict it. [[Related to::Evidence]] supports judging whether a reported observation is a real counterexample. [[Related to::Scientific method]] supplies checks on the connection between a prediction and the test used to evaluate it.
+
+{{#knowledgegraph:nodes=Falsifiability|properties=Related to|depth=1|width=100%|height=350px}}
+
 == References ==
+<references />
 * [https://plato.stanford.edu/entries/scientific-method/ Stanford Encyclopedia of Philosophy — Scientific Method]
 * [https://plato.stanford.edu/entries/pseudo-science/ Stanford Encyclopedia of Philosophy — Science and Pseudo-Science]
 * [https://plato.stanford.edu/entries/popper/ Stanford Encyclopedia of Philosophy — Karl Popper]
-* Karl Popper, ''The Logic of Scientific Discovery'', English ed. (1959; original German 1934/35).
 
 [[Category:Philosophy]]
 [[Category:Science]]

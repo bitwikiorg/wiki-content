@@ -1,0 +1,43 @@
+{{Knowledge object
+ |title=Kalman filter
+ |domain=Engineering, Mathematics
+ |provenance=R. E. Kalman (1960), linear filtering and prediction in state space; Särkkä and Svensson, linear Gaussian filtering interpretation
+}}
+{{Reading depth|base=Kalman filter}}
+
+The '''Kalman filter''' recursively estimates the state of a linear dynamic system from noisy observations. It predicts the state and uncertainty forward, then revises both when a reading arrives. The correction depends on the estimated uncertainty in both forecast and measurement. With a Gaussian initial state and independent Gaussian process and measurement noise in the specified linear model, it computes the exact conditional mean and covariance.<ref name="k">Rudolf E. Kalman (1960), [https://doi.org/10.1115/1.3662552 ''A New Approach to Linear Filtering and Prediction Problems''], ''Journal of Basic Engineering'' 82(1):35–45.</ref><ref name="ss">Simo Särkkä and Lennart Svensson (2023), [https://doi.org/10.1017/9781108917407 ''Bayesian Filtering and Smoothing''], 2nd ed., chapter on the Kalman filter.</ref>
+
+== What the uncertainty statement assumes ==
+The filter's covariance describes uncertainty according to the model. It is not evidence that sensor bias, drift, or a changed dynamic regime was modeled correctly. In linear systems without Gaussian noise, the filter can still give the optimal linear estimate under suitable moment assumptions, but the true posterior need not be Gaussian. A nonlinear or multimodal problem requires another model or approximation rather than automatically interpreting its estimates through the linear Gaussian guarantee.<ref name="k" /><ref name="ss" />
+
+See [[Related to::State estimation]] for the distinction between filtering and smoothing and [[Related to::Bayesian inference]] for the use of an observation model in updating a distribution.
+
+== Worked example: the same reading, different uncertainty ==
+A fictional classroom room-temperature monitor predicts 20 °C with a forecast variance of 4 °C², then receives a reading of 24 °C. Compare two alternative models for that same reading. Both assume independent, zero-mean Gaussian measurement error; only its assumed variance changes. For this scalar update, the gain is forecast variance divided by the sum of the forecast and reading variances. It is the fraction of the 4 °C disagreement added to the forecast, not a confidence percentage.<ref name="ss-scalar">Simo Särkkä and Lennart Svensson (2023), [https://users.aalto.fi/~ssarkka/pub/bfs_book_2023_online.pdf ''Bayesian Filtering and Smoothing''], 2nd ed., §6.3, Theorem 6.6 and Example 6.7, Eq. (6.31). The source supports the update equations; the temperature values here are fictional.</ref>
+
+{{#mermaid:graph TD;
+ F["Forecast 20 °C and reading 24 °C"] --> L["Lower reading variance"];
+ F --> H["Higher reading variance"];
+ L --> A["Estimate 23.2 °C"];
+ H --> B["Estimate 20.8 °C"];
+}}
+
+'''Reading the diagram:''' The branches compare alternatives, not steps in time. With reading variance 1 °C², the update uses 0.8 of the disagreement and gives 23.2 °C. With reading variance 16 °C², it uses 0.2 and gives 20.8 °C, closer to the forecast. The corresponding revised variances are 0.8 and 3.2 °C². These numbers describe uncertainty under the stated models; they do not establish the actual room temperature or rule out sensor bias.
+
+{{Kalman filter temperature case row|order=1|readingVariance=1|gain=0.8|estimate=23.2|revisedVariance=0.8}}
+{{Kalman filter temperature case row|order=2|readingVariance=16|gain=0.2|estimate=20.8|revisedVariance=3.2}}
+{{#cargo_query:tables=Kalman_Filter_Temperature_Case
+ |fields=ReadingVariance=Reading variance (°C²),Gain=Gain,Estimate=Estimate (°C),RevisedVariance=Revised variance (°C²)
+ |where=_pageName='Kalman filter'
+ |order by=CaseOrder ASC
+ |format=table
+}}
+
+== Related concepts ==
+{{#knowledgegraph:nodes=Kalman filter|properties=Related to|depth=1|width=100%|height=350px}}
+
+== References ==
+<references />
+
+[[Category:Engineering]]
+[[Category:Mathematics]]

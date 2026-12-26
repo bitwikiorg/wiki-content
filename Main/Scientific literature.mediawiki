@@ -1,33 +1,103 @@
-{{Source status|status=Wave 14 compiled article|note=Public concept compiled from the Wave 14 scholarly-communication/open-research context.}}
+{{Source status|status=Wave 14 compiled article|note=Scientific literature as a recorded body of research works, source-reviewed synthesis.}}
 {{Knowledge object
  |title=Scientific literature
  |entity_type=Concept
  |domain=Science
  |status=Established
- |provenance=V2 public corpus; Wave 14 compiled context
+ |provenance=V2 public corpus; Wave 14 compiled context; source-reviewed synthesis
 }}
 {{Reading depth|base=Scientific literature|current=Core}}
 
 = Scientific literature =
 
 == Overview ==
-The '''scientific literature''' is the body of recorded scientific works through which research questions, methods, evidence, analyses, results, interpretations, and critiques are communicated.
+The '''scientific literature''' is the recorded body of works through which scientists communicate research questions, observations, analyses, findings, explanations and criticism. It includes journal articles, conference papers, scientific books, technical reports, preprints and other forms of research communication, depending on the scientific field.
 
-It includes journal articles, conference papers, books, reports, preprints, data papers, and other research outputs depending on field and purpose.
+Literature is not the same as scientific knowledge. A published result can be valuable evidence about a question while still being incomplete, uncertain, disputed or subsequently corrected. A paper establishes that a particular account was recorded; it does not establish that every conclusion is correct.
 
-The scientific literature is a communication record, not the totality of scientific knowledge. Individual works can be incomplete, disputed, superseded, corrected, or retracted.
+The National Academies' 2019 report on reproducibility describes evidence, reasoning and communication as important features of scientific inquiry. Publication enables others to examine the reported methods, data collection and results; this makes an account open to scrutiny, rather than establishing its correctness.<ref name="nasem2">National Academies of Sciences, Engineering, and Medicine. (2019). ''Reproducibility and Replicability in Science''. [https://www.nationalacademies.org/read/25303/chapter/5 Chapter 2, Scientific Methods and Knowledge], p. 29, doi:10.17226/25303.</ref>
 
-== Boundaries ==
-* scientific literature ≠ all scientific knowledge
-* publication ≠ correctness
-* one paper ≠ scientific consensus
+== Works, data and claims ==
+A work is a document or other identifiable intellectual output. A study is an investigation addressing a question. A dataset records observations used by a study, and a claim is an inference or statement about what those observations mean. These layers are related but not interchangeable.
 
-== Related concepts ==
-[[Scientific method]], [[Evidence]], [[Peer review]], [[Citation]], [[Scholarly communication]], [[Provenance]] provide neighboring concepts.
+An original research article can report observations and methods. A review can compare and contextualize multiple prior studies. A perspective can introduce a theoretical interpretation without presenting new observations, while a correction notice can alter the documented status or content of a previously published report. Different types of works may offer different kinds of [[Evidence|evidence]].
+
+The UNESCO Recommendation on Open Science adopted in November 2021 encompasses scientific publications and additional research products, including data, metadata and software. Its definition of open science extends to participation in generating, evaluating and communicating knowledge. Scientific literature is part of this broader research-information environment, not all of it.<ref name="unesco">UNESCO. (2021). Recommendation on Open Science. [https://www.unesco.org/en/legal-affairs/recommendation-open-science Official adopted text of 23 November 2021], §II paragraphs 6–7.</ref>
+
+== A worked example: reports and observations ==
+Suppose two research teams examine the same question about a fictional museum reference object. Study S1 records the dimensionless readings 4, 5 and 6, with mean 5. Its findings appear in a preprint, a published article and a later narrative summary. Study S2 independently records 5, 5 and 8, with mean 6, and reports this in an article. The studies and data are invented.
+
+{{Scientific literature report illustration|order=1|document=P1|kind=Preprint|study=S1|mean=5}}
+{{Scientific literature report illustration|order=2|document=P2|kind=Article|study=S1|mean=5}}
+{{Scientific literature report illustration|order=3|document=P3|kind=Summary|study=S1|mean=5}}
+{{Scientific literature report illustration|order=4|document=P4|kind=Article|study=S2|mean=6}}
+
+{{#cargo_query:
+ |tables=ScientificLiteratureReportIllustration
+ |fields=DocumentLabel=Document,KindLabel=Kind,StudyLabel=Study,ReportedMean=Mean
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
+
+{{#mermaid:
+flowchart TD
+ A["S1"] --> B["P1"]
+ A --> C["P2"]
+ A --> D["P3"]
+ E["S2"] --> F["P4"]
+}}
+'''Reading the diagram:''' three documents derive from one observational source, whereas the fourth is based on a separate study. The arrows show the stipulated intellectual provenance of the reports, not endorsements or measured effects.
+
+If the four documents are treated naively as four equally weighted evidence sources, their reported means average to:
+
+:<math>\frac{5+5+5+6}{4}=5.25.</math>
+
+If each of the two distinct studies instead receives equal weight, the descriptive arithmetic average is:
+
+:<math>\frac{5+6}{2}=5.5.</math>
+
+The former repeats S1 three times and gives it three quarters of the overall weight. The difference of 0.25 comes from this reweighting. In this special case, both datasets have three observations, so pooling the six readings also gives 33/6 = 5.5. None of these calculations establishes an appropriate general meta-analysis, the true object value, or a replication outcome. The study methods and uncertainties still matter, and independently collected data can share systematic errors.
+
+Four documents are not necessarily four independent observations.
+
+== Version and citation provenance ==
+In its dated 2008 journal article version recommendations, NISO/ALPSP distinguished the accepted manuscript from the version formally declared published and from a subsequent corrected version. Multiple manifestations or locations can contain the same version of record. A different format or location should not alone be counted as fresh evidence.<ref name="niso">NISO/ALPSP. (2008). Journal Article Versions (JAV): Recommendations of the NISO/ALPSP JAV Technical Working Group. RP-8-2008. [https://www.niso.org/sites/default/files/2017-08/RP-8-2008.pdf Original recommended practice], Recommended Terms and Definitions, pp. 1–4, doi:10.3789/niso-rp-8-2008.</ref>
+
+Crossref's relationship vocabulary distinguishes citations, preprints, versions, supplements and reviews. For DOI pairs, its described relationship service can create reciprocal metadata from a single claimant's declaration; the two directions are therefore not necessarily independent assertions.<ref name="crossref">Crossref. Relationships. [https://www.crossref.org/documentation/schema-library/markup-guide-metadata-segments/relationships/ Official documentation], Declaring relationship types and General typed relations (claimant distinction).</ref> A citation to a report identifies a cited object, not necessarily new observations. [[Provenance]] makes it possible to distinguish reports based upon the same inputs from those based on separately obtained observations. A missing relation is also not sufficient evidence that no relationship exists.
+
+== Reanalysis, replication and evidence synthesis ==
+The National Academies' 2019 report uses the term computational reproducibility for obtaining consistent results under the same inputs, computational procedures and analysis conditions. It uses replicability for consistency between studies addressing the same scientific question, each using its own data. Its terminology is explicitly scoped to the report, because disciplines differ in how they use these terms. Its account of replication also considers uncertainty rather than insisting on exact equality of results.<ref name="nasem3">National Academies of Sciences, Engineering, and Medicine. (2019). ''Reproducibility and Replicability in Science''. [https://www.nationalacademies.org/read/25303/chapter/6 Chapter 3, Understanding Reproducibility and Replicability], Table 3-1 p. 44 and Conclusion 3-1 p. 46, doi:10.17226/25303.</ref> Repeating the arithmetic for S1 would test a narrow calculation, not create another observation or demonstrate that the full analysis is reproducible.
+
+Research synthesis compares and interprets the results of related studies. A meta-analysis is the quantitative part of such a synthesis. The same National Academies report describes assessment of relevance, methodological quality, consistency and variability as central to interpreting bodies of research. Converging findings from approaches with different limitations may increase confidence. Disagreement can reveal uncertainty, scope differences or deficiencies in methods rather than proving that one investigator is wrong.<ref name="nasem7">National Academies of Sciences, Engineering, and Medicine. (2019). ''Reproducibility and Replicability in Science''. [https://www.nationalacademies.org/read/25303/chapter/10 Chapter 7, Confidence in Science], Research Synthesis, pp. 143–145, doi:10.17226/25303.</ref>
+
+The literature can therefore document emerging evidence, conflicting results and scientific consensus, but consensus cannot be inferred simply by counting articles or citations. The relation between studies, their quality, uncertainty and the specific question under consideration all contribute to interpretation.
+
+== Corrections and retractions ==
+The Committee on Publication Ethics' 2019 version 2 Retraction Guidelines describe retraction as a means to correct the literature and alert readers when work cannot be relied upon, while distinguishing cases where a correction can address limited errors. The guideline recognizes that unreliable findings may result from honest error or misconduct, and that retractions may also have other grounds, including redundant publication.<ref name="cope">COPE Council. (2019). Retraction Guidelines. Version 2, November 2019. [https://members.publicationethics.org/sites/default/files/retraction-guidelines-cope.pdf#page=3 Original guidelines], pp. 2–3, The Purpose of Retraction and Which Publications Should Be Retracted?, doi:10.24318/cope.2019.1.4.</ref> A notice reports the status of a particular work and its stated grounds. It is not a universal judgment of every claim on the topic, proof of misconduct by every author, or an independent experiment.
+
+Scientific literature remains a historical record of claims, criticism and change. Its evidential usefulness depends on knowing which statements, versions and data sources are under consideration.
+
+== Related knowledge objects ==
+* [[Related to::Scholarly communication]]
+* [[Related to::Peer review]]
+* [[Related to::Citation]]
+* [[Related to::Scientific method]]
+
+{{#knowledgegraph:nodes=Scientific literature|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Scientific literature]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* National Academies of Sciences, Engineering, and Medicine, reports on communicating and evaluating scientific research.
-* UNESCO, ''Recommendation on Open Science'' (2021), scientific publications and knowledge communication.
-* Crossref scholarly metadata documentation, for registered research outputs and relationships.
+<references />
 
 [[Category:Science]]

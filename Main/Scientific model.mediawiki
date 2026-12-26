@@ -1,174 +1,105 @@
-{{Source status|status=Wave 1 compiled article|note=Public philosophy-of-science concept grounded in SEP models-in-science literature and model verification/validation practice.}}
+{{Source status|status=Wave 1 compiled article|note=Scientific models as purpose-bound representations and tools for inquiry; source-reviewed synthesis.}}
 {{Knowledge object
  |title=Scientific model
  |entity_type=Concept
  |domain=Science, Philosophy
  |status=Established
- |provenance=V2 public corpus; Wave 1 compiled context
+ |provenance=Frigg and Hartmann, models in science; Oreskes, Shrader-Frechette and Belitz (1994); source-reviewed synthesis
 }}
-{{Reading depth|base=Scientific model|current=Core}}
+{{Reading depth|base=Scientific model}}
 
 = Scientific model =
 
 == Overview ==
-A '''scientific model''' is a representation used to describe, explain, predict, explore, simulate, infer about, or understand some target system, phenomenon, dataset, or theory.
+A '''scientific model''' is an object, description, mathematical structure or other representation used in scientific inquiry to describe, explain, predict, explore or reason about a target. A target might be a phenomenon, a physical system, a set of observations or a theoretical possibility.
 
-Models are central to science because the world is often too complex, large, small, slow, fast, dangerous, expensive, or inaccessible to study directly in every relevant respect.
+A model is distinct from its target. It can represent selected properties while leaving out others, or deliberately simplify a relationship to make reasoning possible. A diagram, an equation and a simulation can answer different questions about the same phenomenon. Models can also explore hypothetical systems without asserting that those systems actually exist.
 
-A model is not the same as the target it represents.
+Frigg and Hartmann's 2025 revision of “Models in Science” distinguishes the semantic, ontological and epistemological questions raised by models. Many models represent selected aspects of a target; others serve exploratory, explanatory or computational roles. The authors' classification includes overlapping types rather than a single mutually exclusive taxonomy.<ref name="frigg">Frigg, R. &amp; Hartmann, S. (2025). Models in Science. ''Stanford Encyclopedia of Philosophy'', substantive revision 2 April 2025. [https://plato.stanford.edu/entries/models-science/ Authored philosophical survey], introduction and §1, Semantics: Models and Representation.</ref>
 
-== Types of models ==
-Scientific models can be:
+== Representation, purpose and idealization ==
+The intended purpose determines which relationships or properties a model needs to express. A museum diagram that shows which exhibition rooms are connected may omit their dimensions. It might be adequate for illustrating connectivity, but it cannot establish the distances between rooms unless the relevant geometric information is represented.
 
-* physical scale models;
-* conceptual models;
-* diagrams;
-* mathematical models;
-* statistical models;
-* computational models;
-* simulations;
-* mechanistic models;
-* network models;
-* idealized systems.
+Abstraction can omit selected details, whereas idealization can deliberately depart from a literal description of the target. Philosophers disagree about the extent to which abstraction must be truth-preserving and how sharply it should be distinguished from idealization. Models may simplify for different reasons.
 
-These categories overlap.
+Michael Weisberg's original philosophical taxonomy distinguishes Galilean idealization for tractability, minimalist idealization for isolating explanatorily relevant aspects, and multiple-models idealization in which representations with incompatible assumptions can contribute different insights. These describe proposed rationales rather than a guarantee that a particular simplification is adequate. Two similar representations can be justified by different purposes.<ref name="weisberg">Weisberg, M. (2007). Three Kinds of Idealization. ''The Journal of Philosophy'' 104(12), 639–659. [https://repository.upenn.edu/bitstreams/3edaf4d9-82f2-4492-9934-1c040e06cfc1/download Author manuscript hosted by University of Pennsylvania], introduction and §I, Galilean, minimalist and multiple-models idealization, doi:10.5840/jphil20071041240.</ref>
 
-A computational simulation usually implements a model, but the simulation program and the scientific model are not identical.
+== A finite comparison of mathematical models ==
+Consider an invented museum display in which x is a numerical label and y is a recorded dimensionless value. The following are three abstract candidate rules, not models fitted to a real system:
 
-== Representation ==
-A model represents selected aspects of a target.
+:<math>A(x)=x,\qquad B(x)=x^2,</math>
+:<math>C(x)=x^2+x(x-1)(x-2).</math>
 
-It may represent:
-* structure;
-* causal relations;
-* dynamics;
-* geometry;
-* statistical regularities;
-* mechanisms;
-* interactions;
-* constraints.
+Suppose the first two recorded pairs are (0,0) and (1,1). All three rules produce exactly the recorded values. An independently supplied, fictional third record is (2,4). B and C still match, while A predicts 2. No observation for x = 3 is supplied.
 
-No model includes every feature of its target.
+{{Scientific model museum comparison illustration|order=1|input=0|record=0|modela=0|modelb=0|modelc=0}}
+{{Scientific model museum comparison illustration|order=2|input=1|record=1|modela=1|modelb=1|modelc=1}}
+{{Scientific model museum comparison illustration|order=3|input=2|record=4|modela=2|modelb=4|modelc=4}}
+{{Scientific model museum comparison illustration|order=4|input=3|record=Not observed|modela=3|modelb=9|modelc=15}}
 
-Representation therefore involves selection and purpose.
+{{#cargo_query:
+ |tables=ScientificModelMuseumComparisonIllustration
+ |fields=InputLabel=Input,RecordLabel=Record,ModelA=A,ModelB=B,ModelC=C
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
-== Idealization and abstraction ==
-Models often simplify deliberately.
+{{#mermaid:
+flowchart TD
+ M["Models"] --> C["Check"]
+ D["Data"] --> C
+ C --> F["Match"]
+ C --> N["Mismatch"]
+}}
+'''Reading the diagram:''' model predictions and recorded values are inputs to a comparison. The outcome may be a match or a mismatch. Agreement describes the relation between those outputs and records; it does not specify a unique generating model or establish how a real phenomenon works.
 
-'''Idealization''' introduces assumptions known not to be literally true, such as frictionless surfaces, point masses, perfectly rational agents, or isolated populations.
+Even the match of several models with the same records does not make that agreement unique.
 
-'''Abstraction''' leaves out details judged irrelevant to the current question.
+At x = 2, model A's prediction minus the record is −2, while B's and C's are both zero. At x = 3, C gives 9 + 3·2·1 = 15 and B gives 9. Their equal predictions for all three recorded inputs are therefore compatible with different predictions at an unobserved input.
 
-These simplifications can make explanation and prediction possible.
+No probability distribution, measurement-error model or real mechanism is stipulated. Hence these comparisons do not establish a statistical test result, a universal prediction about unseen cases, or which candidate is the true representation. They illustrate the distinction between agreement with available [[Evidence|evidence]] and identification of a unique rule.
 
-A model can be useful precisely because it is not a complete copy of reality.
+Finite agreement does not identify a unique model.
 
-== Models and theories ==
-A [[Scientific model|model]] and a scientific theory are related but distinct.
+== Models, explanation and uncertainty ==
+Predictive output is not the same as an [[Explanation|explanation]]. A model can reproduce a pattern without correctly describing the mechanism that produced it. A model constructed to reveal structural relationships may also be poorly suited to calculating the exact magnitude of an unobserved quantity.
 
-A theory may provide general principles, laws, mechanisms, or explanatory commitments.
+A [[System boundary|system boundary]] specifies the aspects treated as internal to the model and those left outside or represented indirectly. Changing its definition can change the interpretation of a model's results. For example, a catalogue representation that includes exhibits but not corridors answers different structural questions from one that includes both.
 
-A model can instantiate, interpret, approximate, combine, or explore those principles in a particular case.
+[[Uncertainty]] about input values, background assumptions, structure, and the relationship between the model and its target limits the interpretation of results. The fictional candidate rules illustrate structural ambiguity even with stipulated exact records; in actual inquiry, the records themselves can be uncertain.
 
-One theory can support many models, and a useful model can sometimes operate across competing theories.
+== Verification, validation and partial confirmation ==
+In the National Institute of Standards and Technology's 2024 Research Data Framework, verification of computational model outputs concerns whether the mathematical model and its solution are accurately represented by the computational model. Validation concerns the degree to which a model represents the real world for its particular intended uses. These terms describe different assessment questions in that framework, not an absolute proof that a verified or validated model is true in every setting.<ref name="nist">NIST. (2024). Research Data Framework (RDaF), Version 2.0. SP 1500-18r2, February 2024. [https://nvlpubs.nist.gov/nistpubs/SpecialPublications/1500-18/NIST.SP.1500-18r2.pdf#page=25 Official report], p. 18, Generate/Acquire table, “Verification/validation of output data,” doi:10.6028/NIST.SP.1500-18r2.</ref>
 
-== Models and data ==
-Models organize and interpret data, but data do not uniquely determine one model.
+Oreskes, Shrader-Frechette and Belitz discuss numerical models in the Earth sciences in their 1994 paper and argue against interpreting verification and validation as conclusive demonstrations of the truth of open natural-system models. They distinguish potentially verifiable formal mathematical components from empirical representations. A match between observations and predictions can partially confirm a model without excluding other candidate models. Their discussion also distinguishes calibration, in which parameter values are chosen to agree with selected observations, from the evidential significance of agreement beyond those observations. Reusing a record that informed a model does not supply independent confirmation. Sensitivity analysis concerns how conclusions depend on changes in assumptions or inputs; uncertainty concerns the limits of knowledge of those assumptions, inputs or outcomes. Oreskes and colleagues describe sensitivity analysis as one possible exploratory role of models, not proof of their truth.<ref name="oreskes">Oreskes, N., Shrader-Frechette, K. &amp; Belitz, K. (1994). Verification, Validation, and Confirmation of Numerical Models in the Earth Sciences. ''Science'' 263(5147), 641–646. [https://blog.uvm.edu/tdonovan-vtcfwru/files/2020/08/Oreskes-et-al.-1994-1.pdf#page=1 Original article], p. 641, abstract and opening discussion; pp. 642–643, Calibration of Numerical Models; p. 644, Then What Good Are Models?, doi:10.1126/science.263.5147.641.</ref>
 
-Researchers can:
-* fit parameters;
-* compare model families;
-* test predictions;
-* assess residuals;
-* evaluate alternative mechanisms.
+Their philosophical argument against conclusive truth and the NIST framework's purpose-relative description should not be treated as identical definitions of validation. In the museum example, arithmetic consistency with each rule is a different question from whether a rule adequately represents the phenomenon that generated the records. Even perfect calculation does not supply independent evidence about the target.
 
-Model choice depends on both [[Evidence|evidence]] and modeling goals.
+== Ecosystem representations ==
+A food-chain diagram can show a selected sequence of feeding relationships, while a food web represents a network of multiple relationships among organisms. Conceptual diagrams and mathematical representations thus emphasize different aspects of ecosystem structure. OpenStax's educational account distinguishes these forms and their limits; it illustrates that representation is selective rather than establishing a universal ranking of model quality.<ref name="ecosystem">OpenStax. ''Biology 2e''. [https://openstax.org/books/biology-2e/pages/46-1-ecology-of-ecosystems §46.1, Ecology of Ecosystems], conceptual discussion of food chains, food webs and types of ecosystem models.</ref> A more elaborate representation is not automatically more useful for every scientific question.
 
-== Models and explanation ==
-Some models explain by representing mechanisms or causes.
+== Related knowledge objects ==
+* [[Related to::Validation]]
+* [[Related to::Verification]]
+* [[Related to::Scientific method]]
+* [[Related to::Ecosystem]]
 
-Others explain through:
-* unification;
-* mathematical structure;
-* limiting behavior;
-* statistical dependence;
-* idealized comparison.
+{{#knowledgegraph:nodes=Scientific model|properties=Related to|depth=1|width=100%|height=350px}}
 
-This connects models to [[Explanation|explanation]] without requiring every useful model to be literally mechanistic.
-
-== Prediction ==
-Models can generate predictions about:
-* future states;
-* unobserved cases;
-* intervention effects;
-* parameter values;
-* qualitative behavior.
-
-Predictive success is important evidence, especially when predictions concern data not used to construct or fit the model.
-
-But prediction alone does not uniquely establish that the model's internal explanation is correct.
-
-== Calibration ==
-'''Calibration''' adjusts model parameters or components so model outputs agree with selected observations or standards.
-
-Calibration is not the same as [[Validation|validation]].
-
-A flexible model can fit calibration data closely while failing on new data.
-
-== Verification ==
-For computational models, [[Verification]] asks whether the model equations or algorithms have been correctly implemented and solved.
-
-A verified simulation can still be invalid as a representation of the real target.
-
-== Validation ==
-Model validation asks whether the model is adequate for its intended use and domain.
-
-Validation can compare model outputs with:
-* experiments;
-* independent observations;
-* benchmark systems;
-* known limiting cases.
-
-Model validity is therefore purpose-relative rather than universal.
-
-== Sensitivity and uncertainty ==
-Model conclusions can depend on:
-* parameters;
-* input data;
-* boundary conditions;
-* numerical approximation;
-* structural assumptions.
-
-Sensitivity analysis measures how outputs respond to such changes.
-
-[[Uncertainty]] analysis examines incomplete knowledge about model inputs, parameters, structures, and predictions.
-
-== System boundaries ==
-Every model has a [[System boundary]].
-
-Choosing what is inside or outside can change:
-* causal structure;
-* conservation relations;
-* feedback;
-* parameter meaning;
-* validity.
-
-Boundary decisions should therefore be explicit.
-
-== Epistemic notes ==
-Scientific models are neither mere pictures nor miniature theories. They are epistemic tools with purposes, assumptions, representational choices, and domains of adequacy.
-
-== Ecosystem modeling example ==
-[[Related to::Ecosystem|Ecosystems]] illustrate why model adequacy depends on purpose. A food-chain diagram communicates a limited path of energy transfer, whereas a food web, population-dynamics model or biogeochemical stock-and-flux model represents different mechanisms and questions. Increasing the number of variables does not guarantee increased explanatory power.
-
-A credible model must specify its entities, measurement units, spatial boundaries, temporal resolution and data sources. Comparing a model with observations not used for calibration may reveal missing interactions or sensitivity to assumptions. Claims that a model can predict ecosystem change should state the forecast horizon and uncertainty rather than treating one fitted historical trajectory as proof.
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Scientific model]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* [https://openstax.org/books/biology-2e/pages/46-1-ecology-of-ecosystems OpenStax, ''Biology 2e'', §46.1 — conceptual, analytical and simulation models of ecosystems.]
-
-* [https://plato.stanford.edu/entries/models-science/ Stanford Encyclopedia of Philosophy — Models in Science]
-* [https://plato.stanford.edu/entries/scientific-explanation/ Stanford Encyclopedia of Philosophy — Scientific Explanation]
-* NIST literature on model verification and validation.
+<references />
 
 [[Category:Science]]
 [[Category:Philosophy]]

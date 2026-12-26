@@ -1,0 +1,17 @@
+# Ecology: full review
+
+## Reader improvement
+The existing article defines disciplinary scope and distinguishes measurement, models and biological signaling. This revision makes the distinction concrete with a published water budget for Hubbard Brook Watersheds 3 and 7. It shows how measured precipitation and streamflow support a residual estimate of evapotranspiration and how boundary assumptions limit the estimate. The explanatory Mermaid flow is separate from the native semantic graph. A queryable table retains method, watershed, units and uncertainty boundary. Protected Simple and Technical source files were not changed.
+
+## Comparative outcomes and originals
+69 catalog dispositions: 21 exact (including language bodies, an identity record and several derivative or historical treatments), 4 narrower (including Wiktionary's lexical entry), 2 adjacent, 32 independently bounded no confirmed in-scope body, 9 access holds and 1 exclusion. The ten exact locked rows are byte-preserved and were not probed. The scoped bibliography captures 18 works and 23 recorded locators (11 comparator sightings, 5 Main/baseline links, 1 Cargo locator and 6 independent research/context checks), not every outbound URL. Translation, mirrors, child summaries, course material and historical articles are not independent modern evidence.
+
+- Hornbeck and Leak, USDA Forest Service Gen. Tech. Rep. NE-159 (1992), Table 15 and surrounding hydrologic-cycle text, exact PDF page 20: all six means and standard deviations, 1966–1987, inches of water depth over each watershed. W3: 53±7, 34±7 and 19±2. W7: 57±7, 37±7 and 20±2. The third value is estimated by difference, not a direct measurement. Annual SD is neither a confidence interval on the mean nor obtained by subtracting component SDs.
+- Campbell et al. (2021), pp. 2–3: catchment water balance, storage and low seepage assumptions. Supplies method, not the older table values. The site summaries do not isolate slope orientation as a cause. Different harvesting and climate studies are not substituted.
+- Original and authoritative secondary ecology context is identified in the source ledger. Do not mistake either a conceptual relationship or a mathematical model for a measured flux.
+
+## Exact private reader check
+Exact Main V2 SHA-256 24b937ce257574e003a7cde3b8931a3cba8bdf97a0411c330b85ee4bc84bb52b, private r50 parent r20 and independent editorial PASS. In patched MediaWiki 1.43.14/PHP 8.4.27/MariaDB 11.8.9, six owned Cargo rows persisted across two real table rebuilds; SQL, API and visible values agree. Filtering on estimates returns the two residuals, and missing/foreign conditions do not introduce extra rows. The table's last column is visible or reached by actual internal horizontal scroll on desktop, 390px and noJS, without page overflow. Mermaid rendered on both JS lanes; the plain text describes measurements, residual and assumptions without JS. Separate KnowledgeGraph accepted an actual pointer selection of Ecosystem and has ordinary in-prose link fallback. SMW Ask and RDF agree on three typed destinations. Two notes, three resolving native anchors and three backlinks in all lanes; both depth links opened and exact pinned variant bytes remain unchanged. This is not production parity.
+
+## Post-reset acceptance: Ecology
+Proposed exact eight-path draft review with article-owned table helper, within standing template scope, only after independent preflight and remote verification. No merge or live deployment.

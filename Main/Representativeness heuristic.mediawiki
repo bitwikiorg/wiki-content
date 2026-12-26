@@ -1,30 +1,113 @@
-{{Source status|status=Wave cognitive-bias atlas compiled article|note=Research synthesis integrating human cognition and, where applicable, artificial cognition.}}
+{{Source status|status=Source-grounded synthesis|note=Human judgment studies and conditional probability; fictional museum catalogue illustration.}}
 {{Knowledge object
  |title=Representativeness heuristic
  |entity_type=Concept
  |domain=Cognitive science
  |status=Established
- |provenance=V2 public corpus; comparative cognition wave
+ |provenance=Kahneman and Tversky (1972); Tversky and Kahneman (1974, 1983)
 }}
 
 = Representativeness heuristic =
 
 == Overview ==
-The '''representativeness heuristic''' is the use of similarity to a prototype, category, or generating process as a cue in judgment.
 
-== Judgment under uncertainty ==
-A case that strongly resembles a category can be judged probable even when relevant base rates or sample-size information point elsewhere.
+The '''representativeness heuristic''' is a way of judging likelihood by how closely an observation resembles a category, population or generating process. For example, a museum artifact with a distinctive mark may look characteristic of a rare collection. The mark can provide genuine information about collection membership, but its resemblance alone does not determine the probability that the object comes from that collection. Other information, including the relative sizes of the collections and the frequency of the mark in each, can matter.
 
-== Bias and useful inference ==
-Similarity is often informative. The heuristic becomes misleading when representativeness is treated as if it were equivalent to probability.
+Kahneman and Tversky investigated the heuristic in 1972 as an account of probability judgments in tasks with stated assumptions and computable probabilities. Their formulation included both similarity to salient population properties and resemblance to the expected pattern of a generating process. They did not propose a universal numerical scale of representativeness.<ref name="kt1972">Daniel Kahneman and Amos Tversky (1972), [https://pages.ucsd.edu/~mckenzie/Kahneman%26Tversky1972CogPsych.pdf Subjective probability: A judgment of representativeness], ''Cognitive Psychology'' 3(3):430–454, DOI 10.1016/0010-0285(72)90016-3, pp431–434, 438–441, 444 and 445 onward.</ref>
 
-== Related phenomena ==
-Research on representativeness is closely connected to [[Base-rate neglect]], the [[Conjunction fallacy]], misconceptions of randomness, and sensitivity to sample size.
+== Resemblance, likelihood and prior probability ==
+
+A resemblance judgment describes how characteristic an observation appears to be of a possible source. A conditional likelihood instead describes the probability assigned to the observation under a specified hypothesis and model. The probability of a hypothesis before learning a particular observation is its prior probability. The probability after accounting for the observation is its posterior probability.
+
+The conditional likelihood of seeing a feature given a source is generally not the same as the posterior probability that the feature came from that source. An informative feature may increase the probability of one source without making that source the most probable. [[Base-rate neglect]] occurs when relevant prior frequencies receive insufficient weight in the judgment. Tversky and Kahneman's 1974 discussion describes specific experimental conditions under which resemblance judgments displaced prior frequency information; it also recognizes that heuristics can be useful. It summarizes earlier work, rather than independently replicating every example in it.<ref name="tk1974">Amos Tversky and Daniel Kahneman (1974), [https://pdodds.w3.uvm.edu/files/papers/others/1974/tversky1974a.pdf Judgment under Uncertainty: Heuristics and Biases], ''Science'' 185(4157):1124–1131, DOI 10.1126/science.185.4157.1124, representativeness section pp1124–1125; availability section p1127.</ref>
+
+== Worked example: museum collection marks ==
+
+Consider a fictional catalogue containing 100 objects. Ten belong to rare collection R and 90 to common collection C. The two collections are disjoint and cover the catalogue. An identifying-looking mark M is present on eight objects in R and 18 in C. Assume that an object is selected uniformly from this catalogue and the mark is observed without error.
+
+{{Representativeness museum cue illustration|order=1|category=Rare R|total=10|marked=8|unmarked=2|rate=0.8}}
+{{Representativeness museum cue illustration|order=2|category=Common C|total=90|marked=18|unmarked=72|rate=0.2}}
+
+{{#cargo_query:
+ |tables=RepresentativenessMuseumCueIllustration
+ |fields=CollectionLabel=Collection,TotalCount=Total,MarkedCount=Marked,UnmarkedCount=Unmarked,WithinRate=Within rate
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative catalogue rows available.
+}}
+
+{{#mermaid:
+flowchart TD
+    R["Rare: 10 objects"] --> A["8 marked"]
+    C["Common: 90 objects"] --> B["18 marked"]
+    A --> M["26 marked objects"]
+    B --> M
+}}
+
+'''Reading the diagram:''' the marked objects from both collections contribute to the total of 26. Although a larger proportion of rare objects has the mark, the larger common collection supplies more marked objects overall.
+
+Under this stipulated model, the prior probability of R is 0.1. The mark occurs with conditional probability 0.8 in R and 0.2 in C. Its likelihood ratio is
+
+:<math>\frac{P(M\mid R)}{P(M\mid C)}=\frac{0.8}{0.2}=4.</math>
+
+The mark favors R relative to C, but [[Bayesian inference|Bayesian inference]] also accounts for their different prior probabilities. The probability that a uniformly sampled marked object is from R is
+
+:<math>P(R\mid M)=\frac{0.1\times0.8}{0.1\times0.8+0.9\times0.2}=\frac{8}{26}=\frac4{13}\approx0.3077.</math>
+
+The mark raises the probability of R from 10% to about 30.77%. But 18 of the 26 marked objects come from C, so C remains more probable under the stated assumptions. A different hypothetical catalogue with equal prior probabilities and the same conditional mark rates would give a posterior of 0.8 for R. The same diagnostic cue can yield different posterior probabilities when the prior changes. These are model calculations, not an empirical study of how people respond.
+
+== Sample size and apparent randomness ==
+
+Perceived representativeness can depend on a sample proportion or mean without tracking the amount of information behind it. The 1972 paper studied judgments of sampling distributions at sizes of 10, 100 and 1,000; median estimates in the examined tasks were similar across the sizes, despite the changes expected under the assumed sampling models. The authors explicitly acknowledged that people can learn the role of sample size. This finding concerns the tested judgments rather than a rule that every person always disregards sample size.<ref name="kt1972"/>
+
+For a sample of n independent observations of a binary feature with probability p, the sample proportion has variance
+
+:<math>\mathrm{Var}(\hat p)=\frac{p(1-p)}{n}.</math>
+
+At p=0.5 the standard deviation of the sample proportion is about 0.1581 for n=10 and 0.05 for n=100. Equal proportions can have different sampling uncertainty. This result requires independent observations under the stated model; systematic selection error or dependence can invalidate an inference based on this calculation. A larger sample alone does not correct systematic bias.
+
+Resemblance to an expected generating process is also different from the probability of an individual sequence. Under an independent binary model with equal probabilities the probability of each specific length-n sequence is the same, 2⁻ⁿ, even if some sequences look irregular and others look patterned. This does not imply that classes of sequences have equal probabilities: a class can contain many distinct sequences. The original work examined how apparent randomness can influence judgments of individual outcomes.<ref name="kt1972"/>
+
+== Conjunction and inclusion ==
+
+A more detailed description may seem especially characteristic of a category, yet the event satisfying both conditions is contained within the event satisfying either one. Under a common probability measure,
+
+:<math>P(A\cap B)\leq\min\{P(A),P(B)\}.</math>
+
+This relation follows from set inclusion, not independence. In the museum example, the event that an object is from R and marked has probability 8/100, which is no greater than either the probability of R (10/100) or of M (26/100).
+
+The [[Conjunction fallacy|conjunction fallacy]] concerns judgments in which a conjunction receives a higher probability than a constituent. Tversky and Kahneman's 1983 studies contrast the formal inclusion rule with intuitive assessments, including representativeness and availability. They also discuss the importance of question wording, event transparency and task interpretation; a particular mistaken judgment does not by itself identify the cognitive mechanism responsible.<ref name="tk1983">Amos Tversky and Daniel Kahneman (1983), [https://pages.ucsd.edu/~cmckenzie/TverskyKahneman1983PsychRev.pdf Extensional versus intuitive reasoning: The conjunction fallacy in probability judgment], ''Psychological Review'' 90(4):293–315, DOI 10.1037/0033-295X.90.4.293, pp293–295 and 310–311.</ref>
+
+== Useful information and judgment errors ==
+
+A heuristic is not inherently erroneous. A genuinely diagnostic feature is relevant [[Evidence|evidence]], but probability also depends on the specified alternatives, prior probabilities and reliability of the observation. A [[Cognitive bias|cognitive bias]] is identified by a systematic departure from an appropriate comparison standard rather than by the mere use of a simplifying judgment. Representativeness concerns characteristic resemblance, whereas the [[Availability heuristic|availability heuristic]] concerns how readily instances or scenarios come to mind. Both may influence an assessment but are not synonyms.<ref name="tk1974"/>
+
+== Semantic relationships ==
+
+* [[Related to::Base-rate neglect]]
+* [[Related to::Conjunction fallacy]]
+* [[Related to::Cognitive bias]]
+* [[Related to::Availability heuristic]]
+
+{{#knowledgegraph:nodes=Representativeness heuristic|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+The following links reflect recorded semantic annotations from other knowledge objects, not an exhaustive map of the subject.
+
+{{#ask:
+ [[Related to::Representativeness heuristic]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* Daniel Kahneman & Amos Tversky, “Subjective Probability: A Judgment of Representativeness”, ''Cognitive Psychology'' 3 (1972): 430–454.
-* Amos Tversky & Daniel Kahneman, “Judgment under Uncertainty: Heuristics and Biases”, ''Science'' 185 (1974): 1124–1131.
+
+<references />
 
 [[Category:Cognitive science]]
-
-

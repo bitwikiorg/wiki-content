@@ -1,0 +1,86 @@
+{{Knowledge object
+ |title=Shortest path problem
+ |domain=Mathematics, Computer science
+ |provenance=Dijkstra (1959), A Note on Two Problems in Connexion with Graphs, Problem 2; Bellman (1958), On a routing problem; Larson and Odoni, Urban Operations Research, Problem 6.1
+}}
+{{Reading depth|base=Shortest path problem}}
+
+== Overview ==
+The '''shortest path problem''' asks whether a specified pair of vertices in a graph is connected by an allowed path of minimum total edge weight, and, if so, what that minimum is. The underlying [[Network|network]] and its allowed edge relations are given. A weight is a numerical attribute of an edge in the mathematical description; its interpretation is part of the model, not a property established merely by the graph.
+
+Dijkstra's 1959 paper distinguishes two graph problems: minimizing the total length of a tree connecting the vertices, and finding the least total length of a path between two specified vertices.<ref name="dijkstra">Dijkstra, E. W. (1959), [https://www.cs.cornell.edu/courses/JavaAndDS/shortestPath/1959dijkstra.pdf#page=2 “A Note on Two Problems in Connexion with Graphs,”] ''Numerische Mathematik'' 1, 269–271, problem statements on printed pp. 269–270.</ref> The first is a different mathematical objective from the second. A minimum-weight path need not be unique, and not every pair in a given graph need be connected.
+
+== Paths, weights and direction ==
+A graph consists of vertices and relations represented by edges. A directed edge specifies an ordered relation; an edge from one vertex to another does not by itself establish the reverse edge. Consequently, one ordered pair can be reachable while its reverse is not.
+
+The total weight of a path is the sum of the weights of its edges. The MIT 6.006 lecture notes on weighted shortest paths define the shortest-path weight as the infimum of the weights of paths between the specified vertices.<ref name="mit">Demaine, E., Ku, J. and Solomon, J. (instructors, 2020), [https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/aa57a9785adf925bc85c1920f53755a0_MIT6_006S20_lec11.pdf#page=2 ''Introduction to Algorithms'', 6.006,] spring 2020, lecture 11, “Weighted Paths,” PDF p. 2, definition only.</ref> The number of edges and their combined weight are distinct quantities. When all edges have weight one, minimizing total weight is equivalent to minimizing the number of edges; when weights vary, it need not be.
+
+The question can concern one ordered pair, one source and every destination, or all pairs. These scopes specify a family of mathematical questions rather than different meanings of edge weight.
+
+== Existence and ties ==
+The existence of at least one allowed path does not necessarily establish a finite attained minimum for every definition of the problem. The term ''walk'' refers here to an allowed sequence of vertices and edges that may repeat vertices, whereas a ''simple path'' does not repeat vertices. Terminology differs across mathematical texts; when repeated vertices are permitted, the set being minimized can be infinite even in a finite graph.
+
+For a finite graph with nonnegative edge weights, a reachable pair has at least one simple path of minimum weight. Several distinct paths can attain the same minimum. Oxford's B16 course notes distinguish the possible plurality of minimizers, the absence of connecting paths, and the conditions under which a finite minimum is attained.<ref name="oxford">University of Oxford (2025), [https://www.robots.ox.ac.uk/~vedaldi/assets/teach/2025/b16/notes/8-shortest-paths.html ''B16 Algorithms and Data Structures 1'',] chapter 8, §8.2, “Existence of shortest paths,” conceptual definitions.</ref>
+
+With walks permitting repeated vertices, the presence of a negative-weight cycle can make an infimum unbounded below for a particular source and destination, provided the cycle lies on an allowed connection from that source to that destination. A negative-weight edge alone does not establish this condition, and an unrelated cycle elsewhere in the graph does not necessarily affect the specified pair. The MIT notes distinguish an empty path set, represented by positive infinity, from an unbounded-below weight set, represented by negative infinity.<ref name="mit" /> Neither is an attained finite path weight. A restriction to simple paths changes the set under consideration; the distinction matters before comparing mathematical claims.
+
+== Related graph objectives ==
+The shortest path problem is a form of mathematical [[Optimization|optimization]] concerning a specified objective on an allowed set. It is not the same as a [[Minimum spanning tree|minimum spanning tree]], whose objective concerns the total weight of a tree spanning the vertices. The distinction also differs from the [[Maximum flow problem|maximum flow problem]], which concerns feasible assignments under capacity and conservation conditions, not simply the weight of one path.
+
+An [[Algorithm|algorithm]] is a method for addressing a stated problem. The graph problem, its objective and the assumptions required for a particular method are different concepts. Dijkstra's two problem statements illustrate why a shared graph representation does not make graph objectives equivalent.<ref name="dijkstra" />
+
+The existing related-topic pointer [[Physarum polycephalum/Technical|adaptive transport networks]] concerns a distinct topic; no equivalence of biological behavior with the mathematical path objective is implied.
+
+== Worked example: fictional museum catalogue ==
+Consider an invented catalogue of four exhibit records A, B, C and D. Exactly five one-way cross-reference relations are stipulated: A to B with abstract weight 2, A to C with weight 1, A to D with weight 7, B to D with weight 2, and C to D with weight 3. No other directed edges are present. These weights are arbitrary documentary comparison scores, not travel distances or times; the graph is acyclic.
+
+{{Shortest path problem museum graph illustration|order=1|record=A-D|role=1 edge|evidence=7|limit=Not a minimum}}
+{{Shortest path problem museum graph illustration|order=2|record=A-B-D|role=2 edges|evidence=2 + 2 = 4|limit=Minimum, tied}}
+{{Shortest path problem museum graph illustration|order=3|record=A-C-D|role=2 edges|evidence=1 + 3 = 4|limit=Minimum, tied}}
+{{Shortest path problem museum graph illustration|order=4|record=D-A|role=No allowed path|evidence=Not applicable|limit=Unreachable}}
+{{#cargo_query:
+ |tables=ShortestPathProblemMuseumGraphIllustration
+ |fields=RecordLabel=Record sequence,RoleLabel=Edge count,EvidenceLabel=Total weight,LimitLabel=Status
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
+
+{{#mermaid:
+flowchart TB
+ A["A"] -->|2| B["B"]
+ A -->|1| C["C"]
+ A -->|7| D["D"]
+ B -->|2| D
+ C -->|3| D
+}}
+'''Reading the diagram:''' arrows indicate only the stipulated direction of catalogue cross-references, and the numbers are the assigned edge weights. The three A-to-D sequences in the table exhaust the possibilities: the direct reference has weight 7, while the two intervening-record sequences each have weight 4. Thus the least total weight is 4, attained by both A-B-D and A-C-D. The direct A-D sequence has fewer edges, but it does not attain the minimum total weight. D has no outgoing references, so the inverse question from D to A has no allowed path.
+
+== Evidence and limitations ==
+The illustrative result is conditional on the exact four vertices, five relations, and five specified weights. A different directed relation or weight assignment defines a different mathematical problem. A [[Scientific model|scientific model]] of a system involves choices of representation; mathematical results about a graph are not independent [[Evidence|evidence]] that those choices accurately describe the system. The fictional catalogue demonstrates only the distinction between edge count, minimum total weight, ties and reachability.
+
+== Semantic relationships ==
+* [[Related to::Network]]
+* [[Related to::Minimum spanning tree]]
+* [[Related to::Maximum flow problem]]
+* [[Related to::Algorithm]]
+* [[Related to::Optimization]]
+
+{{#knowledgegraph:nodes=Shortest path problem|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Shortest path problem]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
+
+== References ==
+<references />
+
+[[Category:Mathematics]]
+[[Category:Computer science]]

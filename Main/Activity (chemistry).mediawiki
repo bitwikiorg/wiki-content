@@ -1,14 +1,49 @@
-In chemical thermodynamics, the '''activity''' of a component expresses its [[Chemical potential|chemical potential]] relative to a specified standard state. The relative activity ''a'' is dimensionless and is defined by
+{{Knowledge object
+ |title=Activity (chemistry)
+ |entity_type=Concept
+ |domain=Chemistry
+ |provenance=IUPAC Gold Book; IUPAC standard quantities in chemical thermodynamics (1994)
+}}
+
+In chemical thermodynamics, the '''activity''' of a component expresses its [[Related to::Chemical potential|chemical potential]] relative to a specified standard state. The relative activity ''a'' is dimensionless and is defined by
 : μ = μ° + ''RT'' ln ''a'',
-where μ and μ° are the chemical potential and standard chemical potential, ''R'' is the molar gas constant, and ''T'' is the thermodynamic temperature. Activity equals one at the reference chemical potential by definition. An activity value is therefore meaningful only with the relevant standard-state convention, and is not itself a concentration or pressure.<ref name="definition">International Union of Pure and Applied Chemistry. [https://goldbook.iupac.org/terms/view/A00115 “Activity”] and [https://goldbook.iupac.org/terms/view/S05925 “Standard state”]. ''Compendium of Chemical Terminology'' (Gold Book), 5th ed.</ref>
+where μ and μ° are the chemical potential and standard chemical potential at the same temperature, ''R'' is the molar gas constant, and ''T'' is the thermodynamic temperature. Activity equals one at the reference chemical potential by definition. An activity value is therefore meaningful only with the relevant standard-state convention, and is not itself a concentration or pressure.<ref name="definition">International Union of Pure and Applied Chemistry. [https://goldbook.iupac.org/terms/view/A00115 “Activity”] and [https://goldbook.iupac.org/terms/view/S05925 “Standard state”]. ''Compendium of Chemical Terminology'' (Gold Book), 5th ed.</ref>
 
 == Gas and solution conventions ==
 For a gas component with a pure ideal-gas standard state at standard pressure ''p''°, the activity is its fugacity divided by ''p''°. Fugacity has units of pressure and accounts for departures from ideal gas behavior. In an ideal gas mixture, it reduces to the component’s partial pressure, so the activity is its partial pressure divided by ''p''° rather than the pressure itself.<ref name="standard">Ewing, M. B., et al. (1994). [https://doi.org/10.1351/pac199466030533 “Standard quantities in chemical thermodynamics: Fugacities, activities and equilibrium constants for pure and mixed phases”]. IUPAC Recommendations. ''Pure and Applied Chemistry'' 66 (3): 533–552.</ref>
 
 For a solute at the standard pressure, a molality-based convention writes ''a'' = γ<sub>m</sub> ''m''/''m''°, where ''m'' is molality, ''m''° is the standard molality, and γ<sub>m</sub> is the dimensionless activity coefficient. The coefficient tends to one in the infinite-dilution limit for this convention. Other conventions instead use concentration or mole fraction and can have different reference states and coefficients. For example, if a hypothetical solute has ''m'' = 0.10 mol kg⁻¹ and γ<sub>m</sub> = 0.80 with ''m''° = 1 mol kg⁻¹, its activity is 0.080, with no units. The coefficient is an illustrative input, not a measured property of a specific solution.<ref name="standard" /><ref>IUPAC. [https://goldbook.iupac.org/terms/view/A00116 “Activity coefficient”]. ''Gold Book''.</ref>
 
+== What the standard state changes ==
+A solvent and a solute in the same liquid need not use the same reference convention. For the solvent, the reference can be the pure liquid at the temperature and standard pressure. Its activity approaches one as the solution approaches pure solvent at that pressure. For a solute on the molality scale, the reference is set by extrapolating from infinite dilution to unit standard molality. In the dilution limit the ''coefficient'' approaches one, but the ''activity'' approaches zero. Distinguishing these limits is essential: setting the solute coefficient to one does not set the solute activity to one.<ref name="standard" />
+
+With a pure-liquid reference at standard pressure, the solvent activity is ''a'' = γ''x'', where ''x'' is its mole fraction and γ is the activity coefficient on that convention. In an ideal liquid mixture, γ = 1, so at ''x'' = 0.90 the solvent activity is 0.90, not one.<ref name="standard" />
+
+Use the coefficient for the same composition basis and standard state as the reported activity. Choosing another basis can change both the numerical activity and the standard chemical potential, not the chemical potential of the physical mixture. For a condensed phase away from standard pressure, a pressure correction may also be needed when the coefficient is referenced to the actual pressure. The simpler molality expression above is stated at standard pressure.<ref name="standard" />
+
+{{#mermaid:graph TD;
+ GasRef{Ideal-gas ref.?} -- Yes --> Gas["a = f / p°"];
+ GasRef -- No --> MolRef{Solution convention?};
+ MolRef -- Molality solute --> Solute["a = γₘ × m/m°"];
+ MolRef -- Pure-liquid solvent --> Pure["x → 1: a → 1"];
+}}
+
+'''Reading the diagram:''' the gas and solute branches give two calculation rules; the solvent branch shows a limiting value, not a rule that solvent activity is always one. Both solution branches assume standard pressure; the diagram does not cover other solution conventions.
+
 == Use in equilibria ==
-A reaction quotient is built from activities raised to signed stoichiometric numbers: product activities appear with positive exponents and reactant activities with negative exponents. At [[Chemical equilibrium|chemical equilibrium]] the quotient equals the equilibrium constant for the chosen reaction, temperature, and standard states. Substituting bare concentrations without the required normalizations and activity coefficients can give a different result. [[pH]] is another application: its formal definition uses hydrogen-ion activity, while practical values rely on measurement conventions because individual ionic activities cannot be determined independently.<ref name="standard" /><ref>IUPAC. [https://goldbook.iupac.org/terms/view/P04524 “pH”]. ''Gold Book''.</ref>
+A reaction quotient is built from activities raised to signed stoichiometric numbers: product activities appear with positive exponents and reactant activities with negative exponents. At [[Related to::Chemical equilibrium|chemical equilibrium]] the quotient equals the equilibrium constant for the chosen reaction, temperature, and standard states. Substituting bare concentrations without the required normalizations and activity coefficients can give a different result. [[pH]] is another application: its formal definition uses hydrogen-ion activity, while the IUPAC measurement framework assigns practical pH values through conventions and calibration rather than treating them as direct, convention-free measurements of one ion’s activity.<ref name="standard" /><ref>IUPAC. [https://goldbook.iupac.org/terms/view/P04524 “pH”]. ''Gold Book''; R. P. Buck et al. (2002), [https://doi.org/10.1351/pac200274112169 “Measurement of pH. Definition, standards, and procedures”], ''Pure and Applied Chemistry'' 74: 2169–2200, §3.</ref>
+
+In one published demonstration, mixing 25 mL of approximately 0.015 mol L⁻¹ hydrochloric acid with 22 mL of 5 mol L⁻¹ calcium chloride lowered the measured pH from 1.79 to 0.91, even though the acid was diluted. The comparison shows why changing the surrounding electrolyte is not equivalent to dilution with water. The reported pH readings are not independent measurements of a single-ion coefficient.<ref>C. G. McCarty and E. Vitz (2006), [https://doi.org/10.1021/ed083p752 “pH Paradoxes: Demonstrating That It Is Not True That pH ≡ −log[H⁺]”], ''Journal of Chemical Education'' 83: 752–757, Paradox I, p. 753; [https://ceramrtr.ceramika.agh.edu.pl/~szyszkin/tmp/tmp2/pH%20Paradoxes%20-%20Demonstrating%20that%20it%20is%20not%20true%20that%20pH%20%3D%20-log%20%5BH%2B%5D.pdf#page=2 author article copy].</ref>
+
+== Cancellation depends on the reaction ==
+On a single concentration scale, write each activity as ''a''<sub>i</sub> = γ<sub>i</sub> ''c''<sub>i</sub>/''c''°. The correction to the normalized concentration quotient is the product of the coefficients raised to the same signed stoichiometric numbers. For HA ⇌ H⁺ + A⁻ the factor is γ(H⁺) γ(A⁻)/γ(HA). Even if the two ionic coefficients are equal, they multiply rather than cancel because both species are products. This is why using a common coefficient for both ions does not by itself turn a conditional [[Acid dissociation constant|acid dissociation constant]] into a thermodynamic one. The Gold Book’s concentration expression explicitly neglects the activity coefficients.<ref name="standard" /><ref>IUPAC, [https://goldbook.iupac.org/terms/view/15441 Acid dissociation constant], ''Gold Book'', 5th ed.</ref>
+
+For the proton transfer HA + B⁻ ⇌ A⁻ + HB at standard pressure, on the same concentration scale, the factor is γ(A⁻) γ(HB)/[γ(HA) γ(B⁻)]. It equals one when the numerator and denominator products are equal. If the two anion coefficients are equal and the two neutral coefficients are equal, they cancel pairwise because one member of each pair occurs on each side. Equal charge alone does not imply equal coefficients.<ref name="standard" />
+
+For a 1:1 electrolyte, the product of the two ionic coefficients is the square of the mean ionic coefficient, γ<sub>±</sub>. Knowing that product is not enough to determine the individual coefficients: on its own it is one constraint on two quantities. Research proposals for assigning individual coefficients or activities add assumptions or measurement definitions; they should be distinguished from the standard pH calibration procedure.<ref>P. M. May and E. F. May (2024), [https://pmc.ncbi.nlm.nih.gov/articles/PMC11579776/ “Ion Trios: Cause of Ion Specific Interactions in Aqueous Solutions and Path to a Better pH Definition”], ''ACS Omega'' 9: 46373–46386, Introduction; A. L. Rockwood (2015), [https://pmc.ncbi.nlm.nih.gov/articles/PMC4501315/ “Meaning and Measurability of Single-Ion Activities”], ''ChemPhysChem'' 16: 1978–1991, Introduction and Conclusions.</ref>
+
+== Related concepts ==
+{{#knowledgegraph:nodes=Activity (chemistry)|properties=Related to|depth=1|width=100%|height=350px}}
 
 == See also ==
 * [[Thermodynamics]]

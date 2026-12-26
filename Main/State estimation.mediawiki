@@ -1,0 +1,84 @@
+{{Knowledge object
+ |title=State estimation
+ |domain=Engineering, Mathematics
+ |provenance=Särkkä and Svensson, Bayesian Filtering and Smoothing, state-space models and estimates defined by data horizon
+}}
+{{Reading depth|base=State estimation}}
+
+= State estimation =
+
+== Overview ==
+'''State estimation''' concerns a model-based description of an unknown condition or configuration using available observations. A state is specified relative to a model and the attributes of interest; an observation is the information available in the stated context. The two need not coincide. In some statistical models, observations represent incomplete or indirect information about underlying states.<ref name="archambeau">Archambeau, C. and Opper, M. (2011), [https://www.cambridge.org/core/books/abs/bayesian-time-series-models/approximate-inference-for-continuoustime-markov-processes/D953508FAF444E14B5331436E8433812 “Approximate inference for continuous-time Markov processes,”] in Barber, Cemgil and Chiappa, eds., ''Bayesian Time Series Models'', Cambridge University Press, chapter 6, pp. 125–140, DOI 10.1017/CBO9780511984679.007; author summary, first conceptual paragraph only.</ref>
+
+State estimation is an instance of [[Inference|inference]], not necessarily a direct reading of the unknown quantity. An estimate expresses what a model and the available information support about the state. More than one proposed state may be compatible with the same observations.
+
+== State, observation and model ==
+The state under consideration is part of a description of the subject. An observation is a different object of that description: a record of available information that may bear on only some attributes of the state. The distinction between observed and underlying quantities is model-dependent. A quantity unobserved in one context may be directly documented in another.
+
+For example, Durbin and Koopman's account of state-space time series models describes observations in terms of distinct modeled components such as trends, seasonal components and disturbances.<ref name="durbin">Durbin, J. and Koopman, S. J. (2012), [https://academic.oup.com/book/16563 ''Time Series Analysis by State Space Methods'',] second edition, Oxford University Press, DOI 10.1093/acprof:oso/9780199641178.001.0001; first two sentences of publisher book abstract.</ref> The conceptual distinction is between the recorded series and the components assigned within the model; the existence of modeled components does not by itself establish their physical uniqueness.
+
+State estimation and estimation of a fixed statistical parameter are related, but not identical. In introductory statistics, a statistic is a value that can be computed from observed sample information and a parameter is a property of the population that may be unknown.<ref name="stark">Stark, P. B., [https://www.stat.berkeley.edu/pub/users/stark/SticiGui/Text/sampling.htm ''SticiGui: Sampling'',] University of California, Berkeley, “Parameters and Statistics” opening.</ref> An unknown state in a model may instead vary across contexts or times. In both cases, the target of inference is distinguished from the information already recorded.
+
+== Measurement and uncertainty ==
+[[Measurement|Measurement]] and estimation overlap in some contexts but should not be treated as synonyms. Within metrology, a measurement result includes values attributed to a measurand and relevant associated information; it is generally expressed using a measured value and measurement uncertainty.<ref name="vimresult">JCGM, [https://jcgm.bipm.org/vim/en/2.9.html ''International Vocabulary of Metrology'' (VIM3), term 2.9, “measurement result”,] definition and notes 1–2.</ref>
+
+Metrological measurement uncertainty characterizes the dispersion of values attributed to the measurand relative to the information used.<ref name="vimuncertainty">JCGM, [https://jcgm.bipm.org/vim/en/2.26.html ''International Vocabulary of Metrology'' (VIM3), term 2.26, “measurement uncertainty”,] definition and notes.</ref> Uncertainty about a model-based state can also reflect incomplete observations or assumptions that do not determine a unique interpretation. Not all such uncertainty is metrological measurement uncertainty. Nor does a collection of plausible states automatically constitute a calibrated statistical interval or probability distribution.
+
+== Worked example: fictional paper museum catalogue ==
+An invented observation card states that six paper labels are displayed in an illustrated museum catalogue. The unknown model quantity is the total number of labels described in the illustration, including those not displayed. Four alternative description cards stipulate possible arrangements:
+
+{{State estimation museum catalogue illustration|order=1|record=A|role=6|evidence=6|limit=Agrees}}
+{{State estimation museum catalogue illustration|order=2|record=B|role=6|evidence=8|limit=Agrees}}
+{{State estimation museum catalogue illustration|order=3|record=C|role=5|evidence=8|limit=Differs}}
+{{State estimation museum catalogue illustration|order=4|record=D|role=7|evidence=8|limit=Differs}}
+{{#cargo_query:
+ |tables=StateEstimationMuseumCatalogueIllustration
+ |fields=RecordLabel=Card,RoleLabel=Displayed,EvidenceLabel=Total,LimitLabel=Record
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
+
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ O["Record 6"] -->|agrees| A["A total 6"]
+ O -->|agrees| B["B total 8"]
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' Two different total quantities are represented by alternatives that agree with the same stipulated observation. The links denote agreement, not a causal relation or an operational estimation process.
+
+If the record is accurate and the displayed-count definition is shared, A and B agree with it. C and D differ in the displayed count. The four cards are alternative descriptions, not separate observation events.
+
+Of the four stipulated alternatives, two are compatible with the observation and their totals are 6 and 8. The total is not uniquely established within this collection. Two compatible cards out of four do not imply a probability of one half for either total. No probabilities or exhaustive catalogue of alternatives were stipulated; the two compatible totals are not a confidence interval, a credible interval, or a guaranteed range of actual quantities.
+
+These are fictional alternative descriptions, not actual measurements.
+
+== Interpretation and limitations ==
+[[Knowledge representation|Knowledge representation]] specifies the model objects and distinctions, while [[Provenance|provenance]] concerns the origins and scope of the records. A [[Scientific model|scientific model]] relates its assumptions to the observations under consideration. The particular observation can be [[Evidence|evidence]] about an unknown condition without identifying a unique state.
+
+[[Uncertainty]] remains when the information is incomplete, the relevant assumptions are unresolved, or the model admits multiple compatible explanations. Precision of a model's description is not proof of the truth of its assumptions or of the completeness of its observations.
+
+== Semantic relationships ==
+* [[Related to::Measurement]]
+* [[Related to::Uncertainty]]
+* [[Related to::Inference]]
+* [[Related to::Provenance]]
+* [[Related to::Knowledge representation]]
+
+{{#knowledgegraph:nodes=State estimation|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::State estimation]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
+
+== References ==
+<references />
+
+[[Category:Mathematics]]

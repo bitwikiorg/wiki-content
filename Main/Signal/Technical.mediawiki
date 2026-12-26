@@ -130,6 +130,11 @@ A <math>b</math>-bit converter supplies at most <math>2^b</math> output codes in
 
 Fixed-point and floating-point digital implementations introduce additional numerical effects. Word length, scaling, rounding, coefficient quantization, overflow behavior, and accumulation precision can alter filter responses and stability. A [[Digital signal processor]] is designed to execute such operations efficiently but does not remove these numerical constraints.
 
+=== In-range rounding and overload are different maps ===
+For a toy unit-step nearest-level quantizer with reported levels 0 through 3, write
+<math>Q(x)=\min\!\left(3,\max\!\left(0,\left\lfloor x+\tfrac12\right\rfloor\right)\right).</math>
+Then the signed error <math>Q(x)-x</math> is <math>-0.2</math> at <math>x=2.2</math>, but <math>-1</math> at <math>x=4</math> and <math>-3</math> at <math>x=6</math>. An ideal in-range nearest-level quantizer has an error bounded by half a step; that bound does not extend to overload. Since both 4 and 6 produce the same recorded value, no function of that recorded value alone can recover both original amplitudes. The half-step bound also does not imply independent or uniformly distributed errors.<ref>[https://www.analog.com/media/en/training-seminars/tutorials/MT-001.pdf Walt Kester, Analog Devices, ''MT-001''], Figures 1–2 and discussion of the quantization-noise approximation.</ref>
+
 == Noise, distortion and estimation ==
 
 A common observation model is
@@ -178,6 +183,20 @@ A rigorous analysis distinguishes at least six layers:
 # '''Representation:''' units, coordinates, coding, data structures, and metadata.
 # '''Processing and model:''' algorithms, transforms, statistical assumptions, and parameters.
 # '''Interpretation:''' the scientific, engineering, or semantic conclusion drawn from the processed signal.
+
+{{#mermaid:
+sequenceDiagram
+  participant P as Physical quantity
+  participant S as Sensor and analog front end
+  participant A as Sampler and quantizer
+  participant M as Analyst
+  P->>S: Transduce into a waveform
+  S->>A: Pass a band-limited approximation
+  A->>M: Deliver values and acquisition metadata
+  M-->>A: Check timebase and resolution
+  M-->>S: Check calibration and bandwidth
+}}
+The arrows distinguish what travels downstream from the checks that trace an apparent feature back to its origin.
 
 Failure to distinguish these layers creates common errors. A peak in a spectrum can be an artifact of windowing or interference. A correlation can reflect shared preprocessing rather than causal coupling. A classifier output can exploit acquisition-specific confounds. Denoising can erase rare but real events. A visually smooth reconstruction can be wrong.
 

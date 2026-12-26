@@ -17,18 +17,46 @@ Interoperability can depend on compatible protocols, data models, semantics, ide
 
 Syntactic compatibility alone may be insufficient when participants interpret the same data differently.
 
+== Worked example: an accepted record can still be wrong ==
+Two fictional museum catalogues accept the same record structure. The first sends an object's width as <code>30</code>, meaning centimeters. The second accepts the record but reads the number as millimeters. The transfer succeeded at the level of structure; it changed the reported width from 30 cm to 30 mm.
+
+The museums agree to include an explicit unit and have the receiving catalogue convert values to millimeters. In a check against an object whose width is already known to be 30 cm, the receiving catalogue should show 300 mm. A match confirms that this width was preserved in this check, not that identifiers, other fields, or the entire exchange workflow interoperate. The W3C RDF Data Cube vocabulary illustrates the underlying distinction: an observed value can have attributes, including units, that say how to interpret it.<ref name="interop-units">W3C, [https://www.w3.org/TR/vocab-data-cube/#cubes-model ''The RDF Data Cube Vocabulary'', §5.2, “The cube model — dimensions, attributes, measures”]. The specification illustrates measurement metadata; neither fictional catalogue is assumed to implement it.</ref>
+
+{{#mermaid:graph TD;
+ A["Record accepted"] --> B{"Unit understood?"};
+ B -->|No| C["Meaning unverified"];
+ B -->|Yes| D["Check known width"];
+}}
+
+'''Reading the diagram:''' Acceptance shows that the receiving catalogue could read the structure. To check the meaning of the width, confirm the unit and compare the received value with a known measurement.
+
+{{Interoperability width case row|order=1|case=Implicit unit|sent=30 with no unit|observed=30 mm|result=Record accepted; width changed}}
+{{Interoperability width case row|order=2|case=Explicit unit and conversion|sent=30 cm|observed=300 mm|result=Width preserved in this check}}
+{{#cargo_query:tables=Interoperability_Width_Cases
+ |fields=CaseLabel=Case,SentLabel=Sent,ObservedLabel=Received,ResultLabel=What the check shows
+ |where=_pageName='Interoperability'
+ |order by=CaseOrder ASC
+ |limit=2
+ |format=table
+}}
+
 == Boundaries ==
 * interoperability ≠ identical implementation
 * data exchange ≠ semantic interoperability automatically
 * shared standard ≠ guaranteed interoperability
 
 == Related concepts ==
-[[Protocol (computing)]], [[Application programming interface]], [[Semantics]], [[Schema]], [[Federation (information technology)]] provide neighboring concepts.
+[[Related to::Protocol (computing)|Protocol (computing)]], [[Application programming interface]], [[Related to::Semantics|Semantics]], [[Related to::Schema|Schema]], [[Federation (information technology)]] provide neighboring concepts.
+
+== Knowledge graph ==
+{{#knowledgegraph:nodes=Interoperability|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
 * ISO/IEC/IEEE 24765, systems and software engineering vocabulary, interoperability terminology.
 * W3C Web Architecture, use of shared identifiers, protocols, and representations.
 * IETF standards process and protocol specifications, for interoperable network implementations.
+
+<references />
 
 [[Category:Computer science]]
 [[Category:Technology]]

@@ -1,0 +1,114 @@
+{{Source status|status=Source-grounded synthesis|note=Mathematical value quantization, illustrative rounding errors and conditional statistical models.}}
+{{Knowledge object
+ |title=Quantization
+ |entity_type=Method
+ |domain=Electronics, Mathematics
+ |status=Established
+ |provenance=Lipshitz, Wannamaker and Vanderkooy (1992); Gray and Stockham (1993); Gray and Neuhoff (1998); Shannon (1959); JCGM (2012)
+}}
+{{Reading depth|base=Quantization|current=Core}}
+
+= Quantization =
+
+== Overview ==
+
+'''Quantization''' replaces input values with members of a discrete set of representative values. For example, a record that allows only whole centimetres can assign two distinct lengths to the same recorded length. The reported number identifies an interval of possibilities under the specified rounding rule, not the exact original length. For a [[Signal|signal]], quantization concerns which values can be represented; sampling concerns which times or other positions are observed. Even exact sampling at the correct times does not preserve distinctions erased by value quantization.<ref name="lwv">Stanley P. Lipshitz, Robert A. Wannamaker and John Vanderkooy (1992), [https://hajim.rochester.edu/ece/sites/zduan/teaching/ece472/reading/Lipshitz_1992.pdf Quantization and Dither: A Theoretical Survey], ''Journal of the Audio Engineering Society'' 40(5), 355–375, pp. 355–358 and 370–371, §0, Eq. 3/Fig. 2, Eqs. 6–11, §3, §5.1.1 and Fig. 8 (original article, university-hosted PDF).</ref>
+
+A quantizer is not necessarily a physical device. It can be an abstract rule for discrete numerical representation. This sense of quantization is distinct from the quantization of physical observables in quantum theory.
+
+== Intervals, reconstruction and measurement ==
+
+=== Discrete representation ===
+Let <math>x</math> be a real-valued input and let <math>Q(x)</math> be the representative value assigned by a scalar quantizer. The rule partitions the inputs into cells: any input in a particular cell has the same output. Its cell boundaries are decision thresholds, whereas its output values are reconstruction levels. A symbol identifying a level and the numerical value assigned to that symbol are distinct. A finite set of levels can identify only finitely many classes of input; the classification cannot be injective on an interval of real inputs.<ref name="gn">Robert M. Gray and David L. Neuhoff (1998), [https://pzs.dstu.dp.ua/ComputerGraphics/ic/bibl/Gray_and_Neuhoff__1998.pdf Quantization], ''IEEE Transactions on Information Theory'' 44(6), 2325–2383, §I, pp. 2325–2326, Eqs. 1–2 and Figs. 1–2, doi:10.1109/18.720541.</ref>
+
+The [[Sampling theorem|sampling theorem]] concerns reconstructing suitably restricted continuous-time signals from exact discrete-time samples. Quantization may act on such sample values, and increased sampling frequency alone does not undo a many-to-one map of amplitudes. The two losses have different mathematical causes.<ref name="lwv"/>
+
+=== Uniform intervals and limits ===
+
+In the ideal uniform nearest-level rule, neighboring output levels are separated by <math>\Delta>0</math>. Write the signed quantization error as <math>e=Q(x)-x</math>. An input between two adjacent levels, mapped to the nearer one, is at most half a step away from that output:
+
+:<math>|e|\leq \Delta/2.</math>
+
+The bound assumes that the input lies in the modeled non-overload region, with reconstruction levels covering it by intervals no wider than a full step. At a midpoint either adjacent level is equally near; the specified tie rule determines the code. A finite quantizer may return an endpoint for arbitrarily far outside values. Such overload or clipping error is not limited by half a step.<ref name="lwv"/>
+
+A nonuniform quantizer uses intervals of unequal width. A local interval determines the possible error for that cell, rather than a single common half-step for the entire input domain. The choice of which distinctions are preserved depends on the representation and the loss of interest.<ref name="gn"/>
+
+Quantization error is also not the total error of a [[Measurement|measurement]]. A displayed value depends on measurement, calibration, conversion and representation; resolution may vary with noise, friction or the measured value. The range implied by a rounding rule is conditional on the number entering that rule. It is not a complete measurement uncertainty statement about the object measured.<ref name="vim14">Joint Committee for Guides in Metrology, ''International Vocabulary of Metrology'', JCGM 200:2012, [https://jcgm.bipm.org/vim/en/4.14.html §4.14, resolution].</ref><ref name="vim26">Joint Committee for Guides in Metrology, ''International Vocabulary of Metrology'', JCGM 200:2012, [https://jcgm.bipm.org/vim/en/2.26.html §2.26, measurement uncertainty].</ref>
+
+== Deterministic error and statistical models ==
+
+If the error is assumed uniform on <math>[-\Delta/2,\Delta/2]</math>, its mean is zero and its variance is
+
+:<math>\operatorname{Var}(e)=\frac{1}{\Delta}\int_{-\Delta/2}^{\Delta/2}u^2\,du=\frac{\Delta^2}{12}.</math>
+
+This conclusion is a property of the stated distribution, not an automatic consequence of rounding. A deterministic rule at an exactly constant input has a fixed error. At <math>x=0.25\Delta</math>, with allowed levels at integer multiples of <math>\Delta</math>, the nearest level is always zero. Every repetition returns the same error <math>-0.25\Delta</math>. Its variance across those repetitions is zero but its squared error is <math>\Delta^2/16</math>. A zero variance does not imply fidelity; neither independence from input nor independence across samples follows from a half-step bound.<ref name="lwv"/>
+
+=== What dither changes ===
+
+Dither is a perturbation incorporated before quantization. The theoretical literature distinguishes subtractive and nonsubtractive dither: in the former the perturbation is subtracted from the quantized value, whereas in the latter the quantized value itself is the output. The resulting error statistics are not interchangeable.<ref name="lwv"/> Gray and Stockham's theoretical study provides a unified treatment of noise in both forms, as described in its abstract.<ref name="gray">Robert M. Gray and Thomas G. Stockham Jr. (1993), [https://doi.org/10.1109/18.256489 Dithered Quantizers], ''IEEE Transactions on Information Theory'' 39(3), 805–812 (publisher abstract).</ref>
+
+In a purely mathematical nonsubtractive example, keep <math>x=0.25\Delta</math> fixed and suppose an independent uniform random perturbation ranges over <math>[-\Delta/2,\Delta/2]</math> with no overload. The perturbed value lies between <math>-0.25\Delta</math> and <math>0.75\Delta</math>. It lies above the threshold <math>0.5\Delta</math> with probability 1/4. The output is <math>\Delta</math> with probability 1/4 and zero otherwise, so its expected value is <math>\Delta/4</math> and its variance is <math>3\Delta^2/16</math>. This example has zero expected signed error, not zero realized error. The distribution changes the information present in repeated readings under these assumptions; it does not recreate an exact discarded value of an arbitrary individual sample. Even zero mean error is insufficient to establish independence or a uniform error model.<ref name="lwv"/>
+
+== Coding limits ==
+
+[[Rate-distortion theory]] specifies the achievable long-run tradeoff between representation rate and expected distortion under a source model and a distortion measure. In Shannon's coding theorems, the minimum associated rate depends on the source and allowed loss; the asymptotic result concerns encoding blocks, not a claim that nearest-level scalar rounding reaches the theoretical limit. Changing what counts as distortion changes the mathematical question. A bound on individual rounding error and a bound on expected distortion answer different questions.<ref name="shannon">Claude E. Shannon (1959), [https://gwern.net/doc/cs/algorithm/information/1959-shannon.pdf Coding Theorems for a Discrete Source With a Fidelity Criterion], ''IRE National Convention Record'' 7(4), 142–163, Theorems 1–2.</ref>
+
+== Worked example: catalogue measurements ==
+
+A fictional museum catalogue takes stipulated numerical length entries in centimetres and records them at the nearest of three levels: 10, 11 or 12 cm. The intervals within the modeled non-overload range run from 9.5 to 12.5 cm; a midpoint between available levels ties toward the greater level. Inputs outside the covered range are represented by the nearest endpoint and marked as overload in this illustration. The input numbers are known by stipulation, not measurements of actual objects.
+
+{{Quantization catalogue illustration|order=1|record=A|input=10.2|output=10|error=-0.2|region=In range}}
+{{Quantization catalogue illustration|order=2|record=B|input=10.4|output=10|error=-0.4|region=In range}}
+{{Quantization catalogue illustration|order=3|record=C|input=10.8|output=11|error=0.2|region=In range}}
+{{Quantization catalogue illustration|order=4|record=D|input=13.0|output=12|error=-1.0|region=Overload}}
+
+{{#cargo_query:
+ |tables=QuantizationCatalogueIllustration
+ |fields=RecordLabel=Record,InputLength=Input cm,OutputLength=Output cm,SignedError=Error cm,Region=Region
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No fictional catalogue records available.
+}}
+
+Records A and B differ by 0.2 cm before the map yet both produce 10 cm. Record C produces 11 cm; its signed error is positive, unlike A and B. The largest in-range absolute error shown is 0.4 cm, consistent with the half-step limit of 0.5 cm; D exceeds that bound because it is overloaded. Thus equal recorded values do not establish equal inputs. Where a rounding assumption is valid, a reading of 10 can restrict the original number to its interval, but that interval alone does not establish the object’s true length or its full [[Uncertainty|measurement uncertainty]].
+
+{{#mermaid:
+flowchart TD
+    A["Input value"] --> B["In range?"]
+    B -->|Yes| C["Nearest level"]
+    B -->|No| D["Endpoint"]
+}}
+
+'''Reading the diagram:''' the numerical input is classified by whether it belongs to the covered range. In-range values go to the nearest available level, whereas an overloaded input maps to an endpoint under the stipulated rule. Only the first case carries the half-step error bound. The recorded output is not direct [[Evidence|evidence]] of a unique prior number; the interpretation requires the assumptions of the rounding rule.
+
+== Semantic relationships ==
+
+* [[Related to::Signal]]
+* [[Related to::Sampling theorem]]
+* [[Related to::Measurement]]
+* [[Related to::Rate-distortion theory]]
+* [[Related to::Uncertainty]]
+
+{{#knowledgegraph:nodes=Quantization|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+The following links reflect recorded semantic annotations from other knowledge objects, not an exhaustive map of the subject.
+
+{{#ask:
+ [[Related to::Quantization]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
+
+== References ==
+
+<references />
+
+[[Category:Electronics]]
+[[Category:Mathematics]]

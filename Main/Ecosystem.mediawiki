@@ -22,11 +22,52 @@ Primary producers such as photosynthetic plants and algae capture energy and ass
 == Food webs, networks and boundaries ==
 A food chain is a simplified path through energy transfer; actual food webs contain multiple interacting routes and changing species interactions. [[Related to::Complex system|Complex-system models]] can capture some of these interactions, but a large network diagram by itself does not establish causal dynamics. A chosen [[Related to::System boundary|system boundary]] determines which organisms, inputs, outputs and perturbations are included.
 
+{{#knowledgegraph:nodes=Ecosystem|properties=Related to|depth=1|width=100%|height=350px}}
+
 == Responses and change ==
 Ecosystems are dynamic and may change after disturbances such as storms, fire, introduced species, harvesting or climate shifts. Recovery is not guaranteed to reproduce a previous state, and stability may refer to different measured properties. An observation of changing species abundance needs sampling and historical context before it can support claims about ecosystem-wide collapse or resilience.
 
 == Scientific assessment ==
 Ecosystem research may measure species diversity, primary production, nutrient fluxes, habitat conditions or interaction networks. A claim about net carbon uptake must account for respiration, losses and measurement uncertainty rather than equating photosynthesis with long-term storage.
+
+== Carbon stored and carbon exchanged ==
+An ecosystem's carbon '''stock''' is the amount held in a specified area or pool. A carbon '''flux''' is the rate of transfer. An inventory can count carbon held in trees, dead wood or soils; a tower can estimate the net exchange of carbon dioxide between the ecosystem and the atmosphere for its measurement footprint. A rate of atmospheric uptake is not an inventory and does not say which pool gained carbon.<ref name="howland-stock">D. Y. Hollinger and colleagues (2021), [https://doi.org/10.1029/2021JG006276 “Multi-Decadal Carbon Cycle Measurements Indicate Resistance to External Drivers of Change at the Howland Forest AmeriFlux Site”], ''Journal of Geophysical Research: Biogeosciences'' 126, e2021JG006276, [https://research.fs.usda.gov/download/treesearch/62909.pdf#page=10 §§4.3–4.4, Table 1].</ref>
+
+{{#mermaid:graph TD;
+  E["Carbon accounting in a forest"] --> S["Stock: amount within a boundary"];
+  E --> F["Flux: transfer per unit time"];
+  S --> I["Inventory plots and soil samples"];
+  F --> T["Tower estimates net CO₂ exchange"];
+}}
+''An inventory asks how much carbon is present; a flux measurement asks how fast it is moving across a boundary.''
+
+At Howland Forest in Maine, a study estimated a total carbon stock of 23,300 grams of carbon per square metre from a large inventory plot and nearby soil pits. The live-tree and forest-floor rows below are selected parts of that total, not an exhaustive breakdown. The stock estimates combine measurements from different sources and dates; they are not a single-date census.<ref name="howland-stock"/>
+
+{{Ecosystem carbon account row|kind=Stock|order=1|item=Whole live trees|value=10600|unit=g C/m²|basis=Megaplot inventory|page=10}}
+{{Ecosystem carbon account row|kind=Stock|order=2|item=Forest floor|value=4400|unit=g C/m²|basis=Earlier soil sampling|page=10}}
+{{Ecosystem carbon account row|kind=Stock|order=3|item=Total ecosystem stock|value=23300|unit=g C/m²|basis=Inventory and soil pits|page=10}}
+{{#cargo_query:tables=Ecosystem_Carbon_Account
+|fields=AccountItem=Stock,Quantity=Carbon (g C/m²),EvidenceBasis=Basis
+|where=_pageName='Ecosystem' AND AccountKind='Stock'
+|order by=ItemOrder ASC
+|format=table
+|limit=3
+}}
+
+The study also compiled an annual carbon budget. Gross primary production represents carbon taken up through photosynthesis; ecosystem respiration represents carbon returned to the atmosphere as carbon dioxide. The three rates below are the table's reported means: 1,325 minus 1,114 yields net uptake of 211 grams of carbon per square metre per year. The authors express that net uptake as positive net ecosystem production, the negative of net ecosystem exchange under their sign convention. Gross production and respiration are estimates from partitioning net exchange, not two directly measured rates.<ref name="howland-flux">Hollinger and colleagues (2021), [https://research.fs.usda.gov/download/treesearch/62909.pdf#page=16 ''Multi-Decadal Carbon Cycle Measurements'', Table 2 and §5.3], DOI [https://doi.org/10.1029/2021JG006276 10.1029/2021JG006276].</ref>
+
+{{Ecosystem carbon account row|kind=Flux|order=1|item=Gross primary production|value=1325|unit=g C/m²/year|basis=Tower flux partition|page=16}}
+{{Ecosystem carbon account row|kind=Flux|order=2|item=Total ecosystem respiration|value=1114|unit=g C/m²/year|basis=Tower flux partition|page=16}}
+{{Ecosystem carbon account row|kind=Flux|order=3|item=Net ecosystem production|value=211|unit=g C/m²/year|basis=Net exchange estimate|page=16}}
+{{#cargo_query:tables=Ecosystem_Carbon_Account
+|fields=AccountItem=Annual flux,Quantity=Carbon (g C/m²/year),EvidenceBasis=Basis
+|where=_pageName='Ecosystem' AND AccountKind='Flux'
+|order by=ItemOrder ASC
+|format=table
+|limit=3
+}}
+
+To estimate change in the total stock from net atmospheric exchange, researchers must also account for carbon that crosses the boundary in other ways, such as dissolved carbon leaving in water. To locate a gain or loss within the forest, they need separate evidence about individual pools such as trees, dead wood and soils. Neither the inventory nor the tower record alone answers both questions.<ref name="howland-flux"/>
 
 == Ecosystem models and observed mechanisms ==
 A food web or nutrient-flow diagram is a '''representation chosen by an analyst'''. It may encode observed interactions as nodes, edges and rates; it does not establish that an ecosystem literally runs a digital or symbolic program. A simulation can implement dynamical equations for populations and resources without those equations being the ecosystem's own computational instructions.
@@ -36,6 +77,7 @@ Some constituent organisms can sense changes, communicate or regulate their beha
 Research on ecosystems may measure population counts, primary production, rates of material exchange, interactions or model outputs; each should be distinguished as an observation, estimate or prediction. See [[Scientific model]], [[Measurement]] and [[Complex system]].
 
 == References ==
+<references/>
 * [https://openstax.org/books/biology-2e/pages/46-1-ecology-of-ecosystems OpenStax, ''Biology 2e'', §46.1 — Ecology of Ecosystems.]
 * [https://openstax.org/books/biology-2e/pages/46-chapter-summary OpenStax, Chapter 46 — energy flow and biogeochemical cycling.]
 * [https://science.nasa.gov/earth/earth-observatory/the-carbon-cycle/ NASA Earth Observatory — Carbon reservoirs and transfers.]

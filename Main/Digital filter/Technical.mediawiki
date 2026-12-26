@@ -1,0 +1,35 @@
+{{Reading depth|base=Digital filter|current=Technical}}
+
+= Digital filter =
+
+== Model, implementation, and response ==
+For a causal linear time-invariant system with rational transfer function and coefficients fixed over time, a difference equation can use both input and output delays. With zero initial state and the leading output coefficient normalized to one,<ref name="mit">[https://ocw.mit.edu/courses/hst-582j-biomedical-signal-and-image-processing-spring-2007/resources/ch2_dfilt/ MIT OpenCourseWare, Chapter 2: Digital Filters, §§2.1–2.2]</ref>
+:<math>y[n]=\sum_{k=0}^{M}b_k x[n-k]-\sum_{k=1}^{P}a_k y[n-k].</math>
+A direct causal FIR computes each output as a finite weighted sum of input samples. An IIR may require only a few state variables even though its impulse response remains nonzero indefinitely. Causality constrains the allowed time indices, not the number of nonzero impulse-response samples. A finite impulse response with some nonzero samples at negative lags would not be causal.<ref name="mit"/>
+
+== Matched gain, different behavior ==
+Compare the two filters below with exact arithmetic, initial rest, and the same unit input impulse at sample zero.
+:<math>y_F[n]=\tfrac12(x[n]+x[n-1]),\qquad
+y_I[n]=\tfrac12 x[n]+\tfrac12 y_I[n-1].</math>
+The FIR impulse response has coefficients <math>1/2,1/2</math> followed by zeros. The IIR has <math>h_I[n]=2^{-n-1}</math> for <math>n\geq0</math> and zero before then. Its geometric series is absolutely summable, so it is bounded-input, bounded-output stable. Both pass a constant with steady-state gain 1. At the alternating-sample frequency <math>\omega=\pi</math>, measured in radians per sample, the FIR steady-state gain is 0 and the IIR steady-state gain is <math>1/3</math>, obtained by substituting an alternating sequence in each difference equation. Matching the gain at zero frequency did not match it everywhere.<ref name="mit"/>
+
+{{#mermaid:
+sequenceDiagram
+ participant I as Unit impulse
+ participant F as Two-reading average
+ participant R as Recursive smoother
+ I->>F: One unit sample, then zeros
+ I->>R: Same input and initial rest
+ F-->>I: Half, half, then zero
+ R-->>I: Half, quarter, eighth, continuing
+}}
+
+The diagram compares the two outputs for identical input. The tail is a property of the second filter, not a property of the input or a spectral estimate of it.
+
+== Recursive does not always mean infinite ==
+The same two-sample FIR can be written in exact arithmetic as
+:<math>y[n]=y[n-1]+\tfrac12\bigl(x[n]-x[n-2]\bigr).</math>
+At initial rest the sum telescopes to the original two-sample average. This recursive realization still has a finite ''zero-state'' impulse response. But an error in the saved initial output is carried forward by the recurrence; equality of transfer functions after cancellation is not a guarantee of equivalent internal-state behavior or resilience to roundoff. The example distinguishes an algebraic response from a realization rather than prescribing how to implement a filter.<ref name="opp">[https://ocw.mit.edu/courses/res-6-dtsp-discrete-time-signal-processing/mitres_6-dtsp_s26_dsp.pdf#page=176 MIT Discrete-Time Signal Processing, §4.5, pp. 156 and 160–161, FIR realizations and pole–zero cancellation]</ref>
+
+== References ==
+<references />

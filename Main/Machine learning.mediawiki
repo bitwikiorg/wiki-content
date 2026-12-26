@@ -1,56 +1,73 @@
-{{Source status|status=Wave 7 compiled article|note=Machine-learning concept grounded in statistical learning and contemporary computer-science literature.}}
 {{Knowledge object
  |title=Machine learning
  |entity_type=Concept
  |domain=Computer science, Mathematics
  |status=Established
- |provenance=Shalev-Shwartz and Ben-David, Understanding Machine Learning; Hastie, Tibshirani and Friedman, The Elements of Statistical Learning; Bishop, Pattern Recognition and Machine Learning
+ |provenance=Shai Shalev-Shwartz and Shai Ben-David, Understanding Machine Learning; Trevor Hastie, Robert Tibshirani and Jerome Friedman, The Elements of Statistical Learning
 }}
-{{Reading depth|base=Machine learning|current=Core}}
-
-= Machine learning =
+{{Reading depth|base=Machine learning}}
 
 == Overview ==
-'''Machine learning''' is a field of computer science concerned with computational methods that improve or adapt task performance using data or experience rather than relying only on explicitly hand-written task rules.
+'''Machine learning''' is the study of methods that use data or experience to build or adapt a computational model, representation, or decision rule. An engineer still makes choices about inputs, objectives and possible models: learning changes what must be specified by hand, not whether any assumptions are needed. In Tom Mitchell’s operational framing, improvement is judged for a specified task and performance measure, using some specified experience.<ref name="mitchell">[https://www.cs.cmu.edu/~tom/files/MachineLearningTomMitchell.pdf#page=14 Tom M. Mitchell (1997), ''Machine Learning'', §1.1, printed pp. 2–3.]</ref><ref name="uml">[https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/ Shai Shalev-Shwartz and Shai Ben-David (2014), ''Understanding Machine Learning: From Theory to Algorithms'', §§1.1–1.3, 2.1–2.3, 3.1–3.2 and 11.2.1–11.2.2.]</ref>
 
-Machine learning includes many paradigms, such as supervised learning, unsupervised learning, self-supervised learning, reinforcement learning, online learning, and representation learning.
+Machine learning is one family of methods within [[Artificial intelligence]], alongside approaches such as symbolic reasoning and search that need not fit models from data.<ref name="aima">[https://aima.cs.berkeley.edu/ Stuart Russell and Peter Norvig, ''Artificial Intelligence: A Modern Approach'', 4th US ed., Parts II, III and V.]</ref> [[Learning]] in people and other organisms is a distinct subject of empirical study. An analogy to human practice does not make a learning algorithm a description of how people learn.
 
-== Learning from data ==
-A learning algorithm maps observed data and assumptions into a model, representation, policy, or decision rule.
+== What the method learns from ==
+In '''supervised learning''', training examples include target values, such as a category label or a measurement. In '''unsupervised learning''', there are no externally supplied targets for the task; a method can look for structure, such as clusters.<ref name="uml" /> In '''self-supervised learning''', the training targets are constructed from the data itself, for example by hiding part of a record and predicting it.<ref name="bert">[https://aclanthology.org/N19-1423/ Jacob Devlin, Ming-Wei Chang, Kenton Lee and Kristina Toutanova (2019), “BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding”, §3.1, Task #1, one example of constructing targets from unlabeled input.]</ref> In '''reinforcement learning''', an agent uses reward feedback from interaction; its actions can also affect what it encounters next.<ref name="rl">[https://mitpress.mit.edu/9780262039246/reinforcement-learning/ Richard S. Sutton and Andrew G. Barto (2018), ''Reinforcement Learning: An Introduction'', 2nd ed., §1.1.]</ref> These terms describe the signals used to learn, not mutually exclusive descriptions of every system.
 
-The learned object can then be used for prediction, classification, generation, control, ranking, clustering, or other tasks.
+Other labels answer different questions. Online learning concerns how observations and updates arrive; representation learning concerns what is learned about how to encode the input. A single system can use several approaches. The resulting model can be used for prediction, classification, generation, control, ranking or other tasks, but the quality measure must fit the task.<ref name="uml" />
 
-== Machine learning and artificial intelligence ==
-Machine learning is a major method family within artificial intelligence, but the terms are not synonyms.
+== Worked example: two rules that fit the same cards ==
+A fictional museum wants to file round cards in a display tray and square cards in an archive tray. The four labeled training cards happen to be two blue circles and two orange squares. A shape rule (circle → display; square → archive) and a color rule (blue → display; orange → archive) both make zero mistakes there. This is an illustration of fit on a finite sample, not a claim about which rule a real system would learn.<ref name="uml" />
 
-Artificial intelligence also includes symbolic reasoning, planning, search, knowledge representation, optimization, and other methods that need not learn from data.
+When shown one orange circle and one blue square during development, the shape rule makes zero mistakes and the color rule makes two. If you look at those cards to select a rule, they have served as a [[Validation set|validation set]]: they helped you choose. Calling them “test” does not make the resulting assessment independent of that choice. Evaluate the chosen rule on fresh cards whose answers did not influence selection or tuning.<ref name="esl">[https://hastie.su.domains/ElemStatLearn/ Trevor Hastie, Robert Tibshirani and Jerome Friedman (2009), ''The Elements of Statistical Learning'', 2nd ed., §§7.1–7.2, especially p. 222 on model selection and assessment, and §7.10.2 on the order of feature selection and evaluation.]</ref>
 
-== Machine learning and biological learning ==
-[[Learning]] in cognitive science concerns changes in biological or cognitive systems through experience.
+{{#mermaid:graph TD;
+ A["Train and select"] --> B["Lock the rule"];
+ B --> C["Score on fresh data"];
+ C --> D{"Use score to tune?"};
+ D -->|No| E["Report score"];
+ D -->|Yes| F["Need fresh test"];
+}}
+'''Reading the diagram:''' Fit on training data, then lock the selected rule before scoring it on untouched examples. If the score affects your next choice, those examples now inform development. For the next assessment, use fresh data that did not influence the revised rule.
 
-Machine learning is computational and mathematical.
+{{Machine learning card sorting case|order=1|set=Training|cards=Two blue circles and two orange squares|count=4|shape=0|color=0|role=Fit or compare candidate rules}}
+{{Machine learning card sorting case|order=2|set=Development|cards=One orange circle and one blue square|count=2|shape=0|color=2|role=Choose a rule}}
+{{#cargo_query:tables=Machine_Learning_Card_Sorting_Case
+ |fields=CaseOrder=Stage,CardSet=Card set,Cards=Cards,CardCount=Cards counted,ShapeErrors=Shape errors,ColorErrors=Color errors,EvidenceRole=Use in this example
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+}}
 
-The fields can inspire one another, but:
+No fresh test result is reported for this example. The second set shows why the two candidate rules differ, not how often either will err in a real collection.
 
-<pre>
-machine learning ≠ biological learning
-</pre>
+== From fit to generalization ==
+[[Generalization (machine learning)|Generalization]] is performance on new examples under specified conditions. Fitting the [[Training set|training set]] is not the same as estimating performance on the intended population. A [[Test set|test set]] can support such an estimate when it has not shaped the model and is suited to the question. An untouched sample can still be unrepresentative; [[Distribution shift|distribution shift]] means the data the model faces need not resemble the development data.<ref name="esl" />
 
-== Generalization ==
-A central goal is [[Generalization (machine learning)|generalization]]: performing well on new examples rather than only reproducing behavior on the training data.
+Model assumptions and [[Inductive bias|inductive bias]] affect which rule is chosen when several fit. A flexible model can [[Overfitting|overfit]] peculiarities of the training data, while an overly restrictive model can underfit even useful patterns. Model class, regularization, optimization, data collection and evaluation design all matter; the training score alone cannot tell you which factor explains a poor result.<ref name="uml" />
 
-Generalization depends on data, model class, optimization, inductive bias, regularization, evaluation design, and the relationship between training and deployment distributions.
+== Semantic relationships ==
+[[Related to::Artificial intelligence]]
+[[Related to::Large language model]]
 
-== Related concepts ==
-[[Inductive bias]], [[Training set]], [[Validation set]], [[Test set]], [[Overfitting]], [[Underfitting]], [[Distribution shift]], [[Probability]], and [[Optimization]] are central neighboring concepts.
+[[Artificial intelligence|Artificial intelligence]] places learning alongside other ways to build intelligent systems. [[Large language model|Large language models]] are one application area for learning from data.
 
-[[Related to::Artificial intelligence|Artificial intelligence]] is the broader field in which machine learning is a major method family; [[Related to::Large language model|Large language model]] is one important modern model class built through machine learning.
+== Knowledge graph ==
+{{#knowledgegraph:nodes=Machine learning|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+{{#ask:
+ [[Related to::Machine learning]]
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic links are recorded in this index.''
+}}
 
 == References ==
-* Shalev-Shwartz & Ben-David, ''Understanding Machine Learning: From Theory to Algorithms''.
-* Hastie, Tibshirani & Friedman, ''The Elements of Statistical Learning''.
-* Bishop, ''Pattern Recognition and Machine Learning''.
-* ACM/standard machine-learning curricula.
+<references />
+* [https://www.microsoft.com/en-us/research/people/cmbishop/prml-book/ Christopher M. Bishop (2006), ''Pattern Recognition and Machine Learning'']. Further reading on probabilistic modeling and pattern recognition.
 
 [[Category:Computer science]]
 [[Category:Mathematics]]

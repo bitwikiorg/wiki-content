@@ -1,24 +1,69 @@
-{{Source status|status=Wave cognitive-bias atlas compiled article|note=LLM in-context learning phenomenon; interpretation requires positional controls.}}
 {{Knowledge object
  |title=Majority-label bias
  |entity_type=Concept
  |domain=Computer science
  |status=Supported
- |provenance=V2 public corpus; comparative cognition wave
+ |provenance=Zhao et al. (2021); Mina et al. (2025)
 }}
-= Majority-label bias =
+
 == Overview ==
-'''Majority-label bias''' is a reported in-context-learning tendency for a language model's predictions to be influenced by the frequency of labels demonstrated in the prompt.
 
-== In-context learning ==
-When demonstrations contain an imbalanced label distribution, models may favor labels that appear more frequently even when that frequency is not relevant to the target item.
+'''Majority-label bias''' is a reported tendency in in-context learning by [[Large language model|language models]] to favor labels that appear more frequently among the prompt demonstrations. If a prompt shows more clips than rings, a model might guess “clip” more often even when the examples were chosen for convenience and their counts tell the reader nothing about the next object. This concerns the distribution ''inside the prompt'', not the fraction of clips in the population of objects the model will classify.<ref name="zhao">Zihao Zhao, Eric Wallace, Shi Feng, Dan Klein, and Sameer Singh (2021). [https://proceedings.mlr.press/v139/zhao21c/zhao21c.pdf#page=4 “Calibrate Before Use: Improving Few-Shot Performance of Language Models.”] ''Proceedings of Machine Learning Research'', 139, 12697–12706, §4 and Figure 4.</ref>
 
-== Measurement caution ==
-Apparent majority-label effects can interact with option order, token properties, task complexity, and prompt format. They should therefore be separated experimentally from [[Positional bias (language model)]].
+== Separating three explanations ==
+
+A majority-label effect predicts a change associated with how often the label appears. A [[Positional bias (language model)|positional effect]] predicts a change associated with where it appears, such as whether it comes last. A third possibility is a pre-existing preference for a label even before demonstrations are supplied. If the most frequent label also comes last, a single result cannot distinguish the first two explanations. The findings are conditional on the task, models and prompts tested, not a claim that every model follows the majority.<ref name="zhao" /><ref name="mina">Mina et al. (2025). [https://aclanthology.org/2025.coling-main.120v2.pdf#page=6 “Cognitive Biases, Task Complexity, and Result Interpretability in Large Language Models.”] ''COLING'', §4.3, Figure 3 and Table 4 (corrected version).</ref>
+
+In one sentiment-classification experiment with GPT-3 2.7B, three positive demonstrations followed by one negative demonstration yielded nearly 90% negative predictions on a balanced validation set. This was a prediction share, not an accuracy figure. It shows why knowing which label is the majority is not enough to predict the direction of the output.<ref name="zhao" />
+
+== Worked example: swap the counts, then swap the order ==
+
+Imagine classifying photos of clips and rings. The same target photos, correct answers, label names and output instructions are used in every condition. Each prompt contains four correctly labeled demonstration photos, selected from a pool separate from the targets. The counts and final positions below describe the ''demonstrations'', not model outputs or target class frequencies.
+
+{{#mermaid:graph TD;
+ A["A: 3 clips, ring last"] -->|Swap counts| B["B: 1 clip, ring last"];
+ B -->|Swap order| D["D: 1 clip, clip last"];
+ D -->|Swap counts| C["C: 3 clips, clip last"];
+}}
+'''Reading the diagram:''' A and B change which label is more frequent while ring stays last. B and D keep the counts fixed but change which label comes last. D and C swap the counts again, this time with clip last. Each prompt has four examples; those not labeled clip are rings.
+
+{{Majority-label bias prompt case|order=1|case=A|clips=3|rings=1|last=Ring}}
+{{Majority-label bias prompt case|order=2|case=B|clips=1|rings=3|last=Ring}}
+{{Majority-label bias prompt case|order=3|case=C|clips=3|rings=1|last=Clip}}
+{{Majority-label bias prompt case|order=4|case=D|clips=1|rings=3|last=Clip}}
+{{#cargo_query:tables=Majority_Label_Bias_Prompt_Case
+ |fields=CaseOrder=Order key,PromptCase=Prompt,Clips=Clip examples,Rings=Ring examples,LastLabel=Last label
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+}}
+
+* Compare '''A with B''' and '''C with D''' for a frequency contrast at each fixed final label.
+* Compare '''A with C''' and '''B with D''' for an order contrast at each fixed count. Within each count, use the same demonstration items and change their order.
+* Repeat with different demonstration selections and orderings within each condition. Changing the counts also changes which examples appear; counterbalancing across runs makes it harder to mistake one especially informative example or one placement for a general frequency effect.
+
+If clip predictions rose with clip frequency in both frequency contrasts, that would be consistent with a prompt frequency effect. If predictions shifted only when the final label changed, they would instead be consistent with an order effect. These are hypothetical signatures, not measured results. A shift in how often “clip” is predicted is not an accuracy gain: correctness must be checked separately against the fixed target answers.
+
+== Semantic relationships ==
+[[Related to::Large language model]]
+[[Related to::Positional bias (language model)]]
+
+The [[Positional bias (language model)|positional bias article]] discusses why where an item appears can matter independently of how often a label appears.
+
+== Knowledge graph ==
+{{#knowledgegraph:nodes=Majority-label bias|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+{{#ask:
+ [[Related to::Majority-label bias]]
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic links are recorded in this index.''
+}}
 
 == References ==
-* Zhao et al., “Calibrate Before Use: Improving Few-Shot Performance of Language Models”, ICML 2021.
-* Mina et al., “Cognitive Biases, Task Complexity, and Result Interpretability in Large Language Models”, COLING 2025.
+<references />
 
 [[Category:Artificial intelligence]]
 [[Category:Cognitive science]]

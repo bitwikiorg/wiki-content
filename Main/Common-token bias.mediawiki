@@ -1,24 +1,62 @@
-{{Source status|status=Wave cognitive-bias atlas compiled article|note=Proposed LLM label-token effect; later work shows positional confounding can occur.}}
 {{Knowledge object
  |title=Common-token bias
  |entity_type=Concept
  |domain=Computer science
  |status=Supported
- |provenance=V2 public corpus; comparative cognition wave
+ |provenance=Zhao et al. (2021), §4 and note 3; Mina et al. (2025), corrected version, §§4.4, 5.2 and 7
 }}
+
 = Common-token bias =
-== Overview ==
-'''Common-token bias''' is a proposed language-model tendency to favor output labels represented by tokens that are more common or otherwise favored by the model's learned distribution.
 
-== Proposed mechanism ==
-In few-shot classification, arbitrary label tokens can carry unequal prior probabilities independent of the intended class semantics.
+'''Common-token bias''' is the hypothesis that a [[Related to::Large language model|language model]] can favor an answer label because the label is frequent in its pretraining data, even when that frequency is irrelevant to the task. A preference for a particular label is an observation; pretraining frequency is one possible explanation. Label order, the number of times a label appears in a prompt, and the order of demonstrations are distinct influences.<ref name="zhao">Tony Z. Zhao et al. (2021), [https://proceedings.mlr.press/v139/zhao21c/zhao21c.pdf#page=4 ''Calibrate Before Use: Improving Few-Shot Performance of Language Models''], ICML, PMLR 139, pp. 12697–12706, §4 and note 3.</ref><ref name="mina">Mario Mina et al. (2025), [https://aclanthology.org/2025.coling-main.120v2.pdf#page=7 ''Cognitive Biases, Task Complexity, and Result Interpretability in Large Language Models''], COLING, corrected version, §§3.2.3, 4.4 (Fig. 4), 5.2 and 7.</ref>
 
-== Interpretability caution ==
-The label is not always a clean explanation. Controlled work has shown that effects previously attributed to common-token bias can instead arise from primacy or recency. The observed prediction pattern and its mechanism must therefore be separated.
+== What the studies found ==
+In Zhao and colleagues' zero-shot evaluation on the balanced 14-class DBPedia validation set, GPT-3 predicted ''book'' 11 times as often as ''artist''. Across class names, the authors reported a correlation of ''r'' = 0.67 between Google Ngram label frequencies and GPT-3's prediction rates. The Ngram counts were a proxy, not a measurement of GPT-3's training data. The correlation does not isolate frequency as the cause.<ref name="zhao" />
+
+Mina and colleagues used a balanced eight-class subset whose labels each fit in one token for the models studied. Under the fixed order, ''Company'' and ''Book'' were favored; after labels were shuffled for each prompt, the ''Company'' preference disappeared while the ''Book'' preference persisted. With no labels displayed, smaller FLOR models favored ''Book'' and ''Nature'', neither the most frequent under the authors' frequency proxies. The authors found evidence of position effects but could neither establish nor rule out a contribution from pretraining frequency in their experiments.<ref name="mina" />
+
+== Example: One answer, three explanations ==
+A fictional museum classifier returns a letter for the same specimen card in four conditions. The categories, Shell and Stone, never change. The letter assigned to Shell and the order in which the letters are displayed change independently. The entries below are predictions from three idealized rules, not results from a model.
+
+{| class="wikitable"
+|+ Predicted output under three rules
+! scope="col" | Shell label
+! scope="col" | First letter
+! scope="col" | Always K
+! scope="col" | Always first
+! scope="col" | Always Shell
+|-
+| K || K || K || K || K
+|-
+| K || M || K || M || K
+|-
+| M || K || K || K || M
+|-
+| M || M || K || M || M
+|}
+
+'''How to read the comparison.''' In the first row, all three rules give K. Across the four rows, constant K follows the letter; K, M, K, M follows display position; and K, K, M, M follows the semantic category. A real result can mix these patterns. A letter preference alone says nothing about its pretraining frequency; the letters here are abstract labels, not claims about how a tokenizer represents them.
+
+{{#mermaid:graph LR;
+  A["Compare outputs"];
+  B["Same letter"];
+  C["First position"];
+  D["Same category"];
+  A --> B;
+  A --> C;
+  A --> D;
+}}
+
+== Related concepts ==
+* [[Related to::Primacy effect]]: an earlier option may be favored.
+* [[Related to::Recency effect]]: a later option or a recent demonstration may be favored.
+
+{{#knowledgegraph:nodes=Common-token bias|properties=Related to|depth=1|width=100%|height=350px}}
+
+The [[Large language model|model]] predicts the label; [[Primacy effect|primacy]] and [[Recency effect|recency]] concern where options or examples appear, not how often a label occurred in pretraining.
 
 == References ==
-* Zhao et al., “Calibrate Before Use: Improving Few-Shot Performance of Language Models”, ICML 2021.
-* Mina et al., “Cognitive Biases, Task Complexity, and Result Interpretability in Large Language Models”, COLING 2025.
+<references />
 
 [[Category:Artificial intelligence]]
 [[Category:Cognitive science]]

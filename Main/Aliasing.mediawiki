@@ -1,0 +1,82 @@
+{{Knowledge object
+ |title=Aliasing
+ |domain=Mathematics, Electronics
+ |provenance=Shannon (1949), sampling representation; MIT Signals and Systems, sampling and undersampling demonstration
+}}
+{{Reading depth|base=Aliasing}}
+
+'''Aliasing''' occurs when distinct patterns become indistinguishable after sampling. In time sampling, a higher-frequency signal can produce the same discrete samples as a lower-frequency one. An apparent slow pattern in the samples may then represent either a real slow input or an unresolved faster one. The loss is caused by the choice of observation grid, not by insufficient computation on an already fixed set of samples.<ref>Alan V. Oppenheim, [https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/lecture-16-sampling/ ''Signals and Systems'', Lecture 16: Sampling], MIT OpenCourseWare.</ref>
+
+== The grid and what may be observed ==
+Sampling at rate <math>f_s</math> makes complex sinusoidal frequencies separated by integer multiples of <math>f_s</math> equivalent on that grid. Real sinusoids additionally have a reflection ambiguity with the appropriate phase. Signals other than tones can have overlapping shifted frequency components after sampling. The [[Related to::Sampling theorem]] describes a restricted class in which the samples allow unique reconstruction.<ref>Claude E. Shannon (1949), [https://doi.org/10.1109/JRPROC.1949.232969 ''Communication in the Presence of Noise''], ''Proceedings of the IRE'' 37:10–21, §II.</ref>
+
+Aliasing does not mean rounding amplitudes or spectral leakage. Quantization changes the amplitudes stored for individual samples. Leakage arises from analyzing a finite, windowed record; a tone need not land exactly on a frequency bin, and its contribution can appear across several bins.<ref>Fredric J. Harris (1978), [https://www.cs.cmu.edu/afs/cs/user/bhiksha/WWW/courses/dsp/spring2013/WWW/schedule/readings/windows_comparison2_harris.pdf On the Use of Windows for Harmonic Analysis with the Discrete Fourier Transform], ''Proceedings of the IEEE'' 66(1), especially §III. DOI: 10.1109/PROC.1978.10837.</ref> By contrast, a longer record on the same grid cannot distinguish signals whose samples are identical at every grid point.
+
+== Worked example: change the sampling rate ==
+Suppose the input is either a 2 Hz or an 8 Hz cosine starting at its maximum. At 10 samples per second, the 8 Hz tone is indistinguishable from the 2 Hz tone because 8 = 10 − 2, and reflecting the cosine's frequency leaves its zero-phase samples unchanged. At 12 samples per second, the same 8 Hz input instead looks like a 4 Hz tone. A genuine 2 Hz input would still appear at 2 Hz. The second recording distinguishes these two candidates if the input is unchanged; it is not a general guarantee that two sampling rates identify an arbitrary signal.
+
+{| class="wikitable"
+|+ Apparent frequency for two modeled inputs
+! scope="col" | Samples per second
+! scope="col" | 8 Hz input appears as (Hz)
+! scope="col" | 2 Hz input appears as (Hz)
+|-
+! scope="row" | 10
+| 2
+| 2
+|-
+! scope="row" | 12
+| 4
+| 2
+|-
+! scope="row" | 14
+| 6
+| 2
+|-
+! scope="row" | 16
+| 8
+| 2
+|-
+! scope="row" | 18
+| 8
+| 2
+|-
+! scope="row" | 20
+| 8
+| 2
+|}
+
+These are predictions for the two cosines starting at their maxima, not instrument measurements. At exactly 16 samples per second, the 8 Hz cosine starting at its maximum produces alternating samples. A different phase can attenuate or even erase those samples, which is why a band-limit strictly below half the rate is the safer reconstruction condition.
+
+{{#mermaid:graph TD;
+ A[Exact aliases] --> Q{Can re-record?};
+ Q -- No --> H[Need other evidence];
+ Q -- Yes --> G[Try a new grid];
+ G --> P{Predictions differ?};
+ P -- Yes --> R[Record and compare];
+ P -- No --> H;
+}}
+
+For specified candidates and an unchanged input, choose a new sampling grid on which their predicted samples differ, then compare a new recording with those predictions. If no such measurement is available, the original record alone cannot select between exact aliases.
+
+== Preventing ambiguity before sampling ==
+For a low-frequency band measured by an analog-to-digital converter, an analog low-pass filter attenuates higher frequencies before sampling, so less unwanted energy folds into the band of interest. Real filters roll off over a range: choosing a sampling rate comfortably above twice the highest wanted frequency leaves room for the transition.<ref>[https://www.analog.com/en/resources/faqs/FAQ_antialiasing_filter.html Why is an input filter necessary when digitizing a baseband signal?], Analog Devices converter documentation.</ref> Filtering already recorded samples cannot distinguish exact aliases. A digital filter applied before a deliberate reduction in sampling rate can prevent new aliasing during that reduction.<ref>[https://www.mathworks.com/help/signal/ref/decimate.html Decimation: decrease sample rate by integer factor], MathWorks Signal Processing Toolbox documentation, Algorithms section.</ref>
+
+Arbitrary real signals confined to a known isolated band can be reconstructed from samples taken below twice the band’s highest frequency if the shifted copies remain separate. In an ideal example, a real signal confined to 21–23 Hz and its negative-frequency mirror produces separate bands at 1–3 Hz and −3 to −1 Hz when sampled at 10 samples per second. At 11 samples per second the two images both occupy −1 to 1 Hz and overlap. For this known band, the higher rate is not safer. If the band is not known in advance, the low-frequency record alone does not identify where it came from.<ref>Rodney G. Vaughan, Neil L. Scott and D. Rod White (1991), [https://courses.media.mit.edu/2022spring/mas836/readings/BandLimited.pdf#page=3 The theory of bandpass sampling], ''IEEE Transactions on Signal Processing'' 39(9), 1973–1984, §II, equations (16)–(17) and figure 4. DOI: 10.1109/78.134430.</ref>
+
+The same principle applies in space. If a camera samples a fine repeating texture too coarsely, the recorded image can contain a broader pattern that was not present in the scene. Smoothing before shrinking an image reduces the risk of creating false stripes; smoothing after the ambiguity has arisen cannot establish which original texture produced them.<ref>[https://visionbook.mit.edu/sampling_and_aliasing.html Image Sampling and Aliasing], ''Foundations of Computer Vision'', chapter 20, MIT.</ref>
+
+In video, exposure duration and frame rate do different jobs: exposure averages incoming light over time, and frame rate sets when those averages are recorded. For example, an ideal uniform exposure lasting one full period of a sinusoidally flickering lamp cancels the brightness variation in every frame, regardless of when the exposure starts. This loss comes from averaging during exposure, not from when the frames are sampled. A steady-looking recording is therefore not proof that the lamp was steady. A longer exposure can suppress some rapid variations before sampling, but it also blurs motion and does not act as an ideal low-pass filter.<ref>Ramesh Raskar, Amit Agrawal and Jack Tumblin (2006), [https://merl.com/publications/docs/TR2006-124.pdf Coded Exposure Photography: Motion Deblurring using Fluttered Shutter], ''ACM Transactions on Graphics'' 25(3), 795–804, especially §3 and figure 5(a). DOI: 10.1145/1141911.1141957.</ref>
+
+Choosing a reconstruction filter is a separate problem. Even if the initial samples do not conflate different inputs, a nonideal filter used to turn those samples back into an image can leave unwanted copies of its spectrum. This is not evidence that the original sampling grid was too coarse.<ref>Don P. Mitchell and Arun N. Netravali (1988), [https://doi.org/10.1145/54852.378514 Reconstruction filters in computer-graphics], ''SIGGRAPH'', pp. 221–228.</ref>
+
+The order of operations also matters inside image-processing models. Zhang's experiments inserted a low-pass filter before subsampling feature maps and found that selected image classifiers responded more consistently to small image shifts. This reduced shift sensitivity in the tested networks, not a guarantee that every model becomes shift-invariant.<ref>Richard Zhang (2019), [https://proceedings.mlr.press/v97/zhang19a.html Making Convolutional Networks Shift-Invariant Again], ''Proceedings of the 36th International Conference on Machine Learning'', pp. 7324–7334.</ref>
+
+== Related concepts ==
+{{#knowledgegraph:nodes=Aliasing|properties=Related to|depth=1|width=100%|height=350px}}
+
+== References ==
+<references />
+
+[[Category:Mathematics]]
+[[Category:Electronics]]

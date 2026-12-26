@@ -1,36 +1,50 @@
-{{Source status|status=Wave 11 compiled article|note=Public concept compiled from the Wave 11 decentralized-systems context.}}
 {{Knowledge object
  |title=Consensus mechanism
  |entity_type=Concept
  |domain=Computer science, Systems science
  |status=Established
- |provenance=V2 public corpus; Wave 11 compiled context
+ |provenance=Lamport (2001); NIST IR 8202 (2018); Castro and Liskov (1999)
 }}
 {{Reading depth|base=Consensus mechanism|current=Core}}
 
 = Consensus mechanism =
 
 == Overview ==
-'''Consensus mechanism''' is a protocol or rule set by which participants in a distributed system establish agreement on a valid shared state or ordered history despite failures, delay, or adversarial behavior within stated assumptions.
+A '''consensus mechanism''' is a protocol by which participants in a [[Distributed system|distributed system]] agree on a decision under stated assumptions about communication and failures. A decision can be a single value; repeated decisions can also establish the order of operations in a shared history.<ref name="lamport2001">Leslie Lamport (2001), [https://www.microsoft.com/en-us/research/wp-content/uploads/2016/12/paxos-simple-Copy.pdf ''Paxos Made Simple''], §§2.1–2.2, 2.4 and 3.</ref>
 
-Blockchain consensus mechanisms determine which transactions or blocks are accepted and how conflicting histories are resolved. Proof-of-work, proof-of-stake, Byzantine-fault-tolerant protocols, and permissioned schemes use different resources and trust assumptions.
+== Agreement and progress ==
+'''Safety''' limits what can be decided. In a common single-value formulation, decisions must not conflict and a decided value must have been proposed. '''Liveness''' concerns whether a decision is eventually reached and learned under the conditions the protocol specifies. A protocol can satisfy its safety requirements during a period when it makes no progress.<ref name="lamport2001" />
 
-Consensus is not simply majority voting. Some protocols use quorums, weighted stake, computational work, rotating proposers, certificates, or multiple phases of communication.
+The two guarantees can rest on different assumptions. For example, Castro and Liskov's practical Byzantine fault-tolerant replication design gives separate arguments for safety and progress. Its safety argument does not require a bound on message timing; its progress guarantee requires an additional timing assumption.<ref>Miguel Castro and Barbara Liskov (1999), [https://static.usenix.org/publications/library/proceedings/osdi99/full_papers/castro/castro_html/node3.html ''Practical Byzantine Fault Tolerance''], OSDI, §3: Service Properties.</ref>
 
-No consensus mechanism provides unconditional agreement. Safety and liveness guarantees depend on the fault threshold, synchrony assumptions, participant set, cryptography, incentives, and implementation.
+== Worked example: overlapping groups ==
+Suppose five fixed members, A–E, make one toy decision. Three distinct members must back a value for it to count as chosen, and each member can back at most one value for this decision. Such a group of three is a ''quorum''. The groups {A, B, C} and {C, D, E} share C. More generally, two groups of three would require six distinct members if they did not overlap, but there are only five. Any two quorums must therefore share at least one member. Under the one-value rule, that shared member cannot back two different choices, so two conflicting values cannot both be chosen.<ref name="lamport2001" />
 
-== Boundaries ==
-* consensus mechanism ≠ majority vote
-* consensus ≠ unanimity
-* consensus ≠ unconditional finality
+{{#mermaid:graph TD;
+    A["A, B, C"];
+    B["C, D, E"];
+    C["Shared: C"];
+    A --> C;
+    B --> C;
+}}
+
+The arrows identify the member shared by these two groups. They are not messages or steps in a protocol. Overlap alone does not show that three members will agree to back any value, that a decision will be learned, or that the one-value rule holds in a different fault model.
+
+== Blockchains ==
+In the [[Blockchain|blockchain]] context, NIST uses ''consensus model'' for agreement on the valid system state.<ref>[https://csrc.nist.gov/glossary/term/consensus_model NIST CSRC Glossary, “Consensus model”], citing NIST IR 8202.</ref> Checking that an individual block follows the rules is distinct from deciding which history to follow when more than one valid history is available. Proof of work and proof of stake are two families of designs; membership rules and guarantees about when a decision is final also vary. Neither the toy quorum rule nor majority voting alone describes all these mechanisms.<ref>Dylan Yaga, Peter Mell, Nik Roby and Karen Scarfone (2018), [https://doi.org/10.6028/NIST.IR.8202 ''Blockchain Technology Overview''], NIST IR 8202, §4: Consensus Models, pp. 18–25; §4.7, p. 27.</ref>
 
 == Related concepts ==
-[[Distributed system]], [[Blockchain]], [[Network]], [[Computer security]], [[Game theory]], and [[Sybil attack]] provide the surrounding context.
+Participants communicate across a [[Network|network]], so a consensus guarantee needs a model of which messages arrive and when. [[Computer security]], [[Game theory]], and [[Sybil attack]] supply related context for the assumptions a system makes about participation and behavior.
+
+* [[Related to::Distributed system]]
+* [[Related to::Blockchain]]
+* [[Related to::Network]]
+
+{{#knowledgegraph:nodes=Consensus mechanism|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
-* NIST IR 8202, ''Blockchain Technology Overview'' (2018).
-* NIST CSRC glossary, “Consensus model”: process to achieve agreement within a distributed system on the valid state.
-* Miguel Castro & Barbara Liskov, “Practical Byzantine Fault Tolerance” (1999), for Byzantine consensus foundations.
+
+<references />
 
 [[Category:Computer science]]
 [[Category:Systems science]]

@@ -1,0 +1,71 @@
+# Property: article-by-article review
+
+Philosophical/formal property rather than legal ownership: characteristic/predicate, universals versus tropes, extension versus meaning, and RDF/OWL property identity versus interpreted extension. Fictional catalogue assertions explicitly distinguish stipulated, entailed and undetermined. No operational schema, sensitive real-world data, legal ownership or validation-engine implementation.
+
+The 69 comparator outcomes preserve ten restrictions byte-for-byte; 30 blank catalog IDs unchanged. Bounded checks do not establish absence. Nine priority exact and one inaccessible. Independent editorial review PASS c98c3fbe1e9968e07bc71d1bed15cfc84d8c531806d3744ccc41701015014f2e binds V2. Prior V1 HOLD preserved: citation-proximity correction only, two source locator phrases and two ref reuses.
+
+## Post-reset acceptance: Property
+
+Private fixture rebuilt after interrupted pre-reset run; exact frozen V2 revalidated, no assumption of prior native pass. Proposed draft-only under the standing scoped owner template authorization; no merge, production, or live mutation. 
+- Exact Main SHA-256 63402bb2d01465bc0eaba7e0c82de1b0035c3209173ab05accdd56ced264f2c8; helper SHA-256 c62a54f808d14de9466a8b91d76a165e94b162e497e1d211eae0817a9529aeee; native canonical revision/page ID 37/13.
+- Native archive SHA-256 11d23535780cb8a578dbe7102a4dee10bc59baf702bc4d8b63d1a267cfe4f9c7; API 0dfa498ff06bdcb12d930a3fd3ef962925a1c37ac68ceed87ee269375801daf6; reader 738ae11dc355e47e0347ec04f756d5ef9759590c5af743076ce79d645c4e64f7; independent native acceptance receipt 2ddc8e247eaed70847b392268cb5566f88dd9e35b938d27386d346641522a78b.
+- Private actual desktop, 390px mobile and no-JavaScript lanes; rendering dimensions: desktop: viewport 1280, whole 1280, table overflow 0 CSS px; scroll proof all visible; mobile: viewport 390, whole 390, table overflow 0 CSS px; scroll proof all visible; nojs: viewport 390, whole 390, table overflow 0 CSS px; scroll proof all visible. Minimum canonical mobile chart label 16.0000 CSS px. Protected layout measurements below, not recertification.
+- Actual typed Ask/RDF and native KnowledgeGraph targets Knowledge graph, Ontology, Relation, Resource Description Framework, Web Ontology Language; scoped incoming Ontology in private fixture only, not production. Native node selection and destination distinct from ordinary Evidence reader route.
+- Native Cargo five owner-scoped catalogue rows with matching foreign row exclusion; Cite nine notes, seventeen active calls and source navigation. Reader-visible chart and explanatory fallback separate from native graph.
+
+Protected Simple and Technical exact original bytes, raw tracker rows unchanged and no substantive recertification. Hidden Source status metadata link and visible canonical Body/shared template route distinguished; Simple one visible body plus one shared return, Technical one shared return. Protected bibliography positions hash-bound and not followed. No new depth content or inherited-link source certification. Preformatted structures measured, not treated as canonical reader content. Layout metrics (private receipt only):
+
+- desktop/Simple: {"protectedViewport":{"viewport":1280,"whole":1280,"overflow":0},"inheritedViewportGap":false,"inheritedPreLayoutGap":false,"protectedPreformatted":[{"sha256":"8635777188dd9248c49ae46079b29cb9a067c216d63451a8f93844f68c094109","client":750,"scroll":750,"overflow":"hidden"}],"protectedNativeChart":false,"protectedChartLabels":[],"protectedChartMeasurements":[],"protectedChartEdges":[],"protectedMath":0,"mathDomElements":0,"mathShape":[]}
+- desktop/Technical: {"protectedViewport":{"viewport":1280,"whole":1280,"overflow":0},"inheritedViewportGap":false,"inheritedPreLayoutGap":false,"protectedPreformatted":[{"sha256":"964acdec61e7d0040425b8ddb69c78efc97c5e3268e536cc658b31afc3ef99da","client":750,"scroll":750,"overflow":"hidden"},{"sha256":"d3b62157bd8253a349f698e017db17904807ab69779a131095795844e47f469c","client":750,"scroll":750,"overflow":"hidden"},{"sha256":"2654d6c73d6fc7cb66326a3be998776480970eaf345535805409bf2260b604f9","client":750,"scroll":750,"overflow":"hidden"},{"sha256":"4522af888bf860be7046baec66a30d33a08425b2d142ed212e198e5b5df0970c","client":750,"scroll":750,"overflow":"hidden"}],"protectedNativeChart":false,"protectedChartLabels":[],"protectedChartMeasurements":[],"protectedChartEdges":[],"protectedMath":0,"mathDomElements":0,"mathShape":[]}
+- mobile/Simple: {"protectedViewport":{"viewport":390,"whole":390,"overflow":0},"inheritedViewportGap":false,"inheritedPreLayoutGap":false,"protectedPreformatted":[{"sha256":"8635777188dd9248c49ae46079b29cb9a067c216d63451a8f93844f68c094109","client":340,"scroll":340,"overflow":"hidden"}],"protectedNativeChart":false,"protectedChartLabels":[],"protectedChartMeasurements":[],"protectedChartEdges":[],"protectedMath":0,"mathDomElements":0,"mathShape":[]}
+- mobile/Technical: {"protectedViewport":{"viewport":390,"whole":390,"overflow":0},"inheritedViewportGap":false,"inheritedPreLayoutGap":false,"protectedPreformatted":[{"sha256":"964acdec61e7d0040425b8ddb69c78efc97c5e3268e536cc658b31afc3ef99da","client":340,"scroll":340,"overflow":"hidden"},{"sha256":"d3b62157bd8253a349f698e017db17904807ab69779a131095795844e47f469c","client":340,"scroll":340,"overflow":"hidden"},{"sha256":"2654d6c73d6fc7cb66326a3be998776480970eaf345535805409bf2260b604f9","client":340,"scroll":340,"overflow":"hidden"},{"sha256":"4522af888bf860be7046baec66a30d33a08425b2d142ed212e198e5b5df0970c","client":340,"scroll":340,"overflow":"hidden"}],"protectedNativeChart":false,"protectedChartLabels":[],"protectedChartMeasurements":[],"protectedChartEdges":[],"protectedMath":0,"mathDomElements":0,"mathShape":[]}
+- nojs/Simple: {"protectedViewport":{"viewport":390,"whole":390,"overflow":0},"inheritedViewportGap":false,"inheritedPreLayoutGap":false,"protectedPreformatted":[{"sha256":"8635777188dd9248c49ae46079b29cb9a067c216d63451a8f93844f68c094109","client":340,"scroll":340,"overflow":"hidden"}],"protectedNativeChart":false,"protectedChartLabels":[],"protectedChartMeasurements":[],"protectedChartEdges":[],"protectedMath":0,"mathDomElements":0,"mathShape":[]}
+- nojs/Technical: {"protectedViewport":{"viewport":390,"whole":390,"overflow":0},"inheritedViewportGap":false,"inheritedPreLayoutGap":false,"protectedPreformatted":[{"sha256":"964acdec61e7d0040425b8ddb69c78efc97c5e3268e536cc658b31afc3ef99da","client":340,"scroll":340,"overflow":"hidden"},{"sha256":"d3b62157bd8253a349f698e017db17904807ab69779a131095795844e47f469c","client":340,"scroll":340,"overflow":"hidden"},{"sha256":"2654d6c73d6fc7cb66326a3be998776480970eaf345535805409bf2260b604f9","client":340,"scroll":340,"overflow":"hidden"},{"sha256":"4522af888bf860be7046baec66a30d33a08425b2d142ed212e198e5b5df0970c","client":340,"scroll":340,"overflow":"hidden"}],"protectedNativeChart":false,"protectedChartLabels":[],"protectedChartMeasurements":[],"protectedChartEdges":[],"protectedMath":0,"mathDomElements":0,"mathShape":[]}
+
+## Supplemental discovery dispositions
+# Property comparator and source boundaries
+
+69 dispositions, ten raw holds byte-identical, 30 blank catalog IDs unchanged; priority nine exact, one inaccessible. Conceptual metaphysical/logical distinctions and abstract W3C semantics only; no executable procedure, security, inference-engine implementation or domain application.
+
+Exact author Main 63402bb2d01465bc0eaba7e0c82de1b0035c3209173ab05accdd56ced264f2c8; 9 active bounded source anchors and 17 calls. Armstrong two chapter/locators within one work; W3C recommendations and OLP exact scoped anchors. Seven historical plain bibliography positions: Core three linked, Simple two, Technical two. Main active RDFS and OWL primer URLs exact identity overlap; Technical OWL2 Direct Semantics title identity, generic RDFS two identical family-only tokens not precise edition, generic OWL one unresolved work attribution, SEP Categories title identity only. Old literals/URLs withheld, no follows or recertification.
+
+## Bibliographic identities and bounds
+
+D. M. Armstrong (1997), A World of States of Affairs, Ch1 Introduction pp1–10. DOI 10.1017/CBO9780511583308.002. Cambridge University Press author summary — https://www.cambridge.org/core/books/abs/world-of-states-of-affairs/introduction/92749EF495564ADB837A33558ABBF62B. direct L469–473, his proposed ontology of particulars bearing properties and relations among particulars, which he treats as universals. Proposal attributable to author, not established consensus.
+
+D. M. Armstrong (1997), A World of States of Affairs, Ch4 Properties II pp47–68, DOI 10.1017/CBO9780511583308.005. CUP author summary — https://www.cambridge.org/core/books/abs/world-of-states-of-affairs/properties-ii/EFBE22B7449C7297A983FDF5DF6F11EA. direct L12–15 discusses rival account of particularized tropes and shared universals, parallel resemblance; no assertion theory proven.
+
+Open Logic Project, forall x: Calgary Ch30 Extensionality — https://forallx.openlogicproject.org/html/Ch30.html. §§30.1–30.5 L69–74,112–141,212–233,259–262. Extension set of objects (one-place), ordered pairs (two-place), extensional representation does not preserve all meaning, same modeled predicates not identity. No source examples about real people reproduced.
+
+W3C 25 Feb2014 Recommendation RDF 1.1 Concepts and Abstract Syntax — https://www.w3.org/TR/rdf11-concepts/. §§1.1–1.2 L56–67. Triple subject/predicate/object, predicate IRI denotes property binary relation, literal values distinct representation. Scope conceptual abstract data model.
+
+W3C 25 Feb2014 Recommendation RDF 1.1 Semantics — https://www.w3.org/TR/rdf11-mt/. §5 L150–171 property object distinct from its IEXT ordered-pair extension and true ground triple membership; §5.2 L195–199 entailment in every satisfying interpretation, not a mandate to materialize inferences; §9 RDFS Interpretations L396–415 class extension and domain/range/subproperty semantic conditions.
+
+W3C 25 Feb2014 RDF Schema 1.1 Recommendation — https://www.w3.org/TR/rdf-schema/. §§3.1/3.2/3.5 L131–153 and L178–187 domain infers subject class, range object class, multiple declared domains/ranges conjunctive; subproperty direction implies inclusion not converse. Nonnormative §4 L215–220 no requirement how application uses semantics.
+
+W3C 11 Dec2012 OWL2 Web Ontology Language Primer Second Edition — https://www.w3.org/TR/owl2-primer/. §2 L129 open-world absence not necessarily false; §3 L144 object property vs data property vs annotation metadata. No executable examples.
+
+W3C 11 Dec2012 OWL2 Web Ontology Language Direct Semantics Second Edition — https://www.w3.org/TR/owl2-direct-semantics/. §1 L81–86 annotations ignored in direct semantics (not generalized to RDF-based semantics); §2.2 L124–139 object property subset object-domain square, data property subset object×data; §2.3.2 Table6 L215–222 symmetric axiom requires reverse pairs; §2.3.6 Table10 L257–269 explicit positive and negative property assertions, and §2.5 L284–288 entailment every satisfying model. No operational schema instructions.
+
+W3C 20 July2017 Shapes Constraint Language (SHACL) — https://www.w3.org/TR/shacl/. abstract L1–2 and §1 L145–147 graph validation versus stipulated shape conditions. The distinct validation outcome depends on assessment rules and optional entailment; no prescription of specific shapes/procedures.
+
+Historical Stanford Encyclopedia of Philosophy Categories entry identity only — token identity only / no locator. Old source URL withheld, no historical source follow or recertification.
+
+Historical generic W3C OWL attribution only — token identity only / no locator. No precise work or edition established; no mapping to exact active anchors.
+
+Historical generic W3C RDF Schema attribution (two identical tokens) — token identity only / no locator. Family identity only, no precise edition or locator stated; distinct from exact active RDF Schema 1.1 anchor, no recertification.
+
+## Language comparisons
+```csv
+comparator,outcome,evidence_url,scope_note
+English Wikipedia,exact,https://en.wikipedia.org/wiki/Property_%28philosophy%29,Actual feature/instantiation and distinction from class/relations; contested metaphysics not presented as universal.
+Spanish Wikipedia,exact,https://es.wikipedia.org/wiki/Propiedad_%28l%C3%B3gica%29,Actual attribute/property logic body; context-specific Bunge and class claims not treated as universal.
+Portuguese Wikipedia,exact,https://pt.wikipedia.org/wiki/Propriedade_(filosofia),"Actual L149–165 distinguishes ontological attributes, predication, intension/extension and relational properties; ownership section excluded"
+French Wikipedia,exact,https://fr.wikipedia.org/wiki/Propri%C3%A9t%C3%A9_(philosophie),"Actual L173–192 distinguishes set extension from property, predicate from ontological fact, intrinsic/extrinsic and relations"
+German Wikipedia,exact,https://de.wikipedia.org/wiki/Eigenschaft,Actual philosophy section distinguishes ontology-dependent accounts and technical attribute uses; no extraneous examples.
+Russian Wikipedia,exact,https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%BE,"Actual Russian via Portuguese interlanguage link53, L198–203 describes universals and nominalism as competing views of properties"
+Chinese Wikipedia,exact,https://zh.wikipedia.org/wiki/%E6%80%A7%E8%B4%A8_(%E5%93%B2%E5%AD%A6),"Actual L160 characterizes property as object's feature, repeatability across particulars and universals issue; simplified broad Platonism/extensionality claims not adopted"
+Cantonese Wikipedia,inaccessible,,"Cantonese direct philosophical title inaccessible, no matching body in scoped search; no Cantonese link displayed in actual Portuguese/Chinese language lists"
+Korean Wikipedia,exact,https://ko.wikipedia.org/wiki/%EC%86%8D%EC%84%B1_(%EC%B2%A0%ED%95%99),"Actual Korean via Portuguese interlanguage link49, L140 describes features, instantiation in multiple objects and universals question; broad class contrast not adopted"
+Japanese Wikipedia,exact,https://ja.wikipedia.org/wiki/%E6%80%A7%E8%B3%AA_(%E5%93%B2%E5%AD%A6),"Actual Japanese via Portuguese interlanguage link47, L362–379 and 443–447 cover feature/instantiation/extension, universals versus tropes, predicate versus property"
+```

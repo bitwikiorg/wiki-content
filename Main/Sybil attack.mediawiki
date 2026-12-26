@@ -11,25 +11,64 @@
 = Sybil attack =
 
 == Overview ==
-'''Sybil attack''' occurs when one adversarial entity creates or controls multiple identities and uses them to gain disproportionate influence in a system that treats those identities as independent participants.
+'''Sybil attack''' is a cybersecurity term for deception in which multiple apparent identities represent a single underlying actor.<ref name="NISTSybil">NIST Computer Security Resource Center. [https://csrc.nist.gov/glossary/term/sybil_attack Sybil Attack]. ''Glossary'' (source attributed to NISTIR 8301).</ref> The term was studied in the context of distributed systems by John Douceur in 2002. Douceur describes the risk that apparent redundancy does not establish that underlying entities are independent.<ref name="Douceur2002">Douceur, John (2002). [https://www.microsoft.com/en-us/research/publication/the-sybil-attack/ The Sybil Attack]. ''Proceedings of the 1st International Workshop on Peer-to-Peer Systems'' (abstract).</ref>
 
-Sybil attacks matter when a protocol relies on the apparent number or diversity of participants for voting, reputation, routing, resource allocation, consensus, moderation, or redundancy.
+== Identity and independence ==
+A named [[Identity|identity]], its underlying [[Entity|entity]], and evidence of independence are distinct concepts. The number of visible identity records is not itself the number of independent participants. Multiple names for one entity can have ordinary legitimate explanations; multiplicity alone does not establish deception, intent or an attack. An unresolved correspondence is unknown, not proof of distinctness or equivalence. The available [[Information|information]] may describe a label without establishing what lies behind it. [[Provenance]] describes the origin of an attribution, while [[Uncertainty|uncertainty]] remains when a correspondence has not been established.
 
-Pseudonymity alone is not a Sybil attack. The attack requires one controlling entity to exploit multiple identities as if they were independent.
+== Worked example: fictional museum catalogue ==
+Four labels in a fictional museum catalogue refer to accession records. Two names are explicitly recorded as aliases of the same exhibit, a third names a different exhibit, and the fourth has no resolved accession record.
 
-Mitigations change the cost or evidentiary basis of identity: trusted certification, scarce-resource commitments, social-graph assumptions, rate limits, deposits, proof-of-personhood schemes, hardware roots, or other admission controls. Each introduces assumptions and tradeoffs.
+{{Sybil attack museum catalogue illustration|order=1|label=Card A|accession=Exhibit I|attribution=Recorded}}
+{{Sybil attack museum catalogue illustration|order=2|label=Card B|accession=Exhibit I|attribution=Recorded alias}}
+{{Sybil attack museum catalogue illustration|order=3|label=Card C|accession=Exhibit II|attribution=Recorded}}
+{{Sybil attack museum catalogue illustration|order=4|label=Card D|accession=Unknown|attribution=Unresolved}}
+{{#cargo_query:
+ |tables=SybilAttackMuseumCatalogueIllustration
+ |fields=CatalogueLabel=Catalogue label,AccessionLabel=Exhibit accession,AttributionLabel=Attribution
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
-== Boundaries ==
-* Sybil attack ≠ pseudonymity
-* multiple accounts ≠ attack unless used to exploit identity multiplicity
-* Sybil resistance ≠ proof of one-human-one-identity in every design
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart LR
+ A["Card A"] -->|record| I["Exhibit I"]
+ B["Card B"] -->|record| I
+ C["Card C"] -->|record| J["Exhibit II"]
+ D["Card D"] -->|unknown| U["Unknown"]
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' Cards A and B have the same recorded accession, Card C has a different accession, and Card D has no resolved accession. The arrows are documentary relationships, not steps in a process.
 
-== Related concepts ==
-[[Identity]], [[Computer security]], [[Distributed system]], [[Reputation system]], [[Governance]], [[Consensus mechanism]], and [[Network]] provide the security context.
+These are stipulated documentary relationships, not actual people, accounts or systems.
+
+Four labels represent at least two known exhibits and at most three if the unresolved label denotes one additional exhibit. Nothing about intent or deception can be inferred from this label count.
+
+== Interpretation and limits ==
+The number of labels does not itself supply [[Evidence|evidence]] of how many independent participants there are. A [[Scientific model|scientific model]] may distinguish labels from the things they describe. The fictional catalogue illustrates that distinction; it is not evidence about any actual system or a test for deception.
+
+== Semantic relationships ==
+* [[Related to::Entity]]
+* [[Related to::Identity]]
+* [[Related to::Information]]
+* [[Related to::Provenance]]
+* [[Related to::Uncertainty]]
+
+{{#knowledgegraph:nodes=Sybil attack|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Sybil attack]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* John R. Douceur, “The Sybil Attack”, IPTPS (2002).
-* Microsoft Research publication record for Douceur's 2002 paper.
-* distributed-systems security literature on identity, admission control, and Sybil resistance.
+<references />
 
 [[Category:Computer science]]

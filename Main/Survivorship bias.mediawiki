@@ -10,23 +10,72 @@
 = Survivorship bias =
 
 == Overview ==
-'''Survivorship bias''' is a [[Selection bias|selection bias]] that arises when a study treats the units still present or observable at the end as if they represented those present at the start. The retained units may be real and measured accurately. The error is using them to answer a question about a different population. A catalog of working old devices, for example, can describe the devices that remain in service but cannot show what fraction of the original devices lasted that long.
+'''Survivorship bias''' is a form of selection bias in which the records that remain observable after a process differ systematically from the population or cohort about which an inference is being made. A description of the retained subset can be accurate for that subset and still misrepresent the original cohort. Historical preservation illustrates this distinction: records may survive unevenly because not all information was registered or preserved in the same way.<ref name="cambridge">''Computational Humanities Research'', [https://www.cambridge.org/core/journals/computational-humanities-research/announcements/call-for-papers/missing-data-in-the-humanities “Missing Data in the Humanities”,] Cambridge University Press, themed issue announcement (2024–2025), opening description.</ref>
 
-== Start with the denominator ==
-Suppose 100 interchangeable modules are installed in January. Twenty fail by December and are removed. Among the 80 originals still installed, 10 now have a warning indicator and 70 have none. The share without a warning among surviving original modules is <math>70/80=87.5\%</math>. The share of the original cohort still running without a warning is <math>70/100=70\%</math>. Neither calculation is false. The first answers a question conditioned on remaining in service; replacing the second with the first erases the failures from the denominator.
+== Population, retained records and missing outcomes ==
+The initial population of interest and the later collection of observable records are distinct. Sampling bias can produce incorrect conclusions about a population when inclusion is selective. A set of collected responses may also fail to represent the population of interest.<ref name="openstax">OpenStax, [https://openstax.org/books/introductory-statistics-2e/pages/1-2-data-sampling-and-variation-in-data-and-sampling ''Introductory Statistics 2e'', §1.2 “Data, Sampling, and Variation in Data and Sampling”,] sampling bias and non-response discussion.</ref> The important distinction here is between a description restricted to the retained records and a claim about the original population based on those records. A difference between them is possible, not inevitable for every characteristic.
 
-Selection can also change an observed relationship, not just a mean or percentage. Brown and colleagues studied mutual-fund performance data truncated by survivorship. Their analysis and numerical examples show how an apparent ability to predict later returns from earlier performance can arise in a survivor sample. The direction and size of the effect depend on which funds leave the sample and why; the finding is not that every apparent pattern in historical returns has this source.<ref>Stephen J. Brown, William Goetzmann, Roger G. Ibbotson and Stephen A. Ross (1992), [https://doi.org/10.1093/rfs/5.4.553 Survivorship Bias in Performance Studies], ''Review of Financial Studies'' 5(4): 553–580.</ref>
+In historical data, longer-lived entities may be more likely to be included than shorter-lived entities. Wand discusses this possibility in the context of historical records of premodern states.<ref name="wand">Wand, T. (2024), [https://cris.uni-muenster.de/portal/en/publication/132473377 “A Bayesian Approach to Survivorship Bias in Historical Data Analysis”,] ''Cliodynamics'' 15(1), 99–106, DOI 10.21237/C7CLIO15163477, author abstract in the University of Münster research registry.</ref> This is an example of selective visibility, not an assertion that every historical observation has the same kind of bias or the same direction of error.
 
-Elton, Gruber and Blake addressed a related measurement problem by following their starting set of funds from the end of 1976 and using the terms of mergers to account for the returns of funds that disappeared as separate entities. A merged fund was not simply a missing row or a zero return. This was an empirical cohort reconstruction, distinct from Brown and colleagues' demonstration of how apparent persistence can arise.<ref name="elton">Edwin J. Elton, Martin J. Gruber and Christopher R. Blake, [https://doi.org/10.1093/rfs/9.4.1097 ''Survivor Bias and Mutual Fund Performance''], ''Review of Financial Studies'' 9(4), 1097–1120 (1996).</ref>
+Absence from a later collection is distinct from a recorded negative outcome. Statistical coverage error concerns omissions or other discrepancies in the population frame; non-response can involve missing information for either entire units or individual characteristics. Both can result in biased estimates under relevant conditions.<ref name="statcan">Statistics Canada (2021), [https://www150.statcan.gc.ca/n1/edu/power-pouvoir/ch6/nse-endae/5214806-eng.htm ''Statistics: Power from Data!'', §3.5.3 “Non-sampling error”,] coverage error and non-response error definitions, modified September 2, 2021.</ref> An absent record gives no direct evidence of a particular outcome unless another record establishes it.
 
-== Retention is an observation process ==
-A useful analysis follows entrants from an explicit start date and records losses, removals, replacements and administrative cutoffs separately. A module confirmed failed is different from a module whose record ends without a known outcome. Reconstruction from old inventories, logs or independent registries can restore missing units or reveal why they disappeared. With incomplete records, the analyst should state which outcomes are known and check how plausible outcomes among the missing units would change the conclusion. A correction based only on the survivors cannot recover arbitrary missing information without additional assumptions.
+== Worked example: fictional museum records ==
+An invented museum register lists four initial exhibit identifiers A–D. A later display list includes A and B. A separate documentary record establishes their outcome labels as Pass, and the outcome for C as Fail. No outcome entry survives for D. Here Pass and Fail are stipulated paper labels, not actual test outcomes.
 
-Restricting a question to currently operating modules may be legitimate, for example when estimating today's service workload. It does not estimate original reliability. The reporting rule should follow the question, not simply whichever denominator a current database happens to supply.
+{{Survivorship bias museum record illustration|order=1|record=A|role=Shown|evidence=Pass|limit=Known}}
+{{Survivorship bias museum record illustration|order=2|record=B|role=Shown|evidence=Pass|limit=Known}}
+{{Survivorship bias museum record illustration|order=3|record=C|role=Absent|evidence=Fail|limit=Known}}
+{{Survivorship bias museum record illustration|order=4|record=D|role=Absent|evidence=Unknown|limit=Missing}}
+{{#cargo_query:
+ |tables=SurvivorshipBiasMuseumRecordIllustration
+ |fields=RecordLabel=Card,RoleLabel=Display,EvidenceLabel=Outcome,LimitLabel=Record
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
-== See also ==
-* [[Regression toward the mean]]
-* [[Simpson's paradox]]
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ O["Initial 4"] -->|category| A["Shown 2"]
+ O -->|category| B["Fail 1"]
+ O -->|category| C["Unknown 1"]
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' The four identifiers divide into two displayed records marked Pass, one absent record with a known Fail label and one absent record with an unknown outcome. The arrows are documentary categories, not a causal or temporal process.
+
+There are three different denominators:
+* Among the two records on the later display list, both are marked Pass (2/2).
+* Among the three records with known outcomes, two are marked Pass (2/3).
+* Of the four initial identifiers, two have an explicit Pass entry (2/4).
+
+The last fraction counts documented passes, not necessarily all passes in the initial register. If the possible outcomes are stipulated to be exclusively Pass and Fail, D could have either label. The fraction of all four with Pass would then be either 2/4 or 3/4. These possibilities are logical consequences of the stipulated records and the binary assumption, not estimates of the missing label. Treating D as a documented failure would confuse the absence of an outcome entry with an outcome. Treating the displayed fraction as the fraction in the initial register would confuse two different populations.
+
+These are fictional documentary records, not actual observations or a tested intervention. They do not establish why any identifier appeared or failed to appear in the display list.
+
+== Interpretation and limits ==
+[[Selection bias|Selection bias]] is the broader issue of selective inclusion. Survivorship bias emphasizes the subset that remains or is observable. [[Regression toward the mean|Regression toward the mean]] concerns a statistical tendency involving extreme observations, while [[Simpson's paradox|Simpson's paradox]] concerns the relation between aggregate and subgroup patterns; neither is synonymous with survivorship bias. [[Cognitive bias|Cognitive bias]] concerns patterns of judgment that can be related to the interpretation of visible evidence, but the selective documentary record itself does not establish any individual cognitive process.
+
+A [[Scientific model|scientific model]] makes distinctions between target populations and observed records explicit. The available [[Evidence|evidence]] may establish only part of the population's characteristics, leaving [[Uncertainty|uncertainty]] about the rest. More records from the same selectively visible subset do not by themselves establish the composition of the unobserved subset.
+
+== Semantic relationships ==
+* [[Related to::Selection bias]]
+* [[Related to::Regression toward the mean]]
+* [[Related to::Simpson's paradox]]
+* [[Related to::Cognitive bias]]
+* [[Related to::Uncertainty]]
+
+{{#knowledgegraph:nodes=Survivorship bias|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Survivorship bias]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
 <references />

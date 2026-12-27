@@ -11,73 +11,66 @@
 = System boundary =
 
 == Overview ==
-A '''system boundary''' is the distinction used to separate a system of interest from its environment for a particular purpose. It determines what an analysis treats as inside the system and what it treats as outside.
+'''System boundary''' is the distinction between a system of interest and its surroundings. It expresses which elements and relationships belong to the selected system and which belong to its wider context.<ref name="SEBoKFundamentals">SEBoK. [https://sebokwiki.org/wiki/Introduction_to_System_Fundamentals Introduction to Systems Engineering Fundamentals].</ref>
 
-A boundary may coincide with a physical edge, but it does not have to. Boundaries can be physical, organizational, informational, temporal, functional, legal, or conceptual.
+== Physical and conceptual boundaries ==
+A boundary may be physically located or analytically stipulated. In the thermodynamic sense, it separates the selected material or region from its surroundings and can coincide with a physical surface or be imagined for the analysis.<ref name="Yan2022">Yan, Claire Yu (2022). [https://pressbooks.bccampus.ca/thermo1/chapter/system-and-surroundings/ 1.2 System and surroundings]. ''Introduction to Engineering Thermodynamics''. BCcampus.</ref>
 
-== Boundary as an analytical choice ==
-Systems thinking emphasizes that boundaries are often selected by an observer for a purpose rather than simply discovered as objective lines.
+A system of interest can also be delimited conceptually. Its surrounding context may still matter through relationships across the boundary; being outside does not mean being unrelated. A different question of interest can change the chosen grouping without implying a physical change in the things described.<ref name="SEBoKFundamentals"/>
 
-A boundary answers questions such as:
+== Worked example: fictional museum catalogue ==
+Two stipulated descriptions of one museum display use different scopes. Objects scope includes the listed exhibit objects only. Display scope also includes captions. The table records whether each entry belongs to each description.
 
-* What counts as part of the system?
-* What belongs to the environment?
-* What crosses between them?
-* Which actors or variables are included?
-* Which time period is being considered?
-* What responsibilities or effects are considered internal?
+{{System boundary catalogue illustration|order=1|entry=Painting|objects=In|display=In}}
+{{System boundary catalogue illustration|order=2|entry=Caption|objects=Out|display=In}}
+{{System boundary catalogue illustration|order=3|entry=Other vase|objects=Out|display=Out}}
+{{System boundary catalogue illustration|order=4|entry=Unassigned item|objects=Unknown|display=Unknown}}
+{{#cargo_query:
+ |tables=SystemBoundaryCatalogueIllustration
+ |fields=EntryLabel=Entry,ObjectsLabel=Objects,DisplayLabel=Display
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
-Changing those answers can change the apparent problem.
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ A["Objects"] -->|includes| C["Painting"]
+ B["Display"] -->|includes| C
+ B -->|includes| D["Caption"]
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' Both descriptions include Painting; Display also includes Caption. The arrows represent the stipulated inclusion of known entries. Exclusion and uncertainty are recorded explicitly in the table, not as arrows.
 
-== System, environment, and interface ==
-A '''system of interest''' is the system being studied or designed.
+The painting belongs to both descriptions; the caption differs by scope. Other vase is stipulated outside both by the fictional record. The unassigned item is unknown in both, not established as outside either.
 
-Its '''environment''' contains external conditions, actors, resources, or systems that can affect it or be affected by it.
+These are fictional catalogue descriptions, not actual museum observations, physical barriers or operational processes.
 
-An '''interface''' is a point or mechanism of interaction across a boundary. Interface and boundary are therefore related but not identical: the boundary distinguishes inside from outside, while an interface describes interaction across that distinction.
+== Related concepts and limits ==
+In discussing a [[Complex system|complex system]], the chosen boundary specifies what is treated as part of the account. A claim about [[Emergence|emergence]] can refer to the selected whole, whereas [[Measurement|measurement]] specifies the quantity within a stated scope. The catalogue illustrates how [[Information|information]] about membership may differ between two descriptions. Missing membership records are not [[Evidence|evidence]] of exclusion. A [[Scientific model|scientific model]] can make its own scope explicit; [[Uncertainty|uncertainty]] about membership is different from recording that an entry falls outside the chosen boundary.
 
-== Examples ==
-A biological cell has a physical membrane, but a biological model may place genes, signaling molecules, neighboring cells, or environmental conditions inside or outside its chosen analytical boundary depending on the question.
+== Semantic relationships ==
+* [[Related to::Complex system]]
+* [[Related to::Emergence]]
+* [[Related to::Measurement]]
+* [[Related to::Information]]
+* [[Related to::Uncertainty]]
 
-A software service can be treated narrowly as application code, or more broadly to include databases, cloud infrastructure, operators, third-party APIs, users, and organizational processes.
+{{#knowledgegraph:nodes=System boundary|properties=Related to|depth=1|width=100%|height=350px}}
 
-For [[Software|software]] reliability or security, changing the boundary can change which dependencies and failure modes are visible.
-
-== Boundary choice changes explanation ==
-Suppose a service fails because an external authentication provider is unavailable.
-
-If the service boundary excludes that provider, the outage may appear to be an external dependency failure.
-
-If the larger product boundary includes the provider relationship, the same event may be treated as an architectural resilience failure.
-
-Neither description is automatically wrong; they answer different questions. The boundary must therefore be made explicit.
-
-== Boundary and causality ==
-[[Causality|Causal explanations]] are sensitive to boundary choice. Factors treated as fixed background conditions in one analysis may become causal variables in another.
-
-This means that statements such as "X caused the failure" should be interpreted relative to what the model includes, what it holds constant, and what alternatives are considered.
-
-== Boundary critique ==
-Critical systems traditions extend boundary analysis beyond technical modeling.
-
-'''Boundary critique''' asks whose perspectives, interests, knowledge, and consequences are included or excluded by a system definition. Werner Ulrich's critical systems heuristics and later work by Midgley and others treat boundary judgments as both practical and normative choices.
-
-This is particularly important in policy, organizations, public systems, and sociotechnical design, where narrow technical boundaries can hide affected groups or externalized costs.
-
-== Systems engineering ==
-Systems engineering standards use related ideas such as the '''system of interest''', interfaces, enabling systems, operational environments, and lifecycle processes.
-
-Engineering boundaries help allocate requirements and responsibilities, but practical systems often interact with other systems in ways that make the boundary change across lifecycle stages or analysis purposes.
-
-== Epistemic notes ==
-System boundaries are necessary abstractions, but they can become misleading if treated as naturally fixed when they were chosen for convenience or purpose. Good systems analysis records the boundary and tests whether conclusions change when important exclusions are reconsidered.
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::System boundary]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* [https://sebokwiki.org/wiki/System_Boundary_%28glossary%29 SEBoK — System Boundary]
-* Peter Checkland, ''Systems Thinking, Systems Practice'', Wiley (1981). ISBN 9780471279112.
-* Gerald Midgley, ''Systemic Intervention: Philosophy, Methodology, and Practice'', Kluwer/Plenum (2000). DOI: 10.1007/978-1-4615-4201-8.
-* Werner Ulrich and Martin Reynolds, "Critical Systems Heuristics: The Idea and Practice of Boundary Critique" (2020). DOI: 10.1007/978-1-4471-7472-1_6.
-* ISO/IEC/IEEE 15288:2023, ''Systems and software engineering — System life cycle processes''.
+<references />
 
 [[Category:Systems science]]
 [[Category:Domain exemplars]]

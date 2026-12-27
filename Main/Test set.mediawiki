@@ -11,49 +11,64 @@
 = Test set =
 
 == Overview ==
-A '''test set''' is held-out data used to estimate a system's performance after training and development choices have been fixed.
+A '''test set''' is a designated subset of data reserved for evaluating a trained model. This is the role described in the Google Machine Learning Glossary.<ref name="GoogleGlossary">Google Developers. [https://developers.google.com/machine-learning/glossary/ Machine Learning Glossary], entry Test set.</ref>
 
-Its purpose is independent evaluation.
+== Roles and evidence ==
+Training, validation and test are different roles assigned to records. The Google glossary's fundamentals entries distinguish training data from validation data used for an initial evaluation.<ref name="GoogleFundamentals">Google Developers. [https://developers.google.com/machine-learning/glossary/fundamentals Machine Learning Glossary: ML Fundamentals], entries Training set and Validation set.</ref> Cornell University's conceptual overview likewise distinguishes the role of withheld records in evaluating a trained model.<ref name="Cornell">Cornell University Center for Advanced Computing. [https://cvw.cac.cornell.edu/AI-overview/machine-learning/ml-concepts Concepts in Machine Learning].</ref> A file title alone does not establish which role the records had. A role designation does not itself establish what happened to the records, whether an evaluation was performed, or what the result was.
 
-== Independence ==
-A test set provides a cleaner performance estimate when its examples, labels, and aggregate results do not influence model fitting or design.
+== Worked example: fictional archive cards ==
+The table below contains four stipulated archive cards, not an actual dataset or model. The file title and declared role are separate documentary fields.
 
-Direct or indirect influence can turn testing into development.
+{{Test set catalogue illustration|order=1|entry=A|name=Notes|role=Training}}
+{{Test set catalogue illustration|order=2|entry=B|name=Notes|role=Validation}}
+{{Test set catalogue illustration|order=3|entry=C|name=Records|role=Test}}
+{{Test set catalogue illustration|order=4|entry=D|name=Test|role=Unclear}}
+{{#cargo_query:
+ |tables=TestSetCatalogueIllustration
+ |fields=EntryLabel=Card,FileLabel=Title,RoleLabel=Role
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
-== Repeated use ==
-Repeatedly checking a public or private test score and changing the system in response can overfit the test set.
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ A["Role"] -->|label| B["Training"]
+ A -->|label| C["Validation"]
+ A -->|label| D["Test"]
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' Three possible role labels occur in the fictional archive; arrows show label relationships, not steps in a workflow. Card D's role remains unclear and is recorded separately in the table.
 
-The dataset may still be called “test”, but functionally it is participating in model selection.
+Cards A and B have the same title, Notes, but different declared roles. Card C has a test role without the word Test in its title. Card D has the title Test but an unclear role. Exactly one of the four cards explicitly records the test role; one does not establish its role. None of these statements establishes that an evaluation occurred.
 
-== Benchmarking ==
-Shared benchmarks often serve as public test sets.
+These are fictional labels, not observations, evaluations, models or actual datasets.
 
-Long-term repeated community optimization can cause benchmark saturation, contamination, or selection effects even when individual model training follows nominal splits.
+== Related concepts and limits ==
+A [[Dataset|dataset]] is the related concept of a collection of data; an assigned role concerns the use described for the records. [[Scientific method|Scientific method]] and [[Scientific model|scientific model]] are broader topics in the interpretation of evidence. Documentary [[Information|information]] about a label is not a [[Measurement|measurement]] of performance. A record may be [[Evidence|evidence]] of what a report states without establishing its accuracy or whether it applies elsewhere. [[Uncertainty|Uncertainty]] remains when a role or result is not independently established.
 
-== Final test is not deployment ==
-A held-out test set estimates performance only under its sampling and task assumptions.
+== Semantic relationships ==
+* [[Related to::Dataset]]
+* [[Related to::Scientific method]]
+* [[Related to::Measurement]]
+* [[Related to::Information]]
+* [[Related to::Uncertainty]]
 
-Real deployment may involve [[Distribution shift]], new subgroups, changed incentives, or different data quality.
+{{#knowledgegraph:nodes=Test set|properties=Related to|depth=1|width=100%|height=350px}}
 
-== Related concepts ==
-[[Training set]], [[Validation set]], [[Generalization (machine learning)]], [[Benchmark contamination]], [[Data leakage (machine learning)]], and [[Evidence]] define the evaluation boundary.
-
-== Final assessment as a procedure ==
-A held-out test set is most informative after the task, metric, data filtering, model architecture, thresholds and hyperparameters have been fixed. After evaluation, the score should be reported with dataset size, subgroup coverage, uncertainty and any known distribution mismatch. A test set is not intrinsically independent simply because a file is named “test.”
-
-== Independence threats ==
-Exact duplicates, related documents, repeated measurements from the same person or leakage through fitted preprocessing can invalidate the split. In language-model evaluations, exposure of public questions or answer patterns during pretraining or repeated benchmark tuning can also compromise independence; see [[Related to::Benchmark contamination|benchmark contamination]].
-
-== If a test set has been used for development ==
-Once repeated test results influence design decisions, the test set serves a validation role in practice. A fresh holdout or a properly designed new evaluation is needed for a genuinely independent performance estimate. Even a clean test estimates only the specified target population, not all future deployments.
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Test set]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* [https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets Google ML Crash Course — Dividing the Original Dataset.]
-* [https://scikit-learn.org/stable/modules/cross_validation.html scikit-learn — Cross-validation and Independent Testing.]
-
-* standard machine-learning evaluation texts.
-* Cawley & Talbot (2010).
-* CMU machine-learning model-selection material emphasizing independent test data.
+<references />
 
 [[Category:Computer science]]
 [[Category:Science]]

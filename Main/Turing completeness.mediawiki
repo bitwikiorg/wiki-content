@@ -11,56 +11,69 @@
 = Turing completeness =
 
 == Overview ==
-'''Turing completeness''' is the property of a computational system being able, in principle, to simulate a universal Turing machine under idealized unbounded resources.
+'''Turing completeness''' is a property of a formal computational model with the expressive power to compute every Turing-computable function, under its stated idealized resource assumptions. It is a statement about the computational power of the model, not the available resources of a particular device.<ref name="LMU">Loyola Marymount University, computer science educational notes. [https://cs.lmu.edu/~ray/notes/cstheories/ ''Computer Science Theories''], bounded definitions of universality and Turing completeness.</ref>
 
-A Turing-complete programming language or machine model can express any Turing-computable computation.
+In section 6 of his 1936–1937 paper, Alan Turing described a single machine capable of computing any computable sequence.<ref name="Turing1936">Turing, A. M. (1936–1937). [https://www.cs.cmu.edu/~15455/resources/Turing1936.pdf#page=12 ''On Computable Numbers, with an Application to the Entscheidungsproblem'']. Proceedings of the London Mathematical Society, Series 2, 42: 230–265, section 6, opening sentence.</ref>
 
-== Expressive power ==
-Turing completeness concerns what computations can be expressed, not how conveniently or efficiently they run.
+== Model and resource assumptions ==
+Computational universality is usually characterized by the class of computations expressible by a model. The mathematical characterization does not depend on a particular physical computer having unlimited storage. In contrast, actual computing devices have finite memory, so the computations they can accommodate are limited by their resources.<ref name="MIT">Terman, C. (2017). [https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c10/c10s1/ ''Computation Structures: 10.1 Annotated Slides'']. MIT OpenCourseWare, Spring 2017, bounded universality, finite-memory and computability statements.</ref> Thus, a formal universality claim and a statement about available resources are not interchangeable.
 
-Very small, strange, or impractical systems can be Turing complete.
+Computability is also distinct from efficiency. Computational complexity addresses the difficulty of computations, whereas computability addresses whether they can be expressed in the model at all. The opening of Hartmanis and Stearns's 1965 paper makes this distinction by identifying differences in difficulty among computable sequences.<ref name="Hartmanis1965">Hartmanis, J.; Stearns, R. E. (1965). [https://www3.risc.jku.at/people/schreine/courses/compcomp/HartmanisStearns1965.pdf#page=2 ''On the Computational Complexity of Algorithms'']. Transactions of the American Mathematical Society 117: 285–306, opening conceptual statements.</ref> Turing completeness does not specify a time or space bound for a calculation.
 
-Useful restricted systems may deliberately not be Turing complete.
+== Decidability and termination ==
+A universal computational model does not make every mathematically definable problem computable. In particular, the general halting problem asks whether an arbitrary computation terminates on its given input; it is not a computable decision problem.<ref name="MIT"/> This is a limit on general decidability, not a claim that no particular termination question can be settled. The expressive power of a model alone does not establish that any particular computation terminates.
 
-== Resource assumptions ==
-Turing-completeness claims normally assume unbounded memory or equivalent idealized resources.
+== Worked example: fictional catalogue ==
+Four invented museum catalogue cards illustrate distinctions among descriptions of formal computational power, resources, termination and missing information. They contain no actual program or computation.
 
-A real physical computer has finite memory and is therefore not literally an unbounded Turing machine.
+{{Turing completeness catalogue illustration|order=1|entry=A|wording=Universal model|kind=Formal claim}}
+{{Turing completeness catalogue illustration|order=2|entry=B|wording=Finite resources|kind=Resource note}}
+{{Turing completeness catalogue illustration|order=3|entry=C|wording=Terminates|kind=Particular claim}}
+{{Turing completeness catalogue illustration|order=4|entry=D|wording=Not recorded|kind=Unknown class}}
+{{#cargo_query:
+ |tables=TuringCompletenessCatalogueIllustration
+ |fields=EntryLabel=Card,WordingLabel=Record,TypeLabel=Kind
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
-The concept classifies the computational model rather than the finite device.
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ A["Catalogue record"] -->|may state| B["Class"]
+ A -->|may state| C["Resources"]
+ A -->|may state| D["Halting"]
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' a record may describe model classification, resources or termination. These are different claims; the diagram does not describe a computational process.
 
-== Universality and simulation ==
-A Turing-complete system can encode and simulate arbitrary Turing machines.
-
-This makes universal interpretation possible.
-
-== Turing completeness and decidability ==
-Turing completeness does not mean every question about programs is decidable.
-
-On the contrary, Turing-complete systems inherit undecidable program-analysis problems such as general halting.
-
-== Turing completeness and complexity ==
-Two systems can be Turing complete while differing dramatically in efficiency.
-
-Therefore:
-
-<pre>
-Turing complete ≠ fast
-Turing complete ≠ practical
-</pre>
-
-== Terminology note ==
-Computability theory also uses “Turing complete” for certain sets/degrees under Turing reducibility.
-
-This article concerns the common computational-system sense.
+Card A records a claim about a formal model, while card B describes limited resources. Card C records a particular termination claim. Card D has no documented model classification. The absence of a class label is not proof that the model is not Turing complete. Nor does any of these catalogue labels, including the universality claim on card A, itself establish a formal result.
 
 == Related concepts ==
-[[Turing machine]], [[Computability]], [[Computational complexity]], and [[Programming language]] locate computational universality within broader computation and language design.
+[[Computability]] concerns which problems can be computed, and [[Turing machine]] supplies a reference model. [[Computational complexity]] concerns the resources needed for computation. [[Formal language]] is related to the mathematical treatment of computational systems, while [[Evidence]] concerns what a stated claim or record actually establishes.
+
+== Semantic relationships ==
+* [[Related to::Computability]]
+* [[Related to::Turing machine]]
+* [[Related to::Computational complexity]]
+* [[Related to::Formal language]]
+* [[Related to::Evidence]]
+
+{{#knowledgegraph:nodes=Turing completeness|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Turing completeness]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* Stanford Encyclopedia of Philosophy, “Turing Machines”, substantive revision 21 May 2025.
-* Stanford Encyclopedia of Philosophy, “The Church–Turing Thesis”, substantive revision 18 December 2023.
-* standard computability and programming-language theory texts on universal simulation and computational completeness.
+<references />
 
 [[Category:Computer science]]
 [[Category:Mathematics]]

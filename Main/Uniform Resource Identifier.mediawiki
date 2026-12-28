@@ -11,23 +11,67 @@
 = Uniform Resource Identifier =
 
 == Overview ==
-A '''Uniform Resource Identifier''' (URI) is a compact identifier for a resource defined according to a URI scheme.
+A '''Uniform Resource Identifier''' ('''URI''') identifies a resource through a character sequence. RFC 3986 defines the resource broadly: it can be abstract or physical, rather than necessarily being a document or an object accessible on a network.<ref name="RFC3986">Tim Berners-Lee, Roy Fielding, Larry Masinter (2005). [https://www.rfc-editor.org/rfc/rfc3986.html ''Uniform Resource Identifier (URI): Generic Syntax'']. RFC 3986, abstract and §§1.1, 1.1.3, 1.2.2.</ref> Identification distinguishes a resource within the scope of the identifier. It does not necessarily describe what the resource is.
 
-URIs provide a general identification mechanism used throughout Web architecture and many non-Web systems. A URI can identify a resource without implying that the resource can be retrieved directly from a network location.
+== Identifier, name and locator ==
+RFC 3986 distinguishes a general URI from the more specific category of Uniform Resource Locator (URL). A URL identifies a resource and also indicates how it may be located. Name-like and locator-like characteristics are not mutually exclusive; an identifier can have both.<ref name="RFC3986"/> A locator's identifying role is distinct from a successful access event.
 
-URLs are commonly used URIs that identify resources through access mechanisms, but the broader URI concept is not limited to locators.
+== Identification, accessibility and identity ==
+The presence of a URI alone does not guarantee access to its resource, and some resources are identified without any intention of accessing them.<ref name="RFC3986"/> A failure to access a resource is therefore not, on its own, proof that its identifier is invalid or that the resource does not exist.
 
-== Boundaries ==
-* URI ≠ network location necessarily
-* URI ≠ domain name
-* identifier ≠ representation
+A further distinction concerns the identity of the resource rather than the textual identity of its URI. In Web architecture, different URI strings may denote the same resource, a relationship known as a URI alias.<ref name="W3C">World Wide Web Consortium (2004). [https://www.w3.org/TR/webarch/ ''Architecture of the World Wide Web, Volume One''], §§2.2–2.3, URI aliases and URI comparisons.</ref> A difference in spelling alone does not establish that two resources are distinct. Nor is an identifier's presence evidence of the accuracy of other claims about its referent.
+
+== Worked example: fictional catalogue ==
+Four fictional museum catalogue cards describe what is documented about abstract identifiers. They contain no actual URI strings or resource addresses and report no real access attempts.
+
+{{Uniform Resource Identifier catalogue illustration|order=1|entry=A|wording=Identifier recorded|kind=Identification}}
+{{Uniform Resource Identifier catalogue illustration|order=2|entry=B|wording=Locator noted|kind=Location label}}
+{{Uniform Resource Identifier catalogue illustration|order=3|entry=C|wording=Access not recorded|kind=Missing record}}
+{{Uniform Resource Identifier catalogue illustration|order=4|entry=D|wording=Identity relation unknown|kind=Unknown relation}}
+{{#cargo_query:
+ |tables=UniformResourceIdentifierCatalogueIllustration
+ |fields=EntryLabel=Card,WordingLabel=Record,TypeLabel=Kind
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
+
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ A["Catalogue card"] -->|may note| B["Identifier"]
+ B -->|may locate| C["Resource"]
+ A -->|may lack| D["Access record"]
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' a catalogue may record an identifier with locator characteristics while lacking access documentation. These relationships are documentary categories, not steps to retrieve a resource.
+
+Card A records an identifier. Card B describes a locator, but that does not report access. Card C has no documented access event, not a confirmed access failure. Card D leaves the relationship between resource identities unspecified. These labels do not themselves establish whether any particular identifier is valid or whether two identifiers denote the same resource.
 
 == Related concepts ==
-[[World Wide Web]], [[Hypertext Transfer Protocol]], [[Identity]], [[Reference]], [[Semantic Web]] provide neighboring concepts.
+The [[World Wide Web]] uses URIs for resource identification. [[Resource Description Framework]] is related to resource descriptions. [[Information]] concerns the content and meaning associated with representations. [[Identity]] concerns what is being referred to, while [[Evidence]] concerns the support for claims about resources.
+
+== Semantic relationships ==
+* [[Related to::World Wide Web]]
+* [[Related to::Resource Description Framework]]
+* [[Related to::Information]]
+* [[Related to::Identity]]
+* [[Related to::Evidence]]
+
+{{#knowledgegraph:nodes=Uniform Resource Identifier|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Uniform Resource Identifier]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* IETF RFC 3986, ''Uniform Resource Identifier (URI): Generic Syntax'' (2005).
-* W3C, ''Architecture of the World Wide Web, Volume One'', Recommendation, 15 December 2004.
+<references />
 
 [[Category:Computer science]]
 [[Category:Technology]]

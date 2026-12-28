@@ -4,17 +4,77 @@
  |domain=Engineering, Electronics
  |provenance=NIST intentional-defect experiments, IRDS metrology roadmap, and IBM wafer inspection studies
 }}
+{{Reading depth|base=Wafer defect inspection|current=Core}}
 
-'''Reading depth:''' [[Wafer defect inspection/Simple|Simple]] · [[Wafer defect inspection/Technical|Technical]]
+= Wafer defect inspection =
 
 == Overview ==
-{{:Wafer defect inspection/Simple}}
+'''Wafer defect inspection''' is the examination of semiconductor wafers for irregularities or deviations from specified characteristics. The objects of inspection vary: a bare wafer may have surface anomalies, whereas a patterned wafer may have features that differ from their specified form. Defect inspection is one part of the broader collection of wafer inspection and quality-assessment methods.<ref name="Advantest">Advantest Semiconductor Lab (2026), Wafer Inspection—A Crucial Step in Semiconductor Manufacturing. [https://www.advantest.com/en/semiconductor-basics/wafer-inspection/ inspection scope, review and electrical test, mask definition].</ref> Published semiconductor research identifies defect inspection as relevant to both development and manufacturing.<ref name="IBM2011">Oliver D. Patterson, Andrew Stamper and Roland Hahn (2011), Automated SEM Offset using programmed defects. [https://research.ibm.com/publications/automated-sem-offset-using-programmed-defects IBM Research bibliographic record, abstract first sentence].</ref>
+
+== Observation and classification ==
+Inspection evidence can relate to the quality of a pattern or to a particular observed irregularity. ASML distinguishes these measurement purposes in its overview of wafer metrology and defect inspection.<ref name="ASML">ASML, Measuring accuracy—Lithography principles. [https://www.asml.com/en/technology/lithography-principles/measuring-accuracy types of metrology and inspection, yield definition].</ref> Finding a candidate anomaly and describing its nature are distinct claims. Research on semiconductor defect metrology includes the classification of defect images, and recognizes that some patterning defects can remain undetected.<ref name="NIST2019">Mark Alexander Henn, Hui Zhou, Richard M. Silver and Bryan M. Barnes (2019), Applications of machine learning at the limits of form-dependent scattering for defect metrology. [https://www.nist.gov/publications/applications-machine-learning-limits-form-dependent-scattering-defect-metrology NIST bibliographic record and abstract opening concepts].</ref> A documentary observation is not automatically a verified classification or a determination of its cause.
+
+A feature's departure from a specification and the failure of an entire unit to conform are also different claims. The NIST/SEMATECH statistical handbook distinguishes individual defects from nonconforming product units: a wafer may contain defects yet meet the specified acceptance criteria at wafer level.<ref name="NISTCounts">NIST/SEMATECH e-Handbook of Statistical Methods, 6.3.3.1 Counts Control Charts. [https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc331.htm Defective items vs individual defects, opening definitions].</ref> The significance of a recorded defect consequently depends on the applicable criterion and the unit being described.
+
+== Related measurement roles ==
+A patterned wafer may be compared with a description of its intended features. A photomask is the pattern-bearing reference in lithography; a record of an irregularity on a wafer does not by itself establish that the mask caused it.<ref name="Advantest"/>
+
+Electrical wafer testing concerns circuit behavior and electrical characteristics, whereas defect inspection in the narrower sense of this page concerns observed irregularities and their characterization. The broader term wafer inspection may include electrical test, so these labels are not mutually exclusive in every document; they represent distinct measurement purposes.<ref name="Advantest"/>
+
+Yield denotes the proportion of functioning chips on a wafer in ASML's introductory account.<ref name="ASML"/> A defect observation count is not such a proportion. Different acceptance criteria can yield different conforming-unit classifications even when a defect record is unchanged; a recorded defect need not make every containing unit nonconforming.<ref name="NISTCounts"/>
+
+== Scope and evidence ==
+An inspection report describes evidence within a particular scope of observation and classification. Failure to observe a defect is not proof of its absence: research explicitly recognizes the possibility of undetected patterning defects.<ref name="NIST2019"/> A report recording no observations within a stated scope is also different from the absence of an inspection record. Interpretation depends on what the report actually documents, rather than assuming complete coverage or classification.
+
+== Worked example: fictional catalogue ==
+Four invented museum cards describe abstract documentary statuses. They do not contain data about real wafers, inspection results, actual acceptance criteria, equipment or manufacturing conditions.
+
+{{Wafer defect inspection catalogue illustration|order=1|entry=A|wording=Anomaly noted|kind=Observation}}
+{{Wafer defect inspection catalogue illustration|order=2|entry=B|wording=Criterion not met|kind=Nonconformity}}
+{{Wafer defect inspection catalogue illustration|order=3|entry=C|wording=None observed|kind=Scoped result}}
+{{Wafer defect inspection catalogue illustration|order=4|entry=D|wording=No inspection record|kind=Unknown}}
+
+{{#cargo_query:
+ |tables=WaferDefectInspectionCatalogueIllustration
+ |fields=EntryLabel=Card,WordingLabel=Record,TypeLabel=Kind
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
+
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ A["Record"] -->|may note| B["Finding"]
+ A -->|may flag| C["Nonconformity"]
+ A -->|may omit| D["Scope"]
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' the existence of an observation, its classification and the scope of a record are separate aspects of documentation.
+
+Card A states that an anomaly was observed, without identifying an acceptance criterion. Card B states a nonconformity against an abstract stipulated criterion, but not the status of an entire wafer. Card C reports no observations of the relevant kind within its stated fictional scope; it does not establish total absence of defects. Card D lacks any inspection record, so its status is unknown rather than zero. None of the four cards supplies an electrical test outcome or a manufacturing yield.
+
+== Related concepts ==
+[[Semiconductor metrology]] is the broader measurement context. [[Photomask]] concerns the pattern reference in lithography. [[Wafer testing]] concerns assessment of electrical characteristics and function. [[Semiconductor manufacturing yield]] concerns the proportion of units meeting a stated definition of successful output. [[Evidence]] distinguishes what an inspection record asserts from what it establishes.
 
 == Semantic relationships ==
-[[Related to::Semiconductor metrology]]
-[[Related to::Photomask]]
-[[Related to::Wafer testing]]
-[[Related to::Semiconductor manufacturing yield]]
+* [[Related to::Semiconductor metrology]]
+* [[Related to::Photomask]]
+* [[Related to::Wafer testing]]
+* [[Related to::Semiconductor manufacturing yield]]
+* [[Related to::Evidence]]
+
+{{#knowledgegraph:nodes=Wafer defect inspection|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Wafer defect inspection]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
 <references />

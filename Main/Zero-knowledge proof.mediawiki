@@ -11,26 +11,80 @@
 = Zero-knowledge proof =
 
 == Overview ==
-'''Zero-knowledge proof''' is a cryptographic proof system in which a prover convinces a verifier that a statement is true while revealing no information beyond what the protocol permits about the witness or secret used to establish that statement.
+'''Zero-knowledge proof''' (ZKP) is a mathematical notion in cryptography concerning a guarantee that a stated proposition can be established without the proof conveying additional knowledge about how its truth is established, within the specified formal definition. In a proof system, the prover is associated with the assertion and the verifier with judging its validity under the rules of the system. The zero-knowledge property concerns information disclosed beyond the statement's validity, within a specified model of what the verifier observes and can distinguish.<ref name="NISTDefinition">NIST CSRC Glossary, Zero-Knowledge Proof. [https://csrc.nist.gov/glossary/term/zero_knowledge_proof NISTIR 8301 term-definition entry].</ref>
 
-Formal zero-knowledge systems are evaluated for completeness, soundness, and a zero-knowledge property. Different protocols are interactive or non-interactive and can rely on different setup, algebraic, or cryptographic assumptions.
+== Historical development ==
+Shafi Goldwasser, Silvio Micali and Charles Rackoff investigated the amount of additional knowledge conveyed by a proof, in contrast to establishing the truth of its proposition. The 1989 journal paper defines zero-knowledge proofs through this distinction.<ref name="GMR1989">S. Goldwasser, S. Micali and C. Rackoff (1989), The Knowledge Complexity of Interactive Proof Systems, SIAM Journal on Computing 18(1), 186–208, DOI 10.1137/0218012. [https://epubs.siam.org/doi/abs/10.1137/0218012 Abstract, opening conceptual definition].</ref> Goldwasser's publication bibliography also records the corresponding preliminary conference paper at STOC in May 1985.<ref name="AuthorBibliography">Shafi Goldwasser, publication bibliography, MIT CSAIL. [https://people.csail.mit.edu/joanne/shafi-pubs.html 1985 conference bibliographic entry].</ref> The subject therefore concerns not just whether a proof is valid, but also what information the proof makes available.
 
-Zero knowledge is a property of a proof protocol, not a synonym for encryption, anonymity, or privacy in the surrounding application. Public metadata, timing, identifiers, and other protocol outputs can still reveal information.
+== Three distinct mathematical properties ==
+'''Completeness''' concerns true assertions: a true assertion is accepted when the specified honest behavior is followed, subject to the system's allowed error. '''Soundness''' concerns false assertions: acceptance of an invalid assertion is excluded or bounded under the required scope, including the designated class of provers. These two properties establish different directions of the validity guarantee. '''Zero knowledge''' is an additional disclosure property; it addresses what information is available in the modeled view, beyond what the assertion itself conveys. A proof that establishes validity is not necessarily zero knowledge, and a description of limited disclosure alone does not establish completeness or soundness.<ref name="ProofProperties">University of California San Diego, CSE208 Advanced Cryptography, Fall 2002, Lecture 3: Zero knowledge proof systems. [https://cseweb.ucsd.edu/classes/fa02/cse208/lec3.html Definition section, conceptual properties].</ref><ref name="ProofArgument">Columbia University, Cryptography course, Spring 2022, Lecture 25 (April 19), lecture summary. [https://www.cs.columbia.edu/~tal/4261/S22/lectures.html Lecture 25 conceptual summary].</ref>
 
-Modern systems use zero-knowledge proofs for privacy-preserving credentials, rollups and succinct verification, authentication, and proving properties of computations without revealing all inputs.
+It is important to distinguish a proof guarantee from an argument guarantee. In the formal terminology of probabilistic proof systems, soundness of a proof is required against the unrestricted prover class, whereas a computationally sound argument has a specified resource-bounded class. This distinction concerns the scope of the mathematical guarantee, not the strength of an unspecified real-world system.<ref name="ProofArgument"/>
 
-== Boundaries ==
-* zero-knowledge proof ≠ encryption
-* zero knowledge ≠ application-level anonymity
-* proof of statement ≠ proof that surrounding data/source is trustworthy
+== Scope of the disclosure claim ==
+Formal treatments distinguish perfect, statistical and computational zero knowledge. The relevant comparison is between the modeled verifier's view and a reference distribution defined from the valid assertion alone. Perfect, statistical and computational versions concern whether those distributions are identical, statistically close, or indistinguishable to the designated computationally bounded observer, respectively. They also distinguish a guarantee about an honest verifier from a guarantee allowing a broader verifier class. The model's assumptions and the observation boundary are part of the property; a claim of zero knowledge therefore cannot be interpreted independently of its precise definition.<ref name="ProofProperties"/>
+
+A related but distinct notion is a zero-knowledge proof of knowledge. Here the assertion concerns knowledge of a witness, meaning information related to a public statement, and the property concerns disclosure of that witness. A zero-knowledge validity proof does not automatically establish an additional knowledge claim unless that is included in its formal guarantee.<ref name="KnowledgeScope">NIST Privacy-Enhancing Cryptography project, Zero-Knowledge Proof (ZKP). [https://csrc.nist.gov/projects/pec/zkproof Conceptual description and proof-of-knowledge distinction].</ref>
+
+Interactive and non-interactive are categories of proof systems distinguished by whether dialogue between the prover and verifier forms part of the proof model. The labels describe the setting, not whether completeness, soundness or zero knowledge has been established; those properties require separate justification.<ref name="InteractionScope">University of California Berkeley, The Structure of Secure Systems, chapter 23, Privacy and zero-knowledge proofs. [https://securitybook.eecs.berkeley.edu/chapters/lec24.html §23.1 interaction distinction].</ref><ref name="ProofProperties"/>
+
+== Boundaries of interpretation ==
+A proof of a formal statement is not a claim about the trustworthiness of unrelated data, the provenance of the statement, or the correctness of assumptions that lie outside its formal meaning. Zero knowledge is also distinct from encryption: encryption concerns transforming data into a form that conceals its meaning, whereas the zero-knowledge property concerns additional knowledge conveyed by evidence for a statement.<ref name="EncryptionScope">NIST CSRC Glossary, Encryption. [https://csrc.nist.gov/glossary/term/encryption Definition].</ref><ref name="GMR1989"/>
+
+A proof property by itself does not establish anonymity, nor a guarantee concerning information outside the modeled view. A public statement already conveys information; proving it without revealing more does not make that statement invisible. Other contextual records may be observable independently of the modeled proof, and their treatment is a separate question. Consequently a glossary definition of zero knowledge cannot establish the privacy of an entire application.<ref name="NISTDefinition"/><ref name="ProofProperties"/>
+
+== Documentary illustration: fictional catalogue ==
+Imagine four entirely fictional catalogue cards about a general claim. Card A marks a statement as supported; card B contains a note asserting its correctness. Card C lists another detail, unrelated to the stated validity claim; card D leaves the context of those records unstated. The cards are labels about documentation and do not demonstrate or constitute a mathematical proof. They distinguish the claim, its stated validity, additional disclosure, and the scope in which the record should be interpreted.
+
+{{Zero-knowledge proof catalogue illustration|order=1|entry=A|wording=Statement supported|kind=Claim}}
+{{Zero-knowledge proof catalogue illustration|order=2|entry=B|wording=Correctness stated|kind=Validity}}
+{{Zero-knowledge proof catalogue illustration|order=3|entry=C|wording=Other detail listed|kind=Disclosure}}
+{{Zero-knowledge proof catalogue illustration|order=4|entry=D|wording=Context unstated|kind=Uncertainty}}
+
+{{#cargo_query:
+ |tables=ZeroKnowledgeProofCatalogueIllustration
+ |fields=EntryLabel=Card,WordingLabel=Record,TypeLabel=Kind
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
+
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ A["Claim"] -->|concerns| B["Validity"]
+ A -->|distinct| C["Disclosure"]
+ A -->|limited by| D["Context"]
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' a claim of validity concerns whether the stated proposition is true; disclosure and context are distinct questions. The arrows represent conceptual relationships between descriptions, not a proof procedure or an exchange of information.
+
+Cards A and B contain statements about a claim, not independently established evidence of a mathematical guarantee. Card C supplies a separate detail, not proof that it was needed to establish validity. Unstated context does not establish that disclosure was absent. The example illustrates documentary distinctions only; nothing has been computed, demonstrated, authenticated or verified cryptographically.
 
 == Related concepts ==
-[[Cryptography]], [[Verification]], [[Public-key cryptography]], [[Decentralized identity]], [[Blockchain]], and [[Attestation]] provide the proof context.
+[[Cryptography]] supplies the wider theoretical field, and [[Verification]] concerns assessment of validity. [[Public-key cryptography]], [[Decentralized identity]], [[Blockchain]] and [[Attestation]] are retained as neighboring concepts from the original article's context, not as recommended applications or guaranteed properties. [[Proof]], [[Information]] and [[Evidence]] distinguish validity, disclosure and support for an assertion.
+
+== Semantic relationships ==
+* [[Related to::Cryptography]]
+* [[Related to::Verification]]
+* [[Related to::Proof]]
+* [[Related to::Information]]
+* [[Related to::Evidence]]
+
+{{#knowledgegraph:nodes=Zero-knowledge proof|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Zero-knowledge proof]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* NIST CSRC glossary, “Zero-Knowledge Proof”, sourced from NIST IR 8301.
-* Shafi Goldwasser, Silvio Micali & Charles Rackoff, “The Knowledge Complexity of Interactive Proof Systems” (1985/1989).
-* NIST IR 8301, ''Blockchain Networks: Token Design and Management Overview'' (2021).
+<references />
 
 [[Category:Computer science]]
 [[Category:Mathematics]]

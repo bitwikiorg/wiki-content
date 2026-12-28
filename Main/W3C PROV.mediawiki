@@ -1,48 +1,86 @@
-'''W3C PROV''' is the World Wide Web Consortium's family of specifications for exchanging structured [[Provenance|provenance]] records. The family separates the conceptual model, representations of the model, and rules for checking the consistency of records. Applications can exchange an account of how an artifact was produced without sharing the same local storage system.<ref name="overview">Paul Groth and Luc Moreau, eds. [https://www.w3.org/TR/prov-overview/ ''PROV-Overview'']. W3C Working Group Note, 30 April 2013.</ref><ref name="dm">Luc Moreau and Paolo Missier, eds. [https://www.w3.org/TR/prov-dm/ ''PROV-DM: The PROV Data Model'']. W3C Recommendation, 30 April 2013.</ref>
+{{Knowledge object
+ |title=W3C PROV
+ |domain=Provenance, Computer science
+ |status=Established
+ |provenance=W3C PROV Recommendations and Working Group Notes
+}}
+{{Reading depth|base=W3C PROV|current=Core}}
 
-== Roles of the specifications ==
-* '''PROV-DM''' defines the representation-independent data model. It distinguishes entities, such as a particular revision of a file; activities, such as a conversion run; and agents, such as the organization responsible for a run. It defines relations for use, generation, attribution, association and derivation, among others.<ref name="dm"/>
-* '''PROV-O''' represents the model as an ontology for the [[Resource Description Framework]]. It supplies classes, properties and patterns for representing provenance as an RDF graph, including qualified relations that carry details about an influence.<ref name="o">Timothy Lebo, Satya Sahoo and Deborah McGuinness, eds. [https://www.w3.org/TR/prov-o/ ''PROV-O: The PROV Ontology'']. W3C Recommendation, 30 April 2013.</ref>
-* '''PROV-N''' specifies a textual notation for writing PROV records. It is distinct from Turtle, a general RDF syntax that can serialize PROV-O graphs. '''PROV-XML''' specifies an XML representation and is published as a Working Group Note.<ref name="n">Luc Moreau and Paolo Missier, eds. [https://www.w3.org/TR/prov-n/ ''PROV-N: The Provenance Notation'']. W3C Recommendation, 30 April 2013.</ref><ref name="overview"/>
-* '''PROV-Constraints''' defines the inferences and consistency checks used in PROV validation. Its requirements cover event ordering and other model relationships; checking that a document conforms to a syntax is a separate operation.<ref name="constraints">James Cheney, Paolo Missier and Luc Moreau, eds. [https://www.w3.org/TR/prov-constraints/ ''Constraints of the PROV Data Model'']. W3C Recommendation, 30 April 2013.</ref>
+= W3C PROV =
 
-== Example: exchange and validation ==
-Suppose a repository exports a cleaned table. The original and cleaned tables are modeled as separate entities; the cleanup run is an activity. The repository can exchange the history as a PROV-O graph. The illustrative Turtle below asserts that the cleaned data is derived from the source, not merely that both tables are associated with the run.<ref name="dm"/><ref name="o"/>
+== Overview ==
+'''W3C PROV''' is a family of World Wide Web Consortium specifications for representing and exchanging information about the origins and history of things. Its purpose is interoperability: records can express a shared conceptual model even when applications store or exchange them differently. The 2013 PROV family includes specifications for the model itself, its representations and consistency constraints.<ref name="Overview">Paul Groth and Luc Moreau, eds. PROV-Overview (2013), W3C Working Group Note. [https://www.w3.org/TR/prov-overview/ Abstract and PROV Family of Documents].</ref>
 
-<pre>
-@prefix prov: <http://www.w3.org/ns/prov#> .
-@prefix ex: <https://example.org/archive/> .
+== Conceptual model ==
+PROV-DM identifies entities, activities and agents. An entity is something identifiable by specified fixed aspects, including an abstract object or a particular version of an artifact. An activity takes place over an interval and interacts with entities. An agent bears a form of responsibility for an activity, entity or another agent's activity.<ref name="DM">Luc Moreau and Paolo Missier, eds. PROV-DM: The PROV Data Model (2013), W3C Recommendation. [https://www.w3.org/TR/prov-dm/ §§2.1.2, 5.1–5.3].</ref> These are roles in a model, not labels that alone prove the history of an object.
 
-ex:source-table a prov:Entity .
-ex:clean-table a prov:Entity ;
-    prov:wasDerivedFrom ex:source-table ;
-    prov:wasGeneratedBy ex:cleanup .
+A usage records the beginning of an activity's use of an entity, whereas generation marks completion of the production of a new entity. Derivation describes an entity resulting from another. A derivation can be asserted directly between entities even if the precise activity, usage and generation are not identified. The PROV model distinguishes derivation from the mere co-occurrence of usage and generation: the underlying chain of usage and generation alone is insufficient without an influence connecting entities.<ref name="DM"/>
 
-ex:cleanup a prov:Activity ;
-    prov:used ex:source-table ;
-    prov:wasAssociatedWith ex:archive .
+Attribution relates an entity to an agent; association concerns an agent's responsibility or role in an activity. Thus, the two relations express different kinds of statements, although an account can include both.<ref name="DM"/>
 
-ex:archive a prov:Agent .
-</pre>
+== Representations ==
+The documents fulfill different roles:
+* PROV-DM is the conceptual data model independent of a particular exchange syntax.<ref name="Overview"/><ref name="DM"/>
+* PROV-O expresses the model as an OWL2 ontology for RDF. The classes and properties represent provenance as a graph.<ref name="O">Timothy Lebo, Satya Sahoo and Deborah McGuinness, eds. PROV-O: The PROV Ontology (2013), W3C Recommendation. [https://www.w3.org/TR/prov-o/ Abstract and qualified influence relations].</ref>
+* PROV-N is a human-readable notation for expressing PROV model instances.<ref name="N">Luc Moreau and Paolo Missier, eds. PROV-N: The Provenance Notation (2013), W3C Recommendation. [https://www.w3.org/TR/prov-n/ Introduction, PROV-N purposes].</ref> Unlike PROV-N, Turtle is a general concrete syntax for RDF graphs; it can represent graphs using the PROV-O vocabulary.<ref name="Turtle">W3C RDF 1.1 Turtle, Recommendation (2014). [https://www.w3.org/TR/turtle/ §1, Introduction].</ref>
+* PROV-XML is a schema for serializing PROV instances as XML. PROV-DM, PROV-O, PROV-N and PROV-Constraints were published as W3C Recommendations in the 2013 family; PROV-XML was published as a Working Group Note rather than a Recommendation.<ref name="XML">W3C PROV-XML: The PROV XML Schema (2013), Working Group Note. [https://www.w3.org/TR/prov-xml/ Abstract and status].</ref><ref name="Overview"/>
 
-To test a concrete contradiction, suppose an importer also records that the source table was generated by a collection run and was derived from the cleaned table. The RDF statements can be syntactically legal, but PROV Constraint 42 would require the source's generation to occur both strictly before and strictly after the cleaned table's generation. That cycle fails PROV validation. The specification does not use timestamps to infer event ordering for these checks.<ref name="constraints"/>
+PROV-O distinguishes a direct relationship from a qualified relation that can carry additional attributes. For example, qualified usage can record when a particular entity was used, rather than merely recording the existence of the usage relation.<ref name="O"/> Qualification adds details about the relationship; it is not equivalent to attribution of an entity or proof of its origin.
 
-<pre>
-ex:collection a prov:Activity .
-ex:source-table prov:wasGeneratedBy ex:collection ;
-    prov:wasDerivedFrom ex:clean-table .
-</pre>
+== Consistency and evidential scope ==
+PROV-Constraints defines validity in terms of consistency of the model, including event ordering and typing. This is not the same as conformance to an exchange syntax.<ref name="Constraints">James Cheney, Paolo Missier and Luc Moreau, eds. Constraints of the PROV Data Model (2013), W3C Recommendation. [https://www.w3.org/TR/prov-constraints/ Validity, event ordering and Constraint 42].</ref> For instance, suppose two distinct entities each have a recorded generation and are asserted to derive from each other. Constraint 42 would require each generation event strictly to precede the other. Such a cycle violates the ordering constraints even if the statements are written in a syntactically valid RDF graph. Timestamp comparisons alone are not used to infer those event-order relations in the constraint check.<ref name="Constraints"/>
 
-=== Qualification and attribution ===
-The example expresses usage as a direct relation. If the source table had a specific role or a recorded time of use, a <code>prov:qualifiedUsage</code> relation can point to a <code>prov:Usage</code> node holding those details. An agent's association with the cleanup activity and attribution of the cleaned entity are different assertions: this minimal graph does not state that the archive was responsible for the entity.<ref name="dm"/><ref name="o"/>
+Consistency is not external verification: a coherent provenance account may be incomplete or inaccurate. It can help assess reliability by documenting asserted relations, but those claims still need independent evidence of the corresponding history.<ref name="Overview"/>
 
-== Scope and limitations ==
-PROV allows an application to record a derivation without identifying the exact activity, generation and usage events, or to include those details when available. Merely using an input in a run that produced an output does not establish a derivation between that input and output. A PROV record can support review and traceability, but independent evidence is needed to establish whether its asserted history is accurate or complete.<ref name="dm"/><ref name="constraints"/>
+== Worked example: fictional catalogue ==
+Four invented museum records distinguish a source, a recorded derivation, an entity reported as consulted and one without a documented origin. The cards are descriptive illustrations, not statements about actual artifacts or real repository history.
 
-== See also ==
-* [[Provenance]] and its [[Provenance/Technical|technical treatment]]
-* [[Resource Description Framework]]
-* [[Web Ontology Language]]
+{{W3C PROV catalogue illustration|order=1|entry=A|wording=Original drawing|kind=Source entity}}
+{{W3C PROV catalogue illustration|order=2|entry=B|wording=Redrawn exhibit|kind=Derived entity}}
+{{W3C PROV catalogue illustration|order=3|entry=C|wording=Reference card|kind=Consulted only}}
+{{W3C PROV catalogue illustration|order=4|entry=D|wording=Unlabelled card|kind=History unknown}}
+
+{{#cargo_query:
+ |tables=W3CPROVCatalogueIllustration
+ |fields=EntryLabel=Card,WordingLabel=Record,TypeLabel=Kind
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
+
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ B["Redrawn exhibit"] -->|derived from| A["Original drawing"]
+ B -->|generated by| C["Redrawing"]
+ C -->|associated with| D["Museum"]
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' card B is asserted to derive from card A, the redrawing is the generating activity, and the museum is an associated agent. The arrows are assertions in the fictional account, not independent confirmation of those events.
+
+Card C is stipulated to have been consulted during the redrawing; the account does not state that its contents influenced the exhibit, so consultation alone does not establish derivation. Card D records no origin, which is not a statement that it has no origin. The diagram does not expressly attribute B to the museum merely by depicting the museum's association with the activity; these are distinct relation types.
+
+== Related concepts ==
+[[Provenance]] is the broader subject of recorded origins and history. [[Resource Description Framework]] provides the graph representation used by PROV-O. [[Web Ontology Language]] supplies the ontology language for PROV-O. [[Evidence]] concerns the difference between an assertion and its support. [[Metadata]] can document context and origin.
+
+== Semantic relationships ==
+* [[Related to::Provenance]]
+* [[Related to::Resource Description Framework]]
+* [[Related to::Web Ontology Language]]
+* [[Related to::Evidence]]
+* [[Related to::Metadata]]
+
+{{#knowledgegraph:nodes=W3C PROV|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::W3C PROV]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
 <references />

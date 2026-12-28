@@ -11,42 +11,65 @@
 = Underfitting =
 
 == Overview ==
-'''Underfitting''' occurs when a learned model fails to capture relevant structure needed for good task performance.
+'''Underfitting''' is inadequate fit in a specified modeling context. In statistical learning, the term describes a model that does not adequately represent relationships present in its training data.<ref name="GoogleUnderfit">Google for Developers. [https://developers.google.com/machine-learning/glossary/fundamentals#underfitting ''Machine Learning Glossary: ML Fundamentals''], entry Underfitting, definition.</ref> The label concerns model adequacy relative to the problem; it does not identify a universal numerical threshold.
 
-An underfit system often performs poorly even on training data and also performs poorly on new data.
+== Training fit and held-out performance ==
+Training error and test error refer to different evidential contexts. A test set is a subset of data reserved for testing a model.<ref name="GoogleTest">Google for Developers. [https://developers.google.com/machine-learning/glossary#test-set ''Machine Learning Glossary''], entry Test set, opening definition.</ref> In Cornell's classifier discussion, a relatively high error on both sets characterizes underfitting.<ref name="Cornell">Cornell University (2018). [https://www.cs.cornell.edu/courses/cs4780/2018sp/lectures/lecturenote11.html ''CS4780: Machine Learning for Intelligent Systems: Model Selection''], conceptual discussion of underfitting and overfitting.</ref> Stanford's statistical learning notes likewise distinguish relatively high training error and typically high test error in underfitting from relatively low training error and high test error in overfitting.<ref name="Stanford">Stanford University. [https://cs229.stanford.edu/main_notes.pdf#page=117 ''CS229 Lecture Notes''], comparative definitions of underfitting and overfitting.</ref> These are characteristic patterns in the stated contexts, not a universal test, a guarantee of cause, or proof based solely on a reported error.
 
-== Causes ==
-Underfitting can result from:
+== Fit and generalization ==
+Generalization concerns a model's ability to make accurate predictions about data it has not previously encountered.<ref name="GoogleGeneral">Google for Developers. [https://developers.google.com/machine-learning/glossary/fundamentals#generalization ''Machine Learning Glossary: ML Fundamentals''], entry Generalization, definition.</ref> Weak generalization is not synonymous with underfitting; overfitting can also involve poor performance on unseen data.<ref name="Cornell"/> A poor held-out result by itself cannot distinguish these two patterns. The distinction concerns which evidence a label describes, not merely whether a single error is large.
 
-* an inadequate hypothesis class;
-* excessive regularization;
-* insufficient optimization;
-* poor features or representation;
-* missing variables;
-* too little training;
-* an objective that does not match the task.
+== Worked example: fictional catalogue ==
+Four invented museum catalogue cards illustrate the scope of fit documentation. They are separate records, not observations of an actual model or data set.
 
-== Capacity ==
-A model can underfit because it is too restricted, but:
+{{Underfitting catalogue illustration|order=1|entry=A|wording=Low fit|kind=Training report}}
+{{Underfitting catalogue illustration|order=2|entry=B|wording=High fit|kind=Held-out report}}
+{{Underfitting catalogue illustration|order=3|entry=C|wording=Fit not recorded|kind=Missing record}}
+{{Underfitting catalogue illustration|order=4|entry=D|wording=Set role unknown|kind=Unknown role}}
+{{#cargo_query:
+ |tables=UnderfittingCatalogueIllustration
+ |fields=EntryLabel=Card,WordingLabel=Record,TypeLabel=Kind
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
-<pre>
-underfitting ≠ small model by definition
-</pre>
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ A["Catalogue card"] -->|may name| B["Fit report"]
+ B -->|role| C["Training"]
+ B -->|role| D["Held-out"]
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' a report may identify a fit label and the role of the data to which it refers. The arrows classify documentary roles, not steps in a modeling workflow.
 
-A large model can underfit when optimization fails or the representation/objective prevents learning relevant structure.
-
-== Bias ==
-In classical bias–variance analysis, strong systematic approximation error is often associated with high bias.
-
-That is a useful model-specific analysis, not the definition of all underfitting.
+Card A describes low reported fit in a training context. Card B describes high reported fit in a held-out context; it is not paired with A. The two cards therefore do not support a joint characterization of underfitting or overfitting. Card C has no recorded fit; card D leaves the data role unspecified. Missing documentation establishes neither high nor low fit.
 
 == Related concepts ==
-[[Overfitting]], [[Generalization (machine learning)]], [[Bias–variance tradeoff]], [[Inductive bias]], and [[Training set]] provide the surrounding fitting context.
+[[Machine learning]] supplies the broader modeling context. [[Overfitting]] is a contrasting concept, while [[Generalization]] concerns unseen data. [[Training set]] identifies a distinct data role. [[Evidence]] concerns the support for conclusions drawn from recorded information.
+
+== Semantic relationships ==
+* [[Related to::Machine learning]]
+* [[Related to::Overfitting]]
+* [[Related to::Generalization]]
+* [[Related to::Training set]]
+* [[Related to::Evidence]]
+
+{{#knowledgegraph:nodes=Underfitting|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Underfitting]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* Hastie, Tibshirani & Friedman.
-* Bishop.
-* Burridge & Tosh (2026).
+<references />
 
 [[Category:Computer science]]
 [[Category:Mathematics]]

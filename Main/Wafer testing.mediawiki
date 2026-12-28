@@ -4,13 +4,80 @@
  |domain=Engineering, Electronics
  |provenance=Keysight wafer parametric testing and FormFactor wafer-acceptance probing
 }}
-<onlyinclude>{{:Wafer testing/Simple}}</onlyinclude>
+{{Reading depth|base=Wafer testing|current=Core}}
 
-'''Reading depth:''' [[Wafer testing/Simple|Simple]] · [[Wafer testing/Technical|Technical]]
+= Wafer testing =
 
-== Relationships ==
-[[Related to::Semiconductor]]
-[[Related to::Integrated circuit]]
-[[Related to::Semiconductor manufacturing yield]]
+== Overview ==
+'''Wafer testing''' is the evaluation of semiconductors while the devices are still part of a wafer. In the electrical sense used here, the evaluation concerns measured electrical characteristics and whether devices satisfy documented functional or other specified requirements. Advantest calls this kind of wafer-stage evaluation wafer or sort test, and distinguishes it from package testing.<ref name="Glossary">Advantest, Investor Relations Glossary. [https://www.advantest.com/en/investors/ir-library/glossary/ Wafer (sort) test, package test, semiconductor test and yield entries].</ref> A 2025 study likewise distinguishes the electrical examination of dies at wafer level from subsequent final testing of packaged circuits.<ref name="Wang2025">Zhenyu Wang et al. (2025), An Efficient Detection Method for Wafer-Test-Induced Defects, Electronics 14(23), 4664. [https://www.mdpi.com/2079-9292/14/23/4664 §1, opening conceptual stage distinction].</ref>
+
+== Parametric and functional evidence ==
+Parametric testing concerns electrical properties of the devices or process under evaluation. Functional testing concerns whether the circuit behaves as specified. Keysight's description explicitly distinguishes those purposes: measuring properties is different from verifying digital logic or analog behavior.<ref name="Keysight">Keysight, Parametric Test Solutions. [https://www.keysight.com/us/en/products/semiconductors/parametric-test-solutions.html FAQ, parametric versus functional testing].</ref> A result concerning one property does not automatically establish that every specified behavior is correct.
+
+FormFactor uses the term wafer acceptance test (WAT) for parametric evaluation in the context of fabrication consistency.<ref name="FormFactor">FormFactor, Parametric Testing—Wafer Acceptance Test. [https://www.formfactor.com/applications/high-volume-test-on-wafer/parametric-test/ opening conceptual definition and purpose].</ref> This usage describes a particular purpose of testing; it is not synonymous with a complete assessment of the functionality of every circuit on the wafer. A wafer-stage test result represents the particular documented evaluation rather than all future test stages.
+
+== Inspection, metrology and test ==
+Semiconductor metrology concerns measurement of features and characteristics. Defect inspection identifies or characterizes irregularities in observed features. Electrical wafer testing concerns electrical behavior and performance. Advantest distinguishes these purposes while using wafer inspection in the broader sense to encompass multiple evaluation methods, including electrical test.<ref name="Inspection">Advantest Semiconductor Lab (2026), Wafer Inspection—A Crucial Step in Semiconductor Manufacturing. [https://www.advantest.com/en/semiconductor-basics/wafer-inspection/ inspection and wafer-level electrical test distinction].</ref> Thus, terminology depends on the source's scope, and an inspection image is not itself a record that a circuit has passed an electrical functional requirement.
+
+Wafer-stage electrical results are likewise not interchangeable with results of tests after packaging. The two stages concern different states of a device and different evidentiary scopes, even where both address functionality.<ref name="Glossary"/><ref name="Wang2025"/>
+
+== Result interpretation and yield ==
+A reported pass or failure describes the outcome relative to the identified test and criterion. It does not establish behavior outside that scope or, by itself, explain why the result occurred. A record without an identified criterion cannot establish what requirement was satisfied.
+
+Advantest defines yield as a percentage of manufactured semiconductors that are not defective.<ref name="Glossary"/> Interpreting such a proportion requires an identified population and definition of a qualifying unit; the count of passing results from different test categories is not automatically a count of distinct qualifying units. A missing result is not a zero or a failure. Likewise, a pass at wafer level does not certify the result of a later package test.
+
+== Worked example: fictional catalogue ==
+Four invented museum cards describe abstract documentary test statuses. They contain no real wafer, circuit, numerical measurements, test settings or actual acceptance criteria.
+
+{{Wafer testing catalogue illustration|order=1|entry=A|wording=Parameter meets criterion|kind=Parametric pass}}
+{{Wafer testing catalogue illustration|order=2|entry=B|wording=Function not met|kind=Functional fail}}
+{{Wafer testing catalogue illustration|order=3|entry=C|wording=Not tested|kind=No result}}
+{{Wafer testing catalogue illustration|order=4|entry=D|wording=Criterion unrecorded|kind=Unknown scope}}
+
+{{#cargo_query:
+ |tables=WaferTestingCatalogueIllustration
+ |fields=EntryLabel=Card,WordingLabel=Record,TypeLabel=Kind
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
+
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ A["Test record"] -->|may state| B["Property"]
+ A -->|may show| C["Function"]
+ A -->|may lack| D["Criterion"]
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' a record may concern a property or a function, and it may omit the criterion by which a result would be interpreted.
+
+Card A stipulates a parametric pass for an abstract property only; it does not identify a functional outcome. Card B stipulates that a functional requirement was not met, but the card does not explain the cause. Card C states no test occurred, so there is no test result to classify as pass or fail. Card D lacks a criterion and cannot be used to infer conformance. The four cards refer to different documentary cases; their statuses cannot be combined to calculate a wafer yield.
+
+== Related concepts ==
+[[Semiconductor]] names the material or device context. [[Integrated circuit]] is one kind of device evaluated at wafer level. [[Semiconductor manufacturing yield]] concerns the proportion of units meeting the definition of acceptable output. [[Wafer defect inspection]] concerns evidence of irregularities in the inspected structure. [[Semiconductor metrology]] provides the broader context of measurement and characterization.
+
+== Semantic relationships ==
+* [[Related to::Semiconductor]]
+* [[Related to::Integrated circuit]]
+* [[Related to::Semiconductor manufacturing yield]]
+* [[Related to::Wafer defect inspection]]
+* [[Related to::Semiconductor metrology]]
+
+{{#knowledgegraph:nodes=Wafer testing|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Wafer testing]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
+
+== References ==
+<references />
+
 [[Category:Engineering]]
 [[Category:Electronics]]

@@ -5,14 +5,78 @@
  |provenance=Analog Devices technical documentation
 }}
 {{DISPLAYTITLE:Voltage regulator}}
-<onlyinclude>{{:Voltage regulator/Simple}}</onlyinclude>
+{{Reading depth|base=Voltage regulator|current=Core}}
 
-''Read: [[Voltage regulator/Simple|Simple]] · [[Voltage regulator/Technical|Technical]]''
+= Voltage regulator =
+
+== Overview ==
+A '''voltage regulator''' is a technology intended to maintain an electrical output near a specified voltage despite changes in the supply or demand for current. The introductory Analog Devices description identifies linear and switching regulators as two broad families.<ref name="AnalogGeneral">Analog Devices (2009). [https://www.analog.com/en/resources/technical-articles/how-voltage-regulator-works.html ''Understanding How a Voltage Regulator Works''], opening conceptual definition and general categories.</ref> Texas Instruments explicitly describes regulation relative to the specified operating range for input voltage and load.<ref name="TIFundamental">Texas Instruments. [https://www.ti.com/lit/an/snva558/snva558.pdf#page=3 ''Linear and Switching Voltage Regulator Fundamental Part 1''], Linear Voltage Regulator Operation, Introduction, conceptual definition.</ref> The specified voltage is a target; it does not imply that a real device behaves as an exact, ideal voltage source under all conditions.
+
+== Linear and switching categories ==
+A linear regulator controls the output through continuous adjustment of a regulating element, rather than operating it as a repeated switch. A switching regulator uses switching as part of its power conversion. Both have the purpose of voltage regulation, though their means of converting or delivering power differ. Semiconductor devices can participate in either family. Feedback describes the conceptual relationship in which information about the output contributes to regulation relative to a reference.<ref name="AnalogGeneral"/> These categories describe broad modes of operation, not guarantees of actual output accuracy or a recommendation for one type of device.
+
+Power dissipation also differs from voltage deviation. Linear regulation can dissipate electrical power, and switching regulation has its own losses; neither label guarantees lossless conversion.<ref name="AnalogGeneral"/> A record that the output is near its target does not, by itself, indicate the power lost within the regulator or its efficiency.
+
+== Conditions and limits of regulation ==
+A supply's input voltage and the load's demand for current identify different aspects of its operating conditions. Line regulation concerns the degree to which the output remains stable in response to input-voltage variation; load regulation concerns how it remains stable under changing load. Texas Instruments treats these as separate specifications, alongside reference accuracy.<ref name="TI">Brett Colteaux, Texas Instruments (2015). [https://www.ti.com/lit/pdf/ssztca7#page=2 ''Identify the Most Accurate Linear Voltage Regulator''], SSZTCA7, pp. 2–3, line regulation, load regulation and reference-accuracy definitions.</ref> They are characteristics evaluated for stated conditions, not promises of exact behavior everywhere.
+
+Analog Devices distinguishes low-dropout linear regulators by their ability to regulate with a small difference between their input and output voltage. The term dropout describes a limit beyond which reduction of the input no longer permits regulation.<ref name="AnalogLDO">Jerome Patoux, Analog Devices. [https://www.analog.com/en/resources/analog-dialogue/articles/low-dropout-regulators.html ''Ask The Applications Engineer—37: Low-Dropout Regulators''], opening conceptual and dropout definitions.</ref> Such a limit illustrates why an output target must be distinguished from actual output.
+
+== Observed behavior ==
+An observed output can differ from its nominal value even when a regulator operates within its specified scope. Reference accuracy and line and load regulation refer to different potential sources of this divergence.<ref name="TI"/> Output variation during changing conditions, ripple and noise are also different aspects of output behavior; Analog Devices lists these alongside voltage and current specifications as distinct parameters.<ref name="AnalogGeneral"/> No single reported voltage establishes a complete characterization of a device.
+
+== Worked example: fictional catalogue ==
+Four invented museum cards distinguish types of voltage-regulator documentation. They contain no real voltages, currents, devices, circuit parameters or measurements.
+
+{{Voltage regulator catalogue illustration|order=1|entry=A|wording=Nominal output|kind=Target only}}
+{{Voltage regulator catalogue illustration|order=2|entry=B|wording=Within stated range|kind=Reported output}}
+{{Voltage regulator catalogue illustration|order=3|entry=C|wording=Outside stated range|kind=Reported output}}
+{{Voltage regulator catalogue illustration|order=4|entry=D|wording=Loss not recorded|kind=Unknown loss}}
+{{#cargo_query:
+ |tables=VoltageRegulatorCatalogueIllustration
+ |fields=EntryLabel=Card,WordingLabel=Record,TypeLabel=Kind
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
+
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ A["Catalogue card"] -->|may state| B["Target"]
+ A -->|may report| C["Output"]
+ A -->|may lack| D["Loss record"]
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' a catalogue can distinguish a target, a report of output and missing information about losses. These are documentary categories, not a circuit or measurement procedure.
+
+Card A records only a target. Cards B and C describe reported output relative to a stipulated range, but no actual values or conditions are supplied. A report outside that range does not establish the cause. Card D leaves power loss undocumented; this is not proof of zero loss. The labels do not establish actual device performance, safety or suitability.
+
+== Related concepts ==
+[[Voltage]] identifies the quantity being regulated. [[Power electronics]] supplies the broader context of electrical power conversion and delivery. [[Semiconductor]] refers to a class of materials used by electronic regulator devices. [[Feedback]] concerns how information about an output relates to its regulation. [[Measurement]] concerns the distinction between a target and an observation.
 
 == Semantic relationships ==
-[[Related to::Power electronics]]
-[[Related to::Semiconductor]]
-[[Related to::Feedback]]
+* [[Related to::Voltage]]
+* [[Related to::Power electronics]]
+* [[Related to::Semiconductor]]
+* [[Related to::Feedback]]
+* [[Related to::Measurement]]
+
+{{#knowledgegraph:nodes=Voltage regulator|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Voltage regulator]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
+
+== References ==
+<references />
+
 [[Category:Electronics]]
 [[Category:Energy]]
 [[Category:Engineering]]

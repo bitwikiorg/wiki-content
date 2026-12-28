@@ -11,141 +11,97 @@
 = Verification =
 
 == Overview ==
-'''Verification''' is the process of checking or confirming, using appropriate evidence or formal procedure, that specified requirements, properties, calculations, implementations, records, or claims are satisfied.
+'''Verification''' concerns evidence that an identified item meets a stated requirement or property. In the International Vocabulary of Metrology (VIM), verification is the provision of objective evidence of conformity to specified requirements. In other domains the same word may refer to a mathematical proof or the confirmation of a documentary relation, but its meaning is bounded by the claim actually established.<ref name="VIMVerification">JCGM, International Vocabulary of Metrology (VIM3), entry 2.44, verification. [https://jcgm.bipm.org/vim/en/2.44.html Entry 2.44 definition and Notes 1 and 5].</ref>
 
-The exact meaning of verification depends on the domain. In systems engineering it usually concerns conformity with specified requirements. In formal methods it can mean mathematically proving that a system satisfies a formal specification. In source checking it can mean confirming that a source exists and actually supports an attributed claim.
+The word ''verified'' therefore does not mean universally true. It describes a relationship between a specified claim, its subject and supporting evidence. The form and scope of that relationship differ among engineering, mathematics, scientific modeling and documentary records.
 
-Verification is therefore not a universal synonym for "true."
+== Engineering verification and validation ==
+The NASA Systems Engineering Handbook glossary defines product verification in relation to specifications and distinguishes product validation as fulfillment of an intended purpose in the context of stakeholder expectations.<ref name="NASA">NASA, Systems Engineering Handbook, Appendix B: Glossary. [https://www.nasa.gov/reference/system-engineering-handbook-appendix/ Glossary, Verification and Validation of a product].</ref> A statement that a product satisfies specified requirements is not the same as a statement that those requirements represent the actual intended use.
 
-== Engineering verification ==
-In systems and software engineering, verification asks whether a product, component, or work product satisfies specified requirements or design characteristics.
+In the VIM, validation is a particular kind of verification: the requirements must also be adequate for the intended use. Not all verification claims meet that additional criterion.<ref name="VIMValidation">JCGM, International Vocabulary of Metrology (VIM3), entry 2.45, validation. [https://jcgm.bipm.org/vim/en/2.45.html Entry 2.45 definition].</ref><ref name="VIMVerification"/> This is a metrological terminology distinction rather than a universal rule about every use of the terms. In engineering usage, the difference between conformity and suitability explains why compliance alone can leave the intended-use question unresolved.
 
-The common shorthand is:
+== Mathematical and software verification ==
+A formal verification claim relates a precisely stated property to a formal representation. For software, formal verification concerns logical establishment of a program's conformity to its specification. The Cornell University course notes distinguish this proof-oriented use from assurance based on testing, whose coverage need not include every possible use.<ref name="Formal">Cornell University, CS 3110, Fall 2008, Lecture 11: Verification. [https://www.cs.cornell.edu/courses/cs3110/2008fa/lectures/lec11.html Lecture 11 opening conceptual distinction].</ref> A finite collection of successful observations does not, merely by its size or success, establish a property covering all unobserved cases. A proof concerning a universal statement and an empirical record concerning particular observations are different kinds of evidence.
 
-<pre>
-verification → "Was it built right?"
-validation   → "Was the right thing built?"
-</pre>
+A formal proof is conditional on the stated mathematical definitions and assumptions and establishes the proposition actually proved. A result about one representation does not automatically extend to a different version, to behavior outside its modeled context or to the adequacy of the specification itself. A system boundary matters because a property defined inside a representation may not describe everything outside it. The separate question of intended-use adequacy remains even if the stated mathematical claim is established.<ref name="Formal"/><ref name="VIMValidation"/>
 
-This shorthand is useful but simplified. Real engineering verification can involve:
-* inspection;
-* analysis;
-* demonstration;
-* test;
-* formal proof;
-* review.
+== Scientific models and empirical evidence ==
+When the subject is a computational representation of a scientific model, conformity to that representation and adequacy of the representation for the empirical phenomenon are different claims. Mathematical agreement within the representation cannot by itself establish that the representation captures nature.
 
-The applicable method depends on what requirement is being verified.
+Oreskes, Shrader-Frechette and Belitz argued in 1994 against the strong interpretation of verification and validation as conclusive proof for numerical models of natural systems. In their account, agreement between observation and prediction supports a model only partially: alternative accounts and incomplete access to physical phenomena leave model evaluation relative and open to revision.<ref name="Oreskes">Oreskes, N., Shrader-Frechette, K., and Belitz, K. (1994). Verification, validation, and confirmation of numerical models in the Earth sciences. Science 263(5147), 641–646. DOI 10.1126/science.263.5147.641. [https://pubmed.ncbi.nlm.nih.gov/17747657/ Authors’ abstract, conceptual argument].</ref> This is an attributed philosophical argument about natural-system models, not a rejection of requirement-conformity judgments or mathematical proofs in other domains.
 
-== Verification and validation ==
-[[Validation]] is closely related but distinct.
+== Verification and uncertainty ==
+In metrology, the VIM notes that measurement uncertainty matters to verification where applicable. Uncertainty characterizes dispersion of quantity values attributed to a measurand based on the information used, and is not itself a finding that the specified requirement is met or unmet.<ref name="VIMVerification"/><ref name="VIMUncertainty">JCGM, International Vocabulary of Metrology (VIM3), entry 2.26, measurement uncertainty. [https://jcgm.bipm.org/vim/en/2.26.html Entry 2.26 definition].</ref>
 
-Verification typically compares something against an explicit specification.
+An evidential conclusion is conditional on the subject, criterion and available information. Missing information about the relevant version or context is a documentary gap; it does not establish a quantitative uncertainty or imply that the subject fails the requirement.
 
-Validation evaluates whether it is suitable or effective for an intended use, target, or application.
+== Documentary verification and provenance ==
+The subject of a source claim can be the existence, identity or attribution of a record rather than the event described in it. In W3C PROV-DM, provenance information concerns the entities, activities and agents connected to the production of information and can inform judgments of quality and trustworthiness.<ref name="PROV">Moreau, L., and Missier, P. (eds.), PROV-DM: The PROV Data Model, W3C Recommendation 30 April 2013. [https://www.w3.org/TR/prov-dm/ Abstract, first conceptual sentence].</ref> An authentic document may establish that a particular statement was recorded, while leaving the statement's accuracy unresolved. The source relation and empirical claim are different.
 
-A system can be verified against its written requirements and still fail validation if the requirements did not capture the real need.
+A related distinction concerns digital record integrity. The NIST CSRC Glossary's definition attributed to FIPS 186-5 describes the assurance of origin and integrity that digital signatures can provide under appropriate conditions.<ref name="DigitalSignature">NIST CSRC Glossary, digital signature, FIPS 186-5 attributed definition. [https://csrc.nist.gov/glossary/term/digital_signature Glossary definition attributed to FIPS 186-5].</ref> Such assurance is about the record's relation to its claimed origin and preservation of data, not the truth of the external-world proposition appearing in the record.
 
-Conversely, a prototype may appear useful in practice while still failing formal verification against a complete specification.
+== Reproducibility and replication ==
+Computational reproducibility and replication are distinct forms of evidential consistency. The 2019 National Academies report defines computational reproducibility in relation to consistent results from the same data, computation and analytical conditions, and replicability in relation to consistency across studies of the same scientific question using separately obtained data.<ref name="Reproducibility">National Academies of Sciences, Engineering, and Medicine. (2019). Reproducibility and Replicability in Science. Chapter 3, Understanding Reproducibility and Replicability. DOI 10.17226/25303. [https://www.nationalacademies.org/read/25303/chapter/6 Conclusion 3-1 definitions].</ref>
 
-== Software verification ==
-Software verification asks whether software satisfies relevant specifications or properties.
+A reproducible result shows a particular kind of consistency. It does not logically establish that the original data or assumptions accurately describe the world, that the interpretation is warranted, or that another empirical study will agree. This is another instance of the distinction between conformity or consistency and scientific adequacy.
 
-Methods include:
-* code review;
-* unit and integration testing;
-* static analysis;
-* model checking;
-* theorem proving;
-* type checking;
-* symbolic execution;
-* runtime assertions.
+== Scope of a verification claim ==
+A claim of verification has an identified subject, an evidential basis and a defined criterion or property. A result for one version or context is not a finding about all versions or contexts. Evidence of a documentary attribution, mathematical proof and evidence of an empirical property answer different questions.
 
-Testing can reveal defects but normally cannot prove the absence of all possible defects.
+BITwiki uses verification as part of its local claim-validation and provenance terminology. The local sense concerns documentary support, scope and attribution; it is not the universal meaning of verification.
 
-Formal methods can prove particular properties relative to a formal model and assumptions.
+== Documentary illustration: fictional catalogue ==
+Four fictional catalogue cards describe information that a verification record might contain. A identifies a stated requirement, B notes that evidence is described, C identifies a stated version, and D records missing version information. These are documentary categories, not results about any actual item, program, system or empirical process.
 
-== Formal verification ==
-'''Formal verification''' uses mathematical methods to establish that a formal model or implementation satisfies a formal specification.
+{{Verification catalogue illustration|order=1|entry=A|wording=Requirement stated|kind=Specification}}
+{{Verification catalogue illustration|order=2|entry=B|wording=Evidence described|kind=Record}}
+{{Verification catalogue illustration|order=3|entry=C|wording=Version stated|kind=Context}}
+{{Verification catalogue illustration|order=4|entry=D|wording=Version absent|kind=Context gap}}
 
-Examples include:
-* model checking finite-state systems;
-* theorem proving;
-* proof assistants;
-* verified compilation;
-* refinement proofs.
+{{#cargo_query:
+ |tables=VerificationCatalogueIllustration
+ |fields=EntryLabel=Card,WordingLabel=Record,TypeLabel=Kind
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
-A formal proof can still fail to guarantee real-world correctness if:
-* the specification is wrong;
-* the model omits important behavior;
-* assumptions about hardware or environment are false;
-* the implementation differs from the verified artifact.
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ A["Claim"] -->|criterion| B["Requirement"]
+ A -->|basis| C["Evidence"]
+ A -->|scope| D["Context"]
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' a verification claim relates to a criterion, an evidential basis and a specified context. The arrows describe documentary relationships, not a procedure or a sequence of operations.
 
-Formal verification therefore shifts, rather than eliminates, questions about [[Validation|validation]] and [[System boundary|system boundary]].
+Card A names a requirement but does not indicate whether it is met. Card B records that evidence is described, not that the evidence is sufficient. Card C identifies a version but proves nothing about its properties. Card D is a gap in the record, not a finding that any version fails. None of the cards establishes an actual verification result.
 
-== Scientific-model verification ==
-In modeling and simulation, verification commonly asks whether the computational model correctly solves or implements the intended mathematical model.
+== Related concepts ==
+[[Validation]] concerns the adequacy of a stated requirement or representation for an intended use. [[System boundary]] concerns the context within which a model is defined. A [[Scientific model]] represents a target; [[Evidence]] relates to a claim's support, and [[Reproducibility]] concerns a form of consistency across reported computational results. The relationships are conceptual, not assertions of entailment.
 
-For example, a fire simulation can be verified for:
-* numerical implementation;
-* conservation equations;
-* convergence;
-* code correctness.
+== Semantic relationships ==
+* [[Related to::Validation]]
+* [[Related to::System boundary]]
+* [[Related to::Scientific model]]
+* [[Related to::Evidence]]
+* [[Related to::Reproducibility]]
 
-That does not establish that the mathematical model accurately represents real fires. That question belongs to model validation.
+{{#knowledgegraph:nodes=Verification|properties=Related to|depth=1|width=100%|height=350px}}
 
-== Source verification ==
-Verification can also apply to sources and records.
-
-A source-verification check may ask:
-* Does the cited source exist?
-* Is it authentic?
-* Does it contain the attributed claim?
-* Is the quoted passage accurate?
-* Is the cited version the relevant one?
-
-This verifies the citation/source relation, not the truth of every claim inside the source.
-
-== Identity and integrity verification ==
-Digital systems may verify:
-* hashes;
-* signatures;
-* certificates;
-* credentials;
-* transaction inclusion;
-* file integrity.
-
-Cryptographic verification can establish mathematical relations such as possession of a key or integrity of signed data.
-
-It cannot automatically establish that a human statement or external-world event encoded in the data is true.
-
-== Verification and reproducibility ==
-[[Reproducibility]] can act as a form of verification for computational work.
-
-Re-running the same code and data can verify that the reported output is reproducible under the stated environment.
-
-It does not by itself validate the scientific interpretation or prove the original inputs were correct.
-
-== Verification evidence ==
-A strong verification record states:
-* what was verified;
-* against which requirement/specification;
-* by which method;
-* on which artifact/version;
-* under which assumptions;
-* with what result.
-
-The label "verified" without this context is weak information.
-
-== BITwiki application ==
-BITwiki uses verification within [[BITwiki:Claim validation]] and [[BITwiki:Provenance]] to check source existence, attribution, transformations, and review history.
-
-That application is one use of the broader concept.
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Verification]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* [https://www.iso.org/obp/ui?_escaped_fragment_=iso%3Astd%3Aiso-iec-ieee%3A29148%3Aed-2%3Av1%3Aen ISO/IEC/IEEE 29148:2018 — verification/validation terminology]
-* [https://www.nasa.gov/reference/system-engineering-handbook-appendix/ NASA Systems Engineering Handbook — Verification and Validation]
-* [https://www.nist.gov/publications/metamorphic-testing-continuum-verification-and-validation-simulation-models NIST — Verification and Validation of Simulation Models]
+<references />
 
 [[Category:Engineering]]
 [[Category:Technology]]

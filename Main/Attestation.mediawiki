@@ -23,13 +23,15 @@ In the IETF's remote-attestation architecture, an attester produces evidence abo
 === Worked example: a library cart record ===
 Suppose a fictional library keeps a signed record saying that a particular book cart passed an inspection. A verified proof can support attribution and integrity, but the library must still ask what evidence supports the inspection claim, whether the issuer was responsible for that kind of inspection and whether the record identifies the right cart. Even a well-supported claim does not decide whether the cart may be lent; the library applies its lending policy separately.<ref name="vc20" />
 
-{{#mermaid:graph TD;
- A[Signed statement] --> B{Proof valid?};
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+ A["Signed<br/>statement"] --> B{"Proof<br/>valid?"};
  B -- No --> C[Do not rely];
- B -- Yes --> D{Evidence fits?};
+ B -- Yes --> D{"Evidence<br/>fits?"};
  D -- No --> C;
  D -- Yes --> E[Apply policy];
-}}
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=16|config.flowchart.rankSpacing=24}}
 
 In the chart, the proof check uses a key the library already trusts as belonging to the named issuer. The evidence check asks whether the evidence concerns the right cart, comes from an issuer responsible for that kind of inspection and is recent enough for the lending decision. A failed check means the statement is insufficient for this decision, not that the claim is false. The library still applies its own lending policy.
 
@@ -39,6 +41,22 @@ Freshness also depends on the question. Suppose the record claims an observation
 * An attestation is a claim, not independent proof that the claim is true.
 * Identifying an issuer is not the same as accepting everything the issuer asserts.
 * A valid proof does not by itself validate the content or grant permission.
+
+== Documentary comparison of attestation concepts ==
+The catalogue distinguishes a statement from the evidential scope of verification, appraisal of evidence, and the separate decision of a relying party. These labels summarize the existing distinctions in What verification establishes and Evidence, appraisal and decision.<ref name="vc20" /><ref name="rats" /> None of these descriptions alone establishes the truth of a claim or grants permission. They identify different conceptual roles, not a verification or authorization procedure.
+
+{{Attestation conceptual catalogue|order=1|entry=Attestation|wording=Statement about a subject|kind=Claim}}
+{{Attestation conceptual catalogue|order=2|entry=Verification|wording=May check origin/integrity|kind=Evidence scope}}
+{{Attestation conceptual catalogue|order=3|entry=Appraisal|wording=Assessment of evidence|kind=Evaluation}}
+{{Attestation conceptual catalogue|order=4|entry=Relying decision|wording=Purpose-specific judgment|kind=Decision}}
+
+{{#cargo_query:
+ |tables=AttestationConceptualCatalogue
+ |fields=EntryLabel=Term,WordingLabel=Meaning,TypeLabel=Role
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == Related concepts ==
 [[Identity]], [[Decentralized identity]], and [[Oracle (blockchain)]] are other settings in which attribution and evidence can affect whether a claim is relied on.

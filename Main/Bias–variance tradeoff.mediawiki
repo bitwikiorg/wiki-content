@@ -36,14 +36,31 @@ High variance indicates sensitivity to finite-sample variation.
 == Same error, different sources ==
 In an invented example at one fixed input, a fresh response is 9 or 11 with equal probability, independently of training. The mean response is 10, and the response variance is 1. One predictor always gives 12: its squared bias is 4 and its prediction variance is 0. A second predictor gives 8 or 12 with equal probability across training samples: its mean is 10, its squared bias is 0, and its prediction variance is 4. With response variance included, the first predictor's expected squared error is 4 + 0 + 1 = 5, and the second's is 0 + 4 + 1 = 5.
 
-{{#mermaid:graph TD;
-  A[Always 12] --> C[Bias squared 4];
-  B[8 or 12] --> D[Variance 4];
-  C --> E[Add shared noise 1];
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+  A["Always<br/>12"] --> C["Bias<br/>squared 4"];
+  B["8 or<br/>12"] --> D["Variance<br/>4"];
+  C --> E["Add shared<br/>noise 1"];
   D --> E;
-  E --> F[Error 5 for each];
-}}
+  E --> F["Error 5<br/>for each"];
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=16|config.flowchart.rankSpacing=24}}
 ''Two predictors can have the same expected squared error for different reasons. The response noise is the same for both.''
+
+=== Error components in the invented example ===
+The following table restates the two predictors above at the same fixed input with a fresh response of 9 or 11, equally likely and independent of training. Bias² is squared prediction bias; Variance is prediction variance; Noise is response variance; Error is expected squared prediction error. The equal totals conceal different contributions.
+
+{{Bias–variance example components|order=1|predictor=Always 12|bias=4|variance=0|noise=1|error=5}}
+{{Bias–variance example components|order=2|predictor=8 or 12|bias=0|variance=4|noise=1|error=5}}
+
+
+{{#cargo_query:
+ |tables=BiasVarianceExampleComponents
+ |fields=CaseLabel=Predictor,BiasSquared=Bias²,PredictionVariance=Variance,ResponseVariance=Noise,ExpectedSquaredError=Error
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == Classical tradeoff ==
 In many classical settings, increasing flexibility can reduce squared bias while increasing prediction variance.<ref name="esl" />

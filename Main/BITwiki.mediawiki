@@ -39,12 +39,14 @@ A revisioned article can explain a claim and cite its source. A semantic asserti
 
 Suppose a fictional display compares the reported lengths of a named tram route in two years. The table rows give each reported length, unit, date, and source. A typed relationship can show that both surveys concern the same named route without establishing that they used the same endpoints. The article explains how the historical maps define the route. Before interpreting a change in length, a reader can check the two map sources for the starting and ending stops.
 
-{{#mermaid:graph TD;
- V[Comparison view] --> R[Survey rows];
- V --> L[Typed relationship];
- R --> A[Article and sources];
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+ V["Comparison<br/>view"] --> R[Survey rows];
+ V --> L["Typed<br/>relationship"];
+ R --> A["Article and<br/>sources"];
  L --> A;
-}}
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=16|config.flowchart.rankSpacing=24}}
 
 The arrows mean “follow to check.” They do not show one form of data creating another. If a reported length needs correction, an authorized revision changes the maintained record; a display of the corrected value is not a separate publication.<ref name="interop" />
 
@@ -53,6 +55,23 @@ A link to an older MediaWiki revision identifies that version of the page source
 == Relationship to BIThub ==
 
 BIThub is the discussion and coordination space, while BITwiki is the maintained reference record. The documented architecture envisages BIThub presenting context from identified BITwiki sources rather than maintaining a competing record of their meaning. It places authorized exchanges between services outside the wiki's Scribunto layer. This describes the design boundary, not a claim that a particular integration or view is running.<ref name="ecosystem" /><ref name="interop" />
+
+== Documentary comparison of knowledge forms ==
+
+The catalogue describes four complementary forms of knowledge representation in the documented architecture. An article, a semantic assertion and a table-shaped record serve distinct roles; a derived view depends on its source records and is not independently established evidence.<ref name="substrate" /><ref name="interop" />
+
+{{BITwiki conceptual catalogue|order=1|entry=Revisioned article|wording=Explanation and citations|kind=Authored record}}
+{{BITwiki conceptual catalogue|order=2|entry=Semantic assertion|wording=Qualified relationship|kind=Relationship record}}
+{{BITwiki conceptual catalogue|order=3|entry=Structured record|wording=Separately identified observation|kind=Tabular record}}
+{{BITwiki conceptual catalogue|order=4|entry=Derived view|wording=Display based on source records|kind=Presentation}}
+
+{{#cargo_query:
+ |tables=BITwikiConceptualCatalogue
+ |fields=EntryLabel=Term,WordingLabel=Meaning,TypeLabel=Role
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == References ==
 <references />

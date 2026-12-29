@@ -34,11 +34,13 @@ For carbonic acid, two constants answer different questions. The intrinsic const
 
 Convert an apparent p''K''<sub>a</sub> only if its denominator is dissolved CO₂ alone, the conditions match, and the applicable ''K''<sub>D</sub> is known; otherwise, do not convert.
 
-{{#mermaid:graph TD;
- Start[Convert apparent pKa] --> Check{"All checks pass?"};
- Check -- Yes --> Hydration[Subtract log10 KD];
- Check -- No --> Stop[Do not convert];
-}}
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ A["Carbonic acid"] -->|intact form| B["Intrinsic"]
+ A -->|combined scope| C["Apparent"]
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' In this carbonic-acid example, intrinsic and apparent descriptions refer to different equilibrium scopes. The arrows distinguish the scope of the descriptions, not a conversion or procedure.
 
 An earlier experiment used ultrafast infrared spectroscopy to track deuterated carbonic acid (D₂CO₃) in heavy water. After correcting the fitted proton-transfer rate for the isotope substitution, the authors used a Marcus free-energy correlation to infer an intrinsic p''K''<sub>a</sub> of 3.45 ± 0.15 for H₂CO₃ in water. The experiment tracked the intermediate; it did not measure the p''K''<sub>a</sub> directly.<ref>Adamczyk, K., et al. (2009), [https://doi.org/10.1126/science.1180060 “Real-time observation of carbonic acid formation in aqueous solution”], ''Science'' 326: 1690–1694.</ref>
 
@@ -67,13 +69,30 @@ In one controlled comparison at 25 °C, the corrected p''K'' of benzoic acid was
 
 Kütt and colleagues built an acetonitrile scale from measured relative acidities linking pairs of acids. A measurement on such a scale gives information about the difference between two p''K''<sub>a</sub> values in that solvent; it does not supply an aqueous p''K''<sub>a</sub> for either acid.<ref>A. Kütt et al. (2006), [https://pubs.acs.org/doi/abs/10.1021/jo060031y “A comprehensive self-consistent spectrophotometric acidity scale of neutral Brønsted acids in acetonitrile”], ''Journal of Organic Chemistry'' 71: 2829–2838, abstract.</ref>
 
-{{#mermaid:graph TD;
- A[Two reported pKa values] --> B[Check solvent and temperature];
- B --> C[Check equilibrium definition and reference scale];
- C --> D[Compare only if the conditions and conventions support it];
-}}
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ A["Reported value"] -->|context| B["Conditions"]
+ A -->|meaning| C["Convention"]
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
 
 '''Reading the diagram:''' checking the solvent is necessary but not sufficient. A number can describe an ion-pair equilibrium or use a different reference scale even when the solvent name agrees.
+
+== Documentary comparison of constant descriptions ==
+The four entries below summarize two separate distinctions already explained above. The value basis distinguishes thermodynamic and conditional descriptions; the state scope distinguishes macroscopic and microscopic descriptions. These are different dimensions, not four mutually exclusive classes. The table contains descriptive labels only, no measured constants or conversion rules.<ref name="acid" /><ref name="standard" /><ref name="sampl6" />
+
+{{Acid dissociation constant conceptual catalogue|order=1|entry=Thermodynamic|wording=Activity basis|kind=Value basis}}
+{{Acid dissociation constant conceptual catalogue|order=2|entry=Conditional|wording=Medium-specific basis|kind=Value basis}}
+{{Acid dissociation constant conceptual catalogue|order=3|entry=Macroscopic|wording=Grouped states|kind=State scope}}
+{{Acid dissociation constant conceptual catalogue|order=4|entry=Microscopic|wording=Specific states|kind=State scope}}
+
+{{#cargo_query:
+ |tables=AcidDissociationConceptualCatalogue
+ |fields=EntryLabel=Description,WordingLabel=Meaning,TypeLabel=Dimension
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == Related concepts ==
 

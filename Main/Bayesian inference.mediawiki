@@ -23,19 +23,37 @@ The posterior describes uncertainty about a hypothesis or parameter after observ
 
 Suppose a toy spinner has one fixed but unknown type. After observing earlier spins, suppose the posterior probability of type A is 3/4 and that of type B is 1/4. A spin lands on blue with probability 3/4 for type A and 1/4 for type B. The probability the spinner is type A is 3/4, but the predicted chance of blue on the next spin is (3/4 × 3/4) + (1/4 × 1/4) = 5/8.
 
-{{#mermaid:graph TD;
- A{Which question?};
- A --> B[Spinner type];
- A --> C[Next color];
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+ A{"Which<br/>question?"};
+ A --> B["Spinner<br/>type"];
+ A --> C["Next<br/>color"];
  B --> D["Type A: 3/4"];
  C --> E["Blue: 5/8"];
-}}
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=16|config.flowchart.rankSpacing=24}}
 
 The same observations support two different probabilities: one about the fixed spinner and one about a new spin.
 
 If the spins are independent given the type, the predicted chance of two blues in a row is (3/4 × (3/4)²) + (1/4 × (1/4)²) = 7/16. Squaring the single-spin prediction gives 25/64 instead. That would treat the two outcomes as independent even after averaging over types, but both spins share the same unknown type.
 
 The calculation follows from the chosen model; it does not show that the model fits the observations. For example, simulate sequences of the same length under the fitted model and compare their longest runs of blue with the longest observed run. This checks a feature of the data used to fit the model, not predictions on new data. A discrepancy can prompt a closer look at assumptions such as independence; it does not establish what caused the difference.<ref>Andrew Gelman, Xiao-Li Meng and Hal Stern (1996), [https://www3.stat.sinica.edu.tw/statistica/j6n4/j6n41/j6n41.htm “Posterior Predictive Assessment of Model Fitness via Realized Discrepancies”], ''Statistica Sinica'' 6: 733–760, §2.</ref>
+
+== Documentary comparison of inference concepts ==
+The catalogue distinguishes the prior and likelihood described in the Overview from the posterior and posterior prediction distinguished above.<ref name="bda3" /> The latter two concern different questions: uncertainty about a hypothesis or parameter and uncertainty about a new observable outcome. Model assumptions remain relevant to both.
+
+{{Bayesian inference conceptual catalogue|order=1|entry=Prior|wording=Uncertainty before the observed data|kind=Starting distribution}}
+{{Bayesian inference conceptual catalogue|order=2|entry=Likelihood|wording=Model relation to observed data|kind=Observation model}}
+{{Bayesian inference conceptual catalogue|order=3|entry=Posterior|wording=Uncertainty about hypotheses or parameters|kind=Updated distribution}}
+{{Bayesian inference conceptual catalogue|order=4|entry=Posterior prediction|wording=Uncertainty about a new observable outcome|kind=Predictive quantity}}
+
+{{#cargo_query:
+ |tables=BayesianInferenceConceptualCatalogue
+ |fields=EntryLabel=Term,WordingLabel=Meaning,TypeLabel=Role
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == Related concepts ==
 For two hypotheses, when the odds and [[Related to::Likelihood ratio|likelihood ratio]] are defined, the likelihood ratio multiplies the prior odds to give the posterior odds. This expresses the update as a comparison of hypotheses rather than a prediction of a new outcome.<ref>Andrew Gelman et al., [https://sites.stat.columbia.edu/gelman/book/BDA3.pdf#page=18 ''Bayesian Data Analysis'', third edition], §1.3, p. 8, equation 1.5.</ref>

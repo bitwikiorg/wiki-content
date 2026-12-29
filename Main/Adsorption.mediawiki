@@ -41,21 +41,39 @@ Gas adsorption is used to infer properties of porous materials, including surfac
 == Measuring gas uptake ==
 Two instruments can observe the same process in different ways. A gravimetric instrument records the change in the sample's apparent mass and accounts for buoyancy. A manometric instrument infers uptake from gas dosed into a calibrated volume minus the gas remaining free at equilibrium, with the free-space estimate checked separately. Neither instrument counts occupied sites directly. Report which method was used, since an error in free volume can look like uptake in the gas balance.<ref name="thommes" />
 
-{{#mermaid:graph TD;
- A[Gas uptake] --> G[Gravimetric];
- A --> P[Manometric];
- G --> M[Mass change];
- P --> V[Gas balance];
- M --> B[Correct buoyancy];
- V --> F[Use free volume];
- B --> R[Report uptake];
- F --> R;
-}}
-''Figure: the two methods infer uptake from different measurements. One corrects an apparent mass, the other reconciles a gas balance. Neither directly counts molecules at the interface.''
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ A["Gas uptake"] --> G["Gravimetry"]
+ A --> P["Manometry"]
+ G --> M["Mass record"]
+ P --> V["Gas record"]
+ M --> B["Mass context"]
+ V --> F["Volume context"]
+ B --> R["Reported uptake"]
+ F --> R
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' gravimetric and manometric descriptions associate uptake with different recorded observables and their respective measurement contexts. Both concern an inferred uptake, not a direct count of molecules at the interface. The arrows identify documentary relationships, not instrument operation or a correction procedure.
 
 Data reuse requires more than the pictured curve. Specify the adsorbent and gas, pretreatment, temperature, pressure convention, uptake basis and units, and which branch was measured. Where possible provide numerical data alongside the plot. The adsorption information file (AIF) was proposed to store primary measurements and method metadata together, so software can distinguish reported excess from a converted absolute quantity instead of pooling them under one generic uptake field.<ref name="siderius">Daniel W. Siderius et al. (2025). [https://onlinelibrary.wiley.com/doi/full/10.1002/anie.202513606 Best-Practice Reporting for Porous Materials Adsorption Data]. ''Angewandte Chemie International Edition''. DOI: 10.1002/anie.202513606. See §§1–2, 3.2, 3.3 and 3.6, including the AIF variable guidance.</ref>
 
 For each uptake point, record how long the instrument waited and what stability criterion it used to accept the point. Slow pore filling or a phase change can leave uptake evolving after an apparently stable reading. If available, report the time-resolved pressure or mass trace and the raw data from any blank runs used for corrections. A trace can help readers assess whether the signal had settled; satisfying a chosen criterion does not by itself establish thermodynamic equilibrium.<ref name="siderius" />
+
+== Documentary comparison of adsorption terminology ==
+The catalogue separates the interfacial process, the participating substance and material, and the broader description used when uptake cannot be assigned specifically to the interface. The labels summarize the definitions above; they are not measurements, methods or evidence that a particular process occurred.<ref name="gold" /><ref name="thommes" />
+
+{{Adsorption conceptual catalogue|order=1|entry=Adsorption|wording=Interface enrichment|kind=Process}}
+{{Adsorption conceptual catalogue|order=2|entry=Adsorbate|wording=Accumulated substance|kind=Participant}}
+{{Adsorption conceptual catalogue|order=3|entry=Adsorbent|wording=Surface-providing material|kind=Participant}}
+{{Adsorption conceptual catalogue|order=4|entry=Sorption|wording=Broader uptake term|kind=Scope}}
+
+{{#cargo_query:
+ |tables=AdsorptionConceptualCatalogue
+ |fields=EntryLabel=Term,WordingLabel=Meaning,TypeLabel=Role
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == Related concepts ==
 {{#knowledgegraph:nodes=Adsorption|properties=Related to|depth=1|width=100%|height=350px}}

@@ -20,12 +20,14 @@ The first relationship records BIThub's documented software platform. The second
 
 BIThub supports discussion and proposals. [[BITwiki#Relationship to BIThub|BITwiki]] keeps the maintained, revisioned reference record, with citations and, where applicable, semantic relationships. Under the documented editorial model, technical access to edit does not confer editorial authority. A discussion note, an approved draft, or a staging result is not itself a published revision. A supported claim enters the maintained record only when an authorized workflow publishes the reviewed revision.<ref name="ecosystem">BITwiki, [https://github.com/bitwikiorg/wiki-content/blob/0a03f5fa25ca7a2ef9d4e76c7e37096f004ca2fd/BITwiki/Ecosystem.mediawiki#L57-L65 “Ecosystem”], example workflow and publication boundary.</ref><ref name="editorial">BITwiki, [https://github.com/bitwikiorg/wiki-content/blob/0a03f5fa25ca7a2ef9d4e76c7e37096f004ca2fd/BITwiki/Editorial%20protocol.mediawiki#L9-L17 “Editorial protocol”], distinction between editorial authority and access.</ref>
 
-{{#mermaid:graph TD;
- A[Discussion claim] --> Q{Reviewed and published?};
- Q -- No --> B[No new wiki revision];
- Q -- Yes --> C[Open wiki revision];
- C --> D[Check cited source];
-}}
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+ A["Discussion<br/>claim"] --> Q{"Reviewed and<br/>published?"};
+ Q -- No --> B["No new wiki<br/>revision"];
+ Q -- Yes --> C["Open wiki<br/>revision"];
+ C --> D["Check cited<br/>source"];
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=16|config.flowchart.rankSpacing=24}}
 
 Suppose a BIThub discussion gives two publication dates for a fictional exhibition catalogue. The discussion records the competing claims; the catalogue's title page supplies evidence about the date. If a reviewer checks that evidence, but the correction is still a draft, no new wiki revision has been published. Once an approved correction is published, a reader can open that revision and follow its citation. The permanent link identifies the wording at a particular revision; it does not independently establish the date.<ref>MediaWiki, [https://www.mediawiki.org/wiki/Help:PermanentLink “Help:PermanentLink”], identifying an exact revision.</ref>
 
@@ -34,6 +36,23 @@ Suppose a BIThub discussion gives two publication dates for a fictional exhibiti
 In the documented design, BIThub could display material from an identified wiki revision and link to that revision and its sources. For example, a context card could quote the catalogue entry without publishing it again. This is a derived view, not a separate editorial decision or new evidence. Discussions can refer to the view without becoming part of the wiki record.<ref name="substrate">BITwiki, [[BITwiki:Programmable knowledge substrate#Interoperability|“Programmable knowledge substrate,” Interoperability]] and [[BITwiki:Programmable knowledge substrate#Architectural boundaries|Architectural boundaries]]; see also [[BITwiki#Substrate|BITwiki substrate]].</ref>
 
 The design describes MediaWiki pages, semantic queries, structured records such as Cargo data, and deterministic Scribunto/Lua projections as possible sources for views. It places cross-service communication outside the wiki's Lua layer and at explicitly authorized interfaces. This describes an architectural boundary, not a claim that a particular integration, card, or automated workflow is deployed.<ref name="model" /><ref name="substrate" />
+
+== Documentary comparison of project roles ==
+
+The catalogue summarizes the distinction among discussion, evidence and the maintained reference record in the project's documented model.<ref name="ecosystem" /><ref name="editorial" /> A derived view is a separate design role, not evidence of a deployed integration.<ref name="substrate" />
+
+{{BIThub conceptual catalogue|order=1|entry=Discussion claim|wording=Proposal or competing claim|kind=Discussion record}}
+{{BIThub conceptual catalogue|order=2|entry=Evidence|wording=Support for a claim|kind=Source material}}
+{{BIThub conceptual catalogue|order=3|entry=Published revision|wording=Maintained wiki wording|kind=Reference record}}
+{{BIThub conceptual catalogue|order=4|entry=Derived view|wording=Material from an identified revision|kind=Documented design role}}
+
+{{#cargo_query:
+ |tables=BIThubConceptualCatalogue
+ |fields=EntryLabel=Term,WordingLabel=Meaning,TypeLabel=Role
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 {{#knowledgegraph:nodes=BIThub|properties=Depends on,Related to|depth=1|width=100%|height=350px|show-property-type=true}}
 

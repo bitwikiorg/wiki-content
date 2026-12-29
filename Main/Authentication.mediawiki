@@ -21,17 +21,35 @@ Identity proofing gathers and checks evidence about who someone is. Authenticati
 === Worked example: a reading club ===
 In a fictional reading club, a member signs in to an account called PaperOwl. A successful sign-in supports the link to that account under the club's rules. Under club policy, ordinary members can view the schedule, but only organizers can edit it. PaperOwl is not an organizer, so the member can view the schedule but cannot edit it. Nor does it establish PaperOwl's legal name, which the club did not check when the account was created.<ref name="model" />
 
-{{#mermaid:graph TD;
- A[Accepted sign-in] --> B[Account link checked];
- B --> C{Next question?};
- C -- Can edit --> P[Check permission];
- C -- Legal name --> I[Check identity evidence];
-}}
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+ A["Accepted<br/>sign-in"] --> B["Account link<br/>checked"];
+ B --> C{"Next<br/>question?"};
+ C -- Can edit --> P["Check<br/>permission"];
+ C -- Legal name --> I["Check identity<br/>evidence"];
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=16|config.flowchart.rankSpacing=24}}
 
 The branches show separate questions, not steps every sign-in must perform. Stronger authentication can increase confidence in the account link without changing any permissions or supplying missing legal-identity evidence.<ref name="aal" />
 
 == Replacing an authenticator versus recovery ==
 Someone who can still authenticate at the assurance level the service requires may need to replace an authenticator. That differs from account recovery when the person can no longer authenticate at the required level. In recovery, the service evaluates the available evidence under its recovery rules; a request is not itself evidence of control.<ref>National Institute of Standards and Technology (July 2025), [https://pages.nist.gov/800-63-4/sp800-63b/events/ ''Digital Identity Guidelines: Authentication and Authenticator Management'', SP 800-63B-4], §4, Authenticator Event Management.</ref>
+
+== Documentary comparison of identity concepts ==
+The catalogue distinguishes evidence about identity, confidence in an account link, permission scope and an authentication assurance level. These labels summarize the distinctions in the existing NIST-based account of authentication, proofing and permission, and the stated scope of assurance.<ref name="model" /><ref name="aal" /> They describe different concepts in that account, not a sign-in, credential, recovery or authorization procedure.
+
+{{Authentication conceptual catalogue|order=1|entry=Identity proofing|wording=Evidence about identity|kind=Identity}}
+{{Authentication conceptual catalogue|order=2|entry=Authentication|wording=Account-link confidence|kind=Interaction}}
+{{Authentication conceptual catalogue|order=3|entry=Authorization|wording=Permission scope|kind=Authority}}
+{{Authentication conceptual catalogue|order=4|entry=Assurance level|wording=Required confidence|kind=Assurance}}
+
+{{#cargo_query:
+ |tables=AuthenticationConceptualCatalogue
+ |fields=EntryLabel=Term,WordingLabel=Meaning,TypeLabel=Role
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == Related concepts ==
 [[Identity]], [[Computer security]], and [[Federation (information technology)|federation]] provide further context for how services represent identities and rely on authentication.

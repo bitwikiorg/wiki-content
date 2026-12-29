@@ -21,16 +21,18 @@ Experimental algorithmics emphasizes combining measurement with theoretical anal
 
 A typical cycle is:
 
-{{#mermaid:graph TD;
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
  P[Problem] --> M[Model];
  M --> D[Design];
  D --> A[Analyze];
  A --> I[Implement];
  I --> E[Experiment];
- E --> R[Interpret results];
+ E --> R["Interpret<br/>results"];
  R -- Revise model --> M;
  R -- Redesign --> D;
-}}
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=16|config.flowchart.rankSpacing=24}}
 
 Define the problem and model, then design and analyze a method. Implement it, run experiments, and interpret the results. The evidence can send the work back to revise the model or redesign the method.
 
@@ -480,6 +482,22 @@ Correctness and asymptotic analysis answer questions experiments cannot settle u
 Experiments answer questions simplified models may miss.
 
 The strongest results connect both.
+
+== Documentary comparison of algorithm-engineering evidence ==
+The catalogue separates the computational model, the analytical result, the implementation and the empirical evaluation. The distinctions summarize the relationship between theory and empirical evidence already discussed above: a formal result concerns its stated model, while an observed result concerns the implementation and conditions represented by the evaluation. Neither alone establishes performance across every setting.<ref name="sanders2009" /><ref name="johnson" />
+
+{{Algorithm engineering conceptual catalogue|order=1|entry=Model|wording=Cost assumptions|kind=Representation}}
+{{Algorithm engineering conceptual catalogue|order=2|entry=Analysis|wording=Formal result|kind=Reasoning}}
+{{Algorithm engineering conceptual catalogue|order=3|entry=Implementation|wording=Executable realization|kind=Object}}
+{{Algorithm engineering conceptual catalogue|order=4|entry=Evaluation|wording=Observed behavior|kind=Evidence}}
+
+{{#cargo_query:
+ |tables=AlgorithmEngineeringConceptualCatalogue
+ |fields=EntryLabel=Term,WordingLabel=Meaning,TypeLabel=Role
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == Semantic relationships ==
 

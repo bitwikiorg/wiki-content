@@ -31,12 +31,14 @@ Here <math>K</math> is the starting belief set, <math>\varphi</math> is the inpu
 == Minimal change ==
 In a fictional catalog, a tile is believed to be square and red. A correction says it is not both square and red. Expansion alone would leave a contradiction. One revision can retain that the tile is square; with the correction, this entails that it is not red. Another can retain that it is red, which entails that it is not square. These are two possible revisions, not an exhaustive list. The correction does not by itself say which earlier belief to retain.
 
-{{#mermaid:graph TD;
-  A[Not both] --> B[Keep square];
-  A --> C[Keep red];
-  B --> D[Not red];
-  C --> E[Not square];
-}}
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+  A["Not<br/>both"] --> B["Keep<br/>square"];
+  A --> C["Keep<br/>red"];
+  B --> D["Not<br/>red"];
+  C --> E["Not<br/>square"];
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=16|config.flowchart.rankSpacing=24}}
 ''Two possible revisions accept the same correction but differ in which old belief they retain.''
 
 Different principles can guide the choice among such outcomes. For example, an ordering of epistemic entrenchment represents which beliefs are more resistant to withdrawal. Preservation does not amount to counting sentences in a deductively closed set.<ref>Peter Gärdenfors (1988), [https://search.worldcat.org/title/1167074018 ''Knowledge in Flux: Modeling the Dynamics of Epistemic States''], The MIT Press, ISBN 0-262-07109-6.</ref><ref name="sep" />
@@ -48,6 +50,21 @@ In ''iterated revision'', the current accepted sentences may not specify how an 
 
 == Belief revision and Bayesian inference ==
 AGM primarily models full beliefs: what an agent accepts, without assigning a numerical degree to each sentence. [[Bayesian inference]] updates graded probabilities. The frameworks can be connected, but AGM revision and Bayesian conditionalization are not the same operation.<ref name="sep" />
+
+== Documentary comparison of AGM operations ==
+The Expansion, Contraction and Revision sections distinguish these three operations. The consistency qualification for revision refers to the standard AGM postulates.<ref name="agm" />
+
+{{Belief revision conceptual catalogue|order=1|entry=Expansion|wording=Adds a sentence without removing old beliefs|kind=Addition}}
+{{Belief revision conceptual catalogue|order=2|entry=Contraction|wording=Withdraws commitment without requiring negation|kind=Withdrawal}}
+{{Belief revision conceptual catalogue|order=3|entry=Revision|wording=Accepts input; consistency if input consistent|kind=AGM revision}}
+
+{{#cargo_query:
+ |tables=BeliefRevisionConceptualCatalogue
+ |fields=EntryLabel=Term,WordingLabel=Meaning,TypeLabel=Role
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == Related concepts ==
 [[Knowledge]] and [[Inference]] provide further background for formal belief change.

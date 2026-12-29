@@ -60,13 +60,15 @@ Agent memory may also include writing, updating, consolidation, forgetting, conf
 == When two memories disagree ==
 Suppose a project assistant saved “use blue for the caption” and later saved a confirmed change to “use green.” Both notes may match a search for the caption color. A good answer to “what color should we use now?” uses the confirmed update; a question about the earlier decision can still require the older note. If the update is missing or its scope is wrong, retrieving the most similar sentence cannot resolve the conflict. The application needs some way to connect each note to its source, date, scope and any replacement. An old memory is not a new authorization to act.
 
-{{#mermaid:graph TD;
- R[Both notes match] --> Q{Evidence fits?};
- Q -- No --> H[Verify or abstain];
- Q -- Yes --> T{Effective date?};
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+ R["Both notes<br/>match"] --> Q{"Evidence<br/>fits?"};
+ Q -- No --> H["Verify or<br/>abstain"];
+ Q -- Yes --> T{"Effective<br/>date?"};
  T -- From change --> G[Use green];
- T -- Before --> C[Blue: history];
-}}
+ T -- Before --> C["Blue:<br/>history"];
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=16|config.flowchart.rankSpacing=24}}
 ''Figure: relevance finds candidate records. This diagram asks which instruction applied on the date in question: use green from its effective date and blue before it, if the evidence supports the answer. What the store held on that date is a separate question.''
 
 Suppose the blue note was already in the store and the confirmed green instruction took effect on Monday, but was not imported until Thursday. After Thursday, the store can distinguish “Which instruction applied Tuesday?” (green) from “Which instruction could the agent retrieve from this store on Tuesday?” (blue). Zep's temporal knowledge graph distinguishes when facts apply from when they entered the store. The dates answer different questions; neither date by itself proves that a record came from an authorized source or applies to the intended task.<ref>Preston Rasmussen et al. (2025), [https://arxiv.org/html/2501.13956v1 Zep: A Temporal Knowledge Graph Architecture for Agent Memory], arXiv preprint 2501.13956, §§2.1 and 2.2.3.</ref>
@@ -77,6 +79,22 @@ Wu and colleagues' LongMemEval tests long-term conversational memory across five
 Terms such as “working”, “episodic”, “semantic”, “short-term”, and “long-term” are often borrowed from cognitive science.
 
 These analogies can be useful, but computational systems do not automatically implement the corresponding biological mechanisms. In particular, calling an event log ''episodic'' describes a function of the software; it does not imply the conscious recollection meant by that term in human-memory research.<ref>Endel Tulving and Karl K. Szpunar (2009), [https://www.scholarpedia.org/article/Episodic_memory Episodic memory], ''Scholarpedia'' 4(8):3332.</ref>
+
+== Documentary comparison of memory records ==
+The catalogue distinguishes relevance or retrieval from the scope and timing of a record. Retaining information and recalling it are not identical.<ref name="hu" /> The effective and recording dates answer different questions, as illustrated and sourced in When two memories disagree. The provenance and applicability of a record are separate from those dates. These labels describe documentary distinctions, not a memory-management or action procedure.
+
+{{Agent memory conceptual catalogue|order=1|entry=Effective date|wording=When a fact applies|kind=Validity}}
+{{Agent memory conceptual catalogue|order=2|entry=Record date|wording=When entered in store|kind=Recording}}
+{{Agent memory conceptual catalogue|order=3|entry=Retrieval|wording=Access to a record|kind=Availability}}
+{{Agent memory conceptual catalogue|order=4|entry=Source scope|wording=Origin and applicability|kind=Provenance}}
+
+{{#cargo_query:
+ |tables=AgentMemoryConceptualCatalogue
+ |fields=EntryLabel=Term,WordingLabel=Meaning,TypeLabel=Role
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == Related concepts ==
 {{#knowledgegraph:nodes=Agent memory (artificial intelligence)|properties=Related to|depth=1|width=100%|height=350px}}

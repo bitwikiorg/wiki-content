@@ -42,13 +42,29 @@ A reproducible record-level reference should identify the database, accession, v
 == A record flag is not a corrected observation ==
 GBIF makes the originally supplied fields available for download alongside interpreted versions of occurrence records. It may flag discrepancies during processing.<ref name="gbif-processing">Global Biodiversity Information Facility, [https://techdocs.gbif.org/en/data-processing/ “GBIF Data Processing”], Introduction.</ref> In a fictional record, the combined event date is 2024-05-12, but the separate year, month and day are 2024, 5 and 13. GBIF documents this kind of conflict under “Recorded date mismatch.” Both sets of fields describe one reported event. A normalized copy is not a second observation, and the flag does not establish which date is correct.<ref name="gbif-date">Global Biodiversity Information Facility, [https://techdocs.gbif.org/en/data-use/occurrence-issues-and-flags#date-issues “Occurrence issues and flags”], Date issues, “Recorded date mismatch.”</ref>
 
-{{#mermaid:graph TD;
- A[Combined date] --> C[Conflict flag];
- B[Date parts] --> C;
- C --> D[Date unresolved];
-}}
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+ A["Combined<br/>date"] --> C["Conflict<br/>flag"];
+ B["Date<br/>parts"] --> C;
+ C --> D["Date<br/>unresolved"];
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=16|config.flowchart.rankSpacing=24}}
 
 ''The two date entries disagree within one record. A flag documents the discrepancy without resolving it.''
+
+=== Fictional date representations ===
+Both entries describe the same fictional reported event. The table preserves the two supplied date representations and their unresolved conflict. Neither entry is a second observation, and neither is established here as the correct date.
+
+{{Biological database date representations|order=1|representation=Combined date|value=2024-05-12|status=Unresolved}}
+{{Biological database date representations|order=2|representation=Separate date parts|value=2024, 5, 13|status=Unresolved}}
+
+{{#cargo_query:
+ |tables=BiologicalDatabaseDateRepresentations
+ |fields=RepresentationLabel=Representation,RecordedValue=Recorded value,StatusLabel=Status
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == References ==
 <references />

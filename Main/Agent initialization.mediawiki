@@ -56,14 +56,16 @@ A system that retrieves persistent state before resolving the intended agent ris
 
 A useful distinction is between the agent's persistent identity, the identity of this run, and the scope of authority granted for the current task. A run identifier can locate a record, but does not prove who may read it or what actions are allowed. Likewise, an authentic checkpoint can establish what was saved without establishing that a permission in it still applies. NIST's February 2026 concept paper identifies agent identity, authentication and delegation of authority as design questions. It is a concept paper, not a prescribed start-up protocol.<ref>Booth, Fisher, Galluzzo and Roberts (2026). [https://www.nccoe.nist.gov/sites/default/files/2026-02/accelerating-the-adoption-of-software-and-ai-agent-identity-and-authorization-concept-paper.pdf Accelerating the Adoption of Software and AI Agent Identity and Authorization]. NIST NCCoE draft concept paper, “Considerations”.</ref>
 
-{{#mermaid:graph TD;
- A[Start or resume] --> B[Bind identity and run];
- B --> C[Check config and state];
- C --> D{State and grant valid?};
- D -- Yes --> E[Log and allow in scope];
- D -- No --> F[Hold affected actions];
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+ A[Start or resume] --> B["Bind identity<br/>and run"];
+ B --> C["Check config<br/>and state"];
+ C --> D{"State and<br/>grant valid?"};
+ D -- Yes --> E["Log and allow<br/>in scope"];
+ D -- No --> F["Hold affected<br/>actions"];
  F -- Reconcile --> C;
-}}
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=16|config.flowchart.rankSpacing=24}}
 ''Figure: a defensive initialization pattern, not a platform standard. Starting a process does not start authorized work. A failed state or authority check holds the affected actions until resolved.''
 
 ''Worked example.'' A documentation assistant resumes after a crash. Its saved checkpoint identifies which pages it reviewed and says a final report was queued for publication. Since the checkpoint, the owner's grant has changed to draft-only. The reviews can remain part of the same run if the saved scope and versions still match. The queued publication must remain held. Before attempting an allowed side effect after a failure, check whether it already happened: a checkpoint may have been written before the outcome was recorded. Resuming work and repeating an external action are different decisions.
@@ -117,6 +119,22 @@ Such errors can lead to [[State misbinding (artificial intelligence)|state misbi
 
 == Epistemic notes ==
 "Initialization" is ordinary systems terminology and individual agent frameworks define concrete startup procedures. However, there is no single field-standard bootstrap sequence covering contemporary persistent, tool-using AI agents. This article synthesizes established lifecycle, BDI, provenance, and IAM concerns into a general concept.
+
+== Documentary comparison of initialization concepts ==
+The catalogue distinguishes the starting conditions of a run, its identity context, retained memory, and the authority applicable to the current task. These are separate concepts: a retained record or identifier is not itself a grant of authority. The labels summarize the earlier distinctions in Initialization versus execution, Initialization and identity, and Initialization and memory, with the source scope stated in those sections. They do not describe a startup sequence or an authorization method.
+
+{{Agent initialization conceptual catalogue|order=1|entry=Initialization|wording=Starting conditions|kind=Phase}}
+{{Agent initialization conceptual catalogue|order=2|entry=Identity|wording=Subject or run|kind=Identity}}
+{{Agent initialization conceptual catalogue|order=3|entry=Memory|wording=Retained record|kind=State}}
+{{Agent initialization conceptual catalogue|order=4|entry=Authorization|wording=Current granted scope|kind=Authority}}
+
+{{#cargo_query:
+ |tables=AgentInitializationConceptualCatalogue
+ |fields=EntryLabel=Term,WordingLabel=Meaning,TypeLabel=Role
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == Related concepts ==
 {{#knowledgegraph:nodes=Agent initialization|properties=Related to|depth=1|width=100%|height=350px}}

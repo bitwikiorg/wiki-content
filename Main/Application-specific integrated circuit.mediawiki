@@ -19,15 +19,33 @@ Engineers describe and test the design, convert it to physical circuit layouts, 
 An ASIC can make economic sense when a stable design is produced in enough units to recover engineering and tooling costs. An FPGA is often attractive for prototypes, lower volumes or requirements that may change. The comparison separates one-time costs for the design from the cost of each unit and depends on the expected number of units.<ref name="cost">University of Cambridge, [https://www.cl.cam.ac.uk/research/srg/han/ACS-P35/obj-2.2/zhpb6c4869bc.html “ASIC costing”], educational design-cost model.</ref> A prototype can also share a production run: a multi-project wafer combines different designs on a shared set of masks, so the participants split certain fabrication costs. Sharing the run does not eliminate engineering and test costs or the risk of redesign.<ref name="prototype">EUROPRACTICE, [https://europractice-ic.com/services/fabrication/ “Fabrication”], General MPW Runs. See also the [https://europractice-ic.com/wp-content/uploads/2025/10/Europractice_ActivityReport2024_webversion.pdf#page=8 2024 activity report], Easy access to prototyping.</ref>
 
 == What a design check establishes ==
-{{#mermaid:graph TD;
- A[Design evidence] --> B{Chip tested?};
- B -- Yes --> C[Chip measurements];
- B -- No --> D{Layout checked?};
- D -- Yes --> E[Layout model];
- D -- No --> F[Logic model];
-}}
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+ A["Design<br/>evidence"] --> B{"Chip<br/>tested?"};
+ B -- Yes --> C["Chip<br/>measurements"];
+ B -- No --> D{"Layout<br/>checked?"};
+ D -- Yes --> E["Layout<br/>model"];
+ D -- No --> F["Logic<br/>model"];
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=16|config.flowchart.rankSpacing=24}}
 
 The diagram illustrates three kinds of evidence, not a required sequence. A logic check supports claims about specified behavior in a model. Layout and timing checks address modeled physical constraints. Testing fabricated chips measures behavior on the devices and under the conditions tested. For example, wafer sort electrically tests individual dies before packaging. A later test can detect some faults introduced during assembly. Passing either test does not guarantee how every manufactured chip will behave in use.<ref name="testing">Intel, [https://cdrdv2-public.intel.com/837950/Quality%20Volume%207%20-%20Test%20Coverage%20for%20Quality.pdf#page=6 ''Test Coverage for Quality''], p. 6, Sort Test and Class Test.</ref>
+
+== Documentary comparison of circuit descriptions ==
+The catalogue distinguishes two device categories from two descriptions of evidence. The first distinction concerns the device's application-specific or reconfigurable character.<ref name="fpga" /> The second concerns modeled physical constraints and observations of manufactured devices, as described above.<ref name="flow" /><ref name="testing" /> These labels describe separate concepts; they do not establish performance or suitability for a particular application.
+
+{{Application-specific integrated circuit conceptual catalogue|order=1|entry=ASIC|wording=Application-specific device|kind=Device class}}
+{{Application-specific integrated circuit conceptual catalogue|order=2|entry=FPGA|wording=Reconfigurable logic|kind=Device class}}
+{{Application-specific integrated circuit conceptual catalogue|order=3|entry=Layout model|wording=Modeled constraints|kind=Model evidence}}
+{{Application-specific integrated circuit conceptual catalogue|order=4|entry=Chip measurements|wording=Observed behavior|kind=Device evidence}}
+
+{{#cargo_query:
+ |tables=ASICConceptualCatalogue
+ |fields=EntryLabel=Term,WordingLabel=Meaning,TypeLabel=Role
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == Related concepts ==
 An ASIC is a type of [[Related to::Integrated circuit|integrated circuit]]. [[Computer architecture]] and [[Semiconductor|semiconductor]] technology are related areas.

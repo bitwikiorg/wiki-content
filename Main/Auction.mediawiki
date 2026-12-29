@@ -38,12 +38,14 @@ A first-price winner instead controls the bill directly through the bid. Raising
 [[Related to::Game theory|Game theory]] distinguishes what a rule does to a fixed set of bids from how participants may respond to the rule.
 
 === When the highest bid does not win ===
-{{#mermaid:graph TD;
- A[Highest bid] --> Q{Meets reserve?};
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+ A[Highest bid] --> Q{"Meets<br/>reserve?"};
  Q -- Yes --> B[Allocate item];
- Q -- No --> C[Leave unallocated];
- B --> D[Apply payment rule];
-}}
+ Q -- No --> C["Leave<br/>unallocated"];
+ B --> D["Apply payment<br/>rule"];
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=16|config.flowchart.rankSpacing=24}}
 
 Suppose a one-item classroom exercise announces a reserve of 9 points before bids are submitted. With a highest sealed bid of 8, the item is not allocated and there is no winner's payment. Under the same rule, if the unique highest bid is 9 or more, that bidder wins and the stated payment rule applies. The reserve determines eligibility for an award; it does not by itself set the payment. The chart describes these classroom rules, not a universal requirement of auctions.<ref name="myerson" />
 
@@ -54,6 +56,22 @@ A person who knows what an item is worth to them faces a different problem from 
 Auctioning several items introduces a different issue. Suppose two regional licenses are worth 100 together to one bidder, but either alone is worth only 25. Bidding 45 separately for each would leave a gain of 10 if both were obtained and a loss of 20 if only one were obtained. This is an ''exposure'' problem caused by complementarity, not the winner's curse: the example assumes known values. A bid for an all-or-nothing package can avoid that specific exposure, but the mechanism must select compatible combinations of bids and specify the payments. In work on U.S. spectrum license auctions, Milgrom analyzes what simultaneous ascending bidding permits bidders to learn and how complementarities complicate separate bids; that case is not a general ranking of auction formats.<ref>Paul Milgrom (2000), [https://doi.org/10.1086/262118 “Putting Auction Theory to Work: The Simultaneous Ascending Auction”], ''Journal of Political Economy'' 108(2), 245–272, especially §§2–4.</ref>
 
 A separate question is how the mechanism compares submitted packages. Suppose one submission claims both items A and B for 95 points, and two other submissions claim A alone for 50 and B alone for 48. If the declared rule maximizes the total of compatible submitted bids and each item can be awarded once, the two single-item submissions are compatible and total 98. The two-item submission cannot be combined with either. The result compares submitted scores under one allocation rule; it does not reveal anyone's underlying value or determine the payments by itself.<ref>Michael H. Rothkopf, Aleksandar Pekeč and Ronald M. Harstad (1998), [https://cs.uwaterloo.ca/~klarson/teaching/F04-886/papers/rothkopf.pdf Computationally Manageable Combinational Auctions], ''Management Science'' 44(8): 1131–1147, §2, p. 1136. DOI: 10.1287/mnsc.44.8.1131.</ref>
+
+== Documentary comparison of auction concepts ==
+The catalogue distinguishes allocation, payment, information and eligibility as separate dimensions of auction descriptions. The first three summarize the differences already presented in What the rules change.<ref name="mw" /> The reserve label refers to the eligibility distinction in the existing classroom example; it does not specify the payment by itself.<ref name="myerson" /> These categories describe rules rather than identifying a preferred format, a bidding strategy or a recommendation.
+
+{{Auction conceptual catalogue|order=1|entry=Allocation|wording=Award outcome|kind=Rule dimension}}
+{{Auction conceptual catalogue|order=2|entry=Payment|wording=Amount due|kind=Rule dimension}}
+{{Auction conceptual catalogue|order=3|entry=Information|wording=Visible information|kind=Rule dimension}}
+{{Auction conceptual catalogue|order=4|entry=Reserve|wording=Eligibility condition|kind=Rule dimension}}
+
+{{#cargo_query:
+ |tables=AuctionConceptualCatalogue
+ |fields=EntryLabel=Term,WordingLabel=Meaning,TypeLabel=Role
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == See also ==
 * [[Game theory]]

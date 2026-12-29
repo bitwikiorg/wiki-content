@@ -57,21 +57,39 @@ Actual materials can have sites with different affinities, allow multilayer adso
 
 The IUPAC gas-physisorption classification describes curve shape rather than certifying a microscopic mechanism. A Type I plateau can be limited by the accessible volume of micropores; Type II can reflect successive surface layers; Type IV adds pore condensation in mesopores. Type IV(a) has a hysteresis loop, whereas Type IV(b) can be reversible. Two specimens can therefore both appear to saturate without sharing the same adsorption mechanism.<ref name="thommes" />
 
-{{#mermaid:graph TD;
- A[Plateau] --> B[Site limit];
- A --> P[Pores];
- P --> M[Micropores];
- P --> N[Mesopores];
- B --> Q[Check evidence];
- M --> Q;
- N --> Q;
-}}
-''Figure: different interpretations of a plateau. A plateau alone does not distinguish finite site occupancy, micropore filling, and mesopore condensation. Use the complete curve, branches, and other characterization.''
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ A["Plateau"] --> B["Site limit"]
+ A --> P["Pores"]
+ P --> M["Micropores"]
+ P --> N["Mesopores"]
+ B --> Q["Evidence scope"]
+ M --> Q
+ N --> Q
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' plateau shape is compatible with different interpretations, including finite site occupancy, micropore filling and mesopore condensation. The links identify possible conceptual interpretations, not a procedure or a unique assignment of cause. A plateau alone is not sufficient evidence to distinguish them.
 
 An isotherm is specific to the adsorbent, adsorbate, temperature, and other stated conditions. To compare reported data, it matters whether the curves use the same units and basis for uptake, and whether they report measurements on the adsorption or desorption branch. A loading inferred from one isotherm need not apply to a different adsorbate or mixture.<ref name="iupac-solution" /><ref name="thommes" />
 
 == When pressure is not the right comparison axis ==
 For a nonideal gas, two equilibrium points at equal pressure do not necessarily have the same gas fugacity. If fugacity is written as ''f'' = ''φp'', with dimensionless fugacity coefficient ''φ'', then 10 bar with ''φ'' = 0.8 corresponds to 8 bar of fugacity, not 10. These values illustrate axis conversion only and do not predict the amount adsorbed. The IUPAC gas physisorption report recommends presenting isotherms in terms of fugacity when departures from ideal gas behavior are appreciable. Identify which axis was used before comparing fitted affinity parameters.<ref name="thommes" />
+
+== Documentary comparison of gas-physisorption records ==
+The catalogue distinguishes a curve-shape classification, a model-dependent area estimate, an observed plateau and the context of a recorded branch. These descriptions are not interchangeable: neither a type label nor a plateau alone establishes a unique microscopic mechanism, and a model-dependent area is distinct from directly measured geometry. The entries summarize distinctions already discussed above, without numerical values or fitting rules.<ref name="thommes" />
+
+{{Adsorption isotherm conceptual catalogue|order=1|entry=Type label|wording=Curve shape|kind=Classification}}
+{{Adsorption isotherm conceptual catalogue|order=2|entry=BET area|wording=Model-dependent value|kind=Estimate}}
+{{Adsorption isotherm conceptual catalogue|order=3|entry=Plateau|wording=Multiple explanations|kind=Observation}}
+{{Adsorption isotherm conceptual catalogue|order=4|entry=Branch|wording=History-dependent record|kind=Context}}
+
+{{#cargo_query:
+ |tables=AdsorptionIsothermConceptualCatalogue
+ |fields=EntryLabel=Term,WordingLabel=Meaning,TypeLabel=Role
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == Related concepts ==
 {{#knowledgegraph:nodes=Adsorption isotherm|properties=Related to|depth=1|width=100%|height=350px}}

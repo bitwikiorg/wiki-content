@@ -20,13 +20,15 @@ An API describes how software can interact with a component; a [[Related to::Pro
 * interface ≠ implementation
 
 === One contract, two implementations ===
-{{#mermaid:graph TD;
- A[Calling program] --> B[Page count API];
- B --> C[Read page list];
- B --> D[Use stored count];
- C --> E[Promised result];
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+ A["Calling<br/>program"] --> B["Page count<br/>API"];
+ B --> C["Read<br/>page list"];
+ B --> D["Use stored<br/>count"];
+ C --> E["Promised<br/>result"];
  D --> E;
-}}
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=16|config.flowchart.rankSpacing=24}}
 
 A local document library might promise to return the number of pages in a supported document and report an error for an unsupported format. One implementation can count the pages each time; another can maintain an up-to-date count. Either can satisfy the same interface if it returns the correct count and keeps the promised error behavior. The branches are alternative implementations, not two calls, and no network is required. The design follows the information-hiding principle: callers need not know the internal choice if they receive the promised behavior.<ref name="parnas">David Lorge Parnas (1972), [https://john.cs.olemiss.edu/~hcc/csci658/notes/localcopy/Parnas_Criteria_Decomposing.pdf#page=4 “On the Criteria To Be Used in Decomposing Systems into Modules”], ''Communications of the ACM'' 15(12): 1053–1058, pp. 1056–1057. DOI: 10.1145/361598.361623.</ref>
 
@@ -35,6 +37,22 @@ In a Web API that uses [[Related to::Hypertext Transfer Protocol|HTTP]], the pro
 
 == Behavior and compatibility ==
 A program may still understand the format of a reply after an API change and yet no longer obtain the result it expects. For example, suppose an older catalog operation promised a complete list of books. A revised server might still return a readable list but stop after the first 25 books unless the caller requests more pages. Older callers that interpret any returned list as complete would miss books. The change is in the promised behavior, not just syntax. Google's API compatibility guidance discusses this kind of change as a break for existing clients. That is design guidance, not an HTTP protocol rule.<ref name="aip">Google, [https://google.aip.dev/180#adding-components “Backwards compatibility”], API Improvement Proposal 180, Guidance and Adding components.</ref>
+
+== Documentary comparison of interface concepts ==
+The catalogue distinguishes the behavior described by an interface from an internal realization, shared communication rules, and a description of a particular interface. These distinctions summarize the existing discussion of information hiding, protocol semantics and interface descriptions.<ref name="parnas" /><ref name="http" /><ref name="oas" /> A descriptive record is not itself evidence that the promised behavior occurs. The labels classify concepts, not interaction procedures.
+
+{{Application programming interface conceptual catalogue|order=1|entry=Interface|wording=Promised behavior|kind=Contract}}
+{{Application programming interface conceptual catalogue|order=2|entry=Implementation|wording=Internal realization|kind=Component}}
+{{Application programming interface conceptual catalogue|order=3|entry=Protocol|wording=Communication rules|kind=Convention}}
+{{Application programming interface conceptual catalogue|order=4|entry=Description|wording=Represented contract|kind=Record}}
+
+{{#cargo_query:
+ |tables=ApplicationProgrammingInterfaceConceptualCatalogue
+ |fields=EntryLabel=Term,WordingLabel=Meaning,TypeLabel=Role
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == Related concepts ==
 Compatible contracts support [[Related to::Interoperability|interoperability]] between [[Software|software]] components, including those in a [[Client-server model|client–server architecture]].

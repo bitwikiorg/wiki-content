@@ -20,19 +20,37 @@ The [[Artificial intelligence/Simple|Simple presentation]] compares prediction, 
 == What an evaluation supports ==
 A result applies to the object tested, the inputs used and the outcome measured. Suppose a library evaluates a book-cover classifier on clean catalog images. Phone photographs taken at a return desk can contain glare or cropped covers, so the catalog result alone does not establish label accuracy on those photographs. Even a good test on phone photographs measures labeling, not whether the whole workflow sends books to the right shelves, including cases passed to a staff member for review.<ref>NIST (2023), [https://doi.org/10.6028/NIST.AI.100-1 Artificial Intelligence Risk Management Framework (AI RMF 1.0)], §§3.1 and 5.3, on validity, operating conditions and measurement.</ref>
 
-{{#mermaid:graph TD;
- A[Name tested object] --> B{Inputs match?};
- B -- No --> C[Test new inputs];
- B -- Yes --> D{Metric fits?};
- D -- No --> E[Measure outcome];
- D -- Yes --> F[Report in scope];
-}}
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+ A["Name tested<br/>object"] --> B{"Inputs<br/>match?"};
+ B -- No --> C["Test new<br/>inputs"];
+ B -- Yes --> D{"Metric<br/>fits?"};
+ D -- No --> E["Measure<br/>outcome"];
+ D -- Yes --> F["Report in<br/>scope"];
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=16|config.flowchart.rankSpacing=24}}
 
 First check that the claim is about the object actually tested. A result about a model does not establish an outcome for the full workflow. Then check whether the test inputs represent those covered by the claim and whether the metric measures the claimed outcome. Report the result within those limits.
 
 Recht and colleagues tested the same image classifiers on new ImageNet images selected in different ways. Relative to the original validation set, average top-1 accuracy was 11.8 percentage points lower on new images selected to match the original within-class distribution of how often annotators chose an image as belonging to the target class and 2.1 points higher on the newly collected images with the highest agreement. The comparison shows that image selection can change the measured score. It does not measure deployment performance or establish that benchmark overfitting caused the difference.<ref>Benjamin Recht et al. (2019), [https://proceedings.mlr.press/v97/recht19a/recht19a.pdf#page=7 Do ImageNet Classifiers Generalize to ImageNet?], ''Proceedings of the 36th International Conference on Machine Learning'', §4, table 2.</ref>
 
 A different question is whether assistance changes later performance without it. In a class-randomized math study at one school in Turkey, Bastani and colleagues found that students assigned access to a GPT‑4 chat interface designed to resemble ChatGPT performed better on assisted practice but worse on the subsequent unaided assessment than the group assigned no AI access. A tutor using the same model, with teacher-provided information about each problem and instructions to give hints, also improved assisted practice; its unaided result was not statistically distinguishable from that of the group assigned no AI access. These were immediate outcomes under the study conditions, not evidence of a lasting effect on learning.<ref>Hamsa Bastani et al. (2025), [https://pmc.ncbi.nlm.nih.gov/articles/PMC12232635/#t01 Generative AI without guardrails can harm learning: Evidence from high school mathematics], ''Proceedings of the National Academy of Sciences'', table 1. DOI: 10.1073/pnas.2422633122.</ref>
+
+== Documentary comparison of AI descriptions ==
+The catalogue distinguishes a research field from a model, an agent and a deployed system. The field description summarizes the range of topics stated in the overview.<ref name="aima" /> The remaining labels reflect the distinctions already made in Field, model and system and What an evaluation supports. These are descriptions of different objects of inquiry; evidence about one does not automatically establish an outcome for the others.
+
+{{Artificial intelligence conceptual catalogue|order=1|entry=AI field|wording=Research area|kind=Scope}}
+{{Artificial intelligence conceptual catalogue|order=2|entry=Model|wording=May predict or classify|kind=Component}}
+{{Artificial intelligence conceptual catalogue|order=3|entry=Agent|wording=Environment-directed action|kind=Entity}}
+{{Artificial intelligence conceptual catalogue|order=4|entry=Deployed system|wording=Integrated components|kind=System}}
+
+{{#cargo_query:
+ |tables=ArtificialIntelligenceConceptualCatalogue
+ |fields=EntryLabel=Term,WordingLabel=Meaning,TypeLabel=Role
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == Related knowledge objects ==
 * [[Related to::Distributed artificial intelligence]]

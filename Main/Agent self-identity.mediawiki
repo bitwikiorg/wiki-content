@@ -89,14 +89,16 @@ A clone creates an additional identity problem. Copying an agent's state does no
 === Worked example: a rotation and a fork ===
 A documentation assistant moves to a new host and receives a new credential. If the authorized migration preserves its persistent subject and the new runtime is bound to that subject, it can continue the same approved draft work. Now suppose a reviewer copies the same checkpoint into a separate sandbox to try a new approach. That copy can inherit approved material and cite the original run, but its changes belong to the sandbox branch. A draft-only branch does not gain publishing rights just because its parent once held them.
 
-{{#mermaid:graph TD;
- A[Same checkpoint] --> B[Authorized move];
- A --> C[Sandbox copy];
- B -- If bound --> D[Same subject];
- C --> E[Separate branch];
- D --> F[Check current grant];
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+ A["Same<br/>checkpoint"] --> B["Authorized<br/>move"];
+ A --> C["Sandbox<br/>copy"];
+ B -- If bound --> D["Same<br/>subject"];
+ C --> E["Separate<br/>branch"];
+ D --> F["Check current<br/>grant"];
  E --> F;
-}}
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=16|config.flowchart.rankSpacing=24}}
 ''Figure: identical starting material can produce a continuation or a separate branch. Neither path carries old permission forward automatically.
 
 == Operational continuity ==
@@ -138,6 +140,22 @@ These failures can interact. A misbound record can contaminate memory; repeated 
 Agent identity is an active standards and engineering area, but the literature does not supply one canonical definition of "agent self-identity" covering persistence, memory ownership, commitments, and runtime continuity. Current NIST work focuses strongly on identification, authentication, authorization, auditing, non-repudiation, delegation, and lifecycle governance. The FIPA Agent Management Specification provides historical semantics for naming agents on a platform and managing their life cycle; it does not establish which state should persist through a model change. The Agent Identity Protocol proposed in 2026 is an expired individual Internet-Draft, not an RFC or an adopted IETF standard.<ref>FIPA (2004), [https://www.academia.edu/4379560/FIPA_AGENT_MGT_SPECIFICATION Agent Management Specification], SC00023K, §§3 and 5.1, copy of the original.</ref><ref>Cao and Arango Gutierrez (2026), [https://datatracker.ietf.org/doc/draft-aip-agent-identity-protocol/ Agent Identity Protocol], IETF Datatracker status record for draft -00.</ref>
 
 This article synthesizes those lines into a persistent-state concept and should not be read as claiming that "agent self-identity" is already a universally standardized technical term.
+
+== Documentary comparison of identity concepts ==
+The catalogue distinguishes an operational referent, a record of attribution, a recorded continuity relation, and the scope of current authority. These are different descriptions: a provenance association records attribution but does not establish present permission.<ref name="prov-o" /> The other distinctions summarize the existing Identity versus adjacent concepts, Identity and state, and Operational continuity sections. A recorded relation alone does not establish that two executions are the same subject, and none of these categories asserts consciousness or personhood.
+
+{{Agent self-identity conceptual catalogue|order=1|entry=Logical identity|wording=Operational referent|kind=Concept}}
+{{Agent self-identity conceptual catalogue|order=2|entry=Attribution|wording=Run association|kind=Record}}
+{{Agent self-identity conceptual catalogue|order=3|entry=Recorded continuity|wording=Linked history|kind=Relation}}
+{{Agent self-identity conceptual catalogue|order=4|entry=Current authority|wording=Present grant scope|kind=Permission}}
+
+{{#cargo_query:
+ |tables=AgentSelfIdentityConceptualCatalogue
+ |fields=EntryLabel=Term,WordingLabel=Meaning,TypeLabel=Role
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == Related concepts ==
 

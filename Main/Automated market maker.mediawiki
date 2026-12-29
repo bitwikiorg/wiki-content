@@ -19,11 +19,13 @@ In an idealized two-reserve constant-product model with no fees, positive reserv
 
 Consider two fictional reserve states. One has 10 X and 20 Y, giving a product of 200. The other has 100 X and 200 Y, giving a product of 20,000. In both states the ratio ''y''/''x'' is 2 Y per X. The second has ten times as much of each reserve, but that does not change the slope at the two indicated points. The curve can change slope away from either point, so identical local rates do not establish identical responses over a finite interval.<ref name="angeris" />
 
-{{#mermaid:graph TD;
- A["10 X, 20 Y"] --> R[2 Y per X];
- B["100 X, 200 Y"] --> R;
- R --> M[Same local rate];
-}}
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+ A["10 X,<br/>20 Y"] --> R[2 Y per X];
+ B["100 X,<br/>200 Y"] --> R;
+ R --> M["Same local<br/>rate"];
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=16|config.flowchart.rankSpacing=24}}
 
 The arrows compare two starting states in the mathematical model. The numbers are invented reserve amounts, not observed market prices or the terms of an actual exchange.
 
@@ -36,6 +38,22 @@ Who provides liquidity is a separate empirical question. In a working paper exam
 * An AMM need not use a constant-product rule.
 * A pool's reserves and the AMM's pricing rule are different things.
 * An algorithmic quote is not necessarily an externally correct price.
+
+== Documentary comparison of market-making concepts ==
+The catalogue separates the pool, rule, local model rate and outside price described in the article. The local rate belongs to the idealized model described above; it is distinct from both a finite-interval change and a price observed elsewhere.<ref name="bis" /><ref name="angeris" />
+
+{{Automated market maker conceptual catalogue|order=1|entry=Liquidity pool|wording=Holds reserves|kind=Asset arrangement}}
+{{Automated market maker conceptual catalogue|order=2|entry=Market-making rule|wording=Defines exchange terms|kind=Rule}}
+{{Automated market maker conceptual catalogue|order=3|entry=Local rate|wording=Instantaneous model relation|kind=Model quantity}}
+{{Automated market maker conceptual catalogue|order=4|entry=Outside price|wording=Price elsewhere|kind=External comparison}}
+
+{{#cargo_query:
+ |tables=AutomatedMarketMakerConceptualCatalogue
+ |fields=EntryLabel=Term,WordingLabel=Meaning,TypeLabel=Role
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == Related concepts ==
 [[Liquidity provider]], [[Concentrated liquidity]], [[Price impact]], and [[Decentralized finance]] provide further context.

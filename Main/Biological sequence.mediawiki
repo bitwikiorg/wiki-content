@@ -32,15 +32,32 @@ Consider a fictional sound log with three slots. “Tap, silence, chime” and �
 * '''Silence:''' The observer listened and reported no sound during the middle interval.
 * '''Outside the excerpt:''' The excerpt explicitly covers only the first and third positions. It makes no statement about the middle interval.
 
-{{#mermaid:graph TD;
- A[Middle slot] --> B[Unknown];
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+ A["Middle<br/>slot"] --> B[Unknown];
  A --> C[Silence];
  A --> D[Outside];
-}}
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=16|config.flowchart.rankSpacing=24}}
 
 ''“Unknown” and “outside the excerpt” do not report silence. “Recorded silence” is an observation within the stated interval.''
 
 The three labels are conventions of this fictional log. In music notation, a rest specifies silence in a score, not what a recording captured.<ref name="music">W3C Music Notation Community Group, [https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/rest/ ''MusicXML 4.0'', “The rest element”].</ref> As another example of the distinction between a mark and its interpretation, the W3C tabular data model separates a cell's literal text from its interpreted value, which can be null.<ref name="tabular">World Wide Web Consortium, [https://www.w3.org/TR/tabular-data-model/#cells ''Model for Tabular Data and Metadata on the Web''], §4.5, “Cells.”</ref> These examples illustrate [[Related to::Uncertainty|uncertainty]] and record scope, not rules for biological notation.
+
+=== Fictional sound log cases ===
+The following table restates the three possible descriptions of the middle slot in the fictional sound log above. It distinguishes the scope of the excerpt from what the record reports.
+
+{{Biological sequence sound log cases|order=1|description=Unrecorded|scope=Included|report=No observation}}
+{{Biological sequence sound log cases|order=2|description=Silence|scope=Included|report=No sound reported}}
+{{Biological sequence sound log cases|order=3|description=Outside the excerpt|scope=Excluded|report=No statement}}
+
+{{#cargo_query:
+ |tables=BiologicalSequenceSoundLogCases
+ |fields=DescriptionLabel=Description,ScopeLabel=Middle slot scope,ReportLabel=Report
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == Related concepts ==
 [[Sequence alignment]], [[Biological database]], [[Sequence annotation]], [[Genomics]], [[Phylogenetics]], and [[Information]] provide the sequence context.

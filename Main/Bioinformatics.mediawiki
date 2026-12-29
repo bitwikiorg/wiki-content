@@ -42,16 +42,32 @@ A specimen and a claim about its identity are different things. The Duke Univers
 
 Imagine two fictional herbarium releases with the same specimen barcode and image. Release A identifies the specimen only as a maple, while release B records a dated identification as red maple. A count of records explicitly labeled “red maple” rises from zero to one, though no specimen or field observation was added. The barcode identifies the specimen, not either identification. The dated identification entry is [[Related to::Metadata|metadata]] associated with the specimen record. The release and identification history help establish [[Related to::Provenance|provenance]]: which claim a reader saw and where it came from. They do not establish which identification is correct.
 
-{{#mermaid:graph TD;
- A[Same specimen] --> B[Release A];
- A --> C[Release B];
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+ A["Same<br/>specimen"] --> B["Release<br/>A"];
+ A --> C["Release<br/>B"];
  B --> D[Maple];
- C --> E[Red maple];
-}}
+ C --> E["Red<br/>maple"];
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=16|config.flowchart.rankSpacing=24}}
 
 ''The barcode and image stay the same across these fictional releases. Only the identification shown here changes.''
 
 A digital object identifier (DOI) for a GBIF occurrence download identifies that particular dated download. It is not a specimen identifier, an identification identifier, or a guarantee that the contents are correct.<ref name="gbif">Global Biodiversity Information Facility, [https://www.gbif.org/citation-guidelines “Citation guidelines”], “Occurrence data download through GBIF.org.”</ref>
+
+=== Fictional release records ===
+Both releases represent the same specimen barcode and image; neither adds a specimen or field observation. The table records the identification labels shown in these fictional releases and the count of records explicitly labeled “red maple”. A changed label does not establish which identification is correct.
+
+{{Bioinformatics specimen releases|order=1|release=Release A|identification=Maple|redmaple=0}}
+{{Bioinformatics specimen releases|order=2|release=Release B|identification=Red maple|redmaple=1}}
+
+{{#cargo_query:
+ |tables=BioinformaticsSpecimenReleases
+ |fields=ReleaseLabel=Release,IdentificationLabel=Identification,RedMapleCount=Red maple count
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == References ==
 <references />

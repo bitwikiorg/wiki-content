@@ -59,11 +59,13 @@ Correctness also depends on what the specification says about ties. Suppose thre
 === Worked example: one rule, a sequence of states ===
 Given two positive integers, the remainder form of Euclid's algorithm replaces a pair (a, b) with (b, r), where r is the remainder of a divided by b. If b is zero, it returns a.<ref>Paul E. Black, [https://xlinux.nist.gov/dads/HTML/euclidalgo.html Euclid's algorithm], NIST ''Dictionary of Algorithms and Data Structures''.</ref> For (119, 34), the first remainder is 17 and the second is 0.
 
-{{#mermaid:graph TD;
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
  A["(119, 34)"] -- Remainder 17 --> B["(34, 17)"];
  B -- Remainder 0 --> C["(17, 0)"];
  C --> D[Return 17];
-}}
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=16|config.flowchart.rankSpacing=24}}
 
 '''Reading the diagram:''' the paired numbers show successive states of one execution, followed by its result. The algorithm is the rule that works for any allowed input, not this particular list of states. A number divides both a and b exactly when it divides both b and r, since a equals a multiple of b plus r. This preserves the common divisors. The second number decreases until it reaches zero, so the procedure terminates. These are separate reasons for trusting the result and knowing it finishes.
 
@@ -77,6 +79,22 @@ Algorithms and [[Data structure|data structures]] are tightly coupled. A represe
 
 == Epistemic notes ==
 "Algorithm" is an established concept, but its exact boundary varies between mathematics, theoretical computer science, software practice, and popular usage. In particular, popular discussions often call any automated decision process an "algorithm" even when it is better described as a heuristic, model, policy, or large software system.
+
+== Documentary comparison of computational concepts ==
+The catalogue distinguishes the specified procedure, the carrying out of computational operations, a representation of computational behavior, and a practical strategy. The algorithm description follows the existing NIST definition in Definition and scope.<ref name="nist" /> The remaining labels summarize the distinctions already stated in Algorithm, computation, program, and heuristic. They do not specify a computational procedure, evaluate an implementation, or imply that every heuristic has the same guarantees.
+
+{{Algorithm conceptual catalogue|order=1|entry=Algorithm|wording=Specified procedure|kind=Method}}
+{{Algorithm conceptual catalogue|order=2|entry=Computation|wording=Carried-out operations|kind=Process}}
+{{Algorithm conceptual catalogue|order=3|entry=Program|wording=Represented behavior|kind=Expression}}
+{{Algorithm conceptual catalogue|order=4|entry=Heuristic|wording=Practical strategy|kind=Approach}}
+
+{{#cargo_query:
+ |tables=AlgorithmConceptualCatalogue
+ |fields=EntryLabel=Term,WordingLabel=Meaning,TypeLabel=Role
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == Related concepts ==
 {{#knowledgegraph:nodes=Algorithm|properties=Related to|depth=1|width=100%|height=350px}}

@@ -31,15 +31,17 @@ No one mechanism defines all adaptation. In adaptive control, the useful distinc
 === Worked example: the same trace can hide two mechanisms ===
 Imagine a room loses more heat after a window is opened. A fixed thermostat can run the heater for longer under its existing rule. A self-tuning controller can also update its estimate of heat loss and use that estimate to change future commands. A graph of temperature alone could look similar in both cases. Compare the commands before and after the disturbance at matched observed room conditions and temperature error. Then check the stored history of model estimates and controller settings: a changed temperature trace alone does not show that the rule was updated. The room illustrates the distinction; it does not show that the self-tuning regulator converges when heat loss changes.<ref name="AW" />
 
-{{#mermaid:graph TD;
- D[Heat loss rises] --> X[Temperature falls];
- X --> F[Fixed rule];
- F --> U[Heater runs longer];
- X --> E[Estimate heat loss];
- E --> T[Update settings];
- T --> C[Guide later commands];
-}}
-''Figure: two responses to the same disturbance. The fixed rule changes the current command. The self-tuning route also changes how later commands are determined. The diagram does not imply that an update is always beneficial.''
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ D["Disturbance"] --> X["Observed change"]
+ X --> F["Fixed rule"]
+ F --> U["Response"]
+ X --> E["Estimate"]
+ E --> T["Rule change"]
+ T --> C["Later response"]
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' the two routes depict conceptual relationships within the same illustrative disturbance. In the fixed-rule case the response varies under an unchanged rule. The rule-change case also concerns the information and changed rule that bear on later responses. The diagram neither specifies an implementation nor implies that an update is always beneficial or convergent.
 
 One proposed hierarchy, ''practopoiesis'', calls a change between levels of organization an adaptive ''traverse''. It distinguishes processes that modify a system's capabilities (for example, plasticity) from the mechanisms that use those capabilities to produce behavior. This is a theoretical account of cognition, not an established rule for how many levels all adaptive systems require.<ref>Danko Nikolić (2015). [https://arxiv.org/abs/1402.5332 Practopoiesis: Or how life fosters a mind]. ''Journal of Theoretical Biology'' 373:40–61. DOI: 10.1016/j.jtbi.2015.03.003. See the definition of an adaptive traverse in §2.5.</ref>
 
@@ -81,6 +83,22 @@ Adaptation can therefore be coevolutionary rather than one-way adjustment to a f
 In ecology, Levin describes how interactions among organisms shape ecosystem-level properties such as nutrient flows, which can in turn change local conditions. This is a cross-scale feedback claim, not evidence that the ecosystem itself learns as a single agent. Levin poses, rather than settles, whether such systems become more buffered or approach critical states.<ref>Simon A. Levin (1998). [https://slevin.princeton.edu/publications/ecosystems-and-biosphere-complex-adaptive-systems Ecosystems and the biosphere as complex adaptive systems]. ''Ecosystems'' 1:431–436. DOI: 10.1007/s100219900037. See pp. 431–433. [https://www.cs.columbia.edu/~traub/sloan/LevinEcos.pdf Open copy of the original publication].</ref>
 
 In a social example, the Five Graces Group proposes treating language as a complex adaptive system: what speakers hear and say shapes their later choices, and those choices become part of what other speakers encounter. This connects changes within speakers to changes in the community without making either one equivalent to biological evolution. It is the paper's proposed explanatory framework, not a claim that every feature of language arises by a single mechanism.<ref>The Five Graces Group (Clay Beckner and colleagues; 2009). [https://www.unm.edu/~jbybee/downloads/BecknerEtAl2009ComplexAdaptiveSystem.pdf Language Is a Complex Adaptive System: Position Paper]. ''Language Learning'' 59 (Suppl. 1):1–26. DOI: 10.1111/j.1467-9922.2009.00533.x. See “Introduction: Shared Assumptions,” pp. 2–3.</ref>
+
+== Documentary comparison of system descriptions ==
+The catalogue separates descriptions of behavior, mechanisms of rule change, persistence of function, and adaptation in response to conditions relative to a criterion. These terms answer different questions and are not mutually exclusive classifications. In particular, a changed response need not establish a changed rule, and persistence can coexist with adaptive change. The descriptions summarize the distinctions above rather than specifying control or optimization methods.<ref name="Ashby" /><ref name="AW" /><ref name="Holling" /><ref name="Holland1992" />
+
+{{Adaptation systems conceptual catalogue|order=1|entry=Fixed rule|wording=Response may vary|kind=Behavior}}
+{{Adaptation systems conceptual catalogue|order=2|entry=Rule update|wording=Rule or settings change|kind=Mechanism}}
+{{Adaptation systems conceptual catalogue|order=3|entry=Robustness|wording=Function persists|kind=Property}}
+{{Adaptation systems conceptual catalogue|order=4|entry=Adaptation|wording=Criterion-related change|kind=Process}}
+
+{{#cargo_query:
+ |tables=AdaptationSystemsConceptualCatalogue
+ |fields=EntryLabel=Term,WordingLabel=Meaning,TypeLabel=Role
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == Related concepts ==
 {{#knowledgegraph:nodes=Adaptation (systems)|properties=Related to|depth=1|width=100%|height=350px}}

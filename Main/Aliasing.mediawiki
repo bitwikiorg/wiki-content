@@ -48,14 +48,16 @@ Suppose the input is either a 2 Hz or an 8 Hz cosine starting at its maximum. At
 
 These are predictions for the two cosines starting at their maxima, not instrument measurements. At exactly 16 samples per second, the 8 Hz cosine starting at its maximum produces alternating samples. A different phase can attenuate or even erase those samples, which is why a band-limit strictly below half the rate is the safer reconstruction condition.
 
-{{#mermaid:graph TD;
- A[Exact aliases] --> Q{Can re-record?};
- Q -- No --> H[Need other evidence];
- Q -- Yes --> G[Try a new grid];
- G --> P{Predictions differ?};
- P -- Yes --> R[Record and compare];
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+ A[Exact aliases] --> Q{"Can<br/>re-record?"};
+ Q -- No --> H["Need other<br/>evidence"];
+ Q -- Yes --> G["Try a<br/>new grid"];
+ G --> P{"Predictions<br/>differ?"};
+ P -- Yes --> R["Record and<br/>compare"];
  P -- No --> H;
-}}
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=16|config.flowchart.rankSpacing=24}}
 
 For specified candidates and an unchanged input, choose a new sampling grid on which their predicted samples differ, then compare a new recording with those predictions. If no such measurement is available, the original record alone cannot select between exact aliases.
 
@@ -71,6 +73,22 @@ In video, exposure duration and frame rate do different jobs: exposure averages 
 Choosing a reconstruction filter is a separate problem. Even if the initial samples do not conflate different inputs, a nonideal filter used to turn those samples back into an image can leave unwanted copies of its spectrum. This is not evidence that the original sampling grid was too coarse.<ref>Don P. Mitchell and Arun N. Netravali (1988), [https://doi.org/10.1145/54852.378514 Reconstruction filters in computer-graphics], ''SIGGRAPH'', pp. 221–228.</ref>
 
 The order of operations also matters inside image-processing models. Zhang's experiments inserted a low-pass filter before subsampling feature maps and found that selected image classifiers responded more consistently to small image shifts. This reduced shift sensitivity in the tested networks, not a guarantee that every model becomes shift-invariant.<ref>Richard Zhang (2019), [https://proceedings.mlr.press/v97/zhang19a.html Making Convolutional Networks Shift-Invariant Again], ''Proceedings of the 36th International Conference on Machine Learning'', pp. 7324–7334.</ref>
+
+== Documentary comparison of signal descriptions ==
+The catalogue separates ambiguity between sampled patterns from changes in stored amplitudes, the analysis of a finite windowed record, and averaging during observation. The labels summarize the cited distinctions in the opening definition, The grid and what may be observed, and the existing video-exposure discussion. The descriptions concern different properties of a record; none establishes the original signal uniquely or supplies an observation method.
+
+{{Aliasing conceptual catalogue|order=1|entry=Aliasing|wording=Indistinguishable samples|kind=Ambiguity}}
+{{Aliasing conceptual catalogue|order=2|entry=Quantization|wording=Stored amplitude change|kind=Representation}}
+{{Aliasing conceptual catalogue|order=3|entry=Leakage|wording=Window-related spectral spread|kind=Analysis}}
+{{Aliasing conceptual catalogue|order=4|entry=Exposure averaging|wording=Time-averaged observation|kind=Observation}}
+
+{{#cargo_query:
+ |tables=AliasingConceptualCatalogue
+ |fields=EntryLabel=Term,WordingLabel=Meaning,TypeLabel=Role
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == Related concepts ==
 {{#knowledgegraph:nodes=Aliasing|properties=Related to|depth=1|width=100%|height=350px}}

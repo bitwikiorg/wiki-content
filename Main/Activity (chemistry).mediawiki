@@ -21,14 +21,16 @@ With a pure-liquid reference at standard pressure, the solvent activity is ''a''
 
 Use the coefficient for the same composition basis and standard state as the reported activity. Choosing another basis can change both the numerical activity and the standard chemical potential, not the chemical potential of the physical mixture. For a condensed phase away from standard pressure, a pressure correction may also be needed when the coefficient is referenced to the actual pressure. The simpler molality expression above is stated at standard pressure.<ref name="standard" />
 
-{{#mermaid:graph TD;
- GasRef{Ideal-gas ref.?} -- Yes --> Gas["a = f / p°"];
- GasRef -- No --> MolRef{Solution convention?};
- MolRef -- Molality solute --> Solute["a = γₘ × m/m°"];
- MolRef -- Pure-liquid solvent --> Pure["x → 1: a → 1"];
-}}
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ A["Activity"] -->|gas| B["Gas ref."]
+ A -->|solution| C["Liquid refs."]
+ C -->|solute| D["Molality"]
+ C -->|solvent| E["Pure liquid"]
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
 
-'''Reading the diagram:''' the gas and solute branches give two calculation rules; the solvent branch shows a limiting value, not a rule that solvent activity is always one. Both solution branches assume standard pressure; the diagram does not cover other solution conventions.
+'''Reading the diagram:''' the illustrated gas reference and the two illustrated solution references belong to different conventions. The solution examples concern a solute on the molality basis and a solvent with a pure-liquid reference at standard pressure. The labels describe reference conventions rather than numerical rules; other conventions are not shown.
 
 == Use in equilibria ==
 A reaction quotient is built from activities raised to signed stoichiometric numbers: product activities appear with positive exponents and reactant activities with negative exponents. At [[Related to::Chemical equilibrium|chemical equilibrium]] the quotient equals the equilibrium constant for the chosen reaction, temperature, and standard states. Substituting bare concentrations without the required normalizations and activity coefficients can give a different result. [[pH]] is another application: its formal definition uses hydrogen-ion activity, while the IUPAC measurement framework assigns practical pH values through conventions and calibration rather than treating them as direct, convention-free measurements of one ion’s activity.<ref name="standard" /><ref>IUPAC. [https://goldbook.iupac.org/terms/view/P04524 “pH”]. ''Gold Book''; R. P. Buck et al. (2002), [https://doi.org/10.1351/pac200274112169 “Measurement of pH. Definition, standards, and procedures”], ''Pure and Applied Chemistry'' 74: 2169–2200, §3.</ref>
@@ -41,6 +43,22 @@ On a single concentration scale, write each activity as ''a''<sub>i</sub> = γ<s
 For the proton transfer HA + B⁻ ⇌ A⁻ + HB at standard pressure, on the same concentration scale, the factor is γ(A⁻) γ(HB)/[γ(HA) γ(B⁻)]. It equals one when the numerator and denominator products are equal. If the two anion coefficients are equal and the two neutral coefficients are equal, they cancel pairwise because one member of each pair occurs on each side. Equal charge alone does not imply equal coefficients.<ref name="standard" />
 
 For a 1:1 electrolyte, the product of the two ionic coefficients is the square of the mean ionic coefficient, γ<sub>±</sub>. Knowing that product is not enough to determine the individual coefficients: on its own it is one constraint on two quantities. Research proposals for assigning individual coefficients or activities add assumptions or measurement definitions; they should be distinguished from the standard pH calibration procedure.<ref>P. M. May and E. F. May (2024), [https://pmc.ncbi.nlm.nih.gov/articles/PMC11579776/ “Ion Trios: Cause of Ion Specific Interactions in Aqueous Solutions and Path to a Better pH Definition”], ''ACS Omega'' 9: 46373–46386, Introduction; A. L. Rockwood (2015), [https://pmc.ncbi.nlm.nih.gov/articles/PMC4501315/ “Meaning and Measurability of Single-Ion Activities”], ''ChemPhysChem'' 16: 1978–1991, Introduction and Conclusions.</ref>
+
+== Documentary comparison of quantities ==
+The four entries separate the relative activity from related quantities used in its description. Fugacity and molality have dimensional meaning of their own, while both the activity and the activity coefficient in the stated convention are dimensionless but are not the same quantity. This classification summarizes the definitions above and does not supply calculation rules or measured values.<ref name="definition" /><ref name="standard" />
+
+{{Activity chemistry conceptual catalogue|order=1|entry=Activity|wording=Relative quantity|kind=Dimensionless}}
+{{Activity chemistry conceptual catalogue|order=2|entry=Fugacity|wording=Pressure quantity|kind=Has pressure units}}
+{{Activity chemistry conceptual catalogue|order=3|entry=Molality|wording=Composition quantity|kind=Amount per mass}}
+{{Activity chemistry conceptual catalogue|order=4|entry=Coefficient|wording=Basis-specific factor|kind=Dimensionless}}
+
+{{#cargo_query:
+ |tables=ActivityChemistryConceptualCatalogue
+ |fields=EntryLabel=Quantity,WordingLabel=Meaning,TypeLabel=Units
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == Related concepts ==
 {{#knowledgegraph:nodes=Activity (chemistry)|properties=Related to|depth=1|width=100%|height=350px}}

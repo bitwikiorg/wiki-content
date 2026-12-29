@@ -20,18 +20,34 @@ A metal mass balance tracks the element across the water, biomass, other solids,
 === The same observed totals can hide different sorbed amounts ===
 In two imaginary ledgers, all 100 mass units of a fictional marker start in the free liquid. Later, both ledgers show 75 units in the free liquid and 25 associated with a collected wet portion. In ledger A, all 25 associated units are sorbed. In ledger B, 10 are sorbed and 15 remain dissolved in liquid held by the wet portion. Both ledgers account for all 100 units.
 
-{{#mermaid:graph TD;
- A[Same totals] --> B[Ledger A];
- A --> C[Ledger B];
- B --> D[All sorbed];
- C --> E[Some sorbed];
-}}
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+ A["Same<br/>totals"] --> B["Ledger<br/>A"];
+ A --> C["Ledger<br/>B"];
+ B --> D["All<br/>sorbed"];
+ C --> E["Some<br/>sorbed"];
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=16|config.flowchart.rankSpacing=24}}
 
 ''The labels refer to the 25 units associated with the wet portion. Both ledgers have the same totals, but one leaves some of those units dissolved.''
 
 A [[Related to::Measurement|measurement]] of the decline in marker mass in the free liquid, even when paired with the total marker mass in the wet portion, is insufficient [[Related to::Evidence|evidence]] to determine how much sorbed. Nor would the total sorbed distinguish adsorption at an interface from absorption into a material.
 
 {{#knowledgegraph:nodes=Biosorption|properties=Related to|depth=1|width=100%|height=350px}}
+
+=== Fictional ledger allocations ===
+The table restates the two imaginary ledgers above. The two numeric columns count fictional marker mass units associated with the wet portion. "Dissolved" refers only to marker mass dissolved in liquid held by that portion.
+
+{{Biosorption fictional ledger allocations|order=1|ledger=A|sorbed=25|dissolved=0}}
+{{Biosorption fictional ledger allocations|order=2|ledger=B|sorbed=10|dissolved=15}}
+
+{{#cargo_query:
+ |tables=BiosorptionFictionalLedgerAllocations
+ |fields=LedgerLabel=Ledger,SorbedUnits=Sorbed,DissolvedUnits=Dissolved
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == See also ==
 * [[Chemical equilibrium]]

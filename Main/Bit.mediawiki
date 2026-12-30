@@ -39,14 +39,32 @@ Suppose a box holds 12 equally likely tickets: six circles, four squares, one tr
 
 The variable-length code writes (6 × 1 + 4 × 2 + 1 × 3 + 1 × 3) ÷ 12 = 5/3 digits per draw on average, about 1.667. The entropy of the shape source is about 1.626 bits per draw. A triangle has self-information log<sub>2</sub>(12), about 3.585 bits, even though its variable-length codeword has three digits and its fixed-length codeword has two. Self-information is calculated from probability, not from the assigned codeword. The two code lengths count only the encoded shape labels, not a codebook, storage overhead or errors in transmission.<ref name="shannon" />
 
-{{#mermaid:graph TD;
- A[Code length] --> B[One label];
- A --> C[Mean per draw];
- B --> D[Whole digits];
- C --> E[Can be fractional];
-}}
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+ A["Code<br/>length"] --> B["One<br/>label"];
+ A --> C["Mean per<br/>draw"];
+ B --> D["Whole<br/>digits"];
+ C --> E["Can be<br/>fractional"];
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=16|config.flowchart.rankSpacing=24}}
 
 ''Every written codeword has a whole-number length even when the expected length per draw is fractional.''
+
+=== Distinct quantities in the example ===
+The table restates the four quantities from the fictional ticket example above. The first two count written digits per draw, the third is average uncertainty in bits per draw, and the last is the self-information of the triangle outcome in bits. These are not interchangeable measures and the code lengths do not include overhead.
+
+{{Bit example quantities|order=1|quantity=Fixed code length|value=2|unit=digits per draw}}
+{{Bit example quantities|order=2|quantity=Variable mean code length|value=about 1.667|unit=digits per draw}}
+{{Bit example quantities|order=3|quantity=Shape-source entropy|value=about 1.626|unit=bits per draw}}
+{{Bit example quantities|order=4|quantity=Triangle self-information|value=about 3.585|unit=bits}}
+
+{{#cargo_query:
+ |tables=BitExampleQuantities
+ |fields=QuantityLabel=Quantity,ValueLabel=Value,UnitLabel=Unit
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == Across disciplines ==
 === Computing and engineering ===

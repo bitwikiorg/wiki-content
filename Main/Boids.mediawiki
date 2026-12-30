@@ -258,13 +258,29 @@ Imagine two static animation frames with the same eight dot positions. For this 
 
 In frame A, the left group points east and the right group points west. Each group's vector sum has length four, so both group scores are one. In frame B, each group contains two east headings and two west headings; each group's sum is zero, so both scores are zero. The positions, distances and total number of each heading are unchanged. Only the assignment of headings to positions differs. Mixed headings within a group do not establish that they arose at random.
 
-{{#mermaid:graph TD;
-  A[Global zero in both] --> B[Headings grouped];
-  A --> C[Headings mixed];
-  B --> D[Both groups one];
-  C --> E[Both groups zero];
-}}
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+  A["Global zero<br/>in both"] --> B["Headings<br/>grouped"];
+  A --> C["Headings<br/>mixed"];
+  B --> D["Both groups<br/>one"];
+  C --> E["Both groups<br/>zero"];
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=16|config.flowchart.rankSpacing=24}}
 ''The same global score can conceal different alignment within predefined groups. The comparison uses two invented frames, not a simulation run or animal observations.''
+
+=== Static animation frame comparison ===
+The table restates the two invented frames above. It distinguishes the arrangement of headings within the predefined groups, not a simulation run or measured animal behavior.
+
+{{Boids static animation frames|order=1|frame=Frame A|arrangement=Grouped headings|overall=Same global score}}
+{{Boids static animation frames|order=2|frame=Frame B|arrangement=Mixed headings|overall=Same global score}}
+
+{{#cargo_query:
+ |tables=BoidsStaticAnimationFrames
+ |fields=FrameLabel=Frame,Arrangement=Heading arrangement,Overall=Overall comparison
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == Cohesion metrics ==
 

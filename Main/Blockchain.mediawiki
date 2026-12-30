@@ -28,13 +28,30 @@ Imagine a library inventory ledger that accepts a report stating that a cabinet 
 
 Agreement among copies of the ledger supplies no independent count. Even if an entry has a valid signature, the ledger alone does not show whether there were 12 or 10 notebooks, whether anyone counted them, or when such a count occurred. Both reports concern something outside the ledger. Their reliability requires evidence about the cabinet, not just agreement about what entries the network accepted.<ref>Dylan Yaga et al. (2018), [https://nvlpubs.nist.gov/nistpubs/ir/2018/NIST.IR.8202.pdf#page=47 ''Blockchain Technology Overview''], NIST IR 8202, §7.3, p. 36, on external data.</ref>
 
-{{#mermaid:graph TD;
-  A[Two questions] --> B[Ledger history];
-  A --> C[Physical count];
-  B --> D[Two entries];
-  C --> E[Not verified];
-}}
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+  A["Two<br/>questions"] --> B["Ledger<br/>history"];
+  A --> C["Physical<br/>count"];
+  B --> D["Two<br/>entries"];
+  C --> E["Not<br/>verified"];
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=16|config.flowchart.rankSpacing=24}}
 ''The ledger shows a report of twelve followed by a correction to ten. Neither entry independently establishes the physical count.''
+
+=== Assertions and evidence in the example ===
+The first two rows restate the successive assertions in the fictional library ledger, not verified counts. The third restates the limit of the ledger evidence: the physical count remains unverified by those entries alone.
+
+{{Blockchain example assertions|order=1|item=Original report|content=12 notebooks|status=Recorded assertion}}
+{{Blockchain example assertions|order=2|item=Later correction|content=10 notebooks|status=Recorded assertion}}
+{{Blockchain example assertions|order=3|item=Physical count|content=Not verified|status=Outside the ledger}}
+
+{{#cargo_query:
+ |tables=BlockchainExampleAssertions
+ |fields=ItemLabel=Item,ContentLabel=Content,EvidenceLabel=Evidence status
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == Related concepts ==
 [[Distributed system]], [[Consensus mechanism]], [[Hash function]], [[Digital signature]], [[Smart contract]], and [[Network]] provide the system context.

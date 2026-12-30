@@ -22,16 +22,33 @@ Bounded rationality is broader than [[Related to::Cognitive bias|cognitive bias]
 === Three choices from the same options ===
 Imagine a library volunteer choosing among three draft sign layouts. Their scores are 5, 7 and 10 in that order, but a score is hidden until its layout is inspected. A rule that stops at the first score of at least 5 selects the first layout after one inspection. A rule that inspects exactly two layouts and then chooses the better of those two selects the second. If all three scores are already available and only the score matters, a full-information comparison selects the third.
 
-{{#mermaid:graph TD;
-  A[Score 5] --> B[Score 7];
-  B --> C[Score 10];
-  A --> D[Accept first];
-  B --> E[Best of 2];
-  C --> F[Best of 3];
-}}
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+  A["Score 5"] --> B["Score 7"];
+  B --> C["Score 10"];
+  A --> D["Accept<br/>first"];
+  B --> E["Best of<br/>2"];
+  C --> F["Best of<br/>3"];
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=16|config.flowchart.rankSpacing=24}}
 ''The linked score boxes show the order in which inspection reveals the scores. The other boxes identify the options selected by the three rules.''
 
 The first two procedures stop with different amounts of information; neither establishes that the selected layout had the highest score overall. The full-information comparison leaves out inspection costs. If seeing another layout takes time, the highest score need not justify the added search. Conversely, a threshold can stop too soon if better options are easy to find.
+
+=== Information in the invented layout example ===
+The rows restate the information available and the selected layout in each fictional case, not a recommendation for choosing a rule.
+
+{{Bounded rationality fictional layouts|order=1|information=One score inspected|selected=First layout}}
+{{Bounded rationality fictional layouts|order=2|information=Two scores inspected|selected=Second layout}}
+{{Bounded rationality fictional layouts|order=3|information=All three scores already available|selected=Third layout}}
+
+{{#cargo_query:
+ |tables=BoundedRationalityFictionalLayouts
+ |fields=InformationLabel=Information available,SelectedLabel=Selected layout
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == Human and artificial systems ==
 The framework also describes artificial systems that must act within limits on memory, computation, search depth or response time. Similar limits do not imply that people and artificial systems use the same decision mechanisms.<ref>[https://plato.stanford.edu/archives/sum2026/entries/bounded-rationality/ “Bounded Rationality”], ''Stanford Encyclopedia of Philosophy'', substantive revision 13 December 2024.</ref>

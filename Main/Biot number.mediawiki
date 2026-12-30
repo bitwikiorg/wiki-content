@@ -29,14 +29,31 @@ At 2,000 s in the first slab case, ''Bi'' = 0.050 and ''Fo'' = 20, both based on
 
 Using the unrounded predictions, the lumped estimate differs by about 0.183 K at the center, 0.0014 K at the surface and 0.122 K for the volume mean. For an illustrative tolerance of 0.1 K, the surface meets it at this instant, but the center and the mean do not. Close agreement at the surface does not establish that one temperature represents the whole slab to that tolerance.
 
-{{#mermaid:graph TD;
- A[Same instant] --> B[Surface];
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+ A["Same<br/>instant"] --> B[Surface];
  A --> C[Center];
- B --> D[Within tolerance];
- C --> E[Outside tolerance];
-}}
+ B --> D["Within<br/>tolerance"];
+ C --> E["Outside<br/>tolerance"];
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=16|config.flowchart.rankSpacing=24}}
 
 ''Comparison under a chosen 0.1 K tolerance. These are model predictions at one instant, not measured temperatures or an error bound at all times.''
+
+=== Outcomes in the comparison ===
+The table restates the example's qualitative outcomes at the same illustrative instant. The classifications describe the chosen tolerance in that example, not a general accuracy guarantee.
+
+{{Biot number example outcomes|order=1|quantity=Surface|outcome=Meets}}
+{{Biot number example outcomes|order=2|quantity=Center|outcome=Does not meet}}
+{{Biot number example outcomes|order=3|quantity=Volume mean|outcome=Does not meet}}
+
+{{#cargo_query:
+ |tables=BiotNumberExampleOutcomes
+ |fields=QuantityLabel=Quantity,OutcomeLabel=Chosen tolerance
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == Relation to other quantities ==
 The Biot number describes the relative resistance at a boundary. The [[Related to::Fourier number]] describes elapsed time relative to the internal diffusion scale. In the lumped model, ''Bi'' × ''Fo'' equals elapsed time divided by the lumped e-folding time if both numbers use the same ''L''<sub>c</sub>. The conductivity in ''Bi'' is that of the solid; the similarly constructed Nusselt number instead uses the fluid's conductivity.<ref name="text" />

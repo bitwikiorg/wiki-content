@@ -26,13 +26,29 @@ Blood pressure can be measured with an inflatable cuff and manual or automated i
 
 Consider two invented traces with five equal-duration intervals. Each level is constant within an interval. Trace A has levels 0, 0, 1, 0, 0, while trace B has levels 0, 1, 1, 1, 0. Both have a minimum of 0 and maximum of 1, so their difference is 1. A stays at the higher level for one fifth of the time, giving mean 0.2. B stays there for three fifths of the time, giving mean 0.6. The numbers are dimensionless and are not arterial recordings, clinical readings or targets.
 
-{{#mermaid:graph TD;
-  A[Five equal intervals] --> B[Trace A];
-  A --> C[Trace B];
-  B --> D[High for one];
-  C --> E[High for three];
-}}
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+  A["Five<br/>equal<br/>intervals"] --> B["Trace<br/>A"];
+  A --> C["Trace<br/>B"];
+  B --> D["High<br/>for<br/>one"];
+  C --> E["High<br/>for<br/>three"];
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=16|config.flowchart.rankSpacing=24}}
 ''The traces have the same highest and lowest levels but spend different amounts of time at the higher level, so their averages differ.''
+
+=== Invented dimensionless traces ===
+These rows restate only the invented dimensionless traces above, not arterial recordings, clinical readings or targets.
+
+{{Blood pressure example traces|order=1|trace=Trace A|high=One fifth|mean=0.2}}
+{{Blood pressure example traces|order=2|trace=Trace B|high=Three fifths|mean=0.6}}
+
+{{#cargo_query:
+ |tables=BloodPressureExampleTraces
+ |fields=TraceLabel=Trace,HighTime=Time at higher level,MeanLabel=Mean
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == Physiological context ==
 Arterial pressure depends on several interacting mechanisms, including cardiac output, vascular resistance, blood volume, arterial compliance and autonomic or hormonal regulation. Activity, posture, medications, illness and environment can affect an individual reading.

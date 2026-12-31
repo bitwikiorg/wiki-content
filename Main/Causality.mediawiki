@@ -34,15 +34,31 @@ Imagine a museum display with two caption commands, A and B. Each command is eit
 
 To distinguish the rules, hold B on and compare setting A off with setting it on, leaving the rest of the display unchanged. With OR, the caption is visible under both settings, so turning A on changes the result by 1 − 1 = '''0'''. With AND, it goes from hidden to visible, a change of 1 − 0 = '''+1'''. These are predictions under two models, not effects estimated from the log.
 
-{{#mermaid:graph TD;
- L["Commands move together"] --> M["Both rules fit"];
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+ L["Commands<br/>move together"] --> M["Both<br/>rules fit"];
  M --> T["Hold B on"];
- T --> C["Compare A off and on"];
- C -- OR --> O["Stays visible"];
- C -- AND --> D["Becomes visible"];
-}}
+ T --> C["Compare A<br/>off and on"];
+ C -- OR --> O["Stays<br/>visible"];
+ C -- AND --> D["Becomes<br/>visible"];
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=12|config.flowchart.rankSpacing=24}}
 
 ''The original log cannot distinguish the rules. One comparison can: with B on, only AND predicts that changing A makes the caption appear.''
+
+== Predictions of the two caption rules ==
+For the fictional museum caption, the two rules predict different changes with B held on. These are model predictions, not effects estimated from the log.
+
+{{Causality caption predictions|order=1|concept=OR|basis=With B on: visible at A=0 and A=1; predicted visibility change 0}}
+{{Causality caption predictions|order=2|concept=AND|basis=With B on: hidden at A=0, visible at A=1; predicted visibility change +1}}
+
+{{#cargo_query:
+ |tables=CausalityCaptionPredictions
+ |fields=ConceptLabel=Rule,Basis=Predicted outcome
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == Different kinds of causal explanation ==
 

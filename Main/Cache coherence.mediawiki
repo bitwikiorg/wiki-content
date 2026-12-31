@@ -25,10 +25,12 @@ A '''write-through''' cache passes each write to the next level of memory. A '''
 
 Suppose cores A and B both cache a counter at 7. In the Illinois write-back protocol described by Papamarcos and Patel, A invalidates B's copy before changing the counter to 8. When B reads again, A supplies 8 and writes the line back to main memory during the transfer. Both copies are now clean. B does not have to wait for a write-back and then fetch 8 from main memory.<ref name="illinois" />
 
-{{#mermaid:graph TD;
- S["A: S (7) · B: S (7)"] -- A stores 8 --> M["A: M (8) · B: I"];
- M -- B reads 8 --> R["A: S (8) · B: S (8)"];
-}}
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+ S["A: S (7) ·<br/>B: S (7)"] -- A stores 8 --> M["A: M (8) ·<br/>B: I"];
+ M -- B reads 8 --> R["A: S (8) ·<br/>B: S (8)"];
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=12|config.flowchart.rankSpacing=24}}
 ''One possible handoff. Each box gives the two stable states, with usable counter values in parentheses. The invalid entry supplies no value.''
 
 == Two choices in protocol design ==
@@ -51,15 +53,34 @@ Suppose two distinct locations, ''x'' and ''y'', both start at 0. All accesses a
 
 Could both reads return 0? For ''x'' alone, B's read can come before A's write. For ''y'' alone, A's read can come before B's write. Both orders pass the single-location check. Now add the two program orders that SC requires.<ref name="pair" />
 
-{{#mermaid:graph TD;
- A["A writes 1 to x"] -- program order --> B["A reads 0 from y"];
- B -- y still 0 --> C["B writes 1 to y"];
- C -- program order --> D["B reads 0 from x"];
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+ A["A writes<br/>1 to x"] -- program order --> B["A reads<br/>0 from y"];
+ B -- y still 0 --> C["B writes<br/>1 to y"];
+ C -- program order --> D["B reads<br/>0 from x"];
  D -- x still 0 --> A;
-}}
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=12|config.flowchart.rankSpacing=24}}
 ''If both reads return 0, each arrow means “must come before under SC”. The cycle shows contradictory requirements, not an execution.''
 
 A's write must precede A's read, which must precede B's write. B's write must precede B's read, which must precede A's write. That puts A's write before itself. No single order can do that, so SC rules out two zeros. '''Total store order''' (TSO) permits them: each core can still have its write buffered when it reads the other location. Coherence alone neither makes separate writes one atomic operation nor supplies the ordering a program may need from synchronization.<ref name="pair" /><ref name="tso">Nagarajan et al. (2020), [https://pages.cs.wisc.edu/~markhill/papers/primer2020_2nd_edition.pdf#page=62 table 4.1 and figure 4.2(d), pp. 40–43].</ref>
+
+== Distinctions in cache coherence ==
+The following concepts distinguish the guarantees and design dimensions discussed above.
+
+{{Cache coherence conceptual distinctions|order=1|concept=Coherence|basis=Agreement on per-location write order}}
+{{Cache coherence conceptual distinctions|order=2|concept=Propagation|basis=Eventual visibility of the final value}}
+{{Cache coherence conceptual distinctions|order=3|concept=Line permission|basis=Permission is not a count of readers}}
+{{Cache coherence conceptual distinctions|order=4|concept=Request routing|basis=Independent of invalidate or update choice}}
+{{Cache coherence conceptual distinctions|order=5|concept=Sequential consistency|basis=One operation order preserving each core program order}}
+
+{{#cargo_query:
+ |tables=CacheCoherenceConceptualDistinctions
+ |fields=ConceptLabel=Concept,Basis=Meaning or scope
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == Related concepts ==
 {{#knowledgegraph:nodes=Cache coherence|properties=Related to|depth=1|width=100%|height=350px}}

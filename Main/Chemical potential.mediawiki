@@ -10,13 +10,30 @@ Consider a fictional bulk phase containing 1 mol each of A and B, with total Gib
 
 At fixed temperature and pressure, the first-order change is <math>dG=\mu_A\,dn_A+\mu_B\,dn_B</math>. If a small total amount <math>dn</math> is added as A alone, B stays fixed and <math>dG/dn</math> is 2 kJ/mol. If that same increment is split equally between A and B, composition stays fixed and the slope is instead <math>(2+6)/2=4</math> kJ/mol. The difference is what stays fixed. The single-component slope is a chemical potential. For an extensive bulk phase, scaling all amounts together at fixed temperature and pressure scales Gibbs energy in the same proportion, so the fixed-composition slope is the mixture’s molar Gibbs energy.<ref name="definition" /> <ref name="standard" />
 
-{{#mermaid:graph TD;
-  A["Add matter"] -- Only A --> B["B fixed"];
-  A -- Same proportions --> C["Composition fixed"];
-  B --> D["Component slope"];
-  C --> E["Mixture slope"];
-}}
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+  A["Add<br/>matter"] -- Only A --> B["B fixed"];
+  A -- Same proportions --> C["Composition<br/>fixed"];
+  B --> D["Component<br/>slope"];
+  C --> E["Mixture<br/>slope"];
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=12|config.flowchart.rankSpacing=24}}
 ''Adding A alone changes the proportions in this mixture; scaling both amounts equally does not.''
+
+=== Local slopes in the fictional example ===
+The values below summarize the same fictional state, not measurements or values for real species.
+
+{{Chemical potential fictional slopes|order=1|concept=Component A|slope=2|basis=Local component chemical potential}}
+{{Chemical potential fictional slopes|order=2|concept=Component B|slope=6|basis=Local component chemical potential}}
+{{Chemical potential fictional slopes|order=3|concept=Fixed-composition mixture|slope=4|basis=Mixture molar Gibbs energy; not a component chemical potential}}
+
+{{#cargo_query:
+ |tables=ChemicalPotentialFictionalSlopes
+ |fields=ConceptLabel=Quantity,Slope=Local slope (kJ/mol),Basis=Interpretation
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == Transfer and phase equilibrium ==
 At fixed temperature and pressure, suppose a small amount ''dn'' of a neutral component can move from phase α to phase β while the total amount is unchanged. The leading Gibbs-energy change is (μ<sub>i</sub><sup>β</sup> − μ<sub>i</sub><sup>α</sup>) ''dn''. If its chemical potential in β is lower, this transfer lowers ''G''. Where the two phases coexist at equilibrium and transfer is allowed in either direction, the chemical potential of that component is equal in both phases. For example, at a liquid–vapor coexistence point for a pure substance, its liquid and vapor molar Gibbs energies are equal. This condition helps determine phase boundaries shown in a [[Related to::Phase diagram|phase diagram]].<ref name="definition" /><ref>MIT OpenCourseWare. [https://ocw.mit.edu/courses/2-43-advanced-thermodynamics-spring-2024/ocw_243_lecture15_2024apr02_v2_transcript.pdf#page=12 2.43 Advanced Thermodynamics, lecture 15 transcript], p. 12.</ref>

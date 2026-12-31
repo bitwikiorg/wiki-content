@@ -5,18 +5,34 @@ A '''central pattern generator''' ('''CPG''') is a neural circuit that can gener
 
 In a lamprey study, the spinal cord produced recurring motor signals without actual swimming. This kind of neural activity is called '''fictive locomotion'''. The delay between neighboring body segments, expressed as a fraction of a cycle, was similar to that observed during swimming. The comparison concerns the timing of signals, not identical movement or proof that sensory feedback is unnecessary in a swimming animal.<ref name="lamprey" />
 
-{{#mermaid:graph TD;
-  A["Repeating neural activity"] --> B["Coordinated motor signals"];
-  B -- may produce --> C["Body movement"];
-  C -- can generate --> D["Sensory signals"];
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+  A["Repeating<br/>neural activity"] --> B["Coordinated<br/>motor signals"];
+  B -- may produce --> C["Body<br/>movement"];
+  C -- can generate --> D["Sensory<br/>signals"];
   D -- can adjust timing --> A;
-}}
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=12|config.flowchart.rankSpacing=24}}
 ''Reading the diagram: coordinated neural signals can lead to movement. Sensory signals arising from that movement can influence later cycles. The diagram distinguishes roles; it is not a map of separate anatomical parts.''
 
 == An omitted signal is not necessarily a reset ==
 Suppose the next motor signals are expected at times 0, 2, 4 and 6 in a fictional trace. If the observed outputs occur at 0, 2 and 6, the output at 4 is missing but activity resumes on the expected schedule. If the outputs occur at 0, 2, 5 and 7, the later signals are shifted, although their spacing is again two units. The first case shows an omission without a lasting timing shift; the second illustrates a phase reset. These traces record only hypothetical neural output, not a hidden clock or body motion.
 
 Zhong and colleagues reported examples of missing expected motor activity in a mouse spinal preparation in which later activity resumed on the earlier schedule. Such an observation distinguishes the timing of the later pattern from whether an output appeared on a particular cycle; it does not alone identify where timing is generated.<ref>Zhong, G., et al. (2012). [https://pmc.ncbi.nlm.nih.gov/articles/PMC3487034/ Neuronal activity in the isolated mouse spinal cord during spontaneous deletions in fictive locomotion: insights into locomotor central pattern generator organization]. ''Journal of Physiology'', Fig. 1 and Results.</ref>
+
+=== Distinctions in the fictional trace ===
+These two cases summarize the fictional outputs described above. They are hypothetical observations, not measured signals or claims about a hidden clock.
+
+{{Central pattern generator trace distinctions|order=1|concept=Omission without lasting shift|basis=Output at 4 absent; later output at 6 remains on schedule}}
+{{Central pattern generator trace distinctions|order=2|concept=Phase reset|basis=Later outputs at 5 and 7 are shifted; spacing remains two units}}
+
+{{#cargo_query:
+ |tables=CentralPatternGeneratorTraceDistinctions
+ |fields=ConceptLabel=Case,Basis=Observation in the fictional trace
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == How sensory signals change timing ==
 [[Related to::Feedback|Feedback]] occurs when information about the body's state returns to the circuit and changes later activity. [[Related to::Proprioception|Proprioception]] supplies information about body position and movement and can contribute to that feedback. A single input can shift when the next cycles occur. Repeated input can sometimes synchronize the rhythm with its timing, a phenomenon called '''entrainment'''. A shift after one input is not by itself entrainment. Both kinds of timing change were reported for fictive swimming in lamprey.<ref>McClellan, A. D., and Sigvardt, K. A. (1988). [https://doi.org/10.1523/JNEUROSCI.08-01-00133.1988 Features of entrainment of spinal pattern generators for locomotor activity in the lamprey spinal cord]. ''Journal of Neuroscience'' 8(1):133–145.</ref>

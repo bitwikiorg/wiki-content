@@ -34,12 +34,14 @@ The vector form does not distinguish an adjacent miss from a distant one in orde
 == How different forecasts can tie ==
 On the same eight days, suppose a third forecaster issues 0 for the first group of four and 1 for the second. Six forecasts now have zero loss, but two have the maximum loss of 1. The mean is 2/8 = 0.25, exactly the score of the constant forecast.
 
-{{#mermaid:graph TD;
- A[Always 0.50] --> B["8 × 0.25"];
- C[0 or 1] --> D["6 × 0 + 2 × 1"];
- B --> E[Mean loss 0.25];
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+ A["Always<br/>0.50"] --> B["8 × 0.25"];
+ C["0 or 1"] --> D["6 × 0<br/>+ 2 × 1"];
+ B --> E["Mean loss<br/>0.25"];
  D --> E;
-}}
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=12|config.flowchart.rankSpacing=24}}
 
 '''Reading the diagram:''' the constant forecast spreads the loss evenly. The third forecaster incurs the entire loss on two days. To see what the mean hides, compare the event frequency at each distinct probability with both the forecast and the overall rate.<ref name="murphy" /><ref name="stephenson" />
 
@@ -49,6 +51,23 @@ On the same eight days, suppose a third forecaster issues 0 for the first group 
 The second and third forecasters rank the days in the same order, with the same ties. They give the same [[Related to::Receiver operating characteristic|receiver operating characteristic (ROC) curve]] as the decision threshold varies, but different Brier scores (0.1875 and 0.25). The curve depends on the ordering and ties; the loss depends on the probabilities themselves.<ref name="roc">Tom Fawcett, [https://doi.org/10.1016/j.patrec.2005.10.010 ''An introduction to ROC analysis''], ''Pattern Recognition Letters'' 27, 861–874 (2006), [https://www.math.ucdavis.edu/~saito/data/roc/fawcett-roc.pdf §5, Algorithm 1 and Fig. 6].</ref> These eight cases illustrate the arithmetic, not calibration in a wider population.
 
 The decomposition is exact for the observed cases when grouped by identical forecasts. That does not make its terms unbiased estimates of long-run performance. Even with independent and identically distributed forecast–outcome pairs, the reliability penalty can be too high on average across repeated small samples.<ref name="ferro-fricker">C. A. T. Ferro and T. E. Fricker, [https://doi.org/10.1002/qj.1924 ''A bias-corrected decomposition of the Brier score''], ''Quarterly Journal of the Royal Meteorological Society'' 138, 1954–1960 (2012), §2 ([https://empslocal.ex.ac.uk/people/staff/ferro/Publications/ferro-fricker2012preprint.pdf#page=3 author preprint], Eq. (8)).</ref>
+
+=== Loss counts in the eight-case example ===
+The rows group the same eight observed cases by forecast and squared loss. Each forecast's mean is the sum of its squared losses weighted by case counts, divided by eight. A row summarizes cases in the illustrative example, not wider forecast performance.
+
+{{Brier score illustrative losses|order=1|forecast=Constant 0.50|cases=8|loss=0.25}}
+{{Brier score illustrative losses|order=2|forecast=0.25 or 0.75|cases=6|loss=0.0625}}
+{{Brier score illustrative losses|order=3|forecast=0.25 or 0.75|cases=2|loss=0.5625}}
+{{Brier score illustrative losses|order=4|forecast=0 or 1|cases=6|loss=0}}
+{{Brier score illustrative losses|order=5|forecast=0 or 1|cases=2|loss=1}}
+
+{{#cargo_query:
+ |tables=BrierScoreIllustrativeLosses
+ |fields=ForecastLabel=Forecast,CaseCount=Cases,SquaredLoss=Squared loss
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == Related concepts ==
 {{#knowledgegraph:nodes=Brier score|properties=Related to|depth=1|width=100%|height=350px}}

@@ -21,13 +21,29 @@ When a claim depends on data, cite the data used. A version, time slice or ident
 
 Suppose an article states that a town footbridge is 72 metres long and cites two summaries. Both repeat a single measurement from the same survey report. Neither summary measured the bridge again. The article has two references for the number, but they do not provide two independent measurements. The original report is where a reader can check what was measured.
 
-{{#mermaid:graph TD;
-  N["New article"] --> A["Summary A"];
-  N --> B["Summary B"];
-  A --> M["Survey report"];
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+  N["New<br/>article"] --> A["Summary<br/>A"];
+  N --> B["Summary<br/>B"];
+  A --> M["Survey<br/>report"];
   B --> M;
-}}
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=12|config.flowchart.rankSpacing=24}}
 ''In this fictional example, arrows go from the citing document to the cited document. Two paths lead to the same measurement.''
+
+=== Counts in the fictional bridge example ===
+These counts concern only the fictional bridge example above. Repeated references to one measurement are not additional independent observations.
+
+{{Citation bridge evidence counts|order=1|concept=References|count=2|basis=Two summaries repeat the same survey report}}
+{{Citation bridge evidence counts|order=2|concept=Independent measurements|count=1|basis=One survey measurement; neither summary measured again}}
+
+{{#cargo_query:
+ |tables=CitationBridgeEvidenceCounts
+ |fields=ConceptLabel=Quantity,Count=Count,Basis=Meaning
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == Related topics ==
 

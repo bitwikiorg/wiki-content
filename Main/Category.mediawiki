@@ -34,16 +34,34 @@ Imagine a repair shop with an equipment inventory, a thesaurus for searching it,
 * '''Broader concept.''' The thesaurus links ''desk lamps'' to ''lighting equipment'' and ''lighting equipment'' to ''equipment'' with SKOS <code>broader</code> links. A search can follow both steps to ''equipment''. SKOS licenses an indirect <code>broaderTransitive</code> link, not an additional direct <code>broader</code> link or a claim about which objects are instances. SKOS concepts and OWL classes can coexist; each relation still has its own meaning.<ref name="skos">A. Miles and S. Bechhofer (eds., 2009). [https://www.w3.org/TR/2009/REC-skos-reference-20090818/ ''SKOS Simple Knowledge Organization System Reference'']. W3C, §3.5.1, example 3, and §§8.6.6 and 8.6.9, examples 34–35 and 39.</ref>
 * '''Wiki navigation.''' A ''Desk lamp'' article is tagged ''Lighting equipment''. If that category is itself tagged ''Equipment'', a reader can browse from ''Equipment'' through ''Lighting equipment'' to the article. This does not add the ''Equipment'' tag to the article or make an assertion about item 17.<ref name="mw">[https://www.mediawiki.org/wiki/Help:Categories ''Help:Categories'']. MediaWiki, “Adding a page to a category”, “Managing the category hierarchy” and “Linking to a category”.</ref>
 
-{{#mermaid:graph TD;
- A{"What do you need?"} -- Classify --> B["Check class rules"];
- A -- Browse --> C["Browse categories"];
- B --> D["Item 17 is a lamp"];
- C --> E["Open the manual"];
-}}
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+ A{"What do<br/>you need?"} -- Classify --> B["Check<br/>class rules"];
+ A -- Browse --> C["Browse<br/>categories"];
+ B --> D["Item 17 is<br/>a lamp"];
+ C --> E["Open the<br/>manual"];
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=12|config.flowchart.rankSpacing=24}}
 
 ''To establish the type of item 17, follow the class rule. To find its manual, browse the categories. The first route concludes something about the object; the second leads to a page.''
 
 A taxonomy with more than one parent for a category is a '''polyhierarchy''', not a tree. For instance, a catalog can offer paths to ''Desk lamps'' from ''Lighting equipment'' and ''Office equipment''. The extra path can help a search without changing the meaning of the other parent links.<ref name="skos" /> The Getty Art &amp; Architecture Thesaurus allows several parents for a concept. Its guidelines distinguish ordinary kind-of links from permitted part–whole links, which editors must flag separately.<ref>Getty Research Institute. [https://www.getty.edu/publications/vocabularies-editorial-guidelines/aat-guidelines/3_editorial_rules/3.1/ ''Art &amp; Architecture Thesaurus: Hierarchical Relationships''], §§3.1.1.5 and 3.1.1.6.13–14.</ref>
+
+== Four different relation meanings ==
+The workshop example compares conclusions about an object with relations in a thesaurus and paths to a page. The result depends on the meaning of the relation, not just the labels.
+
+{{Category relation distinctions|order=1|concept=Class inclusion|basis=Item 17 is a lamp because all desk lamps are lamps and item 17 is a desk lamp}}
+{{Category relation distinctions|order=2|concept=Part of|basis=The switch being part of the lamp alone does not determine its type}}
+{{Category relation distinctions|order=3|concept=SKOS broader|basis=Two broader links entail an indirect broaderTransitive relation, not another direct broader link}}
+{{Category relation distinctions|order=4|concept=Wiki navigation|basis=A nested category provides a route to the manual without adding the parent category tag}}
+
+{{#cargo_query:
+ |tables=CategoryRelationDistinctions
+ |fields=ConceptLabel=Concept,Basis=Meaning or scope
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == Categories on a wiki ==
 

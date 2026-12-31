@@ -57,14 +57,16 @@ Read one byte at a time in the order below. Divide each byte address by four and
 
 After three reads both caches hold blocks 0 and 1. On the fourth read, block 2 has to replace block 0 in the direct-mapped cache because both need slot 0. The fully associative cache replaces block 1 instead, because it last used block 1 on read 2 and block 0 on read 3. That leaves different blocks available for the next two reads.
 
-{{#mermaid:graph TD;
- A["4th read: block 2"] -- Direct --> B["1, 2"];
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+ A["4th read:<br/>block 2"] -- Direct --> B["1, 2"];
  A -- LRU --> C["0, 2"];
- B -- block 0 --> D["Miss: 0, 1"];
- C -- block 0 --> E["Hit: 0, 2"];
- D -- block 1 --> F["Hit: 0, 1"];
- E -- block 1 --> G["Miss: 0, 1"];
-}}
+ B -- block 0 --> D["Miss:<br/>0, 1"];
+ C -- block 0 --> E["Hit:<br/>0, 2"];
+ D -- block 1 --> F["Hit:<br/>0, 1"];
+ E -- block 1 --> G["Miss:<br/>0, 1"];
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=12|config.flowchart.rankSpacing=24}}
 ''Each pair lists the blocks present after a read, in numerical order. The fifth read finds block 0 only in the fully associative cache. The sixth finds block 1 only in the direct-mapped cache. Both now hold blocks 0 and 1, so both miss on the final read of block 2.''
 
 == Why the same miss rate can hide a conflict ==
@@ -87,6 +89,24 @@ If two cores hold copies of the same block, a write by one can make the other's 
 
 == Reading depth ==
 [[Cache memory/Simple|Simple]] · [[Cache memory/Technical|Technical]]
+
+== Distinctions in cache memory ==
+These distinctions separate locality, block organization, and the two ways of describing misses used above. The aggregate comparison refers to the equal-capacity reference cache in the seven-read example.
+
+{{Cache memory conceptual distinctions|order=1|concept=Spatial locality|basis=Nearby addresses used close together in time}}
+{{Cache memory conceptual distinctions|order=2|concept=Temporal locality|basis=Returning soon to the same address}}
+{{Cache memory conceptual distinctions|order=3|concept=Placement|basis=Where a block can go}}
+{{Cache memory conceptual distinctions|order=4|concept=Replacement|basis=Which block gives up its place}}
+{{Cache memory conceptual distinctions|order=5|concept=Per-event miss classification|basis=Labels individual misses using the reference cache}}
+{{Cache memory conceptual distinctions|order=6|concept=Aggregate conflict component|basis=Difference between the two miss rates}}
+
+{{#cargo_query:
+ |tables=CacheMemoryConceptualDistinctions
+ |fields=ConceptLabel=Concept,Basis=Meaning or scope
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == Related concepts ==
 {{#knowledgegraph:nodes=Cache memory|properties=Related to|depth=1|width=100%|height=350px}}

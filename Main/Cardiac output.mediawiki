@@ -55,10 +55,12 @@ Suppose the circulation is in a steady state, without shunting or valve leakage.
 # '''Check the oxygen balance.''' Arterial blood delivers 52.5 × 20 = 1,050 mL O₂/min. Venous blood carries back 52.5 × 15 = 787.5 mL O₂/min. The tissues use the difference, 262.5 mL O₂/min, or one quarter of the amount delivered.
 
 ''Oxygen balance in the example (mL O₂/min):''
-{{#mermaid:graph TD;
- A["1,050 delivered"] --> B["262.5 used"];
- A --> C["787.5 returned"];
-}}
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+ A["1,050<br/>delivered"] --> B["262.5<br/>used"];
+ A --> C["787.5<br/>returned"];
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=12|config.flowchart.rankSpacing=24}}
 
 These oxygen values give the same 5.25 L/min as the beat calculation by construction. The agreement checks the arithmetic, not the accuracy of either method.
 
@@ -68,6 +70,24 @@ The direct Fick method uses measured oxygen uptake. An indirect Fick calculation
 Before comparing two values, check which flow each represents, whether it was indexed to body size, the observation period and activity level, and the method and its uncertainty. Even different ultrasound methods need not agree. In a study of 1,450 adults, the average cardiac index was lower with two-dimensional echocardiography than with Doppler or three-dimensional echocardiography.<ref name="wase">H. N. Patel et al. (2021). [https://pmc.ncbi.nlm.nih.gov/articles/PMC9149664/ “Normal Values of Cardiac Output and Stroke Volume According to Measurement Technique, Age, Sex, and Ethnicity”], ''Journal of the American Society of Echocardiography'' 34, Methods and Results, Table 2.</ref>
 
 A small average difference can hide large differences in individual pairs. In 136 paired Fick and thermodilution measurements from 18 critically ill patients, Dhingra and colleagues found a mean difference close to zero but limits of agreement roughly 3 L/min on either side of it.<ref name="dhingra">V. K. Dhingra et al. (2002). [https://pubmed.ncbi.nlm.nih.gov/12226045/ “Lack of agreement between thermodilution and Fick cardiac output in critically ill patients”], ''Chest'' 122, abstract, Measurements and Results.</ref> A separate single-centre study of 182 patients found median outputs of 5.42 L/min by direct Fick and 4.10 L/min by thermodilution. The extent of disagreement varied with flow. Subtracting the two medians does not yield a correction that applies to every pair.<ref name="hamilton">G. W. Hamilton et al. (2025). [https://pmc.ncbi.nlm.nih.gov/articles/PMC11865337/ “Differences in Direct Fick and Thermodilution Measurements of Cardiac Output: Impact on Pulmonary Hypertension Classification”], ''Pulmonary Circulation'' 15, e70053, abstract.</ref> A single value cannot establish a diagnosis.
+
+== Distinctions among circulatory quantities ==
+These quantities describe different physical dimensions of circulation. A count, a fraction, a pressure, and a volume flow rate are not interchangeable.
+
+{{Cardiac output conceptual distinctions|order=1|concept=Cardiac output|basis=Blood volume per unit time}}
+{{Cardiac output conceptual distinctions|order=2|concept=Heart rate|basis=Beats per unit time}}
+{{Cardiac output conceptual distinctions|order=3|concept=Stroke volume|basis=Ventricular ejection volume per beat}}
+{{Cardiac output conceptual distinctions|order=4|concept=Ejection fraction|basis=Share of filled ventricular volume ejected per beat}}
+{{Cardiac output conceptual distinctions|order=5|concept=Cardiac index|basis=Cardiac output per unit body surface area}}
+{{Cardiac output conceptual distinctions|order=6|concept=Blood pressure|basis=Force per unit area}}
+
+{{#cargo_query:
+ |tables=CardiacOutputConceptualDistinctions
+ |fields=ConceptLabel=Concept,Basis=Meaning or scope
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == References ==
 <references />

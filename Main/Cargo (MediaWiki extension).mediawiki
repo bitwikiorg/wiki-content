@@ -66,15 +66,34 @@ Suppose the clerk corrects N1 from 12 to 7 on ''North log''. On an ordinary wiki
 
 For a trip absent from the report, first test whether its row exists. Then apply the eight-passenger rule to that row.
 
-{{#mermaid:graph TD;
- A{"Row stored?"} -- No --> B["Check log"];
- A -- Yes --> C{"8 or more?"};
- C -- No --> D["Filtered out"];
- C -- Yes --> E["Check report"];
-}}
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+ A{"Row<br/>stored?"} -- No --> B["Check<br/>log"];
+ A -- Yes --> C{"8 or<br/>more?"};
+ C -- No --> D["Filtered<br/>out"];
+ C -- Yes --> E["Check<br/>report"];
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=12|config.flowchart.rankSpacing=24}}
 
 * '''No row:''' Compare the source entry and the template's field mapping with the schema and data in <code>Special:CargoTables</code>. After a schema change, the table may need rebuilding. Cargo can populate a replacement while queries still use the original, then switch to the replacement after inspection.<ref name="store" /><ref name="browse">[https://www.mediawiki.org/wiki/Extension:Cargo/Browsing_data ''Cargo: Browsing data'']. MediaWiki, table contents, queries and drilldown.</ref>
 * '''Row present:''' A count below eight explains the omission. For a qualifying row, compare a fresh query in <code>Special:CargoQuery</code> with the report. Long lists can hit a result limit. A cached page may show an earlier result.<ref name="browse" /><ref name="query" /><ref name="extra">[https://www.mediawiki.org/wiki/Extension:Cargo/Other_features ''Cargo: Other features'']. MediaWiki, cache handling and Lua support.</ref>
+
+== Distinctions in the crossing example ==
+The fictional crossing example separates what an identifier refers to from what a report includes. A result set only describes records that match its selection rule.
+
+{{Cargo extension conceptual distinctions|order=1|concept=Stored row|basis=Cargo assigns a row ID}}
+{{Cargo extension conceptual distinctions|order=2|concept=Contributing page|basis=Several rows can share the same page identity}}
+{{Cargo extension conceptual distinctions|order=3|concept=Crossing|basis=The fictional service assigns a trip code by convention}}
+{{Cargo extension conceptual distinctions|order=4|concept=Filtered result|basis=An omitted crossing can still have a stored row}}
+{{Cargo extension conceptual distinctions|order=5|concept=Empty result|basis=No matching crossings, not zero passenger boardings}}
+
+{{#cargo_query:
+ |tables=CargoExtensionConceptualDistinctions
+ |fields=ConceptLabel=Concept,Basis=Meaning or scope
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
 == Tables, relationships and computation ==
 

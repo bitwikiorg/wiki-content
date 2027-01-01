@@ -42,6 +42,19 @@ Consider a toy language with exact integers, an input named <code>x</code>, and 
 
 The diagram follows the second translation: the compiler folds the constant multiplication, but the target still loads and adds the supplied value of <code>x</code>. If a stack machine runs either instruction sequence with <code>x = 4</code>, it leaves <code>10</code> on the stack. An interpreter could instead traverse the original expression tree with the same input and directly return <code>10</code>. The two translations produce programs; running either translated program produces the result.
 
+The table repeats the two translations in the fictional arithmetic example above.
+
+{{Compiler toy translations|rowindex=1|variant=Without folding|sequence=Load x; push 2; push 3; multiply; add.}}
+{{Compiler toy translations|rowindex=2|variant=With folding|sequence=Load x; push 6; add.}}
+
+{{#cargo_query:
+ |tables=CompilerToyTranslations
+ |fields=TranslationLabel=Translation,InstructionSequence=Target instruction sequence
+ |where=_pageID={{PAGEID}}
+ |order by=TranslationOrder
+ |format=table
+}}
+
 == Compilers and interpreters ==
 
 Compiling and interpreting describe different operations, not mutually exclusive properties of an implementation. A system can compile source into bytecode, interpret that bytecode, and compile some bytecode to machine instructions while the program is running. The Java Virtual Machine specification defines an instruction set and class-file format without requiring that a JVM interpret its instructions rather than compile them.<ref>[https://docs.oracle.com/javase/specs/jvms/se22/html/jvms-1.html#jvms-1.2 ''The Java Virtual Machine Specification'', Java SE 22, §1.2, “The Java Virtual Machine”].</ref>

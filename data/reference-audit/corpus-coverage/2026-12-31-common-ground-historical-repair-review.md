@@ -1,0 +1,30 @@
+# Common ground: historical four-extension coverage repair h090
+
+## Source and scope
+One existing canonical Main article, physical 258. Independent editorial and private native static and actual validation apply to the exact V1 candidate and helper. The only Main change is one 15-line, 773-byte Cargo insertion after original line 42, within “Conversation updates and repair” → “Example: Identifying a museum object”. Removing it reconstructs all 7,974 original bytes. No original prose, evidence, source, heading, wiki link, metadata, diagram, caption, citation, category, or depth source is replaced. The existing 69 comparator dispositions, 36 bibliography entries and 69 occurrence records are unchanged; this repair does not re-audit their external targets.
+
+The page-scoped table represents four qualitative distinctions already in the original fictional museum example: separate observation (same label, read separately); shared reference (same object identified); planning acceptance (possible, not shown); and replica status (not authenticated). Identifying the referent establishes neither agreement to move the object nor the truth of the label. Clark (1996) and Clark and Brennan (1991) support the distinction between shared access/understanding and assent. Stalnaker (2002) supports distinguishing conversational acceptance from belief. These sources support the conceptual distinctions, not the occurrence of a real museum exchange. No empirical observation, authentication, recommendation, procedure, or new source was added.
+
+Parent 0149e05210543e543b362575512a8671e68754fe, tree 4e5938b91eb959ffc7d6f50af5258f874de96d63, 5,412 original path/blob pairs. Original Main SHA-256 d140a9da9b22cf9e3b128bbb69ca1d7b5eb75b394dca43740d351c1177069c97. Candidate SHA-256 3339f1038e7cd30766b26eb39df1c29694c5fb66c1d5097f5e0faece8057a4b9; helper SHA-256 73a57a7025c65ff4e8d04656634d1c5773424039784f49f3cacd10077d93960b. The article tracker, prior review, bibliography/occurrence/comparator ledgers and both original depth sources are unchanged.
+
+## Private native evidence
+All three reader lanes completed: desktop 1,280 px, mobile 390 px, and JavaScript disabled at 390 px. Native Cargo returned the four exact ordered rows under the headers “Distinction” and “In the example”, with owner isolation, a matching other-owner decoy, single-row filter checks, an empty negative control, and an identical rebuild. Tables and metadata had no positive overflow. The original five-node/four-unlabelled-arrow Mermaid chart rendered at 16 px and fit in both JS lanes. Its exact raw-source/parser/DOM projection accounts only for nine two-to-one leading ASCII-space changes and the terminal newline trim; neither article nor chart input bytes changed. The scoped original caption and immediately adjacent explanation passed. Arrows express chronology, not epistemic warrant. The no-JavaScript lane retained the caption, explanation, data table, routes and cites, without SVG or interactive graph claims.
+
+Native Ask and raw RDF agree on the three original Related to titles: Context (linguistics), Presupposition and Speech act. Canonical and escaped target identities, Concept / Linguistics and Philosophy / Established metadata, original provenance, both direct category memberships, and empty incoming results passed. Native KnowledgeGraph hit/selection and routing for all three destinations passed in both JS lanes. Four ordinary and three typed Main source route/return checks passed. Destination fixtures establish identity only; no target article bodies were imported or verified. Seven original distinct notes, eleven reciprocal Cite calls, and thirteen note URLs passed in all lanes. The separate original Further reading URL was verified for display and scope, not followed.
+
+Exact Simple and Technical sources retained their heading hierarchy and reading-depth controls. Simple retained three visible source routes and no parser-inline TOC; Technical retained no visible source routes and one parser-inline TOC. Both retained the original suppressed Source status canonical link, matching native Vector TOC placement, headings, nested links, exact anchors, and unchanged bytes. Neither depth uses Math or Cite in this fixture; both Technical preformatted expressions remained exact and fit the tested viewports. No separate depth acceptance.
+
+The clean private namespace exited 0, with unchanged base LocalSettings, empty outer directory and no residual fixture process. The 150-member actual archive contains five screenshots and all 87 frozen static members; only timestamps in candidate.xml and helper-decoy.xml differ. Evidence is limited to this private candidate and these tested lanes. It does not establish live production parity, publication, merge, or deployment.
+
+## Exact artifact pins
+- base-pins.json: SHA-256 ee386cdbecdab068576e5ef7a377f1ffa3f737421ffc9ba95183d6c7dabb4857
+- h090-release-baseline.tar.gz: SHA-256 8f682defa30703189e92a46d12bea93d9177ed1b9408ceb69f8667410788d5d5
+- historical090-intake.tar.gz: SHA-256 f2734b9fb7f3067ebd65e98abaf6af2ef628cfab61aba90a0c739d6a13a589a9
+- historical090-author-v1.tar.gz: SHA-256 3615f16e77778ebd81debb32e5eb0664d5facb0f8d1b8d1de7d74d4d128389f4
+- independent-editorial.md: SHA-256 c5170d1957f32ee44936ee97d4cdc16cc280a4a135134f437c0c8aec7c6134f2
+- independent-static.md: SHA-256 f54acadd213b1a324bb94da669fb7924e4b2c0a04d0e3fce80d11d811b356294
+- h090-native-static.tar.gz: SHA-256 93f87d1b3c8b64c8d34cc72d283f209ae9df7a3d2062dd9b036023ce9b6472d4
+- h090-native-actual.tar.gz: SHA-256 4e33e4047a82fa0fe85b6e6fbac16adb26e5d4889347798eb091bdb125b38546
+- independent-actual.md: SHA-256 b64934992e72c29f5372688f3d0448e7721c06eb10e121e03fd3b2edf37178c2
+
+There is no ordinary h090 HOLD. Prior held articles remain untouched. Only independent final release review plus guarded draft write and exact readback can increase directly verified coverage from 503 to 504 and repairs from 76 to 77, reducing historical gaps from 94 to 93 including the same 13 held. Canonical acceptance remains 597.

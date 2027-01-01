@@ -32,14 +32,30 @@ Suppose three library patrons can each pay 2 units toward a catalog improvement.
 * '''One other patron pays:''' A second payment funds the improvement. Paying yields 4 − 2 = 2 units instead of 0, so paying gains 2. This payment is '''pivotal''': it changes whether the improvement is funded.
 * '''Both other patrons pay:''' The improvement is already funded. Paying yields 2 units instead of 4, so paying loses 2.
 
-{{#mermaid:graph TD;
-  A["Other contributors"] --> B["One"];
-  A --> C["Zero or two"];
-  B --> D["Paying gains 2"];
-  C --> E["Paying loses 2"];
-}}
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+graph TD;
+  A["Other<br/>contributors"] --> B["One"];
+  A --> C["Zero<br/>or two"];
+  B --> D["Paying<br/>gains 2"];
+  C --> E["Paying<br/>loses 2"];
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=10|config.flowchart.rankSpacing=24}}
 
 If no one pays, no patron gains by paying alone. If exactly two pay, neither payer gains by withdrawing, and the third patron does not gain by joining. Both patterns are [[Nash equilibrium|Nash equilibria]] in this model: no one can improve their payoff by changing their choice alone. Funding can therefore fail even though each patron would be better off in a funded outcome. This is a result of the stated rules and payoffs, not a prediction of what actual patrons will do.
+
+This table compares one patron's options while holding the other two patrons' choices fixed. Pay and Do not pay are the deciding patron's net payoffs in units. Difference is the payoff from paying minus the payoff from not paying. These are results of the fictional example, not a recommendation.
+
+{{Collective action library payoffs|others=0|pay=-2|nopay=0|difference=-2}}
+{{Collective action library payoffs|others=1|pay=2|nopay=0|difference=2}}
+{{Collective action library payoffs|others=2|pay=2|nopay=4|difference=-2}}
+
+{{#cargo_query:
+ |tables=CollectiveActionLibraryPayoffs
+ |fields=OtherPayers=Other payers,PayOutcome=Pay,NoPayOutcome=Do not pay,PayDifference=Difference
+ |where=_pageID={{PAGEID}}
+ |order by=OtherPayers
+ |format=table
+}}
 
 == Related concepts ==
 [[Related to::Coordination problem|Coordination problem]], [[Related to::Public good|Public good]], [[Commons]], [[Incentive]], [[Governance]], [[Game theory]], and [[Reputation system]] form the collective-systems context. In the example, the catalog improvement is a shared benefit, while finding a set of two contributors is a coordination problem.

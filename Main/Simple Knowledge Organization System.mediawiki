@@ -1,46 +1,83 @@
-'''Simple Knowledge Organization System''' ('''SKOS''') is a World Wide Web Consortium Recommendation for representing controlled vocabularies on the Web. It uses the [[Resource Description Framework]] (RDF) to identify concepts separately from their labels, describe their organization, and connect concepts in different schemes. It can represent thesauri, taxonomies, classification schemes and subject headings for tasks such as cataloguing, searching and browsing.<ref name="ref">Alistair Miles and Sean Bechhofer, eds. [https://www.w3.org/TR/skos-reference/ ''SKOS Simple Knowledge Organization System Reference'']. W3C Recommendation, 18 August 2009.</ref><ref name="primer">Antoine Isaac and Ed Summers, eds. [https://www.w3.org/TR/skos-primer/ ''SKOS Simple Knowledge Organization System Primer'']. W3C Working Group Note, 18 August 2009.</ref>
+= Simple Knowledge Organization System =
+
+== Overview ==
+The '''Simple Knowledge Organization System''' ('''SKOS''') is a World Wide Web Consortium (W3C) model for representing and connecting knowledge organization systems using Web data. A vocabulary can identify concepts separately from their labels, describe relationships between them, and associate them with particular concept schemes. Applications include representing thesauri, subject-heading systems, taxonomies and classifications. The normative SKOS Reference was published as a W3C Recommendation on 18 August 2009.<ref name="ref">Miles, A. and Bechhofer, S. (eds.), [https://www.w3.org/TR/2009/REC-skos-reference-20090818/ ''SKOS Simple Knowledge Organization System Reference''], W3C Recommendation, 18 August 2009, abstract and sections 3–5, 8, 10.</ref>
+
+SKOS builds on the [[Resource Description Framework]], or RDF. The same-date SKOS Primer is an informative guide to representing these vocabularies, rather than the normative specification.<ref name="primer">Isaac, A. and Summers, E. (eds.), [https://www.w3.org/TR/2009/NOTE-skos-primer-20090818/ ''SKOS Simple Knowledge Organization System Primer''], W3C Working Group Note, 18 August 2009, abstract and sections 2.1–2.3.1, 4.5.</ref> A shared representation makes vocabulary assertions exchangeable; it does not require that every vocabulary have the same concepts or that its classifications be factually correct.
 
 == Concepts, labels and schemes ==
-A <code>skos:Concept</code> identifies an idea or item of classification. A <code>skos:ConceptScheme</code> identifies a vocabulary in which concepts are organized, and <code>skos:inScheme</code> can link a concept to its scheme. A concept can belong to more than one scheme. The top-concept relation identifies an entry point for browsing; it does not enumerate the entire vocabulary. A collection groups concepts or other collections, optionally in a declared order, rather than adding another concept to the hierarchy.<ref name="ref"/>
+The central unit of the SKOS model is an identified concept resource. Its identifier is distinct from the natural-language expressions attached to it. In an RDF representation, the class ''skos:Concept'' identifies resources treated as concepts; the specification deliberately leaves the possible kinds of concept flexible.<ref name="ref" /> A concept may be associated with a controlled vocabulary, but its identity does not reduce to its position in one display or the spelling of a label.
 
-A preferred label (<code>skos:prefLabel</code>) is the normal display label. A resource can have at most one preferred label per language tag. Alternative labels can record synonyms or abbreviations; hidden labels can support lookup for spellings a catalogue does not normally display. A notation records an identifying code, rather than serving as another name for the concept. A catalogue can revise a display term without changing the concept identifier or reclassifying records already linked to it.<ref name="ref"/><ref name="primer"/>
+SKOS distinguishes preferred, alternative and hidden labels through the properties ''skos:prefLabel'', ''skos:altLabel'' and ''skos:hiddenLabel''. For example, a preferred label may be an indexing term while an alternative label provides another expression for that concept. The Recommendation's integrity conditions require these label roles to be pairwise disjoint and permit at most one preferred label per resource per language tag. This is not a requirement for a preferred label to exist, nor a requirement that a string uniquely identify a concept throughout the Web.<ref name="ref" /> The Primer recommends avoiding duplicate preferred labels within a scheme and language, but distinguishes that guidance from a formal constraint.<ref name="primer" />
 
-== Relationships and mappings ==
-<code>skos:broader</code> and its inverse <code>skos:narrower</code> describe hierarchical relationships. By convention these properties record immediate links. If A has broader concept B and B has broader concept C, the model supports a <code>skos:broaderTransitive</code> link from A to C but does not entail a direct <code>skos:broader</code> link from A to C. A browser can therefore display direct parents while search also uses inferred ancestors. <code>skos:related</code> is symmetric but not transitive and describes an associative link, not a hierarchical one.<ref name="ref"/>
+A scheme is represented as a ''skos:ConceptScheme'', and ''skos:inScheme'' expresses association with it. Concepts and schemes are distinct classes in the SKOS data model. A concept can take part in multiple schemes, and the model does not require each concept to belong to a scheme.<ref name="ref" /> A scheme thus provides context for vocabulary organization without imposing global exclusivity or an exhaustive list of membership.
 
-Mappings connect concepts across schemes. <code>skos:exactMatch</code> records a strong matching judgment and is transitive; <code>skos:closeMatch</code> is not transitive. Even an exact match is not <code>owl:sameAs</code>: it does not assert the two identifiers denote the same resource. When vocabularies organize similar subject matter at different levels of granularity, <code>skos:broadMatch</code> and <code>skos:narrowMatch</code> can preserve that difference.<ref name="ref"/><ref name="primer"/>
+== Hierarchical and associative relations ==
+Two concepts may be connected hierarchically or by association. In a statement A ''skos:broader'' B, B is the broader concept. The reverse ''skos:narrower'' link follows from their inverse-property relationship. Direct broader and narrower links are conventionally immediate links and are not declared transitive. The separate properties ''skos:broaderTransitive'' and ''skos:narrowerTransitive'' encompass direct and indirect hierarchical links and are transitive superproperties of the respective direct properties.<ref name="ref" />
 
-== Example ==
-In this illustrative vocabulary, a catalogue can find the more specific concept under ''Periodicals'' without treating its alternative label as a separate topic. The example uses the Turtle RDF syntax.<ref name="primer"/>
+Consequently, a path of two direct broader links supports a transitive broader relation between its endpoints, but does not by itself entail another direct broader link. This does not prohibit a publisher from making that additional direct assertion independently.<ref name="primer" /> The distinction is between what an assertion means and what follows from it under specific axioms.
 
-<pre>
-@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
-@prefix ex: <https://example.org/terms/> .
+An associative relation is expressed through ''skos:related''. It is symmetric, but not declared transitive. The Recommendation's integrity condition S27 excludes an associative link between concepts already connected by a broaderTransitive relation; the corresponding inverse narrowerTransitive relation is also excluded.<ref name="ref" /> SKOS hierarchical relations are not automatically the subclass relations used in a formal [[Ontology|ontology]].
 
-ex:publication-scheme a skos:ConceptScheme ;
-    skos:hasTopConcept ex:periodicals .
+== Mapping concepts ==
+Mappings express correspondences between concepts in different vocabulary schemes by convention. SKOS offers hierarchical and associative mapping properties as well as ''skos:exactMatch'' and ''skos:closeMatch''. The latter two are symmetric; only exactMatch is declared transitive, and it is a subproperty of closeMatch.<ref name="ref" /> Thus if three fictional concept identifiers X, Y and Z, from distinct schemes, satisfy X exactMatch Y and Y exactMatch Z, the SKOS axioms entail X exactMatch Z. Replacing both exactMatch assertions with closeMatch assertions does not entail the corresponding closeMatch link between X and Z.
 
-ex:periodicals a skos:Concept ;
-    skos:inScheme ex:publication-scheme ;
-    skos:prefLabel "Periodicals"@en .
+The Recommendation distinguishes these mapping properties from identity and equivalence in the [[Web Ontology Language]] (OWL). For example, ''owl:sameAs'' entails that two identifiers denote the same resource, whereas a SKOS exactMatch expresses a degree of interchangeability for information retrieval. An exactMatch assertion alone does not entail owl:sameAs or the transfer of arbitrary other relations or labels between the mapped concepts.<ref name="ref" /> Mapping retains the distinction between concept identities unless additional justified assertions establish otherwise.
 
-ex:trade-journals a skos:Concept ;
-    skos:inScheme ex:publication-scheme ;
-    skos:prefLabel "Trade journals"@en ;
-    skos:altLabel "Trade periodicals"@en ;
-    skos:broader ex:periodicals .
-</pre>
+== Worked example: fictional museum vocabulary ==
+Suppose a museum's invented indexing scheme contains four distinct concept identifiers: A for Cup, B for Vessel, C for Artifact and D for Tea. The vocabulary publisher has asserted that Cup is narrower than Vessel, Vessel is narrower than Artifact, and Cup is associated with Tea. They are concepts in the fictional scheme, not individual museum specimens.
 
-== Scope and limitations ==
-A SKOS hierarchy describes how a vocabulary is arranged without committing to the formal subclass semantics of the [[Web Ontology Language]]. A broader relation in a thesaurus should not automatically be converted to a logical subclass axiom. SKOS can be used alongside a formal [[Ontology|ontology]] or a [[Knowledge graph|knowledge graph]], but it does not establish whether a category boundary or mapping is editorially justified.<ref name="ref"/><ref name="primer"/>
+{{Simple Knowledge Organization System museum catalogue illustration|order=1|record=A to B|role=broader|evidence=Asserted|limit=Direct link}}
+{{Simple Knowledge Organization System museum catalogue illustration|order=2|record=B to C|role=broader|evidence=Asserted|limit=Direct link}}
+{{Simple Knowledge Organization System museum catalogue illustration|order=3|record=A to D|role=related|evidence=Asserted|limit=Association}}
+{{Simple Knowledge Organization System museum catalogue illustration|order=4|record=A to C|role=broaderTransitive|evidence=Entailed|limit=Not direct by inference}}
+{{#cargo_query:
+ |tables=SKOSMuseumCatalogueIllustration
+ |fields=RecordLabel=Pair,RoleLabel=Relation,EvidenceLabel=Status,LimitLabel=Scope
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
-== See also ==
-* [[Resource Description Framework]]
-* [[Knowledge graph]]
-* [[Web Ontology Language]]
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ A["Cup"] -->|broader| B["Vessel"]
+ B -->|broader| C["Artifact"]
+ A -->|related| D["Tea"]
+ A -->|ancestor| C
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' the broader and related arrows are the three stipulated assertions. The ancestor arrow represents the entailed broaderTransitive relation between A and C, not another asserted direct broader link. The related arrow shows the asserted direction; its reverse follows from symmetry.
+
+Under the specified SKOS relation axioms, the two direct broader links yield their corresponding broaderTransitive links. Combining those yields A broaderTransitive C, giving three entailed ordered pairs for broaderTransitive within this example: A to B, B to C and A to C. Their three narrowerTransitive inverses follow as well, and there are two inverse direct narrower relations. D related A follows from A related D. This is a count of those relation sets for the stipulated example, not of all RDF or OWL entailments.
+
+The example does not entail A broader C directly. Nor does it entail a hierarchical relation between A and D. If the publisher additionally asserted A related C, the graph would violate the S27 integrity condition because A broaderTransitive C already follows. The distinction between missing entailment and an inconsistent combination of assertions matters: a direct A broader C assertion is not itself prohibited by these facts, whereas adding A related C would conflict.<ref name="ref" />
+
+== Evidence and limitations ==
+A vocabulary is a representation of concepts and their attributed relationships. A logical consequence in a vocabulary is [[Evidence|evidence]] of what follows from the stipulated assertions and model axioms, not independent confirmation that the real world has been classified correctly. A [[Scientific model|scientific model]] may use an explicit ontology or vocabulary but needs additional evidence for empirical claims. A [[Knowledge graph|knowledge graph]] can contain SKOS descriptions while also containing other kinds of statement. Within the [[Semantic Web]], the formal compatibility of those statements and their empirical reliability remain distinct questions.
+
+== Semantic relationships ==
+* [[Related to::Resource Description Framework]]
+* [[Related to::Web Ontology Language]]
+* [[Related to::Ontology]]
+* [[Related to::Knowledge graph]]
+* [[Related to::Semantic Web]]
+
+{{#knowledgegraph:nodes=Simple Knowledge Organization System|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Simple Knowledge Organization System]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
 <references />
 
-[[Category:Computer science]]
-[[Category:Technology]]
+[[Category:Knowledge representation]]
+[[Category:Semantic Web]]

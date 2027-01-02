@@ -2,23 +2,20 @@
 {{Reading depth|base=Bayesian inference|current=Simple}}
 = Bayesian inference — Simple =
 
-'''Bayesian inference''' is a way to update probabilities when new evidence arrives.
+'''Bayesian inference''' combines what was known before an observation with a model of how that observation could occur. The updated probability is called the '''posterior'''. The probability of the signal if a part is faulty is not the probability of a fault if the signal appears.<ref name="spiegelhalter">[https://doi.org/10.4249/scholarpedia.5230 David Spiegelhalter and Kenneth Rice (2009), Bayesian statistics, Scholarpedia 4(8):5230]</ref>
 
-You start with a '''prior''', which represents what was plausible before the new evidence.
+== Same flag, different starting rates ==
+Imagine a scanner that flags nine out of ten faulty parts and one out of ten good parts. In a run of 1,000 with a 1% fault rate, it would be expected to flag 9 faulty and 99 good parts. That puts the probability of a fault given a flag at 9/108, about 8%. At a 10% starting fault rate with the same scanner behavior, the corresponding expected counts are 90 faulty and 90 good flagged parts, giving 50%. These are model-based expected counts, not observations from a study.
 
-Then you use a '''likelihood''', which says how expected the evidence would be under different possibilities.
+{{#mermaid:graph TD;
+  F["Same scanner flag"] --> A["1 percent prior: 9 faulty plus 99 good flags"];
+  F --> B["10 percent prior: 90 faulty plus 90 good flags"];
+  A --> X["About 8 percent of flags indicate faults"];
+  B --> Y["50 percent of flags indicate faults"];
+}}
 
-Combining them gives a '''posterior''', which represents the updated probabilities.
+== What changed? ==
+The first starting odds are 1 to 99, the second 1 to 9. A flag is nine times as probable on a faulty part, so multiply either set of odds by nine: 1 to 11 and 1 to 1. The flag supplies the same evidence in each case, but it does not give a probability by itself. Changing how parts reach the scanner may change the relevant starting rate, and changing how it behaves changes the evidence itself. See [[Conditional probability/Simple|Conditional probability]] and the [[Bayesian inference/Technical|Technical presentation]].
 
-A simple summary is:
-
-<pre>
-prior × likelihood → posterior
-</pre>
-
-Bayes' theorem is the mathematical rule behind this update, but Bayesian inference also requires choosing a model and checking whether it fits the problem.
-
-== Sources ==
-* SEP — Bayesian Epistemology.
-* Bayesian statistics texts.
-* [[Bayesian inference|Canonical article]]
+== References ==
+<references />

@@ -11,93 +11,93 @@
 = Distributional semantics =
 
 == Overview ==
-'''Distributional semantics''' is a family of approaches that model semantic behavior from patterns in the linguistic contexts in which words, phrases, sentences, or other units occur.
+'''Distributional semantics''' is a family of approaches that model aspects of meaning from patterns in the linguistic contexts in which words, phrases, sentences, or other units occur. Expressions that occur in similar contexts often behave similarly, but similarity of use is evidence about meaning, not a complete theory of it.<ref name="lenci2018">Alessandro Lenci (2018). [https://colinglab.fileli.unipi.it/wp-content/uploads/2012/12/annurev-linguistics-030514-125254.pdf “Distributional Models of Word Meaning”]. ''Annual Review of Linguistics'' 4:151–171, §§1, 3, and 6. DOI: [https://doi.org/10.1146/annurev-linguistics-030514-125254 10.1146/annurev-linguistics-030514-125254].</ref>
 
-The basic intuition is distributional: expressions that occur in similar contexts often have related semantic behavior.
-
-Distributional methods are central to computational linguistics, information retrieval, and modern language modeling, but distributional evidence is not identical to a complete theory of meaning.
+Distributional methods are used in computational linguistics, information retrieval, and language modeling. A search system can use them to find relevant alternatives; a system that rewrites a sentence needs stronger evidence that an alternative preserves its meaning.
 
 == Distributional hypothesis ==
-A classic distributional idea is that linguistic items can be characterized partly by the environments in which they occur.
+Zellig Harris characterized linguistic elements by the environments in which they occur and observed that differences in meaning often accompany differences in distribution. This is a claim about a correlation, not a guarantee that shared environments imply the same meaning.<ref name="harris1954">Zellig S. Harris (1954). [https://www.its.caltech.edu/~matilde/ZelligHarrisDistributionalStructure1954.pdf “Distributional Structure”]. ''Word'' 10(2–3):146–162, especially [https://www.its.caltech.edu/~matilde/ZelligHarrisDistributionalStructure1954.pdf#page=1 p. 146] and [https://www.its.caltech.edu/~matilde/ZelligHarrisDistributionalStructure1954.pdf#page=11 p. 156]. DOI: [https://doi.org/10.1080/00437956.1954.11659520 10.1080/00437956.1954.11659520].</ref>
 
-If two words repeatedly appear in similar contexts, a model can represent them as close in a derived semantic space.
-
-This supports useful generalization without requiring every semantic feature to be hand-coded.
+The definition of ''context'' determines what a model compares. A neighboring-word window and a grammatical slot such as “object of ''repair''” pick up different patterns. A word–context matrix compares individual words by their contexts; a pair–pattern matrix instead compares relations between word pairs by the patterns that connect each pair.<ref name="turney2010">Peter D. Turney and Patrick Pantel (2010). [https://patrickpantel.com/download/papers/2010/jair10.pdf “From Frequency to Meaning: Vector Space Models of Semantics”]. ''Journal of Artificial Intelligence Research'' 37:141–188, §§2.2–2.4 and 4.2–4.4. DOI: [https://doi.org/10.1613/jair.2934 10.1613/jair.2934].</ref><ref name="lenci2018"/>
 
 == Count-based models ==
-Early and classical models build high-dimensional vectors from co-occurrence statistics.
+A count-based model represents each word as a row of values, one for each chosen context. An entry can be a raw count or a statistic such as pointwise mutual information, which measures how much a joint occurrence departs from the frequency expected under independence. Dimensionality reduction can compress the resulting matrix.<ref name="turney2010"/>
 
-A simplified term–context matrix can be written:
+A common comparison for nonzero vectors is '''cosine similarity''', the dot product after normalizing each vector to length one. It compares the direction of two vectors, not the number of observations behind them.<ref name="turney2010"/>
 
-<pre>
-Xᵢⱼ = association(termᵢ, contextⱼ)
-</pre>
+=== Worked example: a perfect score, opposite changes ===
+Suppose a toy corpus is reduced to counts in just two sentence frames: “prices ___” and “levels ___”. Each pair of counts follows that order. The counts are invented to isolate what cosine measures; they are not corpus results.
 
-Association may be raw frequency, pointwise mutual information, TF–IDF-like weighting, or another statistic.
+{| class="wikitable distsem-counts" style="width:100%; max-width:36em; font-size:16px; text-align:center;"
+|+ Toy counts, cosine scores, and price changes
+! scope="col" | Verb
+! scope="col" | Counts (prices, levels)
+! scope="col" | Cosine to increase
+! scope="col" | Price change
+|-
+! scope="row" | increase
+| (2, 1) || 1 || ↑ Up
+|-
+! scope="row" | rise
+| (4, 2) || 1 || ↑ Up
+|-
+! scope="row" | decrease
+| (2, 1) || 1 || ↓ Down
+|}
 
-Dimensionality reduction can compress the matrix into a lower-dimensional space.
+For ''increase'' and ''rise'', the dot product is 2 × 4 + 1 × 2 = 10. Divide by the product of their vector lengths to get the unitless cosine score: 10 / (√5 × √20) = 1. ''Decrease'' has the same count vector as ''increase'', so its cosine score is also 1. Yet the same score covers opposite changes in price.
+
+A reader checking a proposed rewrite can use the score to shortlist alternatives, then compare the claims in the actual sentence. If prices go from 10 to 15 in the same units, ''rise'' preserves the direction; ''decrease'' reverses it. No threshold on this toy score separates the two. In corpus research, Lin and colleagues found a related problem: distributional neighbors of a word included both synonyms and contrastive alternatives, and they tested additional evidence to distinguish them.<ref name="lin2003">Dekang Lin, Shaojun Zhao, Lijuan Qin, and Ming Zhou (2003). [https://ijcai.org/proceedings/2003/0247.pdf “Identifying Synonyms among Distributionally Similar Words”]. ''Proceedings of IJCAI 2003'', §§1–2. [https://ijcai.org/proceedings/2003/247 Proceedings record.]</ref>
+
+==== Two meanings of direction ====
+
+The toy vectors for ''rise'' and ''decrease'' point in the same direction as the vector for ''increase'': one is a positive multiple of it, the other is identical to it. Their shared cosine score does not tell us whether the verbs describe the same direction of change in the sentence.
+
+{{#mermaid:graph TD;
+ A["Same vector direction: cosine 1"] --> B["Check what each verb says happened"];
+ B --> C["Rise: keeps the change upward"];
+ B --> D["Decrease: describes a downward change"];
+}}
+
+'''Reading the diagram:''' Both alternatives get a cosine of 1. Only ''rise'' preserves the upward direction of change in the example. That check does not establish that ''rise'' and ''increase'' are interchangeable in every context.
+
+{{Distributional semantics rewrite case row|order=1|word=rise|score=1|direction=Up|verdict=Preserves direction}}
+{{Distributional semantics rewrite case row|order=2|word=decrease|score=1|direction=Down|verdict=Reverses direction}}
+{{#cargo_query:tables=Distributional_Semantics_Rewrite_Cases
+ |fields=WordLabel=Candidate,CosineScore=Cosine to increase,DirectionLabel=Direction in the example,VerdictLabel=Rewrite check
+ |where=_pageName='Distributional semantics' AND CosineScore = 1
+ |order by=CaseOrder ASC
+ |limit=2
+ |format=table
+}}
 
 == Learned embeddings ==
-Neural methods learn dense vectors that predict words or contexts.
-
-A word embedding assigns a vector:
-
-<pre>
-w → v_w ∈ ℝᵈ
-</pre>
-
-Geometric relations among vectors can support [[Semantic similarity|similarity]] search, analogy-like behavior, clustering, and downstream prediction.
+Predictive methods learn dense vectors by optimizing a prediction task rather than taking a row of observed counts as the final representation. Skip-gram, for example, learns word representations useful for predicting surrounding words.<ref name="mikolov2013">Tomas Mikolov, Ilya Sutskever, Kai Chen, Greg S. Corrado, and Jeffrey Dean (2013). [https://proceedings.neurips.cc/paper_files/paper/2013/file/9aa42b31882ec039965f3c4923ce901b-Paper.pdf#page=2 “Distributed Representations of Words and Phrases and their Compositionality”]. ''Advances in Neural Information Processing Systems'' 26, §2, equation 1.</ref> Geometry in the resulting space supports similarity search, clustering, and other predictions, but the geometry still depends on which contexts are learned and what the objective rewards.<ref name="lenci2018"/>
 
 == Contextual representations ==
-Static embeddings assign one main vector to a word type.
-
-Contextualized language models instead compute token representations conditioned on surrounding text, so the representation of a polysemous word can change across uses.
-
-This improves many tasks but does not imply that every contextual vector corresponds to one discrete human-interpretable sense.
+A static word embedding assigns the same representation to a word type across occurrences. A contextual model can instead compute different vectors for tokens of the same written word in different input sequences. In one early neural study, the closest examples to ''play'' in a baseball sentence differed from those for ''play'' in a theater sentence. That result concerns the representations and examples examined in that study; it does not imply that every vector corresponds to a discrete, human-interpretable word sense.<ref name="peters2018">Matthew E. Peters, Mark Neumann, Mohit Iyyer, Matt Gardner, Christopher Clark, Kenton Lee, and Luke Zettlemoyer (2018). [https://aclanthology.org/N18-1202.pdf#page=7 “Deep Contextualized Word Representations”]. ''Proceedings of NAACL-HLT'', 2227–2237, §5.3 and Table 4, p. 2233. DOI: [https://doi.org/10.18653/v1/N18-1202 10.18653/v1/N18-1202].</ref>
 
 == What distributional models capture ==
-Distributional models can encode useful information about:
-
-* topical association;
-* syntactic behavior;
-* lexical similarity;
-* selectional preferences;
-* semantic fields;
-* contextual word usage;
-* sentence or document similarity.
-
-The exact information depends on training data, objective, architecture, tokenization, and representation layer.
+Distributional models can encode topical association, syntactic behavior, lexical similarity, selectional preferences (such as what kinds of nouns tend to fill a verb's object slot), semantic fields, and contextual usage. Related methods compare sentences or documents. The information that appears depends on the corpus, context definition, training objective, architecture, tokenization, and representation layer.<ref name="lenci2018"/>
 
 == Limits ==
-Distributional co-occurrence does not by itself establish:
-
-* real-world [[Reference|reference]];
-* truth conditions;
-* causal knowledge;
-* logical entailment;
-* conceptual identity;
-* human-like understanding.
-
-Words can occur in similar contexts for reasons that reflect association rather than semantic similarity.
-
-Models can also reproduce corpus bias, historical contingencies, and annotation artifacts.
+A distributional score alone does not establish real-world [[Reference|reference]], truth conditions, causal knowledge, logical entailment, conceptual identity, or human-like understanding. Cosine puts the same score on a pair in either order, so it cannot on its own specify a direction of entailment. Models can also reflect biases, historical contingencies, and annotation artifacts in their training data.<ref name="lenci2018"/>
 
 == Relation to lexical semantics ==
-[[Lexical semantics]] studies word meaning using linguistic and theoretical distinctions.
+[[Lexical semantics]] studies word meaning and relations such as synonymy and antonymy. Distributional evidence helps propose and test such relations, but an association in a corpus is not itself a lexical relation. Which evidence is sufficient depends on the claim: finding related material and replacing a word without changing a statement are different tasks.<ref name="lin2003"/>
 
-Distributional semantics provides empirical/computational representations based on usage patterns.
-
-The two can inform each other, but:
-
-<pre>
-distributional similarity ≠ lexical-semantic identity
-</pre>
+== Related concepts ==
+<div class="distsem-related-topics">
+* [[Related to::Semantic similarity]]: compares meanings under a specified representation and measure.
+* [[Related to::Lexical semantics]]: distinguishes lexical relations that can have similar distributional evidence.
+</div>
+{{#knowledgegraph:nodes=Distributional semantics|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
-* Alessandro Lenci, “Distributional Models of Word Meaning”, ''Annual Review of Linguistics'' 4 (2018).
-* Peter D. Turney & Patrick Pantel, “From Frequency to Meaning: Vector Space Models of Semantics”, ''Journal of Artificial Intelligence Research'' 37 (2010).
-* Daniel Jurafsky & James H. Martin, ''Speech and Language Processing'', 3rd-edition online manuscript, 19 August 2026.
-* foundational word-embedding and contextual-representation literature.
+<references />
+
+== Further reading ==
+* Daniel Jurafsky and James H. Martin, [https://web.stanford.edu/~jurafsky/slp3/5.pdf ''Speech and Language Processing'', chapter 5]. 3rd-edition online manuscript, 19 August 2026.
 
 [[Category:Linguistics]]
 [[Category:Computer science]]

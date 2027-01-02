@@ -1,0 +1,42 @@
+{{Reading depth|base=Effect size}}
+
+An '''effect size''' expresses the magnitude of a specified difference, association, or change. A two-minute mean difference, a mean difference of half a standard deviation, and an event probability that is one fifth lower are different effect measures. Each answers a question that a [[Related to::P-value|p-value]] alone does not: how far apart are the outcomes, on this scale?<ref name="lakens">Daniël Lakens (2013), [https://doi.org/10.3389/fpsyg.2013.00863 “Calculating and reporting effect sizes to facilitate cumulative science”], ''Frontiers in Psychology'' 4:863, “Effect sizes for differences between means” and “General discussion”.</ref>
+
+== Choose a contrast and a scale ==
+The mean difference retains the original outcome units. A standardized mean difference divides it by a stated measure of spread; this may help compare studies using different measurement scales for the same construct. It does not make unlike constructs equivalent, and real differences in between-person variability can change a standardized estimate even when the raw difference stays the same.<ref name="cochrane">Cochrane, [https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-06 “Choosing effect measures and computing estimates of effect”], ''Handbook for Systematic Reviews of Interventions'', §§6.2 and 6.5.1.</ref> For binary outcomes, a probability difference expresses additional or fewer events per fixed number of observations; a probability ratio describes proportional change. Name the groups, outcome, time window, comparison direction, and measure.
+
+== Estimate, uncertainty, and importance ==
+An estimate from a sample can differ from its population target. Report an interval suited to the design and the particular measure, and interpret its range against a relevant practical threshold rather than a universal label such as “medium”.<ref name="lakens" /> An effect size does not turn a group comparison into a causal finding; whether it estimates a causal effect depends on the design and assumptions. Compare [[Related to::Confidence interval|Confidence interval]], [[Statistical power]], [[Related to::Equivalence test|Equivalence test]], and [[Statistical interaction]].
+
+== Worked example: a narrower interval is not a larger effect ==
+Imagine two separate comparisons of an old and a new proofreading workflow. In both, the new group averages 52 points on the same rubric and the old group averages 50. The sample standard deviation is 4 points in both groups. The new-minus-old mean difference is +2 rubric points. Cohen's ''d'' using the pooled within-group standard deviation is 2 ÷ 4 = 0.50. Both comparisons have the same estimates. These are invented summaries, not measurements of a proofreading workflow.<ref name="lakens" />
+
+Assume independent observations and normal populations with a common variance. With 16 observations per group, the pooled two-sided 95% confidence interval for the raw difference is about −0.89 to +4.89 points. With 64 per group and the same summaries, it narrows to +0.60 to +3.40 points. The pooled standard deviation stays at 4 points, but the standard error of the difference falls from about 1.41 to 0.71 points.<ref name="nist-pooled">James Yen, Dennis Leber and Leticia Pibida (2020), [https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.2106.pdf#page=29 ''Comparing Instruments''], NIST Technical Note 2106, §3.1.2.1, p. 29 (pooled confidence interval for a difference between means).</ref>
+
+{{#mermaid:graph TD;
+ A["Same estimates: +2 points; d = 0.50"] --> B["16 per group: interval includes zero"];
+ A --> C["64 per group: interval excludes zero"];
+ B --> D["Both intervals include +3 points"];
+ C --> D;
+}}
+''More observations narrow the interval in this example without changing either estimate.''
+
+If the team set a gain of at least 3 points as worthwhile before the comparisons, neither interval establishes that the gain reaches that threshold. Excluding zero is not the same as establishing a practically important gain.
+
+{{Effect size precision row|n=16|low=-0.89|high=4.89}}
+{{Effect size precision row|n=64|low=0.60|high=3.40}}
+{{#cargo_query:tables=Effect_Size_Precision
+|fields=PerGroup=Observations per group,RawDifference=Difference (points),PooledSD=Pooled SD (points),StandardizedDifference=Cohen d,Lower95=95% lower (points),Upper95=95% upper (points)
+|where=_pageName='Effect size'
+|order by=PerGroup ASC
+|limit=2
+|format=table
+}}
+
+== Knowledge graph ==
+{{#knowledgegraph:nodes=Effect size|properties=Related to|depth=1|width=100%|height=350px}}
+
+== References ==
+<references />
+
+[[Category:Mathematics]]

@@ -1,0 +1,35 @@
+{{Reading depth|base=Signaling game|current=Technical}}
+
+A '''signaling game''' specifies a distribution of private sender types, observable messages or actions, and receiver responses that affect payoffs. A proposed solution requires more than a correlation between message and type: sender choices and receiver reactions must be optimal given the strategy and beliefs in the proposed solution.<ref name="boc">Pierpaolo Battigalli, [https://didattica.unibocconi.it/mypage/upload/48808_20240120_050725_L24PBEINSIGNALINGGAMES_GT-AST_23-24.PDF ''Signaling games''], Bocconi University game theory lecture, definition and PBE conditions.</ref>
+
+== Beliefs on and off the path ==
+Let <math>q</math> be the prior probability of a suited supplier, and let <math>s_G(m),s_B(m)</math> be the two types' probabilities of sending message <math>m</math>. When the message occurs with positive probability,
+:<math>\Pr(G\mid m)=\frac{q s_G(m)}{q s_G(m)+(1-q)s_B(m)}.</math>
+At a message assigned zero probability by both types, this rule has zero denominator. One must specify beliefs there and check that the proposed response is optimal given them, rather than treating Bayes' rule as if it gave a posterior. Stronger equilibrium refinements may constrain those off-path beliefs.<ref name="boc" />
+
+{{#mermaid:
+sequenceDiagram
+    participant N as Type draw
+    participant S as Sender
+    participant R as Receiver
+    N->>S: Sender observes private type
+    S->>R: Receiver sees chosen message only
+    Note over R: Bayes on messages with positive probability
+    R-->>S: Response changes the payoffs
+    Note over S,R: Check deviations under the proposed response rule
+}}
+
+== Two solutions and a counterfactual ==
+Keep the supplier example's payoffs: award yields the receiver +1 for a suited type and −1 otherwise; decline yields zero. Award is a best response exactly when <math>2\Pr(G\mid m)-1\ge0</math>, with indifference at equality. Award yields 5 to either supplier before demonstration costs, which are 2 for the suited and 7 for the unsuited. The order of costs, not their positive sign alone, makes a separating solution possible here.<ref name="sp">Michael Spence (1973), [https://doi.org/10.2307/1882010 “Job Market Signaling”], pp. 356–361; the supplier model is a separate illustration.</ref>
+
+* '''Separation.''' The suited type demonstrates and the unsuited type does not, so both messages occur with positive probability for <math>0<q<1</math>. Posterior probabilities are 1 and 0. Award after demonstration and decline otherwise. Deviating costs the suited type its gain of 3; imitating would give the unsuited type −2 instead of zero.
+* '''Pooling with decline.''' For <math>q=1/3</math>, consider both types not demonstrating. The on-path posterior stays <math>1/3</math>, so decline is optimal. Off path, put probability zero on a suited supplier after a demonstration and decline there too. Neither sender gains by paying a cost for a declined offer. These strategies and beliefs satisfy the stated perfect Bayesian conditions. This demonstrates possible multiplicity under those conditions, not robustness to refinements.
+* '''Cheaper imitation.''' With unsuited demonstration cost 4, the original separation fails: the unsuited type would gain 1 by deviating to the message that induces award. The pooling-with-decline example under pessimistic off-path beliefs still passes the same checks. Failure of one equilibrium candidate does not settle which solutions exist.<ref name="boc" /><ref name="sp" />
+
+== No direct cost does not imply no information ==
+In Crawford and Sobel's ''cheap talk'' model, messages themselves do not enter payoffs, but receiver action does. Under the paper's model conditions, equilibria can induce a partition: reports reveal an interval containing the privately observed state instead of its exact value. That is different from the supplier example, where the action has a type-dependent cost. It is also different from a separate experiment measuring the machine: a measurement can supply direct evidence, even if choosing to be measured is itself strategic.<ref>Vincent P. Crawford and Joel Sobel (1982), [https://doi.org/10.2307/1913390 “Strategic Information Transmission”], §§2–4, especially the equilibrium partition result.</ref>
+
+See [[Adverse selection]] for why the pool of offers changes and [[Bayesian inference]] for the update rule itself.
+
+== References ==
+<references />

@@ -1,0 +1,9 @@
+# Discourse (linguistics): article review
+
+## Post-reset acceptance: Discourse (linguistics)
+
+The register records 69 dispositions: two exact, 13 broader, two narrower, 11 adjacent, 31 bounded nonmatches, nine inherited access holds and one exclusion. The software platform Discourse remains a disambiguation destination, not a linguistic comparator. The inventory records 502 work identities or leads and 638 sightings: 628 comparative and ten physically authored. Nineteen checks have separately graded evidence; ten exclusions and four unresolved slots remain distinct. Comparator sightings and catalog records are not blanket verification.
+
+The new fictional gate example holds the reply fixed and changes the question. The reply can answer a yes/no question, partly answer which gates opened, or give no reason why another gate stayed closed. Craige Roberts’s account supplies the distinction between a complete and partial answer, not the fictional results. The original plain-language and technical readings remain unchanged. The existing ordinary Context and Common ground links remain separate from the two new typed relationships.
+
+The exact article passed private reader checks at 1440 pixels, 390 pixels, and 390 pixels with JavaScript off. The original eight-cell comparison table fit and retained at least 16-pixel text. The graph opened two destinations in each scripted run after panning; with scripts off, the graph canvas was absent and all six canonical ordinary destinations remained usable. The single Roberts note and its return link, both printed-page source anchors, six template depth routes plus the separate authored Simple return, and the physical Linguistics category cycle were checked. Ask, Browse and RDF confirmed the two outgoing relationships and returned no scoped incoming relationship in the fixture. This is not a global reverse-link, production-parity, or deployment claim.

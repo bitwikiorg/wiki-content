@@ -1,0 +1,42 @@
+{{Reading depth|base=Probability calibration}}
+
+For binary outcomes, calibration in a specified population means that <math>\mathbb E[Y\mid P]=P</math> almost surely, where <math>P</math> is the random forecast. An empirical reliability display compares mean forecasts to observed fractions in bins. Show the bin sizes, sampling uncertainty and important subgroup definitions; an aggregate bin can hide opposite errors in different conditions.<ref name="d">A. Philip Dawid, [https://doi.org/10.1080/01621459.1982.10477856 ''The Well-Calibrated Bayesian''], ''Journal of the American Statistical Association'' 77 (1982).</ref><ref name="gui">Chuan Guo, Geoff Pleiss, Yu Sun and Kilian Q. Weinberger, [https://proceedings.mlr.press/v70/guo17a.html ''On Calibration of Modern Neural Networks''], ICML (2017), reliability diagrams and bin-based diagnostics.</ref>
+
+== Same rankings, changed probability meaning ==
+Four cases assigned 0.25 contain one event; four assigned 0.75 contain three. For these eight cases each group's fraction matches the stated forecast. Relabel the two scores as 0.10 and 0.90. The observed fractions stay at 0.25 and 0.75. The [[Receiver operating characteristic/Technical|ROC points]] are unchanged but the stated probabilities no longer match the observed fractions.
+
+{{#mermaid:sequenceDiagram
+ participant F as Forecasts
+ participant G as Fixed case groups
+ participant O as Outcomes
+ F->>G: Form groups by forecast
+ O->>G: Supply event counts and group sizes
+ Note over G: Compare observed fractions with stated probabilities
+ F->>G: Recode the same score ordering
+ Note over G: Fractions stay fixed while calibration errors can change
+}}
+
+'''Reading the diagram:''' estimate calibration on data not used to choose the recalibration rule. Different sample composition can change the observed fractions.
+
+A reliability diagram is a diagnostic summary, not a replacement dataset for scoring. The [[Brier score/Technical#Exact score versus a binned diagnostic|binary example]] shows why grouping different probabilities can change the score if their bin mean replaces them.<ref name="stephenson">David B. Stephenson, Caio A. S. Coelho and Ian T. Jolliffe, [https://doi.org/10.1175/2007WAF2006116.1 ''Two Extra Components in the Brier Score Decomposition''], ''Weather and Forecasting'' 23, 752–757 (2008), §2.</ref>
+
+== How binning can hide opposite errors ==
+For binary forecasts, a binned absolute calibration error first computes the difference between the event fraction and the mean forecast in each bin. It then takes the absolute differences and averages them, weighting each bin by its fraction of cases. This event-probability version differs from top-label ECE, which bins a classifier's confidence in its predicted class and compares it with classification accuracy.<ref name="gui" /><ref name="metrics">Imanol Arrieta-Ibarra, Paman Gujral, Jonathan Tannen, Mark Tygert and Cherie Xu (2022). [https://www.jmlr.org/papers/v23/22-0658.html Metrics of Calibration for Probabilistic Predictions]. ''Journal of Machine Learning Research'' 23(351):1–54.</ref>
+
+Apply the event-probability calculation to the recoded forecasts above:
+
+{| class="wikitable"
+|+ The same eight forecasts produce different summaries when pooled
+! Grouping !! Mean forecast !! Event fraction !! Event fraction minus mean forecast
+|-
+| Four low forecasts || 0.10 || 0.25 || +0.15
+|-
+| Four high forecasts || 0.90 || 0.75 || −0.15
+|-
+| All eight pooled || 0.50 || 0.50 || 0
+|}
+
+The two-bin result is 0.15; the one-bin result is zero because the opposite differences cancel before the absolute value is taken. Agreement of overall means cannot establish calibration at each forecast value. Finer bins may reveal errors that broad bins hide, but have fewer observations per bin and therefore noisier estimated event fractions. Report bin boundaries and counts with the score, and do not interpret differences across binning schemes as changes in the forecasts.<ref name="metrics" />
+
+== References ==
+<references />

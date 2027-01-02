@@ -1,0 +1,20 @@
+{{Reading depth|base=Edit distance|current=Technical}}
+
+== Prefix calculation ==
+For unit-cost insertion, deletion and substitution, let <math>D(i,j)</math> be the distance between prefixes of lengths <math>i</math> and <math>j</math> of two strings <math>x</math> and <math>y</math>. Set <math>D(i,0)=i</math> and <math>D(0,j)=j</math>. The final step gives
+:<math>D(i,j)=\min\{D(i-1,j)+1,\ D(i,j-1)+1,\ D(i-1,j-1)+[x_i\ne y_j]\}.</math>
+The bracket is one for different symbols and zero otherwise. Filling the matrix takes <math>O(mn)</math> work for nonempty inputs; two rows suffice if only the final distance is needed, but they do not retain a complete traceback. The distance is a minimum cost, not a unique account of the actual edits.<ref name="wf">[https://doi.org/10.1145/321796.321811 Wagner and Fischer (1974), The String-to-String Correction Problem, recurrence and algorithm].</ref>
+
+{{#mermaid:graph TD;
+ B[Initialize empty-prefix costs] --> C[Fill each prefix cell];
+ U[Previous source prefix] --> C;
+ L[Previous target prefix] --> C;
+ G[Previous pair of prefixes] --> C;
+ C --> T[Last cell holds the cost];
+}}
+
+== Tokenization changes the answer ==
+The letter ''é'' can be represented by code point <code>U+00E9</code>, or by <code>U+0065</code> followed by combining acute accent <code>U+0301</code>. Raw code-point distance is two: substitute one code point and insert the other. Normalizing both strings to the same Unicode canonical form first makes their code-point distance zero. Segmenting into extended grapheme clusters specifies a different unit; if internals of a cluster are compared without canonical equivalence, the two single clusters can still compare unequal. A reproducible comparison reports the normalization, symbol unit and operations in addition to the distance.<ref>[https://www.unicode.org/reports/tr15/ Unicode Standard Annex 15, Unicode Normalization Forms, canonical equivalence and examples]; [https://www.unicode.org/reports/tr29/ Unicode Standard Annex 29, Text Segmentation, grapheme cluster boundaries].</ref>
+
+== References ==
+<references />

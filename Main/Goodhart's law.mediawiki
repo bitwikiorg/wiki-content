@@ -1,0 +1,56 @@
+{{Knowledge object
+ |title=Goodhart's law
+ |domain=Systems science
+ |provenance=Goodhart, Papers in Monetary Economics; Campbell on social indicators; Strathern on audit; Courty and Marschke (2004)
+}}
+
+{{Reading depth|base=Goodhart's law}}
+
+= Goodhart's law =
+
+== Overview ==
+'''Goodhart's law''' describes the risk that a statistical relationship useful for monitoring a system may weaken when the monitored measure becomes a target. The measure can still count exactly what it says it counts. What changes is how well it stands in for the outcome people care about. This is a warning about changes in behavior and context, not a law that every target must fail.
+
+The Reserve Bank of Australia identifies Charles Goodhart's paper “Problems of Monetary Management: The U.K. Experience” as the first reference to what became known as Goodhart's law. It was presented at a 1975 conference and listed in the 1976 proceedings.<ref name="rba">Reserve Bank of Australia, [https://www.rba.gov.au/publications/rdp/1990/9013/conference-volumes.html ''A Select Bibliography of Published Research by the Reserve Bank of Australia: 1969–1990''], conference volumes, entry 1 and note 36.</ref> In a later and different setting, Marilyn Strathern discussed the risk of turning measures into targets in her study of university audit.<ref name="strathern">Marilyn Strathern (1997), [https://gwern.net/doc/statistics/decision/1997-strathern.pdf#page=4 “‘Improving ratings’: audit in the British University system”], ''European Review'' 5, pp. 305–321, p. 308. DOI: 10.1017/S1062798700002660.</ref> Donald Campbell likewise argued that making decisions depend on social indicators can put pressure on both the indicators and the activities they represent.<ref name="campbell">Donald T. Campbell (1976), [https://jmde.journals.publicknowledgeproject.org/index.php/jmde_1/article/download/297/292/988#page=32 “Assessing the Impact of Planned Social Change”], Western Michigan University Evaluation Center, Occasional Paper 8; reprinted in ''Journal of MultiDisciplinary Evaluation'' 7(15), 2011, p. 34.</ref>
+
+== Worked example: a faster acknowledgment is not a lasting resolution ==
+A fictional library help desk tracks how many requests receive a reply confirming receipt by the next day. Its service goal is to resolve problems. It contacts requesters one week after their first report to check whether the original problem is still resolved. Each week below is a separate cohort of 100 new requests, assessed using the same definitions and follow-up interval. Assume both counts are accurate and each cohort has complete follow-up.
+
+The prompt acknowledgment count goes from 50 to 70, while confirmed durable resolutions go from 45 to 40. Acknowledgments genuinely improved, but durable resolutions did not. The two totals do not show that prioritizing acknowledgments caused the decline. The requests might have been harder, for example. Nor do the totals reveal which individual requests were both acknowledged promptly and resolved.
+
+{{#mermaid:graph TD;
+ A["100 requests in each fictional cohort"] --> B["Count replies by the next day"];
+ A --> C["Confirm resolution after one week"];
+ B --> D["Prompt replies: 50 to 70"];
+ C --> E["Durable resolutions: 45 to 40"];
+ D --> F["A better proxy score need not mean a better outcome"];
+ E --> F;
+}}
+
+'''Reading the diagram:''' The desk replied promptly to more requests, but fewer were confirmed resolved after a week.
+
+{{Goodhart service row|order=1|period=Baseline week|total=100|prompt=50|durable=45}}
+{{Goodhart service row|order=2|period=Later week|total=100|prompt=70|durable=40}}
+{{#cargo_query:tables=Goodhart_Service_Cases
+ |fields=PeriodLabel=Cohort,RequestCount=Requests,PromptCount=Prompt acknowledgments,DurableCount=Durable resolutions
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |limit=2
+ |format=table
+}}
+
+== Checking whether the relationship still holds ==
+This is a problem of [[Related to::Measurement|measurement]] and [[Related to::Feedback|feedback]]: people respond to what is measured, and the measured pattern can change as a result. [[Related to::Optimization|Optimizing]] a proxy is not the same as optimizing the outcome it was chosen to represent. Both may improve together if a real bottleneck is removed. But when only the proxy improves, the right question is whether its relationship to the outcome still holds.
+
+One check is to compare the proxy with an outcome recorded independently of the rewarded count, using the same follow-up window and accounting for differences in case mix. A divergence tells us what to investigate; it does not diagnose manipulation or prove which change caused it. Courty and Marschke reported a negative effect on an organizational goal from the response they studied in one government program. That result was an empirical finding about that program, not a deduction from the existence of an incentive.<ref name="courty">Pascal Courty and Gerald Marschke (2004), [https://www.journals.uchicago.edu/doi/abs/10.1086/380402 “An Empirical Investigation of Gaming Responses to Explicit Performance Incentives”], ''Journal of Labor Economics'' 22(1), pp. 23–56, publisher abstract. DOI: 10.1086/380402.</ref>
+
+== See also ==
+* [[Incentive]]
+* [[Simpson's paradox]]
+
+{{#knowledgegraph:nodes=Goodhart's law|properties=Related to|depth=1|width=100%|height=350px}}
+
+== References ==
+<references />
+
+[[Category:Systems science]]

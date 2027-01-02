@@ -1,0 +1,81 @@
+{{Knowledge object
+ |title=Stationary process
+ |domain=Mathematics, Engineering
+ |provenance=Penn State STAT 510, second-order time-series properties; Bartlett (1946), theoretical and sampling properties of autocorrelated time series
+}}
+{{Reading depth|base=Stationary process}}
+
+= Stationary process =
+
+== Overview ==
+A '''stationary process''' is a stochastic process whose probabilistic description is invariant under shifts of its index, in a specified sense. Strict stationarity concerns entire finite-dimensional joint distributions. Weak stationarity concerns the first two moments. The distinction is between an invariant law and an invariant realized sequence: a stationary process can produce changing values.<ref name="shalizi">Shalizi, C. R., [https://www.stat.cmu.edu/~cshalizi/754/notes/lecture-05.pdf#page=1 ''Stationary One-Parameter Processes'',] Carnegie Mellon University, §5.1, definitions 49–50, printed p. 34.</ref>
+
+== Strict and weak stationarity ==
+Strict stationarity means that for every finite selection of indices the joint [[Probability distribution|probability distribution]] is unchanged when all selected indices undergo the same admissible shift. It therefore requires more than equality of individual marginal distributions. Relationships among different positions are part of the law.
+
+Weak or second-order stationarity requires finite second moments, a mean that is constant across indices, and a covariance between two indexed quantities that depends only on their index difference. It leaves higher-order distributional properties unspecified. A strictly stationary process with finite second moments is weakly stationary, but the converse does not hold generally.<ref name="aue">Aue, A., [https://stats.libretexts.org/Bookshelves/Advanced_Statistics/Time_Series_Analysis_(Aue)/1:_Basic_Concepts_in_Time_Series/1.2:_Stationary_Time_Series ''Time Series Analysis'', §1.2, “Stationary Time Series”,] UC Davis author text hosted by Statistics LibreTexts, definitions 1.2.1–1.2.2 and remark 1.2.1.</ref>
+
+An important special case is a jointly Gaussian process: every finite vector of indexed variables is jointly Gaussian. Its mean vector and covariance matrix specify its joint distribution, so weak stationarity implies strict stationarity in this setting. Gaussian marginal distributions alone are not the joint Gaussian assumption.<ref name="pipiras">Pipiras, V. and Taqqu, M. S. (2017), [https://assets.cambridge.org/97811070/39469/excerpt/9781107039469_excerpt.pdf#page=4 ''Long-Range Dependence and Self-Similarity'',] Cambridge University Press, §1.1.3, p. 4, opening definitions and Gaussian qualification in publisher excerpt.</ref> The two notions thus describe related but different invariances.<ref name="eom">Encyclopedia of Mathematics, [https://encyclopediaofmath.org/wiki/Stationary_stochastic_process “Stationary stochastic process”,] opening conceptual definitions.</ref>
+
+== Worked example: fictional classroom paper labels ==
+Consider an invented model of numerical paper labels at all integer indices. Distinct positions have mutually independent labels by stipulation. Odd positions have labels −1 or 1 with equal probability; even positions have labels −2, 0 or 2 with the probabilities shown. Four rows illustrate these distribution rules, not realized observations.
+
+{{Stationary process paper label illustration|order=1|record=1|role=−1, 1|evidence=1/2 each|limit=0, 1}}
+{{Stationary process paper label illustration|order=2|record=2|role=−2, 0, 2|evidence=1/8, 3/4, 1/8|limit=0, 1}}
+{{Stationary process paper label illustration|order=3|record=3|role=−1, 1|evidence=1/2 each|limit=0, 1}}
+{{Stationary process paper label illustration|order=4|record=4|role=−2, 0, 2|evidence=1/8, 3/4, 1/8|limit=0, 1}}
+{{#cargo_query:
+ |tables=StationaryProcessPaperLabelIllustration
+ |fields=RecordLabel=Index,RoleLabel=Labels,EvidenceLabel=Weights,LimitLabel=Mean var
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
+
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ O["Odd law"] -->|moments| M["Mean 0 var 1"]
+ E["Even law"] -->|moments| M
+ O -->|P of 0| A["0"]
+ E -->|P of 0| B["3/4"]
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' Different label distributions share the same mean and variance, but give different probabilities to label zero. The links denote mathematical properties of the stipulated laws.
+
+Both means are zero by symmetry. The odd second moment is 1/2 + 1/2 = 1 and the even second moment is 4/8 + 4/8 = 1. Each variance is therefore 1. Stipulated independence at every distinct pair of indices gives covariance zero at any nonzero lag; covariance at lag zero is the variance 1. The constant means, finite second moments and lag-only covariance establish weak stationarity for this model. The table alone does not establish independence or those properties at all indices.
+
+Strict stationarity fails already for a single index: the probability of label zero is 0 at index 1 and 3/4 at index 2. Even the marginal distributions differ under a shift of one index.
+
+Two contrasts clarify another distinction. If every index instead has the odd law and distinct positions are independent, every finite joint law is invariant under shifting indices, giving strict stationarity. If all indices share one single fair label, either −1 or 1, their joint laws are also shift invariant but the variables are fully dependent and their distinct-position covariance is 1. Stationarity does not require independence.
+
+These are fictional probability laws, not measurements or realized observations.
+
+== Interpretation and limitations ==
+[[Probability|Probability]] describes the law used in a model. [[Correlation|Correlation]] summarizes a standardized covariance where defined; it does not describe an entire joint distribution. Stationarity concerns assumptions about a process rather than an automatically observable property of a finite record.
+
+A [[Measurement|measurement]] record may supply [[Evidence|evidence]] for a [[Scientific model|scientific model]], but finite records do not establish universal invariance of all finite joint distributions. The type of stationarity claimed, index domain, moment assumptions and remaining [[Uncertainty]] must remain distinct.
+
+== Semantic relationships ==
+* [[Related to::Probability]]
+* [[Related to::Probability distribution]]
+* [[Related to::Correlation]]
+* [[Related to::Uncertainty]]
+* [[Related to::Measurement]]
+
+{{#knowledgegraph:nodes=Stationary process|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Stationary process]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
+
+== References ==
+<references />
+
+[[Category:Mathematics]]

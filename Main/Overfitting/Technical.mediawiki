@@ -2,33 +2,19 @@
 {{Reading depth|base=Overfitting|current=Technical}}
 = Overfitting — Technical =
 
-== Finite-sample adaptation ==
-Overfitting can arise because the learner optimizes:
+== Where adaptation happens ==
+A model can adapt to noise when fitting parameters, but the same problem can occur when the practitioner chooses features, preprocessing steps, hyperparameters, or a stopping rule. Those choices are part of learning, even when the model parameters never see the validation responses. Cawley and Talbot showed empirically that the resulting deterioration can be substantial; low bias in a model-selection criterion does not compensate for high variance.<ref name="Cawley">G. C. Cawley and N. L. C. Talbot (2010). [https://www.jmlr.org/papers/v11/cawley10a.html On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation]. ''Journal of Machine Learning Research'' 11:2079–2107.</ref>
 
-<pre>
-training objective
-validation criterion
-model-search procedure
-feature/preprocessing pipeline
-</pre>
+== Worked example: picking a winner by chance ==
+Suppose eight candidates are equally good, with true accuracy 50%. In a deliberately simplified model, each independently has a 50% chance of scoring 60% on validation and a 50% chance of scoring 40%. A single candidate's validation score averages 50%. But the best of eight scores 60% unless all eight score 40%, which occurs with probability 1/256. Its expected reported score is therefore about 59.92%, even though the winner's true accuracy is still 50%. Real candidates evaluated on the same cases often have correlated errors; the numerical result is illustrative, not a general correction.
 
-against finite noisy samples.
+This example isolates '''selection optimism''': there is no genuinely better candidate to miss. In practice, noisy selection can also choose a worse candidate than one available. See [[Model selection bias]] for the difference between choosing a model and estimating its performance.
 
-Thus overfitting can occur at multiple levels, not only model-parameter fitting.
+== Evaluate the entire procedure ==
+In nested [[Cross-validation]], choose features and tune models solely inside each outer training fold, then score the resulting pipeline on that outer fold's untouched test partition. If using a single final test set, keep it separate from the samples used to select the pipeline; once its results influence decisions, it is no longer an untouched test. In null-data simulations, Varma and Simon found that reusing the tuning criterion to report performance could make classifiers appear better than chance, while nested evaluation substantially reduced that bias in their settings.<ref name="Varma">S. Varma and R. Simon (2006). [https://doi.org/10.1186/1471-2105-7-91 Bias in error estimation when using cross-validation for model selection]. ''BMC Bioinformatics'' 7:91.</ref>
 
-== Interpolation ==
-An interpolating predictor achieves zero or near-zero training error.
-
-Interpolation is not equivalent to overfitting.
-
-In some overparameterized regimes, interpolation can coexist with low test error and double-descent behavior.
-
-== Selection ==
-If many candidate systems are compared on one validation set, the selected maximum can exploit noise in the selection estimate.
-
-That phenomenon is developed separately as [[Model selection bias]].
+== Interpolation is not overfitting by itself ==
+Interpolation means fitting the observed training targets exactly. It is a statement about training fit, not test performance. Belkin et al. reported regimes where interpolating models continued to improve in test error as capacity increased beyond the interpolation threshold.<ref name="Belkin">M. Belkin, D. Hsu, S. Ma, and S. Mandal (2019). [https://doi.org/10.1073/pnas.1903070116 Reconciling modern machine-learning practice and the classical bias–variance trade-off]. ''PNAS'' 116(32):15849–15854. [https://arxiv.org/abs/1812.11118 Author manuscript].</ref> That observation makes zero training error an insufficient diagnostic; it does not show that interpolation is safe on a new dataset.
 
 == References ==
-* Hastie et al.
-* Belkin et al., double-descent literature.
-* Cawley & Talbot (2010).
+<references />

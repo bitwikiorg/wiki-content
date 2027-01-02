@@ -4,26 +4,63 @@
  |entity_type=Concept
  |domain=Computer science
  |status=Established
- |provenance=V2 public corpus; comparative cognition wave
+ |provenance=Liu et al. (2024), controlled position experiments in long-context language models
 }}
 
 = Lost-in-the-middle effect =
 
 == Overview ==
-The '''lost-in-the-middle effect''' is reduced ability of a language model to use relevant information when that information appears in the middle of a long input compared with favorable positions near the beginning or end.
+A language model can be given the right document and still answer incorrectly. The '''lost-in-the-middle effect''' is a pattern in which it answers less accurately when the relevant information appears in the middle of a long input than when that information is near the beginning or end. The document is still present; what varies is how often the model produces the correct answer.<ref name="Liu">[https://aclanthology.org/2024.tacl-1.9/ Nelson F. Liu, Kevin Lin, John Hewitt, Ashwin Paranjape, Michele Bevilacqua, Fabio Petroni, and Percy Liang, “Lost in the Middle: How Language Models Use Long Contexts,” ''Transactions of the Association for Computational Linguistics'' 12 (2024), 157–173]. DOI: 10.1162/tacl_a_00638.</ref>
 
-== Positional performance ==
-Long-context performance can follow a U-shaped curve: information near the beginning and end is used more reliably than information in intermediate positions.
+== Simple explanation: move the answer, not the question ==
+Imagine asking “Which room hosts the Atlas display?” Give the model five short library records: an exhibition listing, a loan policy, an opening-hours notice, a printers guide, and a returns notice. Only the exhibition listing says “The Atlas display is in Room C.” Use the same question and the same five records each time. Move the listing and keep the four other records in the same relative order.
 
-== Relation to serial position ==
-The behavioral shape resembles human [[Primacy effect]] and [[Recency effect]], but this resemblance does not establish a shared mechanism.
+{{#mermaid:graph TD;
+ A["Same five records"] --> B["Move listing to slot 1, 3, or 5"];
+ B --> C["Ask the same question"];
+ C --> D["Score by the same rule"];
+}}
+'''Reading the diagram:''' The three test conditions use the same documents but place the answer-bearing listing first, third, or last. All three ask the same question and expect Room C.
 
-== Evaluation ==
-A controlled test moves the same relevant information across positions while holding content approximately constant.
+{{Lost-in-the-middle effect position|slot=1|location=First|room=Room C}}
+{{Lost-in-the-middle effect position|slot=3|location=Middle|room=Room C}}
+{{Lost-in-the-middle effect position|slot=5|location=Last|room=Room C}}
+{{#cargo_query:tables=Lost_In_The_Middle_Position
+ |fields=SlotNumber=Listing slot,LocationLabel=Position,ExpectedRoom=Expected answer
+ |where=_pageID={{PAGEID}}
+ |order by=SlotNumber ASC
+ |format=table
+}}
+
+The table gives test conditions, not model results. To evaluate the pattern, repeat the comparison across a set of questions, score every position with the same rule, and compare the fraction correct. One wrong answer to the library question would not establish a general position effect.
+
+== Technical explanation: position versus length ==
+Liu et al. used multi-document question answering to vary the position of one answer-bearing passage among distractors. They scored whether any annotated correct answer appeared in the predicted output. That measures answer correctness by a match rule, not whether the explanation identifies the right source. The study also varied context length by changing the number of distractor passages. Adding passages is a different intervention from reordering a fixed set; a position comparison should hold the question, document set, formatting, and scoring rule constant.<ref name="Liu" /> See §2.1 and Figures 3–4 for the two manipulations.
+
+=== Interpreting the result ===
+Several evaluated settings show the U-shaped pattern: accuracy is higher toward both ends than in the middle, without requiring the two ends to perform equally. Other conditions show different patterns. For example, the studied encoder–decoder models were relatively robust to position at shorter evaluation lengths and showed more middle-position degradation at longer lengths. The result is about the models and tasks tested, not a universal curve or an architectural explanation.<ref name="Liu" /> See §2.3, Figure 5 and §4.1, Figure 8.
+
+The effect is one form of [[Related to::Positional bias (language model)|positional bias in language models]]: the location of information affects measured performance. A [[Related to::Large language model|large language model]] can accept a long input without using its contents equally well at every position. The separate [[Positional bias (language model)|article on positional bias]] describes the broader concept.
+
+=== Relation to human serial position ===
+The shape resembles human [[Primacy effect|primacy]] and [[Recency effect|recency]] effects, but the comparison is only descriptive. Similar curves do not establish a common mechanism.
+
+== Knowledge graph ==
+{{#knowledgegraph:nodes=Lost-in-the-middle effect|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+{{#ask:
+ [[Related to::Lost-in-the-middle effect]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic links are recorded in this index.''
+}}
 
 == References ==
-* Nelson F. Liu et al., “Lost in the Middle: How Language Models Use Long Contexts”, ''Transactions of the Association for Computational Linguistics'' 12 (2024): 157–173.
+<references />
 
 [[Category:Cognitive science]]
 [[Category:Artificial intelligence]]
-

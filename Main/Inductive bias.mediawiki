@@ -11,44 +11,55 @@
 = Inductive bias =
 
 == Overview ==
-An '''inductive bias''' is the set of assumptions, preferences, constraints, or prior structure that enables a learning system to choose among hypotheses compatible with observed data and make predictions beyond those observations.
+An '''inductive bias''' is an assumption, restriction, or preference that helps a learner choose how to extend what it has observed to new cases. Finite data can leave several [[Related to::Hypothesis|hypotheses]] compatible with every observation. The observations alone cannot choose between them when they make different predictions for an unobserved case.<ref name="mitchell">Tom M. Mitchell, [https://www.cs.cmu.edu/afs/cs/usr/mitchell/ftp/pubs/NeedForBias_1980.pdf#page=1 ''The Need for Biases in Learning Generalizations''], Rutgers University technical report CBM-TR-117 (1980), author-hosted copy, §§1–2, on restrictions in the generalization language and preferences among expressible generalizations.</ref>
 
-Generalization requires some form of inductive bias because finite data usually support many possible hypotheses.
+== Restriction and preference ==
+A '''restriction''' makes some hypotheses unavailable. For example, a learner permitted only to add a fixed constant cannot represent a rule that levels off. A '''preference''' ranks hypotheses that remain available. A learner allowed to use both kinds of rule could prefer one unless the observations favor the other. These are different: restricting the possibilities can rule out a hypothesis even if it would fit future data; preferring one need not rule out the others.
 
-== Forms ==
-Inductive bias can enter through:
+Bias can enter through the model class, architecture, prior assumptions, regularization, or how a fitting procedure chooses among alternatives. For example, fitting a model only within a specified class uses a restriction even if all members of the class are compared by the same training criterion.<ref name="ssbd">Shai Shalev-Shwartz and Shai Ben-David (2014), [https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf#page=36 ''Understanding Machine Learning: From Theory to Algorithms''], Cambridge University Press, §2.3, “Empirical Risk Minimization with Inductive Bias.”</ref>
 
-* hypothesis-class restrictions;
-* architecture;
-* priors;
-* regularization;
-* invariances;
-* locality or smoothness assumptions;
-* data augmentation;
-* optimization dynamics;
-* simplicity preferences.
+== Worked example: two rules fit the same labels ==
+Imagine a classroom number puzzle. The known examples are input 1 with label 2, input 2 with label 3, and input 3 with label 4. Two proposed rules are:
 
-Bias can be explicit or implicit.
+* '''Add one:''' return the input plus one.
+* '''Add one capped at four:''' return the input plus one, but never return more than four.
+
+Both rules fit every supplied label. Input 4 was not used to choose the rules, and its label is not supplied. The first rule predicts 5; the capped rule predicts 4.
+
+{{Inductive bias prediction case row|order=1|input=1|observed=2|first=2|second=2}}
+{{Inductive bias prediction case row|order=2|input=2|observed=3|first=3|second=3}}
+{{Inductive bias prediction case row|order=3|input=3|observed=4|first=4|second=4}}
+{{Inductive bias prediction case row|order=4|input=4|observed=Not shown|first=5|second=4}}
+{{#cargo_query:tables=Inductive_Bias_Prediction_Cases
+ |fields=InputValue=Input,ObservedLabel=Observed label,FirstPrediction=Add one,SecondPrediction=Add one capped at four
+ |where=_pageName='Inductive bias'
+ |order by=CaseOrder ASC
+ |limit=4
+ |format=table
+}}
+
+{{#mermaid:graph TD;
+ A["Three labeled examples"] --> B["Add one matches all three"];
+ A --> C["Capped rule matches all three"];
+ B --> D["At input 4, predicts 5"];
+ C --> E["At input 4, predicts 4"];
+}}
+
+'''Reading the diagram:''' The two rules agree on every observed example. They disagree on the next input, whose label has not been supplied. The disagreement is between two predictions, not between a prediction and an observed result.
+
+If the learner allows only rules that add a fixed constant, it cannot choose the capped rule. If it allows both but prefers the uncapped rule on a tie, it can choose the uncapped rule while leaving the capped one available. Neither policy gets its justification from the agreement on inputs 1 through 3 alone. An observed label of 4 or 5 for input 4 would distinguish these two candidates at that input, but would not prove either rule correct everywhere.
 
 == Bias is not necessarily error ==
-“Bias” here does not mean cognitive distortion or unfairness.
-
-A useful inductive bias can greatly improve generalization when it matches the task structure.
-
-A mismatched bias can hurt performance.
-
-== No-free-lunch perspective ==
-Without assumptions relating observed and future data, no learner can prefer one generalization over every alternative.
-
-Inductive bias makes learning possible by constraining that space.
+“Bias” here means an assumption or preference used for learning, not necessarily cognitive distortion or unfairness. An assumption can aid [[Related to::Generalization (machine learning)|generalization]] when it suits the task and lead to poor predictions when it does not. Matching the observed examples shows fit to those examples; it does not show that the underlying assumption is sound for future cases.
 
 == Related concepts ==
-[[Generalization (machine learning)]], [[Machine learning]], [[Hypothesis]], [[Inference]], [[Cognitive bias]], and [[Model selection bias]] distinguish inductive assumptions from other senses of bias.
+[[Machine learning]], [[Inference]], [[Cognitive bias]], and [[Model selection bias]] provide neighboring concepts. An inductive preference is not the same as a biased estimate of how well a selected model will perform.
+
+== Knowledge graph ==
+{{#knowledgegraph:nodes=Inductive bias|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
-* Tom Mitchell, machine-learning literature on inductive bias.
-* Shalev-Shwartz & Ben-David.
-* statistical-learning and Bayesian-learning texts.
+<references />
 
 [[Category:Computer science]]
 [[Category:Mathematics]]

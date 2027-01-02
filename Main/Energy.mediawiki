@@ -26,6 +26,31 @@ The boundary of the system and the accounting of energy carried across it are es
 == Energy versus power and momentum ==
 Power is the rate of energy transfer, expressed in watts (joules per second). The same energy can be transferred quickly or slowly, so power and energy are not synonymous. [[Related to::Momentum|Momentum]] is a vector quantity that follows a different conservation law; zero net momentum does not imply zero kinetic energy.
 
+=== Worked example: the same energy change at two rates ===
+Treat a 0.50 kg block as the system and describe its motion relative to the table. In two separate idealized runs it starts at rest and reaches 2.0 m/s by sliding horizontally, with no rotation and negligible friction or air resistance. The block gains 1.0 J of kinetic energy in either run: one half times 0.50 kg times (2.0 m/s) squared. The external push does 1.0 J of work on the block.<ref name="work-energy">William Moebs, Samuel J. Ling and Jeff Sanny, [https://openstax.org/books/university-physics-volume-1/pages/7-3-work-energy-theorem ''University Physics Volume 1'', §7.3 “Work-Energy Theorem”], equation 7.9, OpenStax.</ref> Over 0.50 s the average power transferred is 2.0 W; over 2.0 s it is 0.50 W.<ref name="average-power">William Moebs, Samuel J. Ling and Jeff Sanny, [https://openstax.org/books/university-physics-volume-1/pages/7-4-power ''University Physics Volume 1'', §7.4 “Power”], equation 7.10, OpenStax.</ref> Work describes the energy transferred during the push; kinetic energy describes the block's motion at a given time.
+
+{{#mermaid:graph TD;
+ A["At rest: kinetic energy 0 J"] --> B["Short push: 1 J in 0.50 s, average 2.0 W"];
+ A --> C["Long push: 1 J in 2.0 s, average 0.50 W"];
+ B --> D["After either push: 1.0 J of kinetic energy"];
+ C --> D;
+ D --> E["Glide: 1.0 J remains, no energy transfer"];
+}}
+''The two branches are separate runs. Either push leads to the same final kinetic energy.''
+
+Once the push stops, the block keeps moving in the ideal model. During a subsequent one-second glide it receives no work and still has 1.0 J of kinetic energy. Zero power transfer is not zero energy. The table gives calculated values, not measurements; the push powers are averages, not statements about instantaneous power.
+
+{{Energy block motion row|order=1|interval=Short push|time=0.50|start=0|finish=1.0|work=1.0|power=2.0}}
+{{Energy block motion row|order=2|interval=Long push|time=2.0|start=0|finish=1.0|work=1.0|power=0.50}}
+{{Energy block motion row|order=3|interval=Glide after either push|time=1.0|start=1.0|finish=1.0|work=0|power=0}}
+{{#cargo_query:tables=Energy_Block_Motion
+|fields=IntervalLabel=Interval,Duration=Duration (s),InitialK=Initial kinetic energy (J),FinalK=Final kinetic energy (J),ExternalWork=Net work on block (J),AveragePower=Average power (W)
+|where=_pageName='Energy'
+|order by=CaseOrder ASC
+|limit=3
+|format=table
+}}
+
 == Conversion and practical use ==
 [[Related to::Energy conversion|Energy conversion]] is the transformation of energy between physical forms or carriers. [[Related to::Energy efficiency|Energy efficiency]] assesses how much useful output a system delivers per input under a stated boundary. Neither engineering efficiency nor energy conservation in the policy sense should be confused with the physical conservation law.
 
@@ -41,7 +66,12 @@ Numerical comparisons require specified systems, reference frames, measurement c
 * [[Related to::Information theory]]
 * [[Related to::Autopoiesis]]
 
+The [[Related to::System boundary|system boundary]] specifies which exchanges count as energy transfers into or out of the system.
+
+{{#knowledgegraph:nodes=Energy|properties=Related to|depth=1|width=100%|height=350px}}
+
 == References ==
+<references/>
 * [https://openstax.org/books/university-physics-volume-2/pages/3-3-first-law-of-thermodynamics OpenStax, ''University Physics Volume 2'', First Law of Thermodynamics.]
 
 * [https://openstax.org/books/university-physics-volume-1/pages/7-introduction OpenStax, ''University Physics Volume 1'', Ch. 7 — Work and Kinetic Energy.]

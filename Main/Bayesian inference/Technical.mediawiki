@@ -2,56 +2,38 @@
 {{Reading depth|base=Bayesian inference|current=Technical}}
 = Bayesian inference — Technical =
 
-== Parameter posterior ==
-For parameter θ and observed data y:
+== Odds, likelihood, and successive observations ==
+For two hypotheses with positive prior probabilities and a finite positive likelihood ratio, posterior odds equal prior odds times the likelihood ratio. Before the test, a probability p gives odds p/(1−p). After updating, odds o give probability o/(1+o). The likelihood ratio for a flag compares how likely that flag was under the two hypotheses; it is neither the flag itself nor the posterior. For composite models, the multiplier is a Bayes factor, integrating each sampling likelihood against its model-specific parameter prior.<ref name="spiegelhalter">[https://doi.org/10.4249/scholarpedia.5230 David Spiegelhalter and Kenneth Rice (2009), Bayesian statistics, Scholarpedia 4(8):5230]</ref>
 
-<pre>
-p(θ|y)
-= p(y|θ)p(θ) / p(y)
-</pre>
+For two observations, the second odds multiplier uses their conditional likelihoods given the first: p(y₂ | H₁,y₁)/p(y₂ | H₂,y₁). Marginal single-observation ratios can be multiplied only when both models justify factorization. If a log stores one scanner flag twice, the copied flag supplies no further evidence: given the first flag, the second has probability one under each hypothesis.
 
-with marginal likelihood:
+{{#mermaid:sequenceDiagram
+  participant P as Prior odds
+  participant F as First alert
+  participant L as Log copy
+  F->>P: Multiply by the likelihood ratio
+  L->>P: Multiply by one given the first alert
+}}
 
-<pre>
-p(y)=∫p(y|θ)p(θ)dθ
-</pre>
+== What the prior still does ==
+The parameter posterior is proportional to p(y | θ)π(θ), normalized by its integral (or sum). An excluded parameter region with zero prior mass stays at zero posterior mass whenever the update is well defined. Equal likelihood at two discrete hypotheses leaves their prior odds unchanged. With sparse or weakly identifying data, compare scientifically plausible priors rather than assuming data erase the prior; an apparently flat prior in one parameterization is not generally flat after nonlinear transformation. Simulations from a prior and observation model can expose implausible implications before fitting.<ref name="workflow">[https://arxiv.org/html/2011.01808 Gelman et al., Bayesian workflow, §§2.4, 6.1 and 7.3]</ref>
 
-== Posterior predictive ==
-For future observation y*:
+== Missing data and observation models ==
+Let R describe which values are observed. The observed-data likelihood follows from the joint data and observation model by integrating out unobserved values. For ignorability in the standard direct-likelihood or Bayesian formulation, Rubin distinguishes missing at random from whether the parameters of the observation and data processes are distinct; in a Bayesian analysis the prior specification must also not link those parameter blocks if the missingness factor is to cancel. To see why, under missing at random the likelihood factors as p(y_obs | θ)g(R | y_obs, ψ). With a factorized prior π(θ)π(ψ), integrating over ψ leaves a multiplier independent of θ, which cancels on normalization. Missing at random allows the observed-data pattern to depend on values that are known; it does not mean complete records are a random subsample. If logging failures are more likely when a fault has gone undetected after accounting for observed information, report sensitivity to plausible observation mechanisms or collect additional evidence; the observed flags alone need not identify the target rate.<ref name="rubin">[https://doi.org/10.1093/biomet/63.3.581 Donald B. Rubin (1976), Inference and Missing Data, Biometrika 63(3), 581–592, summary and §§3–6]</ref>
 
-<pre>
-p(y*|y)
-= ∫ p(y*|θ)p(θ|y)dθ
-</pre>
+== Prediction and model checking ==
+For a new observation conditionally independent of past observations given θ under the model, average p(y_new | θ) over p(θ | y). With temporal or shared latent dependence, use the appropriate conditional predictive distribution instead. [[Markov chain|Markov chains]] also underlie simulation methods such as MCMC; having a numerical sample does not validate the prior, observation process or model. Contrast model-generated replicas with relevant features of the observed data, and distinguish posterior predictive criticism (which reuses the data) from evaluation on held-out data.<ref name="workflow"/>
 
-which propagates parameter uncertainty into prediction.
+{{#mermaid:graph LR;
+  A["Prior and observation model"] --> B["Simulate before fitting"];
+  A --> C["Fit to observed data"];
+  C --> D["Simulate posterior replicas"];
+  D --> E["Compare against observed features"];
+  E --> F["Investigate mismatch or revise"];
+}}
 
-== Model comparison ==
-Bayes factors compare marginal likelihoods:
-
-<pre>
-BF₁₂ = p(y|M₁) / p(y|M₂)
-</pre>
-
-Results can be sensitive to prior mass over parameter space.
-
-== Computation ==
-Complex posteriors can require:
-
-* Markov chain Monte Carlo;
-* sequential Monte Carlo;
-* variational inference;
-* Laplace approximation;
-* conjugate analytic methods.
-
-Computational approximation and inferential assumptions are separate error sources.
-
-== Model criticism ==
-Posterior predictive checks, prior sensitivity analysis, calibration, and comparison to held-out data help detect mismatch.
-
-Bayesian coherence does not guarantee model adequacy.
+== Computation and error ==
+An analytically tractable posterior can often be evaluated directly. Sampling methods such as Markov chain Monte Carlo and sequential Monte Carlo approximate expectations with weighted or simulated draws. Variational and Laplace methods approximate the posterior with a simpler object. A computational discrepancy and a misspecified model are different problems: making an algorithm more accurate cannot repair an implausible likelihood or an unmodeled selection effect.<ref name="workflow"/>
 
 == References ==
-* Bayesian statistics texts.
-* SEP, “Bayesian Epistemology”.
-* Bayesian computation literature.
+<references />

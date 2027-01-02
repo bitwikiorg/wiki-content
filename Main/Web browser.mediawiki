@@ -11,24 +11,78 @@
 = Web browser =
 
 == Overview ==
-A '''web browser''' is a user-agent application that retrieves, interprets, presents, and interacts with Web resources.
+A '''web browser''' is a user-agent application that provides an interface to retrieve, interpret, present and interact with Web resources. The W3C Web architecture describes a user agent as acting for a user, and browsers as part of a wider family of Web agents.<ref name="WebArch">W3C (2004), Architecture of the World Wide Web, Volume One. [https://www.w3.org/TR/webarch/ Introduction, interactions, §§3.2–3.2.2 and glossary].</ref> The HTTP standard also identifies the browser as one familiar form of client user agent, not the whole category.<ref name="HTTP">R. Fielding, M. Nottingham and J. Reschke (2022), RFC 9110: HTTP Semantics. [https://www.rfc-editor.org/rfc/rfc9110.html §§3.3–3.6, 6.4.2 conceptual roles and content].</ref> The browser is an application that uses the Web; it is not the Web's entire information space.
 
-Browsers resolve resource identifiers, issue Web requests, process representations such as HTML, execute supported scripts, enforce security policies, and provide user interfaces for navigation and interaction.
+== Identifiers, resources and exchange ==
+Web architecture distinguishes identifiers of resources from representations of their state. A resource identified by a URI can have different representations, including alternatives offered through content negotiation. Its identification alone does not establish that a usable representation has been retrieved.<ref name="WebArch"/>
 
-A browser is not a search engine. Search engines index and retrieve information; browsers are general clients used to access Web resources, including search engines.
+For HTTP interactions, the browser usually occupies the client role: it issues requests, while an HTTP server provides responses. Responses report a status and may carry representation data or other content. The client/server distinction refers to roles in the communication rather than permanent categories of machines.<ref name="HTTP"/> A browser may rely on the resolution of a resource identifier, but an identifier, an exchanged message and the actual resource are distinct.
 
-== Boundaries ==
-* web browser ≠ search engine
-* browser ≠ Web itself
-* rendered page ≠ source representation alone
+== Interpreting and presenting content ==
+HTML provides semantic markup and scripting interfaces for documents and interactive applications; it is not intended to specify every possible visual presentation.<ref name="HTML">WHATWG, HTML Living Standard, Introduction. [https://html.spec.whatwg.org/multipage/introduction.html §1.5 Scope].</ref> In a visual browser, processing markup produces a document structure (the DOM); styles such as CSS contribute presentation information. Rendering accounts for styling, layout and painting of visible content.<ref name="Render">MDN Web Docs, Populating the page: how browsers work. [https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work Building the DOM tree, CSSOM and Render conceptual opening].</ref> The displayed view is thus a presentation of the processed material, not necessarily a literal copy of its original representation.
+
+Scripting is a separate dimension of browser behavior. The HTML standard defines conditions under which scripts are enabled or disabled, including user-agent support and restrictions belonging to the document environment.<ref name="Script">WHATWG, HTML Living Standard, Web application APIs. [https://html.spec.whatwg.org/multipage/webappapis.html §8.1.3.4, scripting conditions].</ref> Browser policies also govern which operations the environment permits. A document may contain scripts without evidence that they executed in a particular session. Web pages can include other media, and dynamic applications can alter the displayed content without replacing the original document.<ref name="Browsing">MDN Web Docs, Browsing the web. [https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Environment_setup/Browsing_the_web Web page and Search engine conceptual definitions].</ref>
+
+== Navigation and interaction ==
+The browser supports navigation among linked resources and presents the results in a user interface. Web architecture describes a common interaction in which a reader follows a link, the agent obtains and presents the corresponding information, and the reader can follow further links. Other interaction models include voice browsing, so presentation is not limited to a visual interface.<ref name="WebArch"/> The browser combines resource interpretation with an interface through which the user interacts with the resulting document or application.
+
+== Search and service boundaries ==
+A browser and a search engine have different functions. A browser interprets and presents resources; a search engine helps users locate resources responsive to a query. The underlying search service can be accessed through a browser, including when search features appear within the browser's interface.<ref name="Browsing"/> For example, Google's description of its search service distinguishes resource discovery, building an index and producing results from that index.<ref name="Search">Google Search Central, In-depth guide to how Google Search works. [https://developers.google.com/search/docs/fundamentals/how-search-works opening search-engine role descriptions].</ref> Inclusion in a search index is not guaranteed, and appearing as a result is not evidence that the browser has loaded the resource.
+
+A Web server is also distinct: it provides content or responses, whereas a browser in the client role requests and interprets them.<ref name="HTTP"/> A search engine may use browser-related technology, but the application used to view resources and the service that locates them remain different roles.
+
+== Worked example: fictional catalogue ==
+Four invented reader cards describe records of an abstract exhibition page, not any real site or network event.
+
+{{Web browser catalogue illustration|order=1|entry=A|wording=Resource identifier|kind=Reference only}}
+{{Web browser catalogue illustration|order=2|entry=B|wording=Representation received|kind=Source record}}
+{{Web browser catalogue illustration|order=3|entry=C|wording=View recorded|kind=Presentation}}
+{{Web browser catalogue illustration|order=4|entry=D|wording=Script status missing|kind=Unknown processing}}
+
+{{#cargo_query:
+ |tables=WebBrowserCatalogueIllustration
+ |fields=EntryLabel=Card,WordingLabel=Record,TypeLabel=Kind
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
+
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ A["Identifier"] -->|names| B["Resource"]
+ B -->|represented by| C["Source"]
+ C -->|presented as| D["View"]
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' the identifier, resource, representation and presented view are related but not identical. The drawing represents conceptual roles rather than a request procedure.
+
+Card A contains only a resource identifier; it provides no evidence that information was retrieved. Card B reports that a representation was received, without specifying its eventual display. Card C records a view, which alone does not establish the original representation in full. Card D omits information about script processing; it does not show that scripting was disabled or that a script executed. These four records are separate documentary observations, not a record of a real browsing session.
 
 == Related concepts ==
-[[World Wide Web]], [[Client-server model]], [[Hypertext Transfer Protocol]], [[Human-computer interaction]], [[Web server]] provide neighboring concepts.
+[[World Wide Web]] is the shared information space in which resources are identified. [[Client-server model]] distinguishes the roles in an exchange. [[Hypertext Transfer Protocol]] is one protocol used for that exchange. [[Human-computer interaction]] concerns the user's navigation and engagement with an interface. [[Web server]] describes the complementary content-serving role.
+
+== Semantic relationships ==
+* [[Related to::World Wide Web]]
+* [[Related to::Client-server model]]
+* [[Related to::Hypertext Transfer Protocol]]
+* [[Related to::Human-computer interaction]]
+* [[Related to::Web server]]
+
+{{#knowledgegraph:nodes=Web browser|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Web browser]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* W3C, ''Architecture of the World Wide Web, Volume One'', user-agent model.
-* WHATWG, ''HTML Living Standard'', browser processing model.
-* W3C Web security and platform specifications, for user-agent behavior.
+<references />
 
 [[Category:Computer science]]
 [[Category:Technology]]

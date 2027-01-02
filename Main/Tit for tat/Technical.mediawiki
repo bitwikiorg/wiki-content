@@ -1,0 +1,27 @@
+{{Source status|status=Technical depth derivative|note=Reading of [[Tit for tat]].}}
+{{Reading depth|base=Tit for tat|current=Technical}}
+= Tit for tat — Technical =
+
+== One-step memory and an error cycle ==
+Write action pairs in player order. Two noiseless tit-for-tat players update <code>(a,b)</code> to <code>(b,a)</code>. The mutual states <code>CC</code> and <code>DD</code> are fixed; <code>CD</code> and <code>DC</code> form a two-cycle. Thus one action implementation error on the mutual cooperation path reaches a mismatch state, and absent further errors or rule changes the costs can persist. An observation error need not have the same state dynamics: the strategy copies the ''perceived'' opponent action, which may differ from the action actually taken.<ref name="echo">[https://doi.org/10.1016/j.jtbi.2011.04.015 Axelrod (2012), Launching “The Evolution of Cooperation”, §2]</ref>
+
+{{#mermaid:stateDiagram-v2
+ state "Both cooperate" as CC
+ state "A cooperates, B defects" as CD
+ state "A defects, B cooperates" as DC
+ state "Both defect" as DD
+ CC --> CC : copy
+ CD --> DC : copy
+ DC --> CD : copy
+ DD --> DD : copy
+ CC --> DC : one A action error
+}}
+
+== An opponent set can reverse a ranking ==
+Consider ten rounds, noiseless play, total undiscounted score and illustrative prisoner’s dilemma payoffs <math>(T,R,P,S)=(5,3,1,0)</math>. Against tit for tat, the tit-for-tat policy scores 30 and always defect scores 14. Against always defect, tit for tat scores 9 and always defect scores 10. If the fixed opponent draw is tit for tat with probability <math>w</math> and always defect otherwise, tit for tat’s expected advantage over always defect is <math>17w-1</math>. The ranking flips at <math>w=1/17</math>. These are two candidate algorithms, not all possible strategies and not a Nash equilibrium calculation. Axelrod's tournament similarly compared a defined field of entrants under one protocol, not all strategies under arbitrary opponents.<ref name="axelrod">[https://doi.org/10.1177/002200278002400101 Axelrod (1980), Effective Choice in the Prisoner’s Dilemma, tournament design and Table 1]</ref>
+
+== Forgiveness changes both recovery and exposure ==
+If both players cooperate after an observed cooperation and respond to a defection with cooperation independently with probability <math>g</math>, a noise-free mismatch has probability <math>g</math> of returning to mutual cooperation on the next round: the player who saw cooperation cooperates, and the other must forgive. With an always-defect opponent, the same forgiveness may repeatedly yield unilateral cooperation. Wu and Axelrod compared generous and contrite variants under different noise and opponent assumptions. That comparison is evidence that environment and opponents matter, not an unconditional guarantee about restoration or payoff.<ref name="noise">[https://doi.org/10.1177/0022002795039001008 Wu and Axelrod (1995), How to Cope with Noise in the Iterated Prisoner’s Dilemma, abstract and compared strategy classes]</ref>
+
+== References ==
+<references />

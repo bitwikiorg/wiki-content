@@ -1,3 +1,4 @@
+{{Source status|status=Source-grounded synthesis|note=Conceptual dynamical state and readout; fictional museum history illustration.}}
 {{Knowledge object
  |title=Reservoir computing
  |entity_type=Method
@@ -8,14 +9,99 @@
 
 = Reservoir computing =
 
+== Overview ==
+
 {{:Reservoir computing/Simple}}
 
 ''Reader localizations:'' [[Reservoir computing/Simple|Simple]] · [[Reservoir computing/Technical|Technical]]
+
+The central idea is that an input's significance can depend on the sequence in which it occurs. A system's transient state can carry information about that sequence, while a task-specific readout interprets aspects of the state. The mathematical concept is distinct from the physical medium used to realize a particular reservoir.
+
+== Input, state and readout ==
+
+Reservoir computing is a form of [[Machine learning|machine learning]] that draws on the state of an input-driven dynamical system to represent information relevant to a task. The conventional arrangement described by Appeltant and colleagues distinguishes an input component, a reservoir and an output component. The reservoir responds dynamically to input signals, and the readout associates its states with task outputs. In that conventional arrangement, the reservoir dynamics are kept fixed and the learned relationship is in the readout.<ref name="appeltantcore">L. Appeltant et al. (2011), [https://www.nature.com/articles/ncomms1476 Information processing using a single dynamical node as complex system], ''Nature Communications'' 2:468, DOI 10.1038/ncomms1476, Introduction and Figure 1 conceptual description, Abstract and Spoken digit recognition task.</ref>
+
+The separation between state and readout is conceptually important. A state represents aspects of the input history available at a particular point. The readout expresses an interpretation of that representation for a task. A change in the interpretation does not necessarily imply a change in the state's underlying dynamics. Conversely, a change in the reservoir dynamics can change the state information available to that interpretation.
+
+Nakajima and colleagues describe input separability and fading memory as properties of useful reservoirs. Separability concerns the distinction between relevant input histories in the state representation; fading memory concerns the influence of past inputs persisting for a time. Neither concept requires every detail of a history to be preserved forever. A physical medium does not necessarily possess useful versions of these properties simply because it changes over time.<ref name="nakajima">Kohei Nakajima, Helmut Hauser, Tao Li and Rolf Pfeifer (2015), [https://pmc.ncbi.nlm.nih.gov/articles/PMC4444959/pdf/#page=1 Information processing via physical soft body], ''Scientific Reports'' 5:10487, DOI 10.1038/srep10487, Abstract and Introduction pp1–2.</ref>
+
+== Worked example: museum cue histories ==
+
+Imagine a fictional museum exhibit that displays sequences of labels. The present label in every sequence below is Bell. For this mathematical illustration, four histories are stipulated to correspond to three abstract states, with a declared readout label for each state. These are invented assignments rather than observations from, or an implementation of, a reservoir.
+
+{{Reservoir computing museum state illustration|order=1|history=Amber / Bell|cue=Bell|state=(1, 0)|output=North}}
+{{Reservoir computing museum state illustration|order=2|history=Blue / Bell|cue=Bell|state=(0, 1)|output=South}}
+{{Reservoir computing museum state illustration|order=3|history=Amber / Quiet / Bell|cue=Bell|state=(0, 0)|output=Unspecified}}
+{{Reservoir computing museum state illustration|order=4|history=Blue / Quiet / Bell|cue=Bell|state=(0, 0)|output=Unspecified}}
+
+{{#cargo_query:
+ |tables=ReservoirComputingMuseumStateIllustration
+ |fields=HistoryLabel=History,CueLabel=Present cue,StateLabel=State,OutputLabel=Readout
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative state records available.
+}}
+
+{{#mermaid:
+flowchart TD
+    A["Amber + Bell"] --> N["North"]
+    B["Blue + Bell"] --> S["South"]
+    Q["Quiet + Bell"] --> U["Unspecified"]
+}}
+
+'''Reading the diagram:''' the same present cue may be associated with distinguishable states after different histories, but two different histories can also have the same state. The declared readout labels therefore distinguish the first two histories but cannot distinguish the last two.
+
+For a deterministic state-only mapping g, if two histories are represented by equal states, their readout outputs must also be equal:
+
+:<math>s_1=s_2\;\Longrightarrow\;g(s_1)=g(s_2).</math>
+
+The examples have the same present cue but different available state information in the first two rows. The latter two rows merge earlier distinctions into the same state, so their output is Unspecified. An observer given only that state cannot identify which of those two histories occurred from it alone. This is a property of the declared mapping, not a demonstration of real fading memory, learning, nonlinearity or generalization.
+
+== From abstract state to physical substrate ==
+
+A [[State machine|state machine]] and a reservoir are both ways of discussing how current state relates to an input history. They are not identical concepts: the fictional finite state illustration above is a declared representation, whereas a reservoir computing study examines a particular dynamical system and task-specific readout. The interpretation of a computation depends on its representation and task, not just the existence of physical change.
+
+Three research examples illustrate distinct reported scopes:
+
+* Appeltant and colleagues (2011) described a nonlinear delay-dynamical system in place of a conventional network of many distinct nodes. Their reported electronic and numerical work concerned isolated spoken-digit recognition, and complementary numerical work concerned time-series prediction. These are specific benchmark tasks, not open-ended language understanding.<ref name="appeltantcore"/>
+* Nakajima and colleagues (2015) investigated the use of physical soft-material dynamics to emulate nonlinear dynamical systems. Their abstract and introduction describe the contribution of nonlinearity and temporal information within their studied setting, not a universal ability of deformable materials to compute any task.<ref name="nakajima"/>
+* Cai and colleagues (2023) reported an adaptive reservoir computing approach involving biological neural networks in a brain organoid. Their published abstract describes nonlinear dynamics and fading memory, changes in functional connectivity, and task demonstrations involving speech recognition and nonlinear equation prediction. This establishes the scope of their reported research, not comprehension of speech, general intelligence or biological equivalence to a brain.<ref name="cai">Hongwei Cai et al. (2023), [https://scholars.mssm.edu/en/publications/brain-organoid-reservoir-computing-for-artificial-intelligence/ Brain organoid reservoir computing for artificial intelligence], ''Nature Electronics'' 6(12):1032–1039, DOI 10.1038/s41928-023-01069-w, published author abstract in affiliated institutional research record.</ref>
+
+The third publication describes adaptation of the reservoir itself; fixed reservoir dynamics in the conventional arrangement are therefore not a universal prohibition on adaptation. These publications investigate different physical and computational settings. Their distinct reported tasks and conditions do not form a common cross-substrate benchmark.
+
+== Interpretation and evidence ==
+
+The notion of [[Computation|computation]] concerns transformations of represented information. The notion of [[Biological computation|biological computation]] concerns such transformations in biological systems. These distinctions do not imply that all biological activity constitutes a reservoir or that a reservoir demonstrating a task possesses consciousness.
+
+Evidence for a particular reservoir's utility relates to the task, representation and reported conditions. A distinction between histories in one setting does not imply retention of all information or success on unrelated inputs. The [[Evidence|evidence]] of task performance and a proposed explanation of that performance are separate matters. Task-specific results also differ from evidence that another investigator can obtain the same result under the same conditions. [[Reproducible computational research|Reproducible computational research]] concerns the documentation and retracing of results, rather than an automatic guarantee that the proposed interpretation is correct.
+
+== Semantic relationships ==
+
+* [[Related to::Machine learning]]
+* [[Related to::Biological computation]]
+* [[Related to::Computation]]
+* [[Related to::State machine]]
+
+{{#knowledgegraph:nodes=Reservoir computing|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+The following links reflect recorded semantic annotations from other knowledge objects, not an exhaustive map of the subject.
+
+{{#ask:
+ [[Related to::Reservoir computing]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
+
+== References ==
 
 <references />
 
 [[Category:Computer science]]
 [[Category:Systems science]]
-[[Related to::Biological computation]]
-[[Related to::Organoid intelligence]]
-[[Related to::Machine learning]]

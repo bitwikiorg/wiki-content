@@ -1,15 +1,14 @@
-{{Source status|status=Simple depth derivative|note=Plain-language surface of [[Model selection bias]].}}
-{{Reading depth|base=Model selection bias|current=Simple}}
-= Model selection bias — Simple =
+{{Reading depth|base=Model selection bias}}
 
-'''Model selection bias''' happens when we try many models and pick the one with the best validation score partly because it got lucky on that particular validation data.
+'''Model selection bias''' can make the best-looking validation score too favorable. Suppose two models really make mistakes 20% of the time. One happens to make mistakes on 10% of the validation cases and the other on 30%. Picking the first one does not make 10% a reliable estimate of its future error. You selected it partly because of a favorable score on the data you used to choose.<ref>Gavin C. Cawley and Nicola L. C. Talbot, [https://www.jmlr.org/papers/v11/cawley10a.html ''On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation''], ''Journal of Machine Learning Research'' 11 (2010).</ref>
 
-The more choices we try, the easier it is to accidentally optimize noise.
+{{#mermaid:graph TD;
+ A[Compare several candidates on validation data] --> B[Select the smallest observed loss];
+ B --> C[Winner can have favorable measurement noise];
+ C --> D[Recheck on independent evaluation data];
+}}
 
-The winning validation score can then look better than the model's real future performance.
+'''Reading the diagram:''' a selected validation result and a fresh test result answer different questions. The first helped you choose. The second checks the choice without giving that result a say in who wins.
 
-A separate final test set or nested cross-validation can help reduce this problem.
-
-== Sources ==
-* Cawley & Talbot (2010).
-* [[Model selection bias|Canonical article]]
+== References ==
+<references />

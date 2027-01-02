@@ -1,31 +1,103 @@
-{{Source status|status=Wave cognitive-bias atlas compiled article|note=Research synthesis integrating human cognition and, where applicable, artificial cognition.}}
+{{Source status|status=Source-grounded synthesis|note=Human free-recall serial position, judgment order and scoped language-model benchmark observations.}}
 {{Knowledge object
  |title=Recency effect
  |entity_type=Concept
  |domain=Cognitive science
  |status=Established
- |provenance=V2 public corpus; comparative cognition wave
+ |provenance=Murdock (1962); Glanzer and Cunitz (1966); Mina et al. (2025)
 }}
 
 = Recency effect =
 
 == Overview ==
-The '''recency effect''' is an advantage for information encountered late in a sequence.
 
-== Human cognition ==
-In immediate free recall, the final items in a list are often recalled particularly well. The magnitude of recency depends on task and delay conditions.
+The '''recency effect''' is a relative advantage associated with material toward the end of an ordered sequence. In the study of human [[Memory|memory]], it commonly refers to better recall of late list items than of items nearer the middle. In other tasks it can describe judgments or choices that give greater weight to later information. The measured outcome matters: recalling an item, recalling it first, choosing an answer, and assigning weight to evidence are different observations.
 
-== Conversation and judgment ==
-Recent information can also receive disproportionate weight in judgments, although not every preference for recent evidence is irrational: recent evidence may genuinely be more relevant in changing environments.
+Recency is often discussed with the [[Primacy effect|primacy effect]], a relative advantage for early material. A single serial-position curve can have both advantages, although the shape depends on the task and conditions. Neither effect is the same as an item's objective importance.<ref name="murdock">Bennet B. Murdock Jr. (1962), [https://openurl.ebsco.com/contentitem/pdh%3A1963-06156-001?crl=c&id=ebsco%3Apdh%3A1963-06156-001&sid=ebsco%3Aplink%3Ascholar The Serial Position Effect of Free Recall], ''Journal of Experimental Psychology'' 64(5), 482–488, author abstract via APA/PsycInfo; DOI 10.1037/h0045106.</ref>
 
-== Language models ==
-LLMs can favor later answer options or later context. Controlled permutations are needed to distinguish recency from semantic preference and other prompt effects.
+== Serial-position effects in free recall ==
+
+In a free-recall task, items are presented in a sequence and the participant is subsequently asked to recall them without needing to maintain the original order. A serial-position curve relates the probability or frequency of successful recall to the position at which an item was presented, rather than the order in which the participant reports remembered items.
+
+Murdock’s original author abstract reports relatively high recall near the beginning and increasing recall toward the final eight positions, with a relatively flat middle. That description concerns his studied lists; it is not a universal memory capacity or a claim that every person recalls those items.<ref name="murdock"/> In a later close-replication manuscript, Herrema and Kahana describe Murdock’s six list-length and presentation-rate conditions (10 to 40 words) and report an analogous set of conditions in their own online study. Their observed recency advantage was smaller than in Murdock’s laboratory data, illustrating why a general position-dependent pattern does not specify a fixed effect size.<ref name="herrema">Haydn G. Herrema and Michael J. Kahana, [https://memory.psych.upenn.edu/files/pubs/HerrKaha24.pdf First Recall Costs and Benefits], author manuscript, pp. 3, 7, 11 and 36, Figure 1.</ref>
+
+A delay between presentation and recall can change this pattern. Glanzer and Cunitz (1966) used free recall of word lists, with different experimental manipulations in their two experiments. In Experiment II, 46 participants received fifteen 15-word lists; the main delay conditions contrasted immediate recall with delays of 10 or 30 seconds occupied by a counting task. The reported end-of-list advantage was substantially reduced at 10 seconds and absent in the group's plotted curve at 30 seconds. The analysis of the last five positions detected a delay effect, whereas the first and middle position-group comparisons were not statistically significant. This does not prove the early-position effect was exactly zero; the overall interaction did not survive the authors’ more conservative degrees-of-freedom check. A separate pilot with a 30-second delay and no interpolated task still showed a clear end-of-list advantage, despite a reduction. Thus the presence of intervening activity matters when interpreting the delay result.<ref name="glanzer">Murray Glanzer and Anita R. Cunitz (1966), [https://meghnaspsychportfolio.wordpress.com/wp-content/uploads/2016/01/glanzer-cunitz-1966-serial-position-memory.pdf Two Storage Mechanisms in Free Recall], ''Journal of Verbal Learning and Verbal Behavior'' 5(4), 351–360, Experiment II, pp. 356–358, Figure 2; DOI 10.1016/S0022-5371(66)80044-0.</ref>
+
+The authors interpreted their findings in terms of two proposed memory storage mechanisms. The observation of a differential pattern under those test conditions is distinct from that explanation. It does not establish that the same storage mechanism uniquely explains every serial-position effect, or that a fixed delay always removes recency.
+
+== Worked example: equal totals, different positions ==
+
+Suppose a museum list contains six names of everyday objects, with two items in each of three position groups. Two hypothetical records of recall contain the following counts. Example A recalls one of the first two, one of the middle two and both of the final two. Example B recalls both of the first two, one of the middle two and one of the final two. No participant was measured; both records are invented for arithmetic comparison.
+
+{{Recency museum recall illustration|order=1|group=Early positions 1-2|available=2|recalla=1|recallb=2}}
+{{Recency museum recall illustration|order=2|group=Middle positions 3-4|available=2|recalla=1|recallb=1}}
+{{Recency museum recall illustration|order=3|group=Late positions 5-6|available=2|recalla=2|recallb=1}}
+
+{{#cargo_query:
+ |tables=RecencyMuseumRecallIllustration
+ |fields=PositionGroup=Position group,AvailableItems=Items shown,RecallA=Example A recalled,RecallB=Example B recalled
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No hypothetical recall records available.
+}}
+
+Both records contain four of the six items, or two thirds of the list. The late-group recall fraction in A is two of two; in B it is one of two. In A the late-minus-middle difference is
+
+:<math>2/2-1/2=1/2.</math>
+
+In B it is zero. This is a difference of 50 percentage points between their descriptive late-minus-middle contrasts, despite equal overall recall. It is not a measured difference between people or a causal effect of a delay.
+
+{{#mermaid:
+flowchart TD
+    A["Both totals: four of six"] --> B["Example A late: two of two"]
+    B --> C["Example B late: one of two"]
+    C --> D["Equal totals, different positions"]
+}}
+
+'''Reading the diagram:''' the two examples have the same overall recall count but different distributions across original list positions. The arrows organize the comparison rather than indicating a temporal or causal sequence. A total alone cannot show which portion of a sequence was recalled.
+
+To estimate a serial-position effect using empirical data, position-specific observations must have a stated denominator and comparable task conditions. An item may be especially memorable for reasons other than its position. A single list or recall record cannot separate item differences from position effects, or establish a stable personal characteristic.
+
+== Sequence order and relevance in judgment ==
+
+An order effect in a judgment task concerns what happens when information occupies different positions in the presentation sequence. This is not the same as the age of the information itself. A [[Cognitive bias|cognitive bias]] interpretation requires a stated standard: for instance, a judgment about a fixed question might be expected not to change merely because unchanged pieces of evidence were presented in a different order. Hogarth and Einhorn proposed a model of belief adjustment in which task characteristics and the timing of judgments help account for primacy, recency and the absence of an order effect. That model concerns updating judgments, not a measure of free recall.<ref name="hogarth">Robin M. Hogarth and Hillel J. Einhorn (1992), [https://www.sciencedirect.com/science/article/pii/001002859290002J Order effects in belief updating: The belief-adjustment model], ''Cognitive Psychology'' 24(1), 1–55, author abstract; DOI 10.1016/0010-0285(92)90002-J.</ref> A later item can also carry genuinely new or more informative evidence.
+
+In a fictional museum, an older dated catalog note says a display case is closed, and a later independently verified note records that the case reopened. The recent note is relevant to the current state because the state changed. By contrast, reading the same unchanged two notes in reverse order does not change which note reports the more recent state. Presentation position and evidential date are separate properties. The later encounter with a claim is not, by itself, a reason to treat it as stronger [[Evidence|evidence]].
+
+== Position effects in language-model benchmarks ==
+
+In the evaluation of language models, recency can refer to an association between output choices and the position of displayed answer options or demonstrations. This usage describes a measured response pattern, not human recall. Changing an option's position without changing its meaning helps distinguish position-associated behavior from a preference for its content; the design and metric determine what can be inferred.
+
+Mina and colleagues' 2025 study distinguishes position within a prompt from the chronological recency of information. In their zero-shot multiple-choice ARC experiments, they varied correct-option positions and compared the choice patterns. The section designed to measure recency reported detecting no recency advantage in those conditions; instead it reported some small effects in the primacy direction. The authors also report recency-related associations in some four-demonstration classification conditions. Results therefore differ with the benchmark and prompt setting; absence in one studied task is not evidence that every model is insensitive to position, and presence in another does not establish a shared human memory mechanism.<ref name="mina">Mario Mina, Valle Ruiz-Fernández, Júlia Falcão, Luis Vasquez-Reina and Aitor Gonzalez-Agirre (2025), [https://aclanthology.org/anthology-files/anthology-files/pdf/coling/2025.coling-main.120v2.pdf Cognitive Biases, Task Complexity, and Result Interpretability in Large Language Models], COLING, 1767–1784, corrected version 2, §§2.1, 3.2.1–3.2.2, 4.2–4.3, 5.1 and Appendix A Tables 6a–6d.</ref>
+
+The [[Lost-in-the-middle effect|lost-in-the-middle effect]] concerns another kind of position dependence in context use. Liu and colleagues observed position-related variation in measured performance on multi-document question answering and synthetic key-value retrieval tasks; the middle was often less successful than the beginning or end under the studied conditions.<ref name="liu">Nelson F. Liu et al. (2024), [https://aclanthology.org/2024.tacl-1.9.pdf Lost in the Middle: How Language Models Use Long Contexts], ''Transactions of the Association for Computational Linguistics'' 12, 157–173, abstract, §§2–3; DOI 10.1162/tacl_a_00638.</ref> End-of-sequence advantage in a free-recall task, option-choice distributions in a benchmark and retrieval of relevant context should not be treated as one shared measure. [[Attention|Attention]] to material may be relevant to reasoning about learning and recall, but a recall curve or model choice distribution alone does not identify the underlying attention process.
+
+== Semantic relationships ==
+
+* [[Related to::Memory]]
+* [[Related to::Primacy effect]]
+* [[Related to::Cognitive bias]]
+* [[Related to::Attention]]
+
+{{#knowledgegraph:nodes=Recency effect|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+The following links reflect recorded semantic annotations from other knowledge objects, not an exhaustive map of the subject.
+
+{{#ask:
+ [[Related to::Recency effect]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* Bennet B. Murdock Jr., “The Serial Position Effect of Free Recall” (1962).
-* Glanzer & Cunitz, “Two Storage Mechanisms in Free Recall”, ''Journal of Verbal Learning and Verbal Behavior'' 5 (1966): 351–360.
-* Mina et al., “Cognitive Biases, Task Complexity, and Result Interpretability in Large Language Models”, COLING 2025.
+
+<references />
 
 [[Category:Cognitive science]]
-
-

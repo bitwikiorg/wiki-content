@@ -1,51 +1,85 @@
-{{Source status|status=source-grounded domain exemplar|note=Source-grounded domain exemplar; uses NASA safety-program terminology as a simple engineering reference.}}
+{{Source status|status=Source-reviewed synthesis|note=Conceptual ratio, terminology and uncertainty; arithmetic illustration only.}}
 {{Knowledge object
  |title=Safety factor
  |entity_type=Concept
  |domain=Engineering
  |status=Established
- |provenance=NASA-STD-5001B; NASA General Safety Program Requirements
+ |provenance=Historical safety terminology and authoritative measurement definitions
 }}
+{{Reading depth|base=Safety factor|current=Core}}
 
 = Safety factor =
 
 == Overview ==
-A '''safety factor''' (factor of safety) is a design margin expressed as a ratio between a limiting/design condition and the maximum expected operating condition, with exact conventions depending on the discipline and standard.
+A '''safety factor''' (factor of safety) expresses a comparison between quantities associated with a specified limit or design condition and an operating reference. In engineering, the term is meaningful only when its convention, conditions and the quantities being compared are known. The numerical value alone does not establish the safety of a system.
 
-== Definition ==
-NASA safety terminology defines factor of safety as the ratio of the design condition to the maximum operating conditions specified during design.
+See [[Safety factor/Simple|Simple]] and [[Safety factor/Technical|Technical]] for other reading depths.
 
-== Scope & importance ==
-Safety factors provide margin for uncertainty in loads, material properties, manufacturing variation, degradation, modeling assumptions, and operating conditions.
+== What the factor describes ==
+The historical NASA NPR 8715.3 glossary defines a factor of safety by comparing a design condition with the maximum operating conditions specified in the design. Its terminology separately distinguishes a design margin, associated with deviation from unity, and a margin of safety, associated with deviation from a specified factor. These are definitions within one historical document; other conventions may differ.<ref name="nasagloss">NASA. NPR 8715.3, [https://nodis3.gsfc.nasa.gov/displayCA.cfm?Internal_ID=N_PR_8715_0003_&amp;page_name=AppendixB Appendix B, Glossary of Safety and Risk Management Terms], entries Factor of Safety, Design Margin and Margin of Safety.</ref>
 
-== Core concepts ==
-A safety factor must be interpreted with the governing standard: what quantities form the numerator and denominator, which failure mode is considered, and whether additional partial factors or margins are used.
+Three concepts must remain distinct: a specified comparison, a calculated value for that comparison, and the evidence that the quantities appropriately describe the intended conditions. If either the reference or the meaning of the numerator changes, a numerically identical ratio may no longer express the same statement.
 
-== Examples ==
-If a component is qualified for a design load substantially above its allowed maximum operating load, the ratio expresses a reserve against the specified limit. The precise acceptable value depends on application and standard.
+== Worked example: comparing catalogue counts ==
+Imagine a museum's catalogue with a stipulated reference count and an observed record count. This is a purely numerical analogy illustrating ratios and differences, not an engineering design or a measure of physical safety. Define T as the reference count and C as the observed count. For positive C, the chosen comparison is the dimensionless ratio T/C. A separate number, the difference T−C, is expressed in records.
 
-== Applications / implications ==
-Safety factors are used in structural, mechanical, aerospace, civil, pressure-system, lifting, and other engineering disciplines.
+{{Safety factor catalogue comparison|order=1|case=A|reference=12|observed=8|ratio=1.5|difference=4}}
+{{Safety factor catalogue comparison|order=2|case=B|reference=12|observed=12|ratio=1|difference=0}}
+{{Safety factor catalogue comparison|order=3|case=C|reference=12|observed=16|ratio=0.75|difference=-4}}
+{{Safety factor catalogue comparison|order=4|case=D|reference=24|observed=16|ratio=1.5|difference=8}}
+{{Safety factor catalogue comparison|order=5|case=E|reference=12|observed=0|ratio=Undefined|difference=12}}
+{{#cargo_query:
+ |tables=SafetyFactorCatalogueComparison
+ |fields=CaseLabel=Case,ReferenceCount=Reference,ObservedCount=Observed,RatioText=Ratio,DifferenceText=Difference
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
-== Epistemic notes ==
-There is no universal safety factor appropriate to every system. Treating a single numerical factor as proof of safety can obscure failure modes, uncertainty, fatigue, reliability, quality control, and standard-specific requirements.
+The ratio in A and D is equal despite their different absolute differences. In E the ratio is undefined because division by zero is not defined, but the difference is still defined.
 
-== Limit load, allowable capacity, and failure mode ==
-Engineering specifications may define a '''limit load''' as the maximum expected service load within the design envelope and require a structure to withstand a '''design load''' obtained by applying an appropriate factor. Yield and ultimate failure are different limit states and may have different prescribed factors. A requirement must state what the factor multiplies, the applicable material or structural response, and the intended verification method.
+:<math>\frac{12}{8}=\frac{24}{16}=1.5,\qquad 12-8=4\ne24-16=8.</math>
 
-== Factor of safety versus margin of safety ==
-A factor applied to a nominal load is not automatically the same number as a computed reserve ratio. One common structural '''margin of safety''' convention evaluates allowable capacity against factored limit load and subtracts one. This distinction prevents confusion between design requirements and a later analysis of predicted capacity.
+For positive C, a possible relative difference is (T−C)/C, which equals T/C−1 by arithmetic. This does not establish that engineering margins use that particular convention or that either value is a safety criterion.
 
-== Assumptions and verification ==
-[[Related to::Measurement|Test and measurement]] can help verify that a design meets a specified condition, while analytical models estimate behavior for loads and environments that are hard to reproduce. Neither a large nominal safety factor nor a positive modeled margin alone proves safety across fatigue, buckling, corrosion, assembly faults or other unexamined failure modes. Required margins, certification and test methods depend on the current governing standard and application.
+{{#mermaid:
+flowchart TD
+ T["Reference"] --> R["Ratio"]
+ C["Observed"] --> R
+ T --> D["Difference"]
+ C --> D
+}}
+'''Reading the diagram:''' both comparisons use the same two inputs, but their meanings differ. A ratio is relative to the denominator; a difference describes an absolute separation. The source quantities and the chosen comparison must remain explicit.
 
-== Example without prescribing a universal factor ==
-For a hypothetical element with a nominal limit load of 1,000 newtons and an explicitly specified factor of 1.5, the factored design load is 1,500 newtons. Whether this is adequate depends on the relevant failure mode, the strength definition, verification evidence, and the actual governing requirement. This is an arithmetic illustration, not a design recommendation.
+== Uncertainty and interpretation ==
+Measurement uncertainty is not the same as a safety factor. The International Vocabulary of Metrology describes uncertainty as a nonnegative parameter characterizing the dispersion of values attributed to a measurand, based on available information. Its notes identify systematic and definitional components among the possible sources.<ref name="vim">Joint Committee for Guides in Metrology. JCGM 200:2012 (VIM3), [https://jcgm.bipm.org/vim/en/2.26.html §2.26, measurement uncertainty], definition and Notes 1–4.</ref> A displayed nominal ratio does not quantify this dispersion. It also does not demonstrate that a measurement or model represents the relevant condition.
+
+Reliability is a different notion. In the NIST/SEMATECH handbook's survival-function formulation, reliability is the probability of survival beyond a specified time in a model.<ref name="nistreliability">NIST/SEMATECH. ''e-Handbook of Statistical Methods'', [https://www.itl.nist.gov/div898/handbook/apr/section1/apr122.htm §8.1.2.2, Reliability or survival function].</ref> A ratio is not itself that probability. No relationship between the two follows simply from the magnitude of the ratio.
+
+== Evidential limits ==
+The numerical comparison describes an assumed relation between specified quantities. It does not show that the assumptions are valid for another condition. Evidence about [[Robustness|robustness]] concerns the preservation of properties under stated variations, rather than simply the magnitude of a nominal ratio. Additional [[Evidence|evidence]] supports or challenges the assumptions behind a particular claim; an isolated comparison is not proof of safety. The examples above have no physical-safety meaning.
+
+== Related knowledge objects ==
+* [[Related to::Measurement]]
+* [[Related to::Verification]]
+* [[Related to::Scientific model]]
+* [[Related to::Uncertainty]]
+
+{{#knowledgegraph:nodes=Safety factor|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Safety factor]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* [https://standards.nasa.gov/standard/nasa/nasa-std-5001 NASA-STD-5001B with Change 3 — ''Structural Design and Test Factors of Safety for Spaceflight Hardware'' (active NASA standard; revalidated 2022).]
-
-* [https://nodis3.gsfc.nasa.gov/displayAll.cfm?Internal_ID=N_PR_8715_003D_&page_name=all NASA — General Safety Program Requirements]
+<references />
 
 [[Category:Engineering]]
 [[Category:Domain exemplars]]

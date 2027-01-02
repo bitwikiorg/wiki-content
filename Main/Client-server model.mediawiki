@@ -1,33 +1,41 @@
-{{Source status|status=Wave 13 compiled article|note=Public concept compiled from the Wave 13 Internet/Web/platform context.}}
 {{Knowledge object
  |title=Client-server model
  |entity_type=Concept
  |domain=Computer science, Technology
  |status=Established
- |provenance=V2 public corpus; Wave 13 compiled context
+ |provenance=Distributed systems literature, W3C Web Architecture, and HTTP Semantics (RFC 9110)
 }}
-{{Reading depth|base=Client-server model|current=Core}}
-
-= Client-server model =
+{{Reading depth|base=Client-server model}}
 
 == Overview ==
-The '''client-server model''' is a distributed-computing pattern in which a client initiates requests for services or resources and a server provides responses or services.
+The '''client-server model''' is a way of organizing interactions: a client requests a resource or service, and a server handles the request and responds. The names describe roles in an interaction, not permanent identities or kinds of hardware. The same program can act as a server in one interaction and as a client in another. HTTP, for example, assigns these roles per connection.<ref name="http">IETF. [https://www.rfc-editor.org/rfc/rfc9110.html#section-3.3 RFC 9110: HTTP Semantics], §3.3, “Connections, Clients, and Servers”.</ref>
 
-Client and server are interaction roles, not permanent identities of physical machines. A system can act as a client in one relationship and a server in another.
+The model appears in Web systems, databases, email and other distributed applications. It does not require one central machine. A service can be provided by several machines, or the interacting programs can run on the same machine.
 
-The model appears in Web systems, databases, email, APIs, and many other distributed applications.
+== One program, two roles ==
+In this fictional example, a visitor opens an exhibit page in a museum catalog. The browser requests the page from the museum application. In this exchange the browser is the client and the application is the server. The application then requests an exhibit record from a separate catalog service. For this second exchange the application is the client and the catalog is the server. The record returns to the application, which constructs and returns the page to the browser.<ref>W3C. [https://www.w3.org/TR/2004/REC-webarch-20041215/#interaction Architecture of the World Wide Web, Volume One], §§3 and 3.1.1.</ref><ref name="http" />
 
-== Boundaries ==
-* client/server role ≠ permanent machine identity
-* client-server ≠ centralized system necessarily
-* server ≠ physical server hardware necessarily
+{{#mermaid:%%{init: {"sequence":{"width":90,"actorMargin":18,"diagramMarginX":6,"mirrorActors":false} } }%%
+sequenceDiagram
+  participant B as Browser
+  participant A as Museum app
+  participant C as Catalog
+  B->>A: Request page
+  A->>C: Request record
+  C-->>A: Return record
+  A-->>B: Return page
+}}
+''The app is the browser’s server and the catalog service’s client. The second exchange need not use HTTP, and the three participants represent programs or services, not necessarily three machines.''
 
 == Related concepts ==
-[[Distributed system]], [[Computer network]], [[Web browser]], [[Web server]], [[Application programming interface]] provide neighboring concepts.
+In a [[Related to::Distributed system|distributed system]], services can cooperate even when a client sees a single entry point. A [[Related to::Computer network|computer network]] can carry requests between machines. An [[Related to::Application programming interface|application programming interface]] specifies how one program can request operations or data from another. On the Web, a [[Web browser|browser]] often acts as the client of a [[Web server|web server]].
+
+{{#knowledgegraph:nodes=Client-server model|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
-* Andrew S. Tanenbaum and Maarten van Steen, ''Distributed Systems'', client-server architectural model.
-* W3C, ''Architecture of the World Wide Web, Volume One'', user-agent and origin-server interaction model.
+<references />
+
+* Andrew S. Tanenbaum and Maarten van Steen, [https://www.distributed-systems.net/index.php/books/ds2/ ''Distributed Systems: Principles and Paradigms''], 2nd ed. (2007), §2.2.1.
 
 [[Category:Computer science]]
 [[Category:Technology]]

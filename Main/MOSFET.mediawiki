@@ -2,7 +2,7 @@
  |title=MOSFET
  |entity_type=Technology
  |domain=Engineering, Electronics
- |provenance=Intel transistor manufacturing overview, imec nanosheet integration, and TSMC N2 device research
+ |provenance=Intel transistor manufacturing overview, imec nanosheet integration, TSMC N2 device research, and MIT OpenCourseWare
 }}
 
 '''Reading depth:''' [[MOSFET/Simple|Simple]] · [[MOSFET/Technical|Technical]]
@@ -10,11 +10,49 @@
 == Overview ==
 {{:MOSFET/Simple}}
 
+== Worked example: a channel is not a current source ==
+Imagine measuring the steady drain current of an idealized enhancement-mode n-channel MOSFET. Hold the body at the source voltage. First compare two cases at the same small positive drain-to-source voltage: the gate-to-source voltage is below threshold in one and above it in the other. Then leave the gate-to-source voltage at the same above-threshold value but make drain and source equal in voltage. The model predicts a conducting channel in both above-threshold cases, but a net steady channel current only when a drain-to-source voltage is applied.<ref name="mit-switch">[https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c3/c3s1/ MIT OpenCourseWare, ''Computation Structures'', §3.1, annotated MOSFET slides].</ref><ref name="mit-output">[https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-fall-2009/a35a84203ab6ab12edb2d9cee983a765_MIT6_012F09_assn06.pdf#page=1 MIT OpenCourseWare, ''Microelectronic Devices and Circuits'', Problem Set 6, problem 2 and its ideal n-channel output characteristic].</ref>
+
+{{#mermaid:graph TD;
+ A["Check gate bias"] --> B{"Above threshold?"};
+ B -->|No| C["Off in this model"];
+ B -->|Yes| D{"Drain bias applied?"};
+ D -->|No| E["No net current"];
+ D -->|Yes| F["Current flows"];
+}}
+'''Reading the diagram:''' The gate-to-source voltage controls whether the model has a conducting channel. The drain-to-source voltage provides the drive for net steady current along that channel. Case 3 has a channel without that drive.
+
+{{MOSFET classroom bias case|order=1|gate=Below threshold|drain=Small positive|result=Off in the model}}
+{{MOSFET classroom bias case|order=2|gate=Above threshold|drain=Same small positive|result=Channel carries current}}
+{{MOSFET classroom bias case|order=3|gate=Same above threshold|drain=Zero|result=Channel, no net current}}
+{{#cargo_query:tables=MOSFET_Classroom_Bias_Case
+ |fields=CaseOrder=Case number,GateCondition=Gate-to-source voltage,DrainBias=Drain-to-source voltage,ExpectedReading=Expected steady result
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+}}
+
+These are model predictions, not measurements. The below-threshold row omits real subthreshold leakage, and all three cases ignore switching transients. Above threshold does not mean zero resistance, a prescribed current, or readiness to carry a rated load. The [[MOSFET/Technical|technical view]] treats the distinction between leakage along the channel and leakage through the gate dielectric.
+
 == Semantic relationships ==
 [[Related to::Transistor]]
 [[Related to::Semiconductor fabrication]]
 [[Related to::Ion implantation]]
 [[Related to::Integrated circuit]]
+
+The [[Transistor|transistor article]] places the MOSFET in the broader device family.
+
+== Knowledge graph ==
+{{#knowledgegraph:nodes=MOSFET|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+{{#ask:
+ [[Related to::MOSFET]]
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic links are recorded in this index.''
+}}
 
 == References ==
 <references />

@@ -8,29 +8,81 @@
 
 = Soft robotics =
 
-'''Soft robotics''' is the study and design of robots that use deformable bodies or components to move, manipulate objects, or interact with their surroundings. In a conventional rigid-link arm, most movement occurs at joints. A soft arm can change shape along its length, so its material properties and geometry help determine its motion. A robot may have a soft arm yet rely on rigid motors, external power, or conventional electronics. How much of the system is soft is a different question from how much of its behavior is autonomous.<ref name="rus">Daniela Rus and Michael T. Tolley (2015). [https://doi.org/10.1038/nature14543 “Design, fabrication and control of soft robots.”] ''Nature'', 521, 467–475.</ref>
+== Overview ==
+'''Soft robotics''' is a field of robotics that studies systems in which the ability of a body or structure to deform is a significant part of the system's physical description. Unlike an ideal rigid-body representation, which treats the shapes of its members as fixed, the description of a soft body includes changes in shape. Compliance is a general term for the tendency of a physical system to yield rather than remain fixed in shape.
 
-== Deformation as a design choice ==
+A 2015 review by Daniela Rus and Michael Tolley contrasts the conventional assumption of rigid robotic members with research on compliant bodies inspired by biological systems.<ref name="rus">Rus, D. and Tolley, M. T. (2015), [https://pubmed.ncbi.nlm.nih.gov/26017446/ “Design, fabrication and control of soft robots,”] ''Nature'' 521(7553), 467–475, DOI 10.1038/nature14543, original author abstract.</ref> This distinction concerns the physical character of a body and the assumptions of its description, not simply whether the object looks flexible.
 
-A compliant gripper can conform to an object's shape instead of requiring each contact to be positioned individually. This can broaden the range of shapes it grasps, but the same force-dependent deformation can make its position or applied force harder to predict. A useful comparison specifies the outcome: how closely the device follows a desired path, what load it can support, or what shapes it can hold. “Softer” is not a performance result on its own.<ref name="rus" /><ref name="calisti">Marcello Calisti et al. (2011). [https://doi.org/10.1088/1748-3182/6/3/036002 “An octopus-bioinspired solution to movement and manipulation for soft robots.”] ''Bioinspiration &amp; Biomimetics'', 6, 036002.</ref>
+== Historical context ==
+Research on soft robotics draws in part on the diversity of deformable structures in biological organisms. Trivedi and colleagues' 2008 review examined this historical connection and contrasted traditional rigid structures with research on soft robotic bodies.<ref name="trivedi">Trivedi, D., Rahn, C. D., Kier, W. M. and Walker, I. D. (2008), [https://pure.psu.edu/en/publications/soft-robotics-biological-inspiration-state-of-the-art-and-future-/ “Soft robotics: Biological inspiration, state of the art, and future research,”] ''Applied Bionics and Biomechanics'' 5(3), 99–117, DOI 10.1080/11762320802557865, institutional original author abstract.</ref> Biological inspiration does not imply that a robot is a living organism, or that its structure is identical to the biological structure that inspired it.
 
-A simple [[Scientific model|model]] treats a bending segment as a circular arc with uniform curvature. For an ideal segment of arc length 100 mm that turns through 60° (π/3 radians), the fitted radius is 100/(π/3) ≈ 95.5 mm. This number describes an assumed shape, not the input needed to produce it. If an obstacle bends one section more than another, a single circular arc cannot describe the resulting shape. Models that allow variation along the body, or include shear and twist, can describe more such behavior at the cost of additional parameters and computation.<ref name="renda">Federico Renda et al. (2018). [https://doi.org/10.1109/TRO.2018.2868815 “Discrete Cosserat Approach for Multisection Soft Manipulator Dynamics.”] ''IEEE Transactions on Robotics'', 34(6), 1518–1533.</ref>
+In a 2016 retrospective review, Cecilia Laschi, Barbara Mazzolai and Matteo Cianchetti describe the evolution of soft robotics research following a group of early studies in 2009–2012.<ref name="laschi">Laschi, C., Mazzolai, B. and Cianchetti, M. (2016), [https://pubmed.ncbi.nlm.nih.gov/33157856/ “Soft robotics: Technologies and systems pushing the boundaries of robot abilities,”] ''Science Robotics'' 1, eaah3690, DOI 10.1126/scirobotics.aah3690, original author abstract.</ref> That is the historical scope of their review, not a claim about the earliest invention or a description of all present-day research.
 
-== Two designs inspired by octopuses ==
+A 2023 systematic review and bibliometric analysis by Dan-Mihai Rusu and colleagues describes one bibliometric investigation covering 2008–2022 and a distinct selected set of 111 papers for detailed literature review.<ref name="rusu">Rusu, D.-M., Mândru, S.-D., Biriș, C.-M., Petrașcu, O.-L., Morariu, F. and Ianosi-Andreeva-Dimitrova, A. (2023), [https://pubmed.ncbi.nlm.nih.gov/36838059/ “Soft Robotics: A Systematic Review and Bibliometric Analysis,”] ''Micromachines'' 14(2), 359, DOI 10.3390/mi14020359, original author abstract.</ref> The selected corpus is not a count of all publications or all robotic systems.
 
-An octopus arm is a '''muscular hydrostat'''. It lacks skeletal joints, and changes in the length and cross section of the arm are mechanically coupled because the tissue's volume changes little during movement. Laschi and colleagues used this arrangement as a model for a prototype that reproduced arm motions including shortening, elongation, and bending in water. A related study by Calisti and colleagues tested a soft, tendon-driven arm in pushing-based movement and object grasping. Those experiments addressed the performance of a compliant limb, not whether the whole drive and control system was soft or untethered.<ref name="laschi">Cecilia Laschi et al. (2012). [https://doi.org/10.1163/156855312X626343 “Soft Robot Arm Inspired by the Octopus.”] ''Advanced Robotics'', 26(7), 709–727.</ref><ref name="calisti" />
+== Material, form and system ==
+“Soft” may refer to the physical properties of a material, the deformable nature of a structure, or the behavior of a body considered as a whole. These descriptions are related but not interchangeable. A material descriptor is not by itself a description of every component or the behavior of the complete system. A visual outline is a representation of form, not direct evidence of a material's response.
 
-Wehner and colleagues' '''Octobot''' addressed a different question. The reported system used an entirely soft body and onboard power, with fluidic logic that alternated which groups of arms were actuated. This demonstrated repeated, untethered actuation without a rigid onboard controller. It was a demonstration of onboard power and sequencing, not a demonstration of object grasping, directed locomotion, or decisions based on sensory [[Feedback|feedback]]. The two lines of work cannot be ranked by one task score: one evaluated what a limb could do against its environment, while the other tested whether a soft system could generate an actuation sequence by itself.<ref name="wehner">Michael Wehner et al. (2016). [https://www.nature.com/articles/nature19100 “An integrated design and fabrication strategy for entirely soft, autonomous robots.”] ''Nature'', 536, 451–455; see the abstract and Extended Data Figure 8.</ref><ref name="calisti" />
+In their 2019 review of competing descriptions, Kevin Chubb, Damon Berry and Ted Burke identify diversity among systems described as soft robots and difficulties in reaching a consistent definition, including differences among proposed ranges for material properties.<ref name="chubb">Chubb, K., Berry, D. and Burke, T. (2019), [https://arrow.tudublin.ie/engscheleart2/268/ “Towards an ontology for soft robots: What is soft?”] ''Bioinspiration and Biomimetics'' 14(6), 063001, DOI 10.1088/1748-3190/ab483f, institutional original author abstract.</ref> The field's terminology therefore needs context; the source does not establish a universally applicable numerical threshold.
 
-== Related concepts ==
-* [[Feedback]]
-* [[Measurement]]
-* [[Scientific model]]
+A [[Scientific model|scientific model]] describes selected features of a system at a specified level of abstraction. [[Microstructure]] describes features of material organization at a different scale from the outline of an entire object. Neither a simplified visual depiction nor a description at one scale alone establishes the properties of an entire body. A [[System boundary|system boundary]] identifies the entity being discussed: a component, a body, or the broader system.
+
+== Interpretation and limitations ==
+A 2023 overview by Öncay Yasa and colleagues describes flexibility and compliance as offering potential advantages, while identifying unresolved research challenges and limitations on the transition from laboratory research to broader use.<ref name="yasa">Yasa, Ö. et al. (2023), [https://www.research-collection.ethz.ch/entities/publication/0cc45ad3-a3ea-430c-ab3d-260a3e716067 “An Overview of Soft Robotics,”] ''Annual Review of Control, Robotics, and Autonomous Systems'' 6, 1–29, DOI 10.1146/annurev-control-062322-100607, institutional original author abstract and bibliographic metadata.</ref> The description of a potential advantage is not evidence of guaranteed superiority, safety, or performance of a particular system.
+
+[[Measurement]] and [[Uncertainty|uncertainty]] are relevant to distinguishing a stated material or system property from an observation supporting that property. A descriptive label alone cannot substitute for empirical evidence concerning the entity and property described.
+
+== Worked example: fictional museum artwork ==
+Consider four invented museum catalogue cards describing illustrations of imaginary robots. The cards record the shape of each depicted outline and whether a caption describes the depicted subject as soft or rigid. One caption is unspecified. These are documentary descriptions of fictional illustrations, not reports about actual machines, physical material properties or the paper substrate.
+
+{{Soft robotics museum catalogue illustration|order=1|record=A|role=Rounded|evidence=Soft|limit=None}}
+{{Soft robotics museum catalogue illustration|order=2|record=B|role=Rounded|evidence=Rigid|limit=None}}
+{{Soft robotics museum catalogue illustration|order=3|record=C|role=Angular|evidence=Soft|limit=None}}
+{{Soft robotics museum catalogue illustration|order=4|record=D|role=Angular|evidence=Unknown|limit=None}}
+{{#cargo_query:
+ |tables=SoftRoboticsMuseumCatalogueIllustration
+ |fields=RecordLabel=ID,RoleLabel=Outline,EvidenceLabel=Caption,LimitLabel=Evidence
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
+
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ A["Soft caption"] -->|card| B["A"]
+ A -->|card| C["C"]
+ B -->|outline| D["Rounded"]
+ C -->|outline| E["Angular"]
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' records A and C share the caption Soft but have different outline descriptions. Arrows map documentary labels to catalogue entries, not physical structures or stages of operation.
+
+There are four records, two outline descriptions and three stated captions: two Soft and one Rigid. A and B have the same outline category but different captions. D has no stated caption. None of the four records contains independent physical evidence.
+
+The example distinguishes a shape description from a caption about the illustrated subject. Neither is an observation of physical compliance. [[Provenance]] concerns the origin and history of these descriptions, while [[Evidence|evidence]] about physical properties is a separate matter. These fictional records provide no basis for characterizing the behavior of any actual device.
+
+== Semantic relationships ==
+* [[Related to::Scientific model]]
+* [[Related to::Measurement]]
+* [[Related to::Microstructure]]
+* [[Related to::System boundary]]
+* [[Related to::Uncertainty]]
+
+{{#knowledgegraph:nodes=Soft robotics|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Soft robotics]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
 <references />
 
 [[Category:Engineering]]
-[[Category:Technology]]
-[[Related to::Scientific model]]
-
+[[Category:Biology]]

@@ -1,0 +1,2 @@
+# Poisson distribution
+Added MathWorld and DataFranca to existing Wikipedia and PlanetMath receipts. The canonical page already warned about mixing conditions; the Simple and Technical pages now quantify the same example at different depths, separating within-condition variation from variation between conditions. The source checks and numerical example are recorded separately from unverified source leads. Comparator references are not exhausted, and no full review or runtime rendering is claimed.

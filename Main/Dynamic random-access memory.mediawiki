@@ -9,8 +9,42 @@
 [[Dynamic random-access memory/Simple|Simple]] · [[Dynamic random-access memory/Technical|Technical]]
 {{:Dynamic random-access memory/Simple}}
 
+== Opening a row and reading a column ==
+A DRAM bank holds many rows. An ACTIVATE command opens the selected row in that bank. A READ command selects the starting column of a data burst from the open row. If the requested row is already open, no new activation is needed. If a different row in the same bank is open, the controller must close it with PRECHARGE before opening the requested row. Each command is subject to the device's timing requirements.<ref name="micron-ddr4-access">Micron Technology, [https://www.mouser.com/datasheet/2/671/8gb_ddr4_sdram-3178010.pdf#page=38 ''8Gb: x4, x8, x16 DDR4 SDRAM''], Rev. U, November 2023, p. 38 (Functional Description), pp. 139–140 (ACTIVATE and PRECHARGE).</ref>
+
+{{#mermaid:graph TD;
+    B["State of the bank"] --> H["Requested row open"];
+    B --> C["No row open"];
+    B --> X["Different row open"];
+    X --> P["PRECHARGE"];
+    P --> A["ACTIVATE requested row"];
+    C --> A;
+    H --> R["READ column when ready"];
+    A --> R;
+}}
+''One-bank comparison: read from the requested row if it is already open. If the bank has no open row, open the requested row first. If another row is open, close it before opening the requested one. This diagram leaves out queued requests, bus scheduling and refresh.''
+
+== How often refresh interrupts access ==
+Refresh preserves stored bits without sending them to the application. The maximum permitted average interval between refresh commands (tREFI) is not the minimum refresh-cycle time (tRFC). In the example below, finer refresh modes shorten the minimum time for one command but require more frequent commands. The numbers apply to the 8 Gb density in this Micron DDR4 device family in the case-temperature band from −40 °C through 85 °C, where the device’s ordering option supports it. The same data sheet gives different intervals at higher case temperatures where the ordering option supports operation there. Check the exact device and operating range rather than applying one mode table to other densities or memory generations.<ref name="micron-ddr4-refresh">Micron Technology, [https://www.mouser.com/datasheet/2/671/8gb_ddr4_sdram-3178010.pdf#page=146 ''8Gb: x4, x8, x16 DDR4 SDRAM''], Rev. U, November 2023, p. 146, Table 52 (tREFI and tRFC parameters).</ref>
+
+{{DRAM refresh mode comparison row|mode=1|interval_us=7.8|cycle_ns=350|source=https://www.mouser.com/datasheet/2/671/8gb_ddr4_sdram-3178010.pdf#page=146}}
+{{DRAM refresh mode comparison row|mode=2|interval_us=3.9|cycle_ns=260|source=https://www.mouser.com/datasheet/2/671/8gb_ddr4_sdram-3178010.pdf#page=146}}
+{{DRAM refresh mode comparison row|mode=4|interval_us=1.95|cycle_ns=160|source=https://www.mouser.com/datasheet/2/671/8gb_ddr4_sdram-3178010.pdf#page=146}}
+
+{{#cargo_query:tables=DRAM_Refresh_Mode_Comparison
+|fields=RefreshMode=Mode multiplier,AverageIntervalUS=Maximum average interval (µs),MinimumCycleNS=Minimum refresh cycle (ns)
+|where=_pageName='Dynamic random-access memory'
+|order by=RefreshMode ASC
+|format=table
+|limit=3
+}}
+
+The mode is the refresh-command rate relative to 1× at this temperature, not a memory transfer rate. The average interval does not require evenly spaced commands. These are device timing specifications, not measurements of application latency or bandwidth; controller scheduling and other memory traffic affect what an application observes.<ref name="micron-ddr4-refresh-schedule">Micron Technology, [https://www.mouser.com/datasheet/2/671/8gb_ddr4_sdram-3178010.pdf#page=143 ''8Gb: x4, x8, x16 DDR4 SDRAM''], Rev. U, November 2023, pp. 142–146 (REFRESH and fine-granularity refresh timing).</ref>
+
 == Related knowledge ==
-[[Related to::Computer architecture|Computer architecture]] places DRAM in a system; [[Related to::Semiconductor|semiconductor]] physics explains its device operation; [[Related to::Operating system|operating systems]] manage address spaces without defining cell physics. [[Computer memory]] covers the broader memory taxonomy.
+[[Related to::Computer architecture|Computer architecture]] explains where DRAM sits in a system. [[Related to::Semiconductor|Semiconductor]] devices provide the cell and sensing circuits. [[Related to::Operating system|Operating systems]] manage address spaces without determining physical cell design. [[Related to::Computer memory|Computer memory]] covers the broader memory hierarchy.
+
+{{#knowledgegraph:nodes=Dynamic random-access memory|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
 <references/>

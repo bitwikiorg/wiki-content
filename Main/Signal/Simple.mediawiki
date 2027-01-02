@@ -21,6 +21,20 @@ Digital systems normally use both ideas, but “digital” is not simply another
 
 If a continuous signal is sampled too slowly, high-frequency changes can appear as different, lower-frequency changes. This is called aliasing. Under ideal assumptions, a band-limited signal can be reconstructed when the sampling rate is greater than twice its highest frequency.<ref name="mit-sampling">[https://ocw.mit.edu/courses/2-161-signal-processing-continuous-and-discrete-fall-2008/80ec6fb9bd027f30adcdc16577e8ab16_samplingdft.pdf MIT OpenCourseWare, ''Sampling and the Discrete Fourier Transform''.]</ref>
 
+== What a recorder can lose ==
+Imagine a toy recorder that rounds to the nearest whole volt and cannot report more than 3 volts. It records 2.2 V as 2 V. It records both 4 V and 6 V as 3 V. The first error is rounding, and the others are clipping: the value exceeded the recorder's range. More precise rounding alone would not tell you which value was above the limit.<ref>[https://www.analog.com/media/en/training-seminars/tutorials/MT-001.pdf Walt Kester, Analog Devices, ''MT-001''], Figure 1 for ideal in-range rounding; the recorder example is illustrative.</ref>
+
+{{#mermaid:
+graph LR
+  A["2.2 volts"] --> B["Round within range"]
+  B --> C["Record 2 volts"]
+  D["4 volts or 6 volts"] --> E["Clip above range"]
+  E --> F["Record 3 volts"]
+}}
+The same acquisition device can lose precision or lose an entire distinction. [[Aliasing/Simple|Aliasing]] is another loss, caused by the sampling times rather than the allowed amplitude range.
+
+''Related topics:'' [[Measurement/Simple|measurement]] explains what a sensor reading stands for. [[Quantization]] explains what rounding does to the recorded values.
+
 == Noise and processing ==
 
 Real signals are affected by noise, distortion, limited sensor range, interference, and imperfect measurement. Signal processing uses mathematical and computational methods to filter, transform, estimate, compress, detect, or recover useful structure.

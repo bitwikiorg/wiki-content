@@ -1,6 +1,9 @@
 """Regression checks for the static, source-preserving GitHub Pages projection."""
+import html
+import re
 import unittest
 from build import (
+    ROOT,
     build_graph,
     parse_page,
     stable_id,
@@ -86,6 +89,19 @@ class StagingProjectionTests(unittest.TestCase):
         issues = validate_identity(wrong, schema)
         self.assertEqual(len(issues), 1)
         self.assertEqual(issues[0]["value"], "Imaginary domain")
+        self.assertEqual(issues[0]["severity"], "warning")
+
+    def test_projection_matches_lua_optionality_and_severity(self):
+        schema = {"entity_types": ["Concept"], "domains": ["Biology"], "epistemic_statuses": ["Supported"]}
+        self.assertEqual(validate_identity({"title": "Example", "status": "  "}, schema), [])
+        issues = validate_identity(
+            {"entity_type": "Species", "domain": " Biology, Literature ", "status": "Verified"}, schema,
+        )
+        self.assertEqual(
+            [(issue["field"], issue["severity"], issue["value"]) for issue in issues],
+            [("entity_type", "warning", "Species"), ("domain", "warning", "Literature"),
+             ("status", "error", "Verified")],
+        )
 
     def test_read_preview_hides_metadata_and_renders_references(self):
         content = """{{Source status|status=test}}
@@ -139,6 +155,66 @@ A '''bit''' <sub>2</sub> with [[Information theory]]<ref name="source">[https://
     def test_search_indexes_body_not_only_title(self):
         content = "= Article =\nAn unusual but important biochemical oscillation."
         self.assertIn("biochemical oscillation", search_body(content))
+
+    def test_search_retains_prose_between_named_reference_reuse_and_new_definition(self):
+        source = (ROOT / "Main/Markov chain.mediawiki").read_text(encoding="utf-8")
+        self.assertIn("a stopped machine restarts differently", search_body(source))
+
+    def test_search_excludes_bibliography_without_eating_surrounding_prose(self):
+        source = (
+            'First.<ref name="a">Original citation text</ref>\n'
+            'Reuse.<ref name="a" />\n'
+            '== Next section ==\nHere is the explanation.\n'
+            'More.<ref>New citation text</ref>\n'
+            'End.<references />'
+        )
+        result = search_body(source)
+        self.assertIn("Here is the explanation", result)
+        self.assertIn("End.", result)
+        self.assertNotIn("citation text", result)
+
+    def test_read_preview_preserves_real_documented_nowiki_examples(self):
+        relations = (ROOT / "BITwiki/Relationships.mediawiki").read_text(encoding="utf-8")
+        rendered = render_preview(relations, "wikitext")
+        self.assertIn("<code>[[Implements::Example protocol]]</code>", rendered)
+        self.assertNotIn("&lt;nowiki&gt;", rendered)
+        transclusion = (ROOT / "BITwiki/Transclusion.mediawiki").read_text(encoding="utf-8")
+        rendered = render_preview(transclusion, "wikitext")
+        self.assertIn("<code>{{#lsth:Example page|Section heading}}</code>", rendered)
+        self.assertIn("<code>{{:Example page}}</code>", rendered)
+
+    def test_literal_examples_are_not_parsed_as_references_templates_or_links(self):
+        source = ('<!-- <nowiki>hidden text</nowiki> -->'
+                  '<nowiki><ref>Example</ref> {{Reading depth|base=Example}} '
+                  '[[Example article]] <em>example</em> <!-- literal comment --></nowiki>')
+        rendered = render_preview(source, "wikitext")
+        self.assertIn("&lt;ref&gt;Example&lt;/ref&gt;", rendered)
+        self.assertIn("{{Reading depth|base=Example}}", rendered)
+        self.assertIn("[[Example article]]", rendered)
+        self.assertIn("&lt;em&gt;example&lt;/em&gt;", rendered)
+        self.assertIn("&lt;!-- literal comment --&gt;", rendered)
+        self.assertNotIn("hidden text", rendered)
+        self.assertNotIn('class="citation"', rendered)
+        self.assertNotIn("<a ", rendered)
+
+    def test_knowledge_graph_worked_queries_remain_copyable_text(self):
+        source = (ROOT / "Main/Knowledge graph/Technical.mediawiki").read_text(encoding="utf-8")
+        expected = re.findall(r'<syntaxhighlight lang="(?:turtle|sparql|cypher)">\n(.*?)\n</syntaxhighlight>',
+                              source, re.DOTALL)
+        self.assertEqual(len(expected), 3)
+        rendered = render_preview(source, "wikitext")
+        for code in expected:
+            self.assertIn(f'<pre class="source-code"><code>{html.escape(code)}</code></pre>', rendered)
+        self.assertNotIn("&lt;syntaxhighlight", rendered)
+
+    def test_source_code_examples_do_not_execute_wikitext(self):
+        source = ('<source lang="text">\n{{#ask: [[Example]]}}\n<ref>Example</ref>\n'
+                  '@@CITE1@@\n</source>\nProse<ref>Real citation</ref>')
+        rendered = render_preview(source, "wikitext")
+        self.assertIn('{{#ask: [[Example]]}}\n&lt;ref&gt;Example&lt;/ref&gt;', rendered)
+        self.assertNotIn('wikitext-query-note', rendered)
+        self.assertEqual(rendered.count('class="citation"'), 1)
+        self.assertIn("@@CITE1@@</code></pre>", rendered)
 
     def test_untrusted_source_is_escaped(self):
         rendered = inline_markup('<img src=x onerror=alert(1)>')

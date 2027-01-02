@@ -7,15 +7,44 @@
 }}
 = Graphics processing unit =
 
-'''Reading depth:''' '''Simple''' · [[Graphics processing unit/Technical|Technical]]
+{{Reading depth|base=Graphics processing unit}}
 
 {{:Graphics processing unit/Simple}}
+
+== From a shape to colors on a grid ==
+In raster rendering, a filled triangle is not sent to the display as three points. The rasterizer determines which sample locations the triangle covers and supplies values needed for shading, for example by interpolating attributes from the vertices. A pixel shader can calculate a candidate color. Later decisions about visibility and blending help determine what is stored in the image. Microsoft documents these distinct stages for Direct3D; the diagram is a simplified view, not a fixed execution order for all hardware.<ref name="gpu-raster">Microsoft, [https://learn.microsoft.com/en-us/windows/win32/direct3d11/d3d10-graphics-programming-guide-rasterizer-stage “Rasterizer Stage”], Direct3D documentation.</ref><ref name="gpu-pixel">Microsoft, [https://learn.microsoft.com/en-us/windows/win32/direct3d11/pixel-shader-stage “Pixel Shader Stage”], Direct3D documentation.</ref><ref name="gpu-output">Microsoft, [https://learn.microsoft.com/en-us/windows/win32/direct3d11/d3d10-graphics-programming-guide-output-merger-stage “Output-Merger Stage”], Direct3D documentation.</ref>
+
+{{#mermaid:graph LR;
+ A["Shape and vertex attributes"] --> B["Locate covered samples"];
+ B --> C["Compute candidate colors"];
+ C --> D["Resolve visibility and blending"];
+ D --> E["Image colors"];
+}}
+
+'''Reading the diagram:''' Coverage says where a shape can contribute. Shading supplies a candidate color; it is not necessarily the color that ends up in the image.
+
+=== Worked example: the number of color lookups ===
+Imagine an 8 by 8 image grid. Mark 32 cells as covered in one drawing and all 64 cells in another. Give each covered cell exactly one lookup in a fictional color chart and ignore overlaps, visibility tests, and all other work. The second drawing has twice as many color lookups as the first. That is a count in the toy model, not a count of actual GPU shader invocations or a claim that the second drawing takes twice as long. Real elapsed time also depends on how work is scheduled and how values are moved or reused.<ref name="gpu-pixel"/><ref name="gpu-work">NVIDIA, [https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html “Programming Model”], ''CUDA Programming Guide'', §1.2, heterogeneous systems and parallel execution.</ref>
+
+{{GPU grid case row|order=1|case=Half covered|pixels=64|covered=32|lookups=32}}
+{{GPU grid case row|order=2|case=Fully covered|pixels=64|covered=64|lookups=64}}
+{{#cargo_query:tables=Graphics_Processing_Grid_Cases
+ |fields=CaseLabel=Drawing,GridCells=Grid cells,CoveredCells=Covered cells,ColorLookups=Toy color lookups
+ |where=_pageName='Graphics processing unit'
+ |order by=CaseOrder ASC
+ |limit=2
+ |format=table
+}}
 
 == Canonical semantic relationships ==
 
 == Connections to established topics ==
 
 GPU design builds on [[Related to::Computer architecture|computer architecture]], [[Related to::Computation|computation]], [[Related to::Compiler|compilation]], [[Related to::Operating system|operating-system services]] and [[Related to::Software|software]]. GPU execution also intersects [[Related to::Algorithm|algorithms]], [[Related to::Computer security|computer security]] and [[Related to::Information theory|representation and communication limits]]. These relations express subject connections, not fabricated component-of or manufacturing properties.
+
+A graphics processor is related to [[Related to::Central processing unit|the central processing unit]] as another kind of processor. Its ability to work on many independent items at once is an example of [[Related to::Parallel computing|parallel computing]].<ref name="gpu-work"/>
+
+{{#knowledgegraph:nodes=Graphics processing unit|properties=Related to|depth=1|width=100%|height=350px}}
 
 == Incoming relationships ==
 

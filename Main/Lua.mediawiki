@@ -1,45 +1,81 @@
 {{Knowledge object
+ |title=Lua
  |entity_type=Technology
  |domain=Computer science
  |status=Established
- |provenance=Lua.org documentation and MediaWiki Scribunto documentation
+ |provenance=Lua reference manual and MediaWiki Scribunto documentation
 }}
 
 = Lua =
 
-'''Lua''' is a lightweight, dynamically typed programming language designed to be embedded in applications as well as used as a general scripting language. Its core language is deliberately compact and is extended primarily through libraries and host-provided APIs.
+== Overview ==
+'''Lua''' is a dynamically typed [[Related to::Programming language|programming language]] designed to be embedded in applications as well as used for general scripting.<ref name="LuaHost" /> Values have types, while variables are not restricted to a single type. Tables are the principal compound data structure: the same construct can represent a sequence, a lookup by name, or a collection of functions.<ref name="LuaTypes">[https://www.lua.org/manual/5.4/manual.html#2.1 ''Lua 5.4 Reference Manual'', §2.1: Values and Types], Lua.org.</ref>
 
-Lua uses tables as its principal compound data structure. Tables can represent arrays, dictionaries, objects, namespaces, and other structures; metatables allow behavior such as operator handling and prototype-like patterns to be customized. Functions are first-class values and lexical closures support modular functional patterns.
+== Simple explanation: missing is not false ==
+A museum exhibit lookup distinguishes a label that can be shown, a label that is deliberately withheld, and an exhibit that is not listed. In an ordinary Lua table, a missing key gives <code>nil</code>; an explicit <code>false</code> is a stored value. Both count as false in a condition, so a single truth test would collapse the last two cases.<ref name="LuaTypes" />
 
-== Embedding ==
+{{#mermaid:graph TD;
+ A["Look up exhibit"] --> B{"Value is nil?"};
+ B -->|Yes| C["Not listed"];
+ B -->|No| D{"Value is false?"};
+ D -->|Yes| E["Label withheld"];
+ D -->|No| F["Show label"];
+}}
+'''Reading the diagram:''' Check for <code>nil</code> first and report an unlisted exhibit. Then check for <code>false</code> and report a withheld label. Otherwise, display the label string. The final branch assumes the only other allowed value in this example is a string.
 
-A major design characteristic of Lua is that a host application can expose a controlled API to Lua code rather than giving the script unrestricted access to the host environment. The same language can therefore have very different capabilities depending on where it is embedded.
+{{Lua exhibit lookup case|order=1|case=Display|observed=Gallery A|rendering=Gallery A}}
+{{Lua exhibit lookup case|order=2|case=Withheld|observed=false|rendering=Label withheld}}
+{{Lua exhibit lookup case|order=3|case=Unlisted|observed=nil|rendering=Not listed}}
+{{#cargo_query:tables=Lua_Exhibit_Lookup_Case
+ |fields=CaseOrder=Case number,CaseLabel=Exhibit,ObservedValue=Lookup value,RenderingLabel=Display result
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+}}
 
-This distinction is important in MediaWiki. Lua code executed by [[Scribunto]] runs in a restricted MediaWiki-managed environment and uses the `mw` library and approved extension libraries rather than unrestricted operating-system facilities.
+== Technical explanation: values and host interfaces ==
+The example uses a plain table, with no metatable. Its two keys are present even though one value is false; it has no <code>Unlisted</code> key. The Cargo table above shows the expected results of this code, not output from a live exhibit catalog.
+
+<syntaxhighlight lang="lua">
+local labels = { Display = "Gallery A", Withheld = false }
+
+local function exhibitLabel(exhibit)
+    local value = labels[exhibit]
+    if value == nil then
+        return "Not listed"
+    elseif value == false then
+        return "Label withheld"
+    end
+    return value
+end
+</syntaxhighlight>
+
+Functions are first-class values, and a function can capture a variable from an enclosing scope, as <code>exhibitLabel</code> captures <code>labels</code> here. Metatables can customize certain operations, including some missing-key lookups, so the example's plain-table assumption matters.<ref name="LuaTypes" /><ref name="LuaMeta">[https://www.lua.org/manual/5.4/manual.html#2.4 ''Lua 5.4 Reference Manual'', §2.4: Metatables and Metamethods], and [https://www.lua.org/manual/5.4/manual.html#3.5 §3.5: Visibility Rules], Lua.org.</ref>
+
+An application embedding Lua can expose its own functions and data to scripts. Knowing the Lua language does not, by itself, tell you which libraries or host functions a particular application provides.<ref name="LuaHost">[https://www.lua.org/manual/5.4/manual.html#1 ''Lua 5.4 Reference Manual'', §1: Introduction], and [https://www.lua.org/manual/5.4/manual.html#4 §4: The Application Program Interface], Lua.org.</ref>
 
 == Lua in MediaWiki ==
-
-Scribunto stores Lua programs in the `Module:` namespace and normally invokes exported functions from wikitext using `#invoke`.
-
-Modules can compose other wiki-resident modules with `require()`. Shared immutable data tables can be loaded with `mw.loadData()`. MediaWiki-specific libraries provide facilities for text processing, titles, HTML construction, frames, language handling, URI operations, logging, and extension-provided capabilities.
-
-Complex reusable template logic is a common use because Lua is more maintainable and expressive than deeply nested parser-function logic.
+[[Related to::Scribunto]] supplies the MediaWiki integration. Wiki authors put Lua programs in the <code>Module:</code> namespace and call exported functions from wikitext using <code>#invoke</code>. Modules can compose wiki-resident modules with <code>require</code> or load read-only shared data through <code>mw.loadData</code>. The <code>mw</code> library is part of the host integration, not the general Lua language. See the [[Scribunto|Scribunto article]] for the wiki-side execution model. The general Lua manual cited above is version 5.4; it is not a claim that Scribunto uses a Lua 5.4 interpreter.<ref name="Scribunto">[https://www.mediawiki.org/wiki/Extension:Scribunto MediaWiki, ''Extension:Scribunto''] and [https://www.mediawiki.org/wiki/Extension:Scribunto/Lua_reference_manual#Basics ''Scribunto/Lua reference manual'': Basics] and [https://www.mediawiki.org/wiki/Extension:Scribunto/Lua_reference_manual#mw.loadData mw.loadData].</ref>
 
 == Lua in BITwiki ==
+The BITwiki design describes Lua as a layer for transforming authored wiki state into computed views. The architecture documents normalization, vocabulary checks, diagnostics, and rendering as implemented. Broader relationship projections and bounded inference are design directions, not capabilities the architecture establishes as already implemented. The V2 design describes <code>Template:Knowledge object</code> calling <code>Module:Structure</code> and the latter delegating type checks to <code>Module:BITwiki/Compiler</code>. See [[BITwiki:Lua architecture]] and [[BITwiki:Programmable knowledge substrate]] for that architecture.
 
-BITwiki uses Lua as more than template convenience. Within the BITwiki architecture, Scribunto/Lua is the deterministic semantic transformation layer between authored wiki state and computed interfaces.
+This in-wiki computation is distinct from transport to [[BIThub]], which belongs to cross-service integrations such as MediaWiki and Discourse APIs, plugins, services, or agents.
 
-Its intended responsibilities include normalization, type checking, bounded inference, relationship projection, navigation, comparisons, semantic diagnostics, knowledge-health views, and other transformations over MediaWiki, Semantic MediaWiki, and Cargo-resident state.
+== Knowledge graph ==
+{{#knowledgegraph:nodes=Lua|properties=Related to|depth=1|width=100%|height=350px}}
 
-The current V2 module family is documented at [[BITwiki:Lua architecture]] and [[BITwiki:Programmable knowledge substrate]]. `Module:Structure`, invoked by `Template:Knowledge object`, is the first production consumer and delegates type checking to `Module:BITwiki/Compiler`.
-
-Lua is not BITwiki's network bridge to [[BIThub]]. Cross-service transport belongs to MediaWiki/Discourse APIs, plugins, services, or agents; Lua remains bounded computation inside the MediaWiki runtime.
+== Incoming semantic relationships ==
+The query lists pages asserting the <code>Depends on</code> relationship to Lua in this wiki. It is not a list of all Lua implementations or embeddings.
+{{#ask:
+ [[Depends on::Lua]]
+ |format=table
+ |mainlabel=Depends on Lua
+ |limit=30
+ |default=''No such relationships are recorded in this index.''
+}}
 
 == References ==
-
-* [https://www.lua.org/ Lua]
-* [https://www.lua.org/manual/5.4/ Lua 5.4 Reference Manual]
-* [https://www.mediawiki.org/wiki/Extension:Scribunto MediaWiki — Scribunto]
-* [https://www.mediawiki.org/wiki/Extension:Scribunto/Lua_reference_manual MediaWiki — Scribunto/Lua reference manual]
+<references />
 
 [[Category:Computer science]]

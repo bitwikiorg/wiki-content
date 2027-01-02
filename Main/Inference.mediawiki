@@ -11,232 +11,67 @@
 = Inference =
 
 == Overview ==
-'''Inference''' is the process or relation by which a conclusion is derived, supported or reached from premises, [[Evidence|evidence]], rules, models or representations.
+'''Inference''' is the process or relation by which a conclusion is derived, supported, or reached from premises, [[Evidence|evidence]], rules, models, or representations. The premises are what the inference starts from; the conclusion is what it reaches. Different kinds of inference provide different strengths of support.
 
-Inference is central to logic, science, statistics, artificial intelligence and everyday reasoning.
+== Deduction, induction, and abduction ==
+In [[Related to::Deductive reasoning|deduction]], a valid inference cannot have true premises and a false conclusion. Aristotle's account of syllogism concerns a conclusion that follows necessarily from what has been stated.<ref name="aristotle">Aristotle, [https://classics.mit.edu/Aristotle/prior.1.i.html ''Prior Analytics'', Book I, part 1], trans. A. J. Jenkinson, definition of syllogism.</ref> Validity does not establish that the premises actually are true.
 
-Different kinds of inference provide different strengths of support.
+[[Related to::Inductive reasoning|Induction]] can support a generalization or a prediction that goes beyond what the observations guarantee. [[Related to::Abductive reasoning|Abduction]] proposes an explanation of an observation. An observation that fits an explanation can fit others as well. Charles S. Peirce distinguished drawing a result from a rule and case, inferring a rule from observed cases, and proposing a case that would explain a result.<ref name="peirce">Charles S. Peirce (1878), [https://en.wikisource.org/wiki/Illustrations_of_the_Logic_of_Science_VI “Deduction, Induction, and Hypothesis”], ''Popular Science Monthly'' 13:470–482, the comparison of rule, case, and result.</ref>
 
-== Premises and conclusion ==
-A simple inference has:
+=== Worked example: a classroom archive ===
+Imagine a classroom archive that stores stamped cards in a blue folder. Some reference cards are kept there as well. Three reasoners draw different conclusions, depending on whether they start from a stipulated rule, a set of observations, or one card whose presence needs explaining.
 
-<pre>
-premise 1
-premise 2
-...
-therefore conclusion
-</pre>
+{{Inference archive comparison case row|order=1|form=Deduction|grounds=Rule and known stamped card|conclusion=This card is in blue|force=Must follow if premises hold}}
+{{Inference archive comparison case row|order=2|form=Induction|grounds=Inspected stamped cards were in blue|conclusion=Tentative prediction: the next stamped card is in blue|force=Supported, not guaranteed}}
+{{Inference archive comparison case row|order=3|form=Abduction|grounds=A card is in blue|conclusion=It may be a stamped card|force=One possible explanation}}
+{{#cargo_query:tables=Inference_Archive_Comparison_Cases
+ |fields=FormLabel=Form,GroundsLabel=Grounds,ConclusionLabel=Conclusion,ForceLabel=Support
+ |where=_pageName='Inference'
+ |order by=CaseOrder ASC
+ |limit=3
+ |format=table
+}}
 
-Example:
+{{#mermaid:graph TD;
+ A["Rule plus this stamped card"] --> B["This card is in blue"];
+ C["Inspected stamped cards were in blue"] --> D["Tentative prediction: next stamped card in blue"];
+ E["A card is in blue"] --> F["One explanation: it was stamped"];
+}}
 
-<pre>
-All mammals are animals.
-Whales are mammals.
-Therefore whales are animals.
-</pre>
+'''Reading the diagram:''' Only the first conclusion follows necessarily from its stated premises. The second extends observations to the next case. The third offers an explanation that competes with another: the card could be a reference card.
 
-This is a deductive inference.
+For deduction, the stipulated rule is “All stamped cards are in the blue folder.” For induction, the reasoner does not assume that universal rule; instead, they have observed a pattern. It supports a prediction only insofar as the inspected cases are relevant to the next one. The abduction does not reverse the rule: being in the blue folder does not entail being stamped.
 
-== Deduction ==
-'''Deductive inference''' aims to preserve truth.
+== Entailment and inference procedures ==
+'''Entailment''' is a semantic relation. A set of premises Γ entails a conclusion φ if every interpretation that satisfies Γ also satisfies φ. This is a claim about what follows under the semantics, not an algorithm for finding it.
 
-If the premises are true and the inference is valid, the conclusion must be true.
+An inference procedure specifies how conclusions can be derived. In a deductive system, a procedure is '''sound''' if every conclusion it derives is entailed under the relevant semantics. It is '''complete''' for the stated logic and scope if every entailed conclusion in that scope can be derived. A sound procedure can be incomplete.
 
-Validity concerns structure.
+== Monotonic and non-monotonic inference ==
+A consequence relation is '''monotonic''' if adding premises cannot undo an existing entailment. Classical entailment is monotonic: any interpretation satisfying the enlarged set of premises still satisfies the original set.
 
-A valid argument can still have a false conclusion if one or more premises are false.
+By contrast, a default conclusion can be withdrawn in light of new information. A reader might initially assume that an undated blue-folder card is stamped. Learning that it is an unstamped reference card defeats that conclusion without contradicting the fact that it is stored in blue.
 
-Therefore:
+== Probabilistic and causal inference ==
+Probabilistic inference uses a model to assess uncertainty rather than treating all conclusions as logically guaranteed. In Bayesian inference, the posterior for a hypothesis depends on its prior probability and on how likely the observed evidence is under that hypothesis. A high posterior probability is not the same as deductive entailment.
 
-<pre>
-valid inference ≠ guaranteed true premises
-</pre>
+[[Causality|Causal inference]] concerns cause and effect, not just how often two observations coincide. An association can be evidence, but its causal interpretation also depends on assumptions or other evidence that distinguish a causal account from alternatives.
 
-== Induction ==
-'''Inductive inference''' generalizes from observed cases or data.
+== Inference in knowledge representation ==
+[[Resource Description Framework|RDF]] defines entailment relative to a semantics. Under RDF Schema, an explicit class-membership statement together with a subclass relationship entails membership in the superclass. The semantic consequence is distinct from whether an implementation chooses to materialize it in storage.<ref name="rdf">World Wide Web Consortium, [https://www.w3.org/TR/rdf11-mt/#rdfs-entailment ''RDF 1.1 Semantics'', “RDFS Entailment”], rule rdfs9.</ref>
 
-Example:
+Under the [[Web Ontology Language|OWL]] direct semantics, one ontology entails another if every relevant model of the first is a model of the second. Class-membership and other entailed statements follow from the axioms, not from a statistical prediction.<ref name="owl">World Wide Web Consortium, [https://www.w3.org/TR/owl2-direct-semantics/#Inference_Problems ''OWL 2 Web Ontology Language: Direct Semantics'', §2.5, “Inference Problems”], definition of ontology entailment.</ref>
 
-<pre>
-many observed samples have property P
-→ unobserved cases probably have P
-</pre>
-
-Induction is ampliative: the conclusion goes beyond what is logically guaranteed by the premises.
-
-Statistical estimation and prediction often involve induction.
-
-== Abduction ==
-'''Abductive inference''' proposes or selects an explanation for observed evidence.
-
-Example:
-
-<pre>
-If H were true, E would be expected.
-E occurred.
-H is a plausible explanation.
-</pre>
-
-This is not deductively valid by itself.
-
-Alternative explanations must be compared.
-
-== Entailment ==
-'''Entailment''' is a semantic relation.
-
-A set of statements Γ entails φ when every relevant interpretation/model satisfying Γ also satisfies φ:
-
-<pre>
-Γ ⊨ φ
-</pre>
-
-Entailment is not an algorithm.
-
-It states what logically follows under the semantics.
-
-== Inference procedure ==
-An inference procedure is a method/algorithm for deriving conclusions.
-
-Examples:
-* resolution;
-* forward chaining;
-* backward chaining;
-* tableau reasoning;
-* theorem proving;
-* probabilistic inference.
-
-The relationship between a procedure and semantics is evaluated using soundness and completeness.
-
-== Soundness ==
-An inference procedure is '''sound''' when it derives only conclusions that are semantically entailed.
-
-Informally:
-
-<pre>
-derivable → entailed
-</pre>
-
-A sound system does not invent invalid logical consequences within its formal semantics.
-
-== Completeness ==
-An inference procedure is '''complete''' for a logic/problem when every semantically entailed conclusion in scope can be derived.
-
-Informally:
-
-<pre>
-entailed → derivable
-</pre>
-
-Soundness and completeness are different properties.
-
-A procedure can be sound but incomplete.
-
-== Monotonic inference ==
-An inference system is monotonic when adding premises cannot invalidate an existing consequence.
-
-Classical logic and standard OWL reasoning are generally monotonic.
-
-Formally:
-
-<pre>
-Γ ⊨ φ
-→
-Γ ∪ Δ ⊨ φ
-</pre>
-
-== Non-monotonic inference ==
-Human commonsense reasoning often uses defaults that can be defeated by new information.
-
-Example:
-
-<pre>
-birds normally fly
-Tweety is a bird
-→ Tweety flies
-
-new information:
-Tweety is a penguin
-</pre>
-
-The earlier conclusion can be withdrawn.
-
-Default logic and other non-monotonic systems model such behavior.
-
-== Probabilistic inference ==
-Probabilistic inference updates or computes probability distributions.
-
-For Bayesian inference:
-
-<pre>
-P(H | E) ∝ P(E | H)P(H)
-</pre>
-
-The result depends on the model, likelihood, prior and evidence.
-
-Probabilistic support is different from deductive entailment.
-
-== Causal inference ==
-[[Causality|Causal inference]] estimates causal relations/effects using interventions, assumptions and statistical models.
-
-A strong association alone does not establish causation.
-
-Causal inference therefore combines evidence with structural assumptions beyond ordinary correlation.
-
-== RDF inference ==
-[[Resource Description Framework|RDF]] semantics defines entailment regimes.
-
-For example, RDFS can infer superclass membership.
-
-An RDF processor is not required to materialize every valid inference unless its application contract says so.
-
-Validity of an inference and obligation to compute it are distinct.
-
-== OWL inference ==
-[[Web Ontology Language|OWL]] reasoners can infer:
-* subclass relations;
-* class membership;
-* equivalence;
-* inconsistency;
-* property consequences.
-
-These conclusions follow from ontology axioms under OWL semantics.
-
-They are not statistical predictions.
-
-== Knowledge graph inference ==
-[[Knowledge graph|Knowledge graphs]] can use several inference styles:
-
-* symbolic entailment;
-* rules;
-* graph algorithms;
-* probabilistic reasoning;
-* embedding-based link prediction.
-
-A system should distinguish:
-
-<pre>
-explicit assertion
-≠ logically inferred assertion
-≠ statistically predicted edge
-</pre>
-
-The provenance and epistemic status differ.
+A [[Knowledge graph|knowledge graph]] can contain explicit assertions, conclusions logically entailed by assertions, and links proposed by a statistical model. Those can look similar on a screen but have different kinds of support. A suggested link should not be presented as a logical consequence merely because both can be displayed as edges.
 
 == Inference and knowledge ==
-A correct inference can transmit justification only when the premises and reasoning conditions are epistemically appropriate.
+A valid inference does not make unsupported premises true. To evaluate an inferred claim, ask what it starts from, what rules or model connect those grounds to the result, and what kind of support that connection provides. These distinctions link inference to [[Knowledge]], [[Justification]], and [[Epistemology]].
 
-Formal validity alone cannot convert false or unsupported premises into [[Knowledge|knowledge]].
-
-This links inference with [[Evidence]], [[Justification]] and [[Epistemology]].
-
-== Epistemic notes ==
-"Inferred" should always invite the question: under which premises, semantics, model and procedure? Different inference systems can produce different legitimate conclusions from differently structured assumptions.
+== Knowledge graph ==
+{{#knowledgegraph:nodes=Inference|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
-* W3C, ''RDF Semantics'' / ''RDF 1.2 Semantics''.
-* W3C, ''OWL 2 Direct Semantics''.
-* Ronald J. Brachman and Hector J. Levesque, ''Knowledge Representation and Reasoning''.
-* Standard logic and statistical-inference texts.
+<references />
 
 [[Category:Philosophy]]
 [[Category:Mathematics]]

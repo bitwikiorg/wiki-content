@@ -1,0 +1,163 @@
+{{Knowledge object
+ |title=Probability calibration
+ |entity_type=Concept
+ |domain=Mathematics, Computer science
+ |status=Established
+ |provenance=Statistical theory of probabilistic forecasts and forecast verification
+}}
+{{Reading depth|base=Probability calibration|current=Core}}
+
+= Probability calibration =
+
+== Overview ==
+
+'''Probability calibration''' is agreement between stated forecast probabilities and the frequencies of the corresponding events in a specified population. If a forecaster assigns a probability of 0.7 to many comparable cases, well-calibrated forecasts of that value correspond to an event frequency of 0.7 in the population. Finite observations will generally not give exactly the population frequency, even when the forecasts are calibrated. Ranjan and Gneiting explicitly distinguish conditional calibration from mere equality of the marginal means.<ref name="cal_rg">Roopesh Ranjan and Tilmann Gneiting (2010). [https://academic.oup.com/jrsssb/article/72/1/71/7076442 “Combining Probability Forecasts”, ''Journal of the Royal Statistical Society: Series B'' 72(1), 71–91], §2.1 calibration, marginal consistency and strict propriety, §3.2 binary score and decomposition; DOI: 10.1111/j.1467-9868.2009.00726.x.</ref>
+
+Calibration concerns the numerical meaning of a [[Probability|probability]] forecast. It is not the same as determining whether an individual event occurs. A forecast of 0.7 does not imply that an event is certain; a non-occurrence does not on its own contradict the forecast. Likewise, one occurrence does not establish calibration.
+
+The population, event definition and forecast quantity must be specified. A property of one population or set of circumstances is not automatically a property of another. Calibration is also distinct from how informative the probabilities are, how well the forecasts rank cases, and how they perform under a scoring rule.
+
+== The statistical property ==
+
+For a binary event, write <math>Y=1</math> when the event occurs and <math>Y=0</math> otherwise. Write <math>P</math> for the random forecast probability, which takes values between zero and one. Calibration in the specified joint population of forecasts and outcomes is expressed mathematically as
+
+:<math>\mathbb{E}[Y\mid P]=P\quad\text{almost surely}.</math>
+
+Because <math>Y</math> is binary, the conditional mean is the probability of the event given the forecast value. Thus the property states that the event frequency conditional on the forecast is equal to the forecast, except possibly on forecast sets of probability zero. A discrete example with forecast value 0.25 therefore concerns the conditional event rate among cases of that forecast value, rather than the rate among all cases indiscriminately.
+
+Calibration implies agreement of the overall means, since the law of iterated expectation gives <math>\mathbb{E}[Y]=\mathbb{E}[P]</math>. The converse does not follow. Two groups can have opposite discrepancies that cancel in the overall mean, without being individually calibrated.<ref name="cal_rg" />
+
+The condition is a property of the joint [[Probability distribution|probability distribution]] of forecasts and outcomes. An empirical display based on a finite number of observations describes a sample from such a distribution; it does not establish the condition exactly for all future cases or all possible forecast values.
+
+== Calibration, resolution and sharpness ==
+
+A constant forecast equal to the event's overall population frequency can be calibrated. It supplies the same number for all cases, however, and so does not distinguish different conditional risks on the basis of its forecasts. Calibration alone is not a guarantee that a forecast is informative.
+
+{| class="wikitable"
+! Concept !! What it describes
+|-
+| Calibration (reliability) || The agreement between forecasts and outcomes conditional on the forecast
+|-
+| Resolution || Variation between conditional outcome frequencies associated with forecast categories and the overall outcome frequency
+|-
+| Sharpness || Concentration of the predictive distributions, a property of forecasts themselves rather than of the observed outcomes
+|-
+| Discrimination || Ability of the forecasts or scores to distinguish cases with different outcomes, often in terms of ordering
+|-
+| Proper scoring || The expected evaluation of a stated probability under a rule that rewards truthful reporting of the actual probability
+|}
+
+These are related but different notions of forecast quality. Sharpness of a binary predictive distribution is reflected in how much probability it concentrates on one of the two outcomes; a collection of very sharp predictions is not necessarily calibrated. Resolution considers differences in the outcome frequencies associated with forecast categories, rather than the numerical extremity of the forecasts in isolation. Gneiting, Balabdaoui and Raftery distinguish the joint calibration property from sharpness of predictive distributions alone, while Ranjan and Gneiting identify reliability and resolution as separate terms in the binary score decomposition.<ref name="cal_gbr">Tilmann Gneiting, Fadoua Balabdaoui and Adrian E. Raftery (2007). [https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jrssb.pdf “Probabilistic forecasts, calibration and sharpness”, ''Journal of the Royal Statistical Society: Series B'' 69(2), 243–268], p. 243, summary, concept of calibration versus sharpness in predictive distributions; DOI: 10.1111/j.1467-9868.2007.00587.x.</ref><ref name="cal_rg" />
+
+Discrimination can be measured using properties of a score ordering. For example, the [[Receiver operating characteristic|receiver operating characteristic]] (ROC) curve concerns the relationship between true-positive and false-positive rates as a threshold on a score changes. A strictly increasing change of the score preserves ordering and ties and therefore preserves the attainable threshold partitions and ROC curve. It need not preserve the numerical interpretation of the forecasts as probabilities. Fawcett identifies an ordering-based interpretation of area under the ROC curve; the ordering invariance here follows directly from preserving every ordering and tie.<ref name="cal_fawcett">Tom Fawcett (2006). [https://www.math.ucdavis.edu/~saito/data/roc/fawcett-roc.pdf “An introduction to ROC analysis”, ''Pattern Recognition Letters'' 27, 861–874], §7, p. 868, ranking interpretation of area under the ROC curve; DOI: 10.1016/j.patrec.2005.10.010.</ref>
+
+== Fictional museum observations ==
+
+Consider eight fictional observations of a museum display's status, divided into two groups of four observations. The event of interest is a stipulated binary status, present or absent. Group A contains one present observation; group B contains three. There are four event occurrences among the eight observations.
+
+Three artificial sets of stated probabilities accompany the same eight observations. In collection ''Constant'', all eight forecasts have probability 0.50. In ''Separated'', the A and B probabilities are 0.25 and 0.75. In ''Changed'', they are 0.10 and 0.90. These are fixed invented values, not a procedure for changing a forecast, data from an actual system, or evidence of calibration in a population.
+
+{{Probability calibration case|order=1|forecast=Constant|group=All|count=8|events=4|probability=0.50|fraction=0.50|difference=0.00}}
+{{Probability calibration case|order=2|forecast=Separated|group=A|count=4|events=1|probability=0.25|fraction=0.25|difference=0.00}}
+{{Probability calibration case|order=3|forecast=Separated|group=B|count=4|events=3|probability=0.75|fraction=0.75|difference=0.00}}
+{{Probability calibration case|order=4|forecast=Changed|group=A|count=4|events=1|probability=0.10|fraction=0.25|difference=+0.15}}
+{{Probability calibration case|order=5|forecast=Changed|group=B|count=4|events=3|probability=0.90|fraction=0.75|difference=−0.15}}
+{{Probability calibration case|order=6|forecast=Changed|group=All pooled|count=8|events=4|probability=0.50|fraction=0.50|difference=0.00}}
+
+{{#cargo_query:
+ |tables=ProbabilityCalibrationCases
+ |fields=ForecastLabel=Forecast set,GroupLabel=Group,CaseCount=Cases,EventCount=Events,MeanProbability=Mean forecast,EventFraction=Event fraction,SignedDifference=Fraction minus forecast
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative forecast records available.
+}}
+
+The last row is the pooled summary of Changed's preceding two rows; it is not an extra group of observations. Constant and Separated have exact observed frequency agreement at their respective forecast values, but Separated differentiates the two groups. Both Separated and Changed have the same ordering and ties on these observations; their numerical probabilities differ. Changed has a positive observed discrepancy in A and a negative discrepancy in B.
+
+{{#mermaid:
+graph TD
+ A["Changed forecasts"] --> B["Group A: +0.15"]
+ A --> C["Group B: minus 0.15"]
+ B --> D["Pooled: 0"]
+ C --> D
+}}
+
+'''Reading the diagram:''' the two signed discrepancies are opposite and both groups have four observations. Pooling the groups gives zero signed discrepancy, even though each separate group has a nonzero discrepancy. Zero in the pooled summary does not establish a zero discrepancy conditional on each forecast value.
+
+The equal-weight average of the two absolute group discrepancies is <math>(0.15+0.15)/2=0.15</math>. The absolute discrepancy of the single pooled group is zero. These are different summaries of the same eight observations; the forecasts themselves have not changed. This is a mathematical illustration of the information a grouping can hide, not a claim about a forecasting system's performance.
+
+== Scoring and calibration ==
+
+The [[Brier score]] for a binary probability forecast is the mean squared difference between the forecasts and their binary outcomes. For <math>n</math> observations, using the event probability only,
+
+:<math>\mathrm{BS}=\frac{1}{n}\sum_{i=1}^{n}(p_i-y_i)^2.</math>
+
+This is a score of the original predictions rather than of their ranking alone. The binary convention used here has a range from zero to one; a multiclass vector convention can have a different numerical range.<ref name="cal_rg" />
+
+The formula defines the score on the eight observations in the fictional example. Constant incurs squared difference 0.25 for every outcome, giving a score of 0.25. Separated's four observations in A contribute one squared difference <math>(0.25-1)^2</math> and three <math>(0.25-0)^2</math>; B gives the complementary counts. The mean is 0.1875. Changed's analogous score is 0.21. All three scores describe only the invented observations.
+
+The changed forecasts' Brier score is not 0.25. That incorrect value would result from replacing all their distinct forecasts by the pooled mean 0.50 before scoring. A reliability display can summarize forecasts by bin; treating the displayed means as if they were the original probabilities changes the score being evaluated.
+
+For probabilistic forecasts, a proper scoring rule has the property that reporting the actual distribution is optimal in expectation, given that distribution, and strict propriety makes that optimum unique. The Brier score is strictly proper for binary probabilities in the loss convention of minimization: for a binary outcome with probability q, the expected squared error of stated probability p is q(1−q)+(p−q)², which is uniquely minimized when p=q. This property concerns expected scores under a probability distribution; a better finite-sample score is not proof of exact population calibration.
+
+== Reliability displays and uncertainty ==
+
+A reliability diagram represents each defined forecast group by its mean forecast and observed event fraction. Agreement with the diagonal indicates equality of these sample quantities. The comparison may reveal substantial differences between groups even if the overall means agree. Dimitriadis, Gneiting and Jordan identify dependence on binning choices as a limitation of conventional reliability diagrams.<ref name="cal_dgj">Timo Dimitriadis, Tilmann Gneiting and Alexander I. Jordan (2021). [https://pubmed.ncbi.nlm.nih.gov/33597296/ “Stable reliability diagrams for probabilistic classifiers”, ''Proceedings of the National Academy of Sciences'' 118(8), e2016191118], original abstract, limitations of conventional bin-based reliability displays; DOI: 10.1073/pnas.2016191118.</ref>
+
+The number of observations matters to interpreting an empirical fraction. One event in two observations and 500 events in 1,000 observations both give 0.50. They do not necessarily provide the same information about an underlying event frequency. Sampling uncertainty also depends on how the observations relate to each other, for example whether observations are independent or correlated. A larger count alone does not establish representativeness.
+
+[[Uncertainty]] can arise from finite observations, population composition, the grouping of forecast probabilities and changes in the relationship between forecasts and outcomes. Broad bins may hide opposite discrepancies. Finer bins may contain fewer observations, so their empirical fractions may be more variable. For a continuous range of probabilities, finitely many observations do not reveal the exact conditional relationship at every forecast value.
+
+Different conditions can also have different calibration relationships. Agreement in an aggregate population does not establish that each separately defined subgroup has the same agreement. These are differences in the scope of the probability statement, not necessarily errors in the underlying records.
+
+== Multiple classes ==
+
+For forecasts with several possible classes, different calibration claims refer to different random quantities.
+
+In a classwise formulation, the event is membership of a particular class and the forecast quantity is the probability reported for that class across the relevant cases, even where another class has the highest forecast probability. In a confidence-calibration formulation, the quantity is the reported probability of the chosen top class and the binary outcome is whether that chosen class was correct. Gupta and Ramdas distinguish this from top-label calibration, which additionally conditions on which class was chosen. Their classwise formulation considers each fixed class separately.<ref name="cal_gupta">Chirag Gupta and Aaditya Ramdas (2022). [https://par.nsf.gov/servlets/purl/10430831 “Top-label calibration and multiclass-to-binary reductions”], NSF-hosted manuscript, September 2022, §2, equation (1), confidence calibration, abstract and §2, top-label distinction, and §3, equation (5), classwise calibration.</ref>
+
+Classwise, confidence, top-label and joint distributional calibration are not interchangeable. Agreement of selected confidence values with selected-label correctness does not establish that all the probabilities in the predictive distribution have the stated frequency interpretation.
+
+== Interpreting a calibration claim ==
+
+Calibration is a probabilistic statement that has to be interpreted within a defined population and in relation to a specified forecast quantity. The following distinctions determine what a reported result establishes:
+
+* Overall mean agreement versus agreement conditional on a forecast value or defined class.
+* A sample statistic versus an exact population property.
+* A calibrated but uninformative forecast versus one that distinguishes differences in conditional outcome frequency.
+* A ranking or discrimination result versus a numerical probability claim.
+* An exact score of the original observations versus a score of grouped summaries.
+
+The [[Evidence|evidence]] for a claim should be understood in terms of the event, observations, probability definition and the conditions represented by the comparison. A result from one collection of forecasts and outcomes is not automatically evidence that the same relationship holds in a different setting.
+
+== Semantic relationships ==
+
+* [[Related to::Brier score]]
+* [[Related to::Probability]]
+* [[Related to::Probability distribution]]
+* [[Related to::Receiver operating characteristic]]
+* [[Related to::Uncertainty]]
+
+{{#knowledgegraph:nodes=Probability calibration|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+These authored relationships identify connected knowledge objects. They are not evidence that any particular forecaster or population is calibrated.
+
+{{#ask:
+ [[Related to::Probability calibration]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
+
+== References ==
+
+<references />
+
+[[Category:Mathematics]]
+[[Category:Computer science]]

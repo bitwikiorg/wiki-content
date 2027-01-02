@@ -1,0 +1,84 @@
+{{Knowledge object
+ |title=Multiple testing
+ |entity_type=Concept
+ |domain=Mathematics, Statistics
+ |status=Established
+ |provenance=Holm; Benjamini and Hochberg; Simmons, Nelson and Simonsohn
+}}
+{{Reading depth|base=Multiple testing}}
+
+'''Multiple testing''' arises when several statistical tests inform a set of conclusions. A test designed to reject its own true null hypothesis at most 5% of the time need not limit the probability of a false rejection across the whole set to 5%. The appropriate adjustment depends on what constitutes the family of tests and which error matters. A familywise guarantee that holds for every possible configuration of true and false null hypotheses is called strong control.<ref name="holm">Sture Holm (1979), [https://www.ime.usp.br/~abe/lista/pdf4R8xPVzCnX.pdf#page=2 A Simple Sequentially Rejective Multiple Test Procedure], ''Scandinavian Journal of Statistics'' 6(2):65–70, pp. 65–68, §2, Scheme 1 and Theorem 1; DOI 10.2307/4615733.</ref>
+
+== Test-level and family-level error ==
+Imagine a fictional classroom exercise with 20 tests and suppose all 20 null hypotheses are true. If each test has an exact 5% false-rejection probability and the rejection events are independent, the chance that no false rejection occurs is 0.95<sup>20</sup>. The chance of at least one is 1 − 0.95<sup>20</sup> ≈ 0.6415, or about 64.15%. This is an illustrative calculation, not an observed error rate.
+
+If all 20 tests have identical rejection events rather than independent ones, the probability of at least one false rejection is 5%. In both cases the expected number of false rejections is 20 × 0.05 = 1. The expectation and the probability of any false rejection are different quantities. Neither the independent-case calculation nor the identical-event calculation gives the general probability for arbitrary dependence.
+
+The ''familywise error rate'' (FWER) is the probability of at least one false rejection in the specified family. A valid [[P-value|p-value]] satisfies the probability bound that, under its true null hypothesis, the chance it is at most a threshold is no greater than that threshold. For a family of 20 tests, the Bonferroni rule uses a cutoff of 0.05/20 = 0.0025 for each p-value. The probability of the union of the false-rejection events is no greater than the sum of their probabilities; therefore the familywise guarantee does not require independence. It can be conservative when the rejection events overlap.<ref name="holm" />
+
+== Worked example: Holm step-down ==
+Holm's procedure orders the p-values from smallest to largest and starts at the same Bonferroni cutoff. Each successful comparison rejects that null hypothesis and leaves one fewer hypothesis in the denominator. At the first unsuccessful comparison, the rule stops without rejecting that null hypothesis or any subsequent one. Under the stated family and valid individual p-values, the procedure controls FWER at the chosen level even without independence.<ref name="holm" />
+
+Suppose four valid p-values in an invented classroom exercise are 0.010, 0.026, 0.031 and 0.110 in increasing order, with family level 0.05. The first cutoff is 0.0125, which the smallest p-value meets. The second cutoff is 0.05/3 ≈ 0.01667, below the second p-value. Only the first null hypothesis is rejected; the later comparisons are not performed. Not rejecting a null hypothesis is not establishing that it is true.
+
+{{Multiple testing Holm step|order=1|pvalue=0.010|cutoff=0.0125|decision=Reject}}
+{{Multiple testing Holm step|order=2|pvalue=0.026|cutoff=0.05/3|decision=Stop (not rejected)}}
+{{Multiple testing Holm step|order=3|pvalue=0.031|cutoff=Not reached|decision=Not rejected}}
+{{Multiple testing Holm step|order=4|pvalue=0.110|cutoff=Not reached|decision=Not rejected}}
+
+{{#cargo_query:
+ |tables=MultipleTestingHolmSteps
+ |fields=PValueText=Ordered p value,CutoffText=Holm cutoff,DecisionText=Decision
+ |where=_pageID={{PAGEID}}
+ |order by=StepOrder ASC
+ |format=table
+ |default=No Holm steps recorded.
+}}
+
+=== A different objective ===
+Let V denote the number of rejected true null hypotheses and R the total number of rejections. The realized false discovery proportion is V/R when R is positive, and zero otherwise. The [[False discovery rate|false discovery rate]] (FDR) is the expectation of that proportion over repetitions, not the proportion in a particular result list or the chance that a particular rejection is false. If every null hypothesis is true, FDR and FWER coincide. Otherwise the FDR is no greater than the FWER, and the two can differ considerably.<ref name="bh">Yoav Benjamini and Yosef Hochberg (1995), [https://www.math.tau.ac.il/~ybenja/MyPapers/benjamini_hochberg1995.pdf#page=6 Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing], ''Journal of the Royal Statistical Society: Series B'' 57(1):289–300, §2.1 p. 291 and §3.1 p. 293, Theorem 1; DOI 10.1111/j.2517-6161.1995.tb02031.x.</ref>
+
+{{#mermaid:
+graph TD
+ A[Error target] -->|FWER| B[Any false rejection]
+ A -->|FDR| C[Mean false share]
+}}
+
+'''Reading the diagram:''' FWER asks whether any true null was falsely rejected; FDR averages the fraction of false rejections among all rejections, with zero when there are no rejections.
+
+For the same four invented p-values, the Benjamini–Hochberg procedure at FDR level 0.05 finds the largest rank whose p-value is at most its rank times 0.05/4. The fourth p-value 0.110 exceeds 0.05; the third p-value 0.031 is below 0.0375. It therefore rejects the null hypotheses corresponding to the three smallest p-values. Unlike Holm, this is a step-up rule: it does not stop at a failed comparison when testing from the smallest rank. The original 1995 theorem establishes FDR control under independent test statistics; it is not a general guarantee under arbitrary dependence. These example counts do not establish the truth of the null hypotheses, and rejecting more hypotheses does not by itself establish more accurate conclusions.<ref name="bh" />
+
+== Which family and which error? ==
+The appropriate family follows from the joint conclusions the study intends to draw. If a classroom exercise seeks to claim that at least one of several specified effects exists, the probability of making any false rejection is relevant. If the exercise produces an exploratory list for subsequent investigation, the expected share of false rejections may be relevant instead. The rules differ in their error criteria and implications for [[Statistical power|statistical power]]. Specify the family and the decision rule before examining the results rather than choosing a family that matches favorable findings.
+
+Unreported decisions about stopping, subgroups or models can invalidate a nominal error rate. Simmons, Nelson and Simonsohn (2011) illustrated through simulation and experiments how undisclosed flexibility can raise the false-positive rate. Adjusting only the visible tests does not generally account for the omitted search. Multiplicity correction cannot replace sound sampling, correctly specified individual tests, a defined family or transparent reporting for [[Reproducibility|reproducibility]].<ref name="simmons">Joseph P. Simmons, Leif D. Nelson and Uri Simonsohn (2011), [https://www.jennifervonk.com/uploads/7/7/3/2/7732985/simmons_et_al._psych_sci.pdf#page=1 False-Positive Psychology: Undisclosed Flexibility in Data Collection and Analysis Allows Presenting Anything as Significant], ''Psychological Science'' 22(11):1359–1366, abstract and pp. 1359–1362; DOI 10.1177/0956797611417632.</ref>
+
+== Related knowledge objects ==
+P-value describes the individual test evidence used by the example rules. False discovery rate describes a distinct family-level error objective, and statistical power describes the probability of rejecting a false null hypothesis under a specified alternative. These links indicate related, not equivalent, concepts.
+
+* [[Related to::False discovery rate]]
+* [[Related to::P-value]]
+* [[Related to::Statistical power]]
+
+{{#knowledgegraph:nodes=Multiple testing|properties=Related to|depth=1|width=100%|height=350px}}
+
+{{#ask:
+ [[Related to::Multiple testing]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relations recorded.''
+}}
+
+== See also ==
+* [[Researcher degrees of freedom]]
+* [[Statistical power]]
+* [[Reproducibility]]
+
+== References ==
+<references />
+
+[[Category:Mathematics]]
+[[Category:Science]]

@@ -2,17 +2,170 @@
  |title=Power electronics
  |entity_type=Technology
  |domain=Electronics, Energy, Engineering
- |provenance=Texas Instruments and Infineon technical documentation
+ |provenance=Published definitions of electronic energy conversion and energy accounting
 }}
-{{DISPLAYTITLE:Power electronics}}
-<onlyinclude>{{:Power electronics/Simple}}</onlyinclude>
+{{Reading depth|base=Power electronics|current=Core}}
 
-''Read: [[Power electronics/Simple|Simple]] · [[Power electronics/Technical|Technical]]''
+= Power electronics =
+
+== Overview ==
+
+'''Power electronics''' is the area of electronics concerned with the electronic [[Energy conversion|conversion]] and conditioning of electrical energy using electronic systems. Its subject is the transfer and transformation of electrical energy, rather than just the representation or processing of information. The IEEE Power Electronics Society's field-of-interest statement explicitly includes electronic conversion, control and conditioning of electric power.<ref name="pwe_ieee">IEEE Power Electronics Society. [https://www.ieee-pels.org/about-pels/ “About PELS”], “Field of Interest” (Constitution, Article 2, Section 1), field scope only.</ref>
+
+The type of energy supplied and the type of electrical output are relevant to the description of a power converter. So are the conditions of the conversion, the intended output and the accounting boundary of the system. An energy conversion does not create energy: the input, intended output, other energy transfers and changes in stored energy must be distinguished.
+
+The field is therefore connected to the concepts of energy, power, electrical form and [[Measurement|measurement]]. The purpose of a conversion and its energy accounting provide a general way of interpreting what a system does, but a description of these concepts alone does not specify a practical converter or establish how any particular device performs.
+
+== Energy and power ==
+
+[[Energy]] describes a physical quantity that can be transferred or transformed in physical processes. Power describes the rate of energy transfer or transformation. A statement about the power at a moment (or averaged over an interval) is not the same as a statement about the total energy transferred over an interval. 
+
+In the International System of Units, energy is measured in joules and power in watts. One watt is one joule per second.<ref name="pwe_nist">National Institute of Standards and Technology (2019). [https://www.nist.gov/pml/special-publication-330/sp-330-section-2 ''The International System of Units'', Special Publication 330, Section 2], Table 4, energy and power rows.</ref> For a stated interval of duration <math>\Delta t</math>, the average power associated with an energy transfer <math>E</math> is
+
+:<math>\overline P=\frac{E}{\Delta t}.</math>
+
+The expression relates an energy amount to an average over the specified duration. It does not imply that the transfer rate remains constant throughout that duration. Equally, knowing an average does not in general identify every instantaneous value.
+
+{| class="wikitable"
+! Quantity !! Meaning !! SI unit
+|-
+| Energy || Quantity transferred or transformed || joule (J)
+|-
+| Power || Rate of energy transfer or transformation || watt (W)
+|-
+| Time interval || Duration over which a transfer is described || second (s)
+|-
+| Energy ratio || Comparison of two energy amounts || dimensionless
+|}
+
+The distinction matters when interpreting a reported value. An energy amount accumulated over one interval and an amount accumulated over another interval need not correspond to the same average power. A ratio comparing input and output energy is meaningful only when its numerator and denominator refer to the defined quantities and compatible accounting conditions.
+
+== Categories of electrical conversion ==
+
+Electrical forms are commonly distinguished as direct current (DC) and alternating current (AC). In the basic terminology, direct current refers to current with a non-reversing direction, while alternating current periodically reverses direction.<ref name="pwe_dc">OpenStax, ''College Physics 2e''. [https://openstax.org/books/college-physics-2e/pages/20-glossary Chapter 20 Glossary], definition of direct current.</ref><ref name="pwe_ac">U.S. Energy Information Administration. [https://www.eia.gov/tools/glossary/index.php?id=Alternating+current “Alternating current”], glossary definition.</ref> These terms describe broad electrical categories, not the full behavior of a particular electrical system.
+
+One descriptive way of naming electrical conversions is by the pair of electrical forms specified for input and output. The following labels express these possible pairs only, not a taxonomy of their implementations.
+
+{| class="wikitable"
+! Input form !! Output form !! Category name
+|-
+| AC || DC || AC-to-DC conversion
+|-
+| DC || AC || DC-to-AC conversion
+|-
+| DC || DC || DC-to-DC conversion
+|-
+| AC || AC || AC-to-AC conversion
+|}
+
+The names do not specify how a conversion is implemented, its losses, its operating conditions or the shape of its output. In a DC-to-DC or AC-to-AC category, matching input and output category names likewise does not imply that every electrical property is unchanged.
+
+== Accounting for energy ==
+
+An energy account considers transfers across a specified [[System boundary|system boundary]] and the change in energy stored within that boundary over a specified time interval. This is an application of conservation of energy. OpenStax describes the law of conservation of energy and distinguishes net change in internal energy from transfers across a system's boundary.<ref name="pwe_conservation">OpenStax, ''College Physics 2e''. [https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy §7.6, “Conservation of Energy”], conservation principle and efficiency, Eq. 7.68.</ref><ref name="pwe_thermo">OpenStax, ''College Physics 2e''. [https://openstax.org/books/college-physics-2e/pages/15-1-the-first-law-of-thermodynamics §15.1, “The First Law of Thermodynamics”], Eq. 15.1 and distinction between stored and transferred energy.</ref>
+
+For a simplified account in which all transfers are represented by the named quantities, let <math>E_{\mathrm{in}}</math> denote input energy, <math>E_{\mathrm{useful}}</math> the intended energy output, <math>E_{\mathrm{other}}</math> all other energy transferred out, and <math>\Delta E_{\mathrm{stored}}</math> the change in the energy stored within the boundary. The change is positive for an increase and negative for a decrease. Conservation gives
+
+:<math>E_{\mathrm{in}}=E_{\mathrm{useful}}+E_{\mathrm{other}}+\Delta E_{\mathrm{stored}}.</math>
+
+This equation treats the listed energy flows with an explicit sign convention. It applies to the stated simplified accounting when all relevant input and output transfers are included and share a compatible basis. The term “other” is defined relative to the stated purpose of the system. Energy transferred away from an intended electrical output, for example, may nonetheless be useful in a different account or purpose.
+
+The difference between input and intended output is not automatically a measure of the amount dissipated or lost from the system. Energy stored within the boundary may have changed during the interval. A steady energy inventory or equal initial and final stored energy simplifies the accounting, but the condition must be established before that simplification is made.
+
+== A fictional museum energy account ==
+
+Suppose an imaginary museum has three abstract exhibit records. Each lists an input amount, an intended output amount, other outward energy transfers and the change in an internal energy inventory. The entries are fictional amounts in a shared arbitrary energy unit. They are not electrical ratings, physical hardware measurements or information about an actual converter.
+
+For record B, the input is 100 units. Of these, 70 units are recorded as intended output, 20 units as other outward transfers, and 10 units as an increase of stored energy. The diagram depicts the accounting partition of that record only.
+
+{{#mermaid:
+graph TD
+ A[Input: 100] --> B[Intended: 70]
+ A --> C[Other: 20]
+ A --> D[Stored: +10]
+}}
+
+'''Reading the diagram:''' the arrows partition the fictional input amount into the two outward transfers and a positive change in stored energy. They show the accounting categories, not a circuit, implementation or physical path. The three amounts add to 100 in the shared arbitrary unit.
+
+{{Power energy account|order=1|record=A|input=100|intended=80|other=20|stored=0}}
+{{Power energy account|order=2|record=B|input=100|intended=70|other=20|stored=10}}
+{{Power energy account|order=3|record=C|input=100|intended=90|other=20|stored=-10}}
+
+{{#cargo_query:
+ |tables=PowerEnergyAccounts
+ |fields=RecordLabel=Record,InputAmount=Input,IntendedAmount=Intended output,OtherAmount=Other out,StoredChange=Stored change
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative energy records available.
+}}
+
+All three records satisfy the stated conservation account:
+
+* A: <math>100=80+20+0</math>. Stored energy is the same at the beginning and end of the accounted interval.
+* B: <math>100=70+20+10</math>. Some input energy is reflected in an increased internal inventory rather than an outward energy transfer.
+* C: <math>100=90+20-10</math>. The outward transfers total 110 units, while the internal inventory decreases by 10 units.
+
+Record C does not imply energy was created. The additional outward transfer is balanced by the decrease in energy stored inside the accounting boundary. The records describe different changes in an internal inventory. They make no claims about the actual time course or mechanism of the transfers.
+
+== Efficiency and losses ==
+
+An [[Energy efficiency|energy conversion efficiency]] describes the relationship between a stated useful energy output and a stated energy input. With a compatible accounting basis and a positive input, the ratio can be written
+
+:<math>\eta=\frac{E_{\mathrm{useful}}}{E_{\mathrm{in}}}.</math>
+
+It is dimensionless and can be expressed as a percentage. The intended use, boundary, conditions and time interval matter to the interpretation of the ratio.<ref name="pwe_conservation" />
+
+In fictional record A, the stored-energy change is zero and the stated intended output is 80 units out of 100 units of input, giving a ratio of 80 percent. The remaining 20 units are accounted for as other outward energy. They are not unexplained missing energy.
+
+The same numerical ratio alone cannot describe every energy account. For record B, the intended output divided by input is 70 percent, but the 30-unit difference between input and intended output includes a 10-unit increase in stored energy. For record C, the intended output divided by input is 90 percent, but the account also includes a decrease in stored energy. These latter ratios are descriptive of the stated transfers, not directly comparable measures of conversion efficiency at a common stored-energy state.
+
+An equality between input and the sum of accounted quantities expresses conservation; efficiency is a further description determined by what is designated as useful output. Conservation does not require all supplied energy to appear in the intended electrical form. Nor does a higher stated efficiency by itself establish every other property of a system.
+
+== Measurement and the scope of a reported value ==
+
+The reported value of energy or efficiency is meaningful in relation to the measured quantities, the associated time interval and the defined boundary. Two energy accounts may use different definitions or include different transfers. Comparing their numerical values without interpreting those definitions can confuse a change in measurement scope with a change in physical performance.
+
+A scientific model represents selected properties of a physical system. The simple account above aggregates energy transfers without describing their timing or the system's physical details. It can express conservation without being a model of the conversion mechanism. It does not establish the accuracy of any particular reported measurement.
+
+Relevant questions when reading a published claim include:
+
+* Does the quantity describe energy, instantaneous power or average power over a stated interval?
+* Are the input and intended output quantities defined with compatible units, boundaries and durations?
+* Does the account include other outward energy transfers and changes in stored energy where relevant?
+* What [[Evidence|evidence]] supports the reported quantity, and what conditions limit its interpretation?
+* Is the statement about conservation, a ratio of energy amounts or a distinct aspect of system performance?
+
+These distinctions make an energy-conversion description intelligible without confusing energy accounting with a description of the physical implementation.
 
 == Semantic relationships ==
-[[Related to::Semiconductor]]
-[[Related to::Transistor]]
-[[Related to::Voltage regulator]]
+
+* [[Related to::Energy]]
+* [[Related to::Energy conversion]]
+* [[Related to::Energy efficiency]]
+* [[Related to::Measurement]]
+* [[Related to::System boundary]]
+
+{{#knowledgegraph:nodes=Power electronics|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+These relationships represent authored links elsewhere in the knowledge base. They are not evidence of a specific energy conversion performance or physical implementation.
+
+{{#ask:
+ [[Related to::Power electronics]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
+
+== References ==
+
+<references />
+
 [[Category:Electronics]]
 [[Category:Energy]]
 [[Category:Engineering]]

@@ -11,179 +11,85 @@
 = Web Ontology Language =
 
 == Overview ==
-The '''Web Ontology Language''' ('''OWL''') is a W3C family of ontology languages for representing formally defined classes, individuals, properties and axioms on the Semantic Web.
+The '''Web Ontology Language''' ('''OWL''') is a W3C family of declarative languages for describing the concepts, objects and relationships of a domain through formally interpretable statements. The original OWL specification was published in 2004; OWL 2 extends and revises it. The present article describes the OWL 2 Recommendations of the 2012 second edition, whose earlier edition dates to 2009.<ref name="Overview">W3C (2012), OWL 2 Web Ontology Language Document Overview (Second Edition). [https://www.w3.org/TR/owl2-overview/ §§1–3, 5.1 and Recommendation dates].</ref> The language supports machine reasoning over the model, but does not execute a program or certify that the modeled claims correspond to reality. Here, ontology means a formal computational information artifact rather than the philosophical inquiry into what exists.<ref name="Primer">W3C (2012), OWL 2 Web Ontology Language Primer (Second Edition). [https://www.w3.org/TR/owl2-primer/ §§2–3, 4.7, 6.1 and 6.3].</ref>
 
-OWL is designed for machine reasoning over [[Ontology|ontologies]] and structured data.
+== Entities, axioms and expressions ==
+A class is interpreted as a set of individuals. An individual is an object in the interpretation; a class assertion assigns it to a class. Object properties relate individuals, whereas data properties relate individuals to literal data values. Annotation properties can record information about the ontology itself. The vocabulary includes entities, expressions constructed from them, and axioms that state relationships or assertions.<ref name="Primer"/> Datatypes define the value space and the interpretation of a typed literal from its lexical form; restrictions on datatypes and data ranges constrain which values belong to them.<ref name="Direct">W3C (2012), OWL 2 Web Ontology Language Direct Semantics (Second Edition). [https://www.w3.org/TR/owl2-direct-semantics/ §§2.1–2.2, 2.3.1–2.3.2, 2.3.6 and 2.5].</ref>
 
-OWL 2 is the modern W3C Recommendation family.
+Classes can be related by inclusion, equivalence or disjointness. In an interpretation satisfying these axioms, a subclass has an extension contained within its superclass, equivalent classes have identical extensions, and disjoint classes have no common members. Logical class expressions can combine classes by intersection, union and complement, or describe membership in terms of property values and their cardinality. An existential restriction requires at least one value in the specified class; a universal restriction requires that all related values belong to that class, but does not by itself assert that any such value exists.<ref name="Direct"/> Unlike object-oriented implementation classes, OWL classes denote categories in a logical model, not templates prescribing methods and mutable state.
 
-== What OWL represents ==
-OWL ontologies can describe:
+Object-property axioms describe logical characteristics such as symmetry, asymmetry, transitivity, functionality, inverse functionality, reflexivity and irreflexivity. A reflexive property relates every individual to itself; an irreflexive property prohibits all such self-relations. A transitive relation permits a conclusion about the first and last individuals of a two-link chain. Domain and range axioms can entail membership in particular classes rather than merely requiring the types to be pre-entered in a record.<ref name="Direct"/> These semantics concern relationships in an interpretation, not approximate similarity between labels.
 
-* classes;
-* individuals;
-* object properties;
-* data properties;
-* datatypes;
-* equivalence;
-* disjointness;
-* property characteristics;
-* class restrictions;
-* identity/difference;
-* keys;
-* cardinality.
+== Identity and incomplete knowledge ==
+OWL does not assume that two names denote different individuals merely because the names differ. Equality can be explicitly asserted, for example through owl:sameAs, and difference can also be asserted. Identical denotation is a stronger statement than similarity. OWL can also infer equality from axioms and assertions. A key axiom in OWL 2 can identify named instances of a class through specified property values.<ref name="Primer"/>
 
-These constructs have formal semantics.
+The open-world assumption means that the absence of an asserted fact does not normally establish its negation. A consistent ontology may permit alternative interpretations in which a missing statement is true in one and false in another. A cardinality restriction concerns the number of distinct related individuals or data values in satisfying interpretations. For example, an existential requirement may be satisfied by an unnamed individual, and a maximum-cardinality restriction may entail identity rather than reporting that two different names are invalid.<ref name="Direct"/><ref name="Primer"/>
 
-== Classes and individuals ==
-A class represents a set/category of individuals under an interpretation.
+== Reasoning and representation ==
+OWL 2 Direct Semantics defines consistency by whether a satisfying model exists. Entailment means that a statement holds in all models of the axioms, not just one possible interpretation. Other formal reasoning tasks include class satisfiability, subsumption (class inclusion), classification and checking whether an individual belongs to a class.<ref name="Direct"/> A consequence is therefore relative to the premises and the specified semantics; it is not independently observed evidence.
 
-Example:
+OWL 2 separates the abstract structure of an ontology, its concrete syntax and its meaning. The same ontology can have an RDF graph representation; the Direct Semantics interprets OWL 2 structures and is compatible with the SROIQ description logic, whereas RDF-Based Semantics extends RDF semantics. The two regimes are formally related, but the correspondence theorem concerns OWL 2 DL ontologies, not unrestricted equivalence of arbitrary RDF graphs.<ref name="Overview"/>
 
-<pre>
-Class: Planet
-Individual: Mars
-Mars type Planet
-</pre>
+== Language versions and profiles ==
+The OWL 2 revision adds features such as property-chain axioms, keys, richer datatypes, qualified cardinality and expanded annotation capabilities. The Overview documents substantial backward compatibility with OWL 1, while identifying expanded expressivity and changed language restrictions.<ref name="Overview"/>
 
-Classes are not object-oriented programming classes.
+The OWL 2 profiles restrict the general language for different reasoning needs. EL targets ontologies with many classes or properties and polynomial-time basic reasoning tasks. QL focuses on querying large collections of instance assertions. RL supports rule-based reasoning. They are not nested levels of expressiveness: the standard specifies distinct restrictions, with features available in the broader language sometimes excluded in a given profile, such as cardinality restrictions in EL.<ref name="Profiles">W3C (2012), OWL 2 Web Ontology Language Profiles (Second Edition). [https://www.w3.org/TR/owl2-profiles/ §1 and §2.1].</ref> These are formal scope distinctions, not universal speed promises for every ontology or implementation.
 
-OWL classes describe logical categories rather than implementation templates with methods and mutable state.
+== Inference versus data validation ==
+OWL statements specify logical conditions, not requirements that a particular triple be explicitly present in a document.<ref name="Primer"/> A missing assertion may remain unresolved under the OWL semantics even when a data-completeness rule requires the corresponding field. SHACL is a separate W3C language for validating a data graph against a shapes graph and reporting the outcome.<ref name="SHACL">W3C (2017), Shapes Constraint Language (SHACL). [https://www.w3.org/TR/shacl/ §§3, 3.6 and 3.6.1.1].</ref> SHACL conformance concerns specified shapes, whereas OWL consistency and entailment concern models of the axioms. Neither alone proves the truth of a record's real-world claims.
 
-== Object properties ==
-An object property relates individuals.
+== Worked example: fictional catalogue ==
+Consider an invented museum ontology with the axioms that every Print is an Artwork, and Print and Sculpture are disjoint classes. The four cards are stipulated assertions or records, not real collection data or claims about individuals outside the example.
 
-Example:
+{{Web Ontology Language catalogue illustration|order=1|entry=A|wording=Print asserted|kind=Artwork entailed}}
+{{Web Ontology Language catalogue illustration|order=2|entry=B|wording=Sculpture asserted|kind=Not Print entailed}}
+{{Web Ontology Language catalogue illustration|order=3|entry=C|wording=Artwork asserted|kind=Print unknown}}
+{{Web Ontology Language catalogue illustration|order=4|entry=D|wording=Another name|kind=Identity unknown}}
 
-<pre>
-Mars orbits Sun
-</pre>
+{{#cargo_query:
+ |tables=WebOntologyLanguageCatalogueIllustration
+ |fields=EntryLabel=Card,WordingLabel=Record,TypeLabel=Kind
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
-OWL can characterize object properties as:
-* transitive;
-* symmetric;
-* asymmetric;
-* functional;
-* inverse-functional;
-* reflexive;
-* irreflexive.
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ A["Object A"] -->|instance of| B["Print"]
+ B -->|subclass of| C["Artwork"]
+ D["Sculpture"] -->|disjoint| B
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' the class inclusion and class assertion together entail that the object described by Card A is an Artwork. Disjointness is symmetric and excludes overlap between Print and Sculpture; the arrow depicts the axiom rather than a hierarchy.
 
-These characteristics create logical consequences.
+Card A asserts Print, so its Artwork membership follows from the inclusion axiom. Card B asserts Sculpture, so its Print membership is ruled out by disjointness. Card C asserts Artwork but not whether it is a Print: the subclass direction does not reverse, and both membership and nonmembership remain compatible with the stipulated facts. Card D provides another name without any identity or difference assertion relating it to A. In this example neither equality nor inequality of those names follows. The missing assertions do not constitute negative evidence. These conclusions use only the stipulated axioms and assertions, not external observations.
 
-== Data properties ==
-Data properties connect individuals to literal values.
+== Related concepts ==
+[[Ontology]] provides the conceptual vocabulary and relationships represented in OWL. [[Identity]] concerns when multiple names denote one object. [[Description logic]] supplies the logical foundations of OWL 2 Direct Semantics. [[Resource Description Framework]] provides an exchange graph model. [[Semantic Web]] is the broader context of machine-interpretable knowledge representation.
 
-Example:
+== Semantic relationships ==
+* [[Related to::Ontology]]
+* [[Related to::Identity]]
+* [[Related to::Description logic]]
+* [[Related to::Resource Description Framework]]
+* [[Related to::Semantic Web]]
 
-<pre>
-Mars hasName "Mars"
-</pre>
+{{#knowledgegraph:nodes=Web Ontology Language|properties=Related to|depth=1|width=100%|height=350px}}
 
-Datatypes constrain how literal values are interpreted.
-
-== Class expressions ==
-OWL can define complex classes.
-
-For example, a class can contain individuals that:
-* have some property value;
-* have only values from another class;
-* have a minimum/maximum number of property values;
-* belong to intersections/unions/complements.
-
-These expressions allow definitions beyond simple named hierarchies.
-
-== Equivalence and disjointness ==
-OWL can state:
-
-'''Equivalent classes''' — classes have the same extension.
-
-'''Disjoint classes''' — no individual can belong to both.
-
-These are strong logical axioms.
-
-They should not be used merely for approximate conceptual mappings.
-
-== Identity ==
-OWL provides <code>owl:sameAs</code> for individual [[Identity|identity]].
-
-It means the two names denote the same individual.
-
-It is not a similarity relation.
-
-This makes misuse especially dangerous in integrated knowledge graphs.
-
-== Open-world assumption ==
-OWL is normally interpreted under an open-world assumption.
-
-Not knowing that Alice has a child does not imply Alice has no children.
-
-Likewise, unless a difference is asserted or entailed, two differently named individuals are not automatically known to be different.
-
-== No Unique Name Assumption ==
-OWL does not generally assume distinct identifiers denote distinct individuals.
-
-This differs from many programming/database intuitions.
-
-Explicit difference can be stated when required.
-
-== Description logics ==
-OWL 2's direct semantics is closely related to the expressive [[Description logic|description logic]] SROIQ.
-
-Description-logic foundations support reasoning tasks such as:
-* consistency;
-* satisfiability;
-* subsumption;
-* classification;
-* instance checking.
-
-OWL also defines syntaxes, profiles and Web-oriented exchange machinery beyond the abstract DL notation.
-
-== OWL profiles ==
-OWL 2 defines profiles optimized for different use cases.
-
-'''OWL 2 EL''' — designed for large ontologies with many classes/properties and polynomial-time reasoning for important tasks.
-
-'''OWL 2 QL''' — designed for query answering over large instance data using relational-style approaches.
-
-'''OWL 2 RL''' — designed for scalable rule-based reasoning.
-
-Profiles trade expressivity for computational behavior.
-
-== OWL and RDF ==
-[[Resource Description Framework|RDF]] provides the graph data model and serialization ecosystem.
-
-OWL adds richer ontology semantics.
-
-OWL ontologies can be exchanged as RDF graphs, but OWL semantics is not reducible to treating every OWL-looking triple as ordinary unconstrained RDF.
-
-Different OWL semantic regimes exist.
-
-== OWL and validation ==
-OWL is not primarily a closed-world validation language.
-
-A cardinality axiom can lead a reasoner to infer identity or existence relationships rather than simply report missing fields.
-
-Constraint checking commonly uses SHACL or other validation approaches.
-
-== Reasoning ==
-OWL reasoners can compute:
-* class hierarchy;
-* inconsistencies;
-* inferred types;
-* equivalent classes;
-* property consequences.
-
-The results are only as reliable as the ontology axioms and input assertions.
-
-Formal correctness does not guarantee the ontology matches reality.
-
-== Epistemic notes ==
-An OWL ontology is an information artifact with formal semantics. It should not be confused with philosophical ontology or treated as automatic proof that its conceptualization is correct.
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Web Ontology Language]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* [https://www.w3.org/TR/owl2-overview/ W3C — OWL 2 Document Overview]
-* [https://www.w3.org/TR/owl2-primer/ W3C — OWL 2 Primer]
-* [https://www.w3.org/TR/owl2-direct-semantics/ W3C — OWL 2 Direct Semantics]
+<references />
 
 [[Category:Computer science]]
 [[Category:Technology]]

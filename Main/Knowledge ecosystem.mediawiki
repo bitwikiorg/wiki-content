@@ -156,6 +156,30 @@ Relevant quality indicators can include:
 
 A densely connected ecosystem with fast dissemination can still produce groupthink or coordinated misinformation.
 
+=== Worked example: a correction across catalogs ===
+
+A city museum's catalog lists a donated poster as dated 1924. Two partner catalogs, the library and the archive, repeat that entry from the museum's first version (v1). Their agreement is not independent confirmation of the date: both entries trace to the same record. The museum later corrects the date to 1926 in v2. The library records that it reviewed v2 and updates its entry. At the check shown here, the archive still uses v1 and has no v2 review recorded. That does not show whether its staff have seen v2.
+
+{{#mermaid:graph TD;
+ V1["Museum version 1"] --> V2["Museum version 2"];
+ V1 --> A["Archive still uses v1"];
+ V2 --> L["Library now uses v2"];
+}}
+
+'''Reading the diagram:''' One arrow connects the museum's earlier and corrected versions. The other two show which version each partner uses at the time of the check. The diagram does not show that either partner updated automatically.
+
+{{Knowledge ecosystem catalog record row|order=1|owner=City museum|version=v2|status=Correction recorded}}
+{{Knowledge ecosystem catalog record row|order=2|owner=Library|version=v2|status=Reviewed v2}}
+{{Knowledge ecosystem catalog record row|order=3|owner=Archive|version=v1|status=No v2 review recorded}}
+{{#cargo_query:tables=Knowledge_Ecosystem_Catalog_Record
+ |fields=CatalogOwner=Catalog,SourceVersion=Museum version,ReviewStatus=Recorded status
+ |where=_pageName='Knowledge ecosystem'
+ |order by=RecordOrder ASC
+ |format=table
+}}
+
+The example is fictional. To follow a correction across organizations, check which source version each public entry uses and whether its owner recorded a review of the corrected version. W3C's PROV-O vocabulary distinguishes a revision of an earlier record from a more general derivation relationship.<ref name="prov-o-catalog">W3C (2013), ''PROV-O: The PROV Ontology'', terms [https://www.w3.org/TR/2013/REC-prov-o-20130430/#wasRevisionOf wasRevisionOf] and [https://www.w3.org/TR/2013/REC-prov-o-20130430/#wasDerivedFrom wasDerivedFrom].</ref> Those relationships can record lineage; they do not guarantee that copies update, that a review took place, or that a date is correct.
+
 == Scholarly knowledge ecosystems ==
 
 Science provides a prominent example. Research involves laboratories, universities, journals, preprint servers, repositories, funders, professional societies, databases, software, peer review, and policy institutions.
@@ -227,6 +251,8 @@ Metrics can create incentives, so their behavioral effects should also be monito
 * [[Related to::Information ecology]]
 * [[Related to::Knowledge management]]
 * [[Related to::Dispersed knowledge]]
+
+{{#knowledgegraph:nodes=Knowledge ecosystem|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
 

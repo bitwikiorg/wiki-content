@@ -1,4 +1,3 @@
-{{Source status|status=Wave 11 compiled article|note=Public concept compiled from the Wave 11 decentralized-systems context.}}
 {{Knowledge object
  |title=Token (blockchain)
  |entity_type=Concept
@@ -11,26 +10,64 @@
 = Token (blockchain) =
 
 == Overview ==
-'''Token (blockchain)''' is a ledger-managed representation of an asset, unit, claim, access right, or other transferable or account-associated state defined by a blockchain protocol or smart contract.
+A '''blockchain token''' is a ledger-defined representation of a unit, asset, claim or entitlement. NIST describes tokens as programmable representations of digital assets; the representation and the underlying object are distinct concepts.<ref name="NIST8301">Lesavre, L.; Varin, P.; Yaga, D. (2021). [https://nvlpubs.nist.gov/nistpubs/ir/2021/NIST.IR.8301.pdf#page=16 ''Blockchain Networks: Token Design and Management Overview'']. NISTIR 8301, sections 2 and 2.1, including section 2.1.1, definitions and classification.</ref> A token need not be a cryptocurrency. The same word also has distinct meanings in language processing and authentication.
 
-Tokens can be fungible or non-fungible, transferable or restricted, native to a ledger or implemented through smart-contract standards. Their semantics come from the protocol, code, issuer, governance, and surrounding legal or social context.
+== Classification and reference ==
+A native token is defined at the ledger's base layer, whereas an application-defined token is defined above the base protocol of an existing blockchain.<ref name="NIST8301" /> These categories describe where the token is defined. Fungibility, or interchangeability of units, is a different classification axis.<ref name="NIST8301" /> Neither classification by itself establishes what an external object represents or who has rights over it.
 
-A token record can represent a claim on something outside the blockchain, but the ledger cannot by itself guarantee that the external asset exists, remains redeemable, or has the represented legal status.
+A non-fungible token can be a distinct data record associated with a physical or virtual asset.<ref name="NISTNFT">NIST Computer Security Resource Center. [https://csrc.nist.gov/glossary/term/non_fungible_token ''Non-fungible token'']. Glossary definition.</ref> In its 2024 report, the US Copyright Office and US Patent and Trademark Office distinguish ownership of a token from copyright interests in an associated work.<ref name="USCO2024">United States Copyright Office and United States Patent and Trademark Office (2024). [https://www.copyright.gov/policy/nft-study/Joint-USPTO-USCO-Report-on-NFTs-and-Intellectual-Property.pdf#page=33 ''Non-Fungible Tokens and Intellectual Property'']. Section 4, printed p. 23, conceptual distinction.</ref> This is a distinction between the record and an external claim, not a determination of any particular right. A ledger record alone establishes neither the existence of the external asset nor every asserted entitlement to it.
 
-Not every blockchain token is a cryptocurrency, and the word 'token' is heavily overloaded in authentication, natural-language processing, software, and economics.
+== Worked example: fictional documentary catalogue ==
+The four invented catalogue cards illustrate independent descriptions of token records, not transactions or actual assets.
 
-== Boundaries ==
-* blockchain token ≠ cryptocurrency by definition
-* token record ≠ external asset itself
-* token ≠ authentication token / language token
+{{Token blockchain catalogue illustration|order=1|entry=A|wording=Native unit|kind=Base layer}}
+{{Token blockchain catalogue illustration|order=2|entry=B|wording=Custom layer|kind=Above base}}
+{{Token blockchain catalogue illustration|order=3|entry=C|wording=Linked object|kind=Reference}}
+{{Token blockchain catalogue illustration|order=4|entry=D|wording=Right unstated|kind=Unknown}}
+{{#cargo_query:
+ |tables=TokenBlockchainCatalogueIllustration
+ |fields=EntryLabel=Card,WordingLabel=Label,TypeLabel=Meaning
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
+
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ A["Record"] -->|classifies| B["Layer"]
+ A -->|describes| C["Unit"]
+ A -->|may refer to| D["Object"]
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' the three arrows describe possible information fields, not operations or proof of rights over the referenced object.
+
+Cards A and B identify where the representation is defined. Card C identifies a reference but does not state the layer or any legal entitlement. Card D gives no evidence about the external right. Missing information is not evidence against a particular claim.
 
 == Related concepts ==
-[[Blockchain]], [[Smart contract]], [[Cryptocurrency wallet]], [[Digital signature]], [[Attestation]], and [[Identity]] provide the representation/custody context.
+[[Blockchain]] concerns the ledger context; [[Information]] concerns what the record expresses. [[Classification]] distinguishes axes of description. [[Evidence]] bears on what the record supports, while [[Provenance]] concerns its recorded origin.
+
+== Semantic relationships ==
+* [[Related to::Blockchain]]
+* [[Related to::Information]]
+* [[Related to::Classification]]
+* [[Related to::Evidence]]
+* [[Related to::Provenance]]
+
+{{#knowledgegraph:nodes=Token (blockchain)|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Token (blockchain)]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* NIST IR 8301, ''Blockchain Networks: Token Design and Management Overview'' (2021), DOI 10.6028/NIST.IR.8301.
-* NIST CSRC glossary, “token”, blockchain definition sourced from NIST IR 8301.
-* NIST IR 8202, ''Blockchain Technology Overview'' (2018).
+<references />
 
 [[Category:Computer science]]
 [[Category:Technology]]

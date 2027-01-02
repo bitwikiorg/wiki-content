@@ -49,6 +49,26 @@ Transactions group operations into units with consistency and failure semantics.
 
 Classical ACID properties describe atomicity, consistency, isolation, and durability, but systems implement different isolation and durability guarantees.
 
+=== Example: two changes, one checkout ===
+
+Suppose a library database records whether a copy is available and keeps a separate record for each loan. A checkout puts two changes into one transaction: mark the copy as checked out and add a loan record. The all-or-nothing rule for those changes is called '''atomicity'''.<ref name="pg-transactions">PostgreSQL Global Development Group, [https://www.postgresql.org/docs/15/tutorial-transactions.html ''PostgreSQL 15 Documentation'', §3.4, “Transactions”].</ref>
+
+{| class="wikitable" style="font-size:16px;"
+|+ What remains from this checkout
+! scope="col" | Outcome
+! scope="col" | Database changes
+|-
+! scope="row" | Commits
+| Copy marked checked out; loan added
+|-
+! scope="row" | Aborts
+| Neither change remains
+|}
+
+If the loan cannot be recorded and the whole transaction aborts, the copy is not left marked as checked out by that transaction. Atomicity does not itself enforce the library's rule that a copy can have only one active loan: even a perfectly atomic transaction could record an invalid loan if nothing checks the rule. Constraints enforce rules that the database has been told to check.<ref name="pg-constraints">PostgreSQL Global Development Group, [https://www.postgresql.org/docs/15/ddl-constraints.html ''PostgreSQL 15 Documentation'', §5.4, “Constraints”].</ref>
+
+If two desks attempt to check out the same copy at once, there is a separate question: how do the concurrent transactions affect what each desk sees and what results are possible? This is a question of '''isolation''', not whether the two changes in a single checkout commit together.<ref name="pg-isolation">PostgreSQL Global Development Group, [https://www.postgresql.org/docs/15/transaction-iso.html ''PostgreSQL 15 Documentation'', §13.2, “Transaction Isolation”].</ref>
+
 == Indexes ==
 Indexes trade storage and update cost for faster access paths.
 
@@ -62,7 +82,13 @@ Distribution introduces coordination, consistency, availability, fault-tolerance
 == Related concepts ==
 [[Data structure]], [[Schema]], [[Metadata]], [[Distributed system]], and [[Consistency (logic)]] clarify database organization, representation, distribution, and the special meaning of database consistency.
 
+== Semantic relationships ==
+[[Related to::Schema| ]]
+{{#knowledgegraph:nodes=Database|properties=Related to|depth=1|width=100%|height=350px}}
+
 == References ==
+<references />
+
 * Ramakrishnan & Gehrke, ''Database Management Systems''.
 * Garcia-Molina, Ullman & Widom, database-systems texts.
 * ACM CS2023.

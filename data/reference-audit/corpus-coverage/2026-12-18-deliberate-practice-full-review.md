@@ -1,0 +1,9 @@
+# Deliberate practice: article review
+
+## Post-reset acceptance: Deliberate practice
+
+The 69-entry register includes five exact-topic entries (including a cross-post), three broader entries, four adjacent entries, 47 bounded nonmatches, nine access holds and one exclusion. Language editions were checked separately. The broader English practice article has a dedicated section, while a Chinese title resolves to intentional learning rather than the same concept. The 25 bibliography keys and 137 scoped records distinguish originals, derivative sightings, and source identities. The 10,000-hour popularization is not a threshold established by the underlying studies.
+
+The original article's violin studies and causal cautions remain unchanged. The new visual follows Shea and Morgan's original lab study: blocked practice was faster during acquisition, mixed practice was faster in the mixed-order retention test and on the study's two new tasks. Both groups took both retention orders, and the matched-order total-time comparison was not statistically significant. This is an example of a performance–retention distinction, not a test of deliberate practice, teaching quality, or violin expertise. The original article was checked from a scan independently of publisher access.
+
+The exact revision was tested in private MediaWiki on desktop and narrow screens, with and without JavaScript on the narrow screen. The study claims, readable table, citation returns, existing navigation, and typed Learning path were checked separately. Both protected pages preserve their original Mermaid diagrams, citation notes and prose; the Technical link to timing remains an authored route. Protected chart labels are preserved. At 390 px wide, the Simple diagram’s labels scale to about 5.25 px; its explanatory prose remains available. No production equivalence is claimed.

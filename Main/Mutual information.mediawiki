@@ -1,36 +1,81 @@
-'''Mutual information''' measures the statistical dependence between two random variables. In [[Information theory|information theory]], it is the amount by which observing one variable reduces uncertainty about the other, averaged over all observations. It is symmetric: the information a readout contains about a condition is numerically equal to the information the condition contains about the readout. The equality does not say which variable explains or causes the other.<ref name="mi">Yury Polyanskiy and Yihong Wu. [https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/resources/mit6_441s16_chapter_2/ ''Information Theory'', chapter 2: Information measures: Mutual information]. MIT OpenCourseWare (2016).</ref><ref name="shannon">Claude E. Shannon. [https://doi.org/10.1002/j.1538-7305.1948.tb01338.x ''A Mathematical Theory of Communication'']. ''Bell System Technical Journal'' 27, 379–423 (1948).</ref>
+'''Mutual information''' measures how much knowing one random variable reduces uncertainty about another, on average. In [[Information theory|information theory]], it is the relative entropy between the joint distribution and the product of its marginal distributions. Mutual information is symmetric: swapping the variables does not change its value. Symmetry does not establish that either variable causes the other.<ref name="mi">Yury Polyanskiy and Yihong Wu (2016), [https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/184197ca5d5418da2415d37e929860b9_MIT6_441S16_chapter_2.pdf Information measures: Mutual information], ''Information Theory'', MIT OpenCourseWare, chapter 2, §2.3, Definition 2.3 and Theorem 2.3.</ref>
 
 == Comparing dependence to independence ==
-For finite discrete variables, let p(x,y) be their joint probability and p(x)p(y) the probability that the same marginals would assign to the pair if the variables were independent. The base-2 definition is:<ref name="mi"/>
-<pre>
-I(X;Y) = Σ p(x,y) log₂[p(x,y)/(p(x)p(y))],
-</pre>
-where the sum is over pairs with positive joint probability. Pairs more common than the independence baseline contribute positively, and pairs less common contribute negatively. The total, a relative entropy of the joint distribution with respect to the product distribution, is always nonnegative. It is zero exactly when the distributions are equal, which is independence. With base-2 logarithms the unit is the bit; with natural logarithms the unit is the nat.<ref name="mi"/>
+For finite discrete variables, let p(x,y) denote their joint probability, and p(x) and p(y) their marginal probabilities. If the variables were independent while retaining the same marginals, the probability of the pair would be p(x)p(y). The base-2 definition compares these two distributions:<ref name="mi" />
 
-Equivalently, I(X;Y) = H(X) − H(X | Y), where H(X) is the prior [[Entropy|entropy]] and H(X | Y) averages the remaining entropy over the values of Y. This is an average reduction, not a guarantee that each individual outcome is informative or reduces uncertainty by the same amount.<ref name="mi"/><ref name="shannon"/>
+: I(X;Y) = Σ p(x,y) log₂[p(x,y)/(p(x)p(y))].
+
+The sum includes pairs with positive joint probability. Pairs more common than the independence baseline contribute positively, and pairs less common contribute negatively. The total is the relative entropy of the joint distribution with respect to the product of its marginals. It is nonnegative and equals zero exactly when the variables are independent. With base-2 logarithms the unit is the bit; with natural logarithms it is the nat.<ref name="mi" />
+
+An equivalent expression is I(X;Y) = H(X) − H(X | Y), where H(X) is the prior [[Entropy|entropy]] and H(X | Y) averages the remaining entropy over the possible values of Y. This is an average reduction, not a guarantee that each individual outcome conveys the same amount of information. The historical entropy and equivocation formulation appears in Shannon's 1948 paper.<ref name="mi" /><ref name="shannon">Claude E. Shannon (1948), [https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf A Mathematical Theory of Communication], ''Bell System Technical Journal'' 27:379–423 and 623–656, July and October; corrected reprint, §§6 and 12. July installment DOI 10.1002/j.1538-7305.1948.tb01338.x.</ref>
 
 == Example: measurement without a linear correlation ==
-Suppose X is equally likely to be −1, 0 or +1, and a device reports only Y = X². The report Y = 0 identifies X exactly; Y = 1 rules out zero but does not resolve the sign. Both variables are nonconstant, yet their Pearson [[Correlation|correlation]] is zero: the expected value of X is zero, and the expected value of XY = X³ is also zero. The two variables are nevertheless dependent because Y is determined by X.<ref name="mi"/>
+Suppose X is equally likely to be −1, 0 or +1, and a fictional readout reports only Y = X². The report Y = 0 identifies X exactly; Y = 1 rules out zero but does not resolve the sign. Both variables are nonconstant, yet their Pearson [[Correlation|correlation]] is zero. In particular, E[X] = 0 and E[XY] = E[X³] = 0, so the covariance is zero; each variance is positive. The variables are nevertheless dependent because Y is determined by X.
 
-The report Y takes the values 0 and 1 with probabilities 1/3 and 2/3. Because there is no remaining uncertainty about Y given X, the mutual information is just the report's entropy:<ref name="mi"/>
-<pre>
-I(X;Y) = H(Y) = −(1/3)log₂(1/3) − (2/3)log₂(2/3)
-       ≈ 0.9183 bits.
-</pre>
-The same quantity is log₂(3) − 2/3 bits when computed from uncertainty about X. The subtraction of 2/3 is the one unknown sign bit in the cases where Y = 1, weighted by their probability.<ref name="mi"/>
+The readout takes the values 0 and 1 with probabilities 1/3 and 2/3. Because H(Y | X) = 0, their mutual information equals the entropy of Y, calculated using the identity above:<ref name="mi" />
+
+: I(X;Y) = H(Y)
+: = −(1/3)log₂(1/3) − (2/3)log₂(2/3)
+: ≈ 0.9183 bits.
+
+Equivalently it is log₂(3) − 2/3 bits. Observing Y leaves one bit of uncertainty about the sign of X in the cases where Y = 1 and none in the other case. These numbers follow from the stated fictional distribution; they are not an experimental measurement.
 
 == When two observations matter together ==
-A screening rule that checks one variable at a time can miss information available from a combination. Suppose A and B are independent fair bits, and the target T is 1 when they differ and 0 when they match. Knowing A alone leaves both target values equally likely, as does knowing B alone. Knowing both determines T. So I(T;A) = I(T;B) = 0, but I(T;(A,B)) = 1 bit. Even though every pair among A, B and T is independent, the three are not jointly independent. The exclusive-OR example illustrates '''synergy''': the pair supplies information that neither observation supplies alone.<ref name="pid">Paul L. Williams and Randall D. Beer. [https://arxiv.org/abs/1004.2515 ''Nonnegative Decomposition of Multivariate Information''], section II (2010 preprint).</ref>
+Suppose A and B are independent fair bits in a classroom game, and the target T is 1 if they differ and 0 if they match. Knowing A alone leaves the target equally likely to be 0 or 1, as does knowing B alone. Knowing both determines T. Therefore I(T;A) = I(T;B) = 0, but I(T;(A,B)) = 1 bit. Every pair among A, B and T is independent, although the three are not jointly independent. This exclusive-OR example illustrates '''synergy''': the pair supplies information that neither observation supplies alone.<ref name="pid">Paul L. Williams and Randall D. Beer (2010), [https://arxiv.org/abs/1004.2515 Nonnegative Decomposition of Multivariate Information], arXiv:1004.2515, §§I–II, especially the two-source examples in §II.</ref>
 
-The mutual-information chain rule separates what the first observation tells us from what the second adds:
-<pre>
-I(T;(A,B)) = I(T;A) + I(T;B | A)
-I(T;B | A) = H(T | A) − H(T | A,B)
-</pre>
-The conditional term is one bit in this example. For a contrasting case, let T be a fair bit and both readouts be exact copies of T. Each readout supplies one bit on its own, but together they still supply just one bit: after seeing A, B adds nothing. This is '''redundancy'''. Conditional mutual information measures the increment after an observation is known; it should not in general be read as a separate measure of synergy.<ref name="mi"/><ref name="pid"/>
+The mutual-information chain rule separates the information from the first observation from the increment supplied by the second:<ref name="conditional">Polyanskiy and Wu (2016), ''Information Theory'', [https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/184197ca5d5418da2415d37e929860b9_MIT6_441S16_chapter_2.pdf chapter 2], §2.4, Definition 2.4 and conditional mutual information properties.</ref>
+
+: I(T;(A,B)) = I(T;A) + I(T;B | A)
+: I(T;B | A) = H(T | A) − H(T | A,B)
+
+In the game the conditional term is one bit. For a contrasting case, let T be a fair bit and let both readouts be exact copies of T. Each readout supplies one bit on its own, but together they still supply just one bit: after seeing A, B supplies no new information. This is '''redundancy'''. Conditional mutual information measures the increment after an observation is known; it is not in general a separate measure of synergy. The examples distinguish these phenomena without adopting any one decomposition as a universal definition.<ref name="conditional" /><ref name="pid" />
+
+== A positive estimate does not establish dependence ==
+The plug-in estimator substitutes observed sample frequencies into the mutual-information formula. Consider two independent draws of pairs of fair bits, with the two bits also independent within each pair. Four different pairs are possible on each draw, so there are 16 equally likely ordered two-pair samples. If the observations are (0,0) and (1,1), the estimate is one bit; exchanging the order gives the same result. The observations (0,1) and (1,0) also yield one bit in either order. In each of these four cases both coordinates change and the sample exhibits a perfect match or mismatch. For the other samples, at least one coordinate is constant, so its empirical entropy is zero and the estimate is zero.
+
+{{Mutual information sample case|order=1|case=Same pair|count=4|bits=0}}
+{{Mutual information sample case|order=2|case=One coordinate changes|count=8|bits=0}}
+{{Mutual information sample case|order=3|case=Both coordinates change|count=4|bits=1}}
+
+{{#cargo_query:
+ |tables=MutualInformationSampleCases
+ |fields=SampleCase=Sample case,Multiplicity=Ordered samples,EstimatedBits=Estimated bits
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No sample cases recorded.
+}}
+
+{{#mermaid:
+graph TD
+ A[Two sampled pairs] -->|12 of 16| B[Estimate 0 bits]
+ A -->|4 of 16| C[Estimate 1 bit]
+}}
+
+'''Reading the diagram:''' If at least one coordinate is constant across the two observed pairs, the estimate is zero; if both coordinates change, it is one bit. These cases account for 12 of 16 and 4 of 16 ordered samples, respectively. The expected estimate is (12/16) × 0 + (4/16) × 1 = 1/4 bit, although the true mutual information is zero.
+
+The example is an exact calculation for this particular two-draw model, not a general correction formula. Finite observations can yield misleading estimates, especially when many possible outcomes must be represented by few observations. Paninski's study of entropy and mutual-information estimation examines bias and limitations of empirical estimates.<ref name="paninski">Liam Paninski (2003), [https://www.cns.nyu.edu/pub/lcv/paninski-infoEst-2003.pdf Estimation of Entropy and Mutual Information], ''Neural Computation'' 15(6):1191–1253, abstract and §3, p.1197.</ref> Interpret an empirical estimate alongside the number of observations, the grouping of values and its uncertainty, rather than treating it as the population value.
 
 == Interpretation ==
-Mutual information belongs to a joint probability model: changing the distribution of inputs or noise may change it even when the instrument itself is unchanged. It detects dependencies that a linear correlation statistic can miss, but it does not identify causal direction, whether a message is true, or whether it answers a specific question. An information value calculated from observed frequencies is an estimate of the model quantity, not the value for every possible population.<ref name="mi"/><ref name="shannon"/>
+Mutual information belongs to a joint probability distribution. Changing the distribution of inputs or observations may change it even if the readout rule is unchanged. It detects dependencies that linear correlation can miss, but it does not identify causal direction or establish a statement's truth or relevance. A further property distinguishes statistical processing from the creation of new information: in a Markov chain X → Y → Z the [[Data-processing inequality]] bounds I(X;Z) by I(X;Y) when the stated conditional-independence structure holds.<ref name="dpi">Polyanskiy and Wu (2016), ''Information Theory'', [https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/184197ca5d5418da2415d37e929860b9_MIT6_441S16_chapter_2.pdf chapter 2], §2.4, Theorem 2.5.</ref>
+
+== Related knowledge objects ==
+Entropy and mutual information describe different aspects of uncertainty; the data-processing inequality constrains mutual information under a stated conditional-independence model.
+
+* [[Related to::Data-processing inequality]]
+* [[Related to::Entropy]]
+
+{{#knowledgegraph:nodes=Mutual information|properties=Related to|depth=1|width=100%|height=350px}}
+
+{{#ask:
+ [[Related to::Mutual information]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relations recorded.''
+}}
 
 == See also ==
 * [[Data-processing inequality]]

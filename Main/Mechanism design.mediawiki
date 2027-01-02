@@ -1,36 +1,68 @@
-{{Source status|status=Wave 10 compiled article|note=Public concept compiled from the Wave 10 decisions/incentives/collective-systems context.}}
 {{Knowledge object
  |title=Mechanism design
  |entity_type=Concept
  |domain=Mathematics, Systems science
  |status=Established
- |provenance=V2 public corpus; Wave 10 compiled context
+ |provenance=Royal Swedish Academy of Sciences (2007); Vickrey (1961)
 }}
 {{Reading depth|base=Mechanism design|current=Core}}
 
 = Mechanism design =
 
 == Overview ==
-'''Mechanism design''' studies how rules or institutions can be constructed so that strategic participants produce desired outcomes under stated informational and incentive constraints.
+'''Mechanism design''' asks which rules can lead strategically acting participants toward a stated outcome when the designer does not know everything they know. Whereas [[Related to::Game theory|game theory]] often starts with given rules and asks how people might act, mechanism design starts with an objective and asks which rules might achieve it. A mechanism specifies possible messages or actions and how they determine outcomes, including any payments. In a direct mechanism, participants report their private information. Whether reporting it truthfully is optimal depends on the rules and the solution concept.<ref name="prize">Royal Swedish Academy of Sciences, [https://www.nobelprize.org/uploads/2018/06/advanced-economicsciences2007.pdf#page=5 ''Mechanism Design Theory: Scientific Background on the Sveriges Riksbank Prize in Economic Sciences in Memory of Alfred Nobel 2007''], §§2.1–2.2.</ref>
 
-Where ordinary game theory often starts with a game and analyzes behavior, mechanism design starts with an objective or allocation problem and asks what rules can induce suitable strategic behavior.
+{{#mermaid:
+flowchart TD
+ A["Choose an objective"]
+ A --> B["Specify allowed reports"]
+ B --> C["Set the outcome rule"]
+ C --> D["Check incentives"]
+}}
+'''Reading the diagram:''' Begin with an objective, define what each participant may report, then define what happens for each combination of reports. Test whether a participant would gain by changing their report. The rule alone does not establish that the objective is achieved.
 
-A mechanism specifies what participants can report or do, how those messages map to outcomes, and often how payments or other consequences are assigned. Incentive compatibility asks whether truthful or intended behavior is optimal under the mechanism.
+== Worked example: one fictional classroom prize ==
+In a sealed-bid second-price auction, the highest report wins and the winner pays the highest report from someone else. The example assumes that losers pay nothing, there is no reserve price, and a tie is decided by a fixed priority independent of the reports. The only payoff is the prize's private value minus the payment if the participant wins, or zero otherwise. In particular, someone else's outcome has no direct effect on this payoff. The rule and its incentive logic go back to Vickrey's analysis of auctions.<ref name="vickrey">William Vickrey (1961), [https://jmvidal.cse.sc.edu/library/vickrey61a.pdf#page=14 “Counterspeculation, Auctions, and Competitive Sealed Tenders”], ''Journal of Finance'' 16(1):8–37, §III, pp. 20–21; [https://doi.org/10.1111/j.1540-6261.1961.tb02789.x DOI].</ref>
 
-Mechanism design cannot remove tradeoffs. Feasibility, efficiency, information, participation, budget balance, strategic manipulation, and distributional objectives can conflict.
+One student's private value is 7 fictional tokens. The largest other report is either 5 or 9. The table compares what happens when the student reports 4, 7 or 10. Reports and net payoffs are in tokens.
 
-== Boundaries ==
-* mechanism design ≠ generic product design
-* mechanism design ≠ assuming truthful behavior
-* incentive compatibility ≠ fairness or optimality on every criterion
+{{Mechanism design classroom payoff row|order=1|rival=5|report=4|outcome=Loses|payoff=0}}
+{{Mechanism design classroom payoff row|order=2|rival=5|report=7|outcome=Wins|payoff=2}}
+{{Mechanism design classroom payoff row|order=3|rival=5|report=10|outcome=Wins|payoff=2}}
+{{Mechanism design classroom payoff row|order=4|rival=9|report=4|outcome=Loses|payoff=0}}
+{{Mechanism design classroom payoff row|order=5|rival=9|report=7|outcome=Loses|payoff=0}}
+{{Mechanism design classroom payoff row|order=6|rival=9|report=10|outcome=Wins|payoff=-2}}
+{{#cargo_query:tables=Mechanism_Design_Classroom_Payoff
+ |fields=CaseOrder=Case,RivalReport=Highest other report,OwnReport=Own report,OutcomeText=Outcome,NetPayoff=Net payoff
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+}}
+
+The six rows illustrate the comparison, not a proof for all reports. Fix the highest other report ''h'' and call the student's true value ''v''. If ''h'' is below ''v'', winning yields ''v'' − ''h'' greater than zero, and reporting ''v'' wins. If ''h'' is above ''v'', losing avoids a negative payoff, and reporting ''v'' loses. If ''h'' equals ''v'', winning and losing both yield zero, whatever the fixed priority decides. The truthful report therefore does at least as well as any alternative against each fixed set of other reports. This is '''weak''' dominance: reports that result in the same allocation can tie in payoff, as the first three rows show. The argument compares outcomes at each fixed ''h'' and does not require statistically independent values. It does require the stated private-value and payment model.<ref name="vickrey" />
+
+== Which property did the rule establish? ==
+Dominant-strategy incentive compatibility asks whether truth-telling is optimal for every fixed set of other reports; a Bayesian incentive condition instead compares expected payoffs under specified beliefs and behavior. Do not treat a result under one condition as a result under the other.<ref name="prize" /> In the toy auction, establishing an incentive does not establish fairness, participation, a unique equilibrium, or maximum revenue. Different design goals can conflict. See the [[Mechanism design/Technical#Modeling_cautions|technical modeling cautions]] for the inequality and its scope.
 
 == Related concepts ==
-[[Game theory]], [[Incentive]], [[Utility (decision theory)]], [[Principal–agent problem]], [[Governance]], and [[Collective action]] provide the institutional context.
+[[Incentive]], [[Utility (decision theory)]], [[Principal–agent problem]], [[Governance]], and [[Collective action]] provide institutional context. Mechanism design is not generic product design, and its models do not assume that people are truthful independently of the rules.
+
+== Knowledge graph ==
+{{#knowledgegraph:nodes=Mechanism design|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+{{#ask:
+ [[Related to::Mechanism design]]
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic links are recorded in this index.''
+}}
 
 == References ==
-* The Royal Swedish Academy of Sciences, 2007 Prize in Economic Sciences materials on mechanism design theory.
-* Leonid Hurwicz, Eric Maskin & Roger Myerson, foundational mechanism-design and implementation literature.
-* Roger B. Myerson, “Optimal Auction Design” (1981).
+<references />
+
+* Roger B. Myerson (1981), [https://doi.org/10.1287/moor.6.1.58 “Optimal Auction Design”], ''Mathematics of Operations Research'' 6(1):58–73. Further reading on Bayesian incentive compatibility and auction design.
 
 [[Category:Mathematics]]
 [[Category:Systems science]]

@@ -1,0 +1,19 @@
+{{Reading depth|base=System identification}}
+
+== Identifiability depends on the experiment and parameterization ==
+For a simple noiseless two-stage model <math>z=au,\ y=bz</math> with positive unknown gains, observing only <math>(u,y)</math> identifies the product <math>ab</math> provided at least one input is nonzero. It cannot distinguish <math>(a,b)</math> from <math>(ca,b/c)</math> for any <math>c>0</math>. If the experiment also observes <math>z</math> at a nonzero input, it can distinguish the gains through <math>a=z/u</math> and <math>b=y/z</math>. An optimizer that returns one pair for the original data has not resolved the ambiguity.<ref>Richard Bellman and Karl Johan Åström (1970), [https://doi.org/10.1016/0025-5564(70)90132-X ''On Structural Identifiability''], ''Mathematical Biosciences'' 7:329–339.</ref>
+
+{{#mermaid:graph TD;
+ A[Choose inputs and measured outputs] --> B[Choose model family and objective];
+ B --> C[Fit model to the estimation record];
+ C --> D[Test on separate informative records];
+ D --> E[State prediction scope and unresolved parameters];
+}}
+
+'''Reading the diagram:''' the experiment, model family and validation records each constrain what can be learned.
+
+== Validate what the model is intended to predict ==
+More data under one routine input can fail to resolve a parameter that matters only under another input. Compare predictions against records that vary the features relevant to the intended use. If parameters are structurally identifiable but predictions change little as one of them varies, a fit can still have high uncertainty in that parameter. Keep evidence of predictive performance separate from a claim that the internal mechanism has been identified.<ref>Lennart Ljung, [https://www.fceia.unr.edu.ar/isis/ljungtlk.pdf ''From Data to Model: A Guided Tour of System Identification''], model choice, estimation, and validation.</ref>
+
+== References ==
+<references />

@@ -1,6 +1,8 @@
 {{Source status|status=Technical depth derivative|note=Advanced metrology and philosophy-of-measurement surface of [[Measurement]].}}
-{{Reading depth|base=Measurement|current=Technical}}
+{{Reading depth|base=Measurement}}
 = Measurement — Technical =
+
+'''Measurement science''' distinguishes the quantity to be measured, the observations used, and the result assigned by a model. The same displayed reading can warrant different conclusions when the measurand, calibration or conditions differ.
 
 == Measurement model ==
 A measurement result can be modeled through a relation:
@@ -11,9 +13,7 @@ Y = f(X1, X2, ..., Xn)
 
 where <code>Y</code> is the measurand/output quantity and <code>Xi</code> are input quantities.
 
-Each input has an estimate and uncertainty distribution.
-
-Uncertainty in Y follows from the model and input uncertainties.
+A reported result needs estimates of the relevant inputs and an evaluation of their uncertainties and dependencies. A probability distribution for every input is not necessary for a first-order calculation, but a distributional propagation method requires a justified joint model of the inputs.<ref name="gum">Joint Committee for Guides in Metrology, [https://www.iso.org/sites/JCGM/GUM/JCGM100/C045315e-html/C045315e_FILES/MAIN_C045315e/05_e.html <i>Guide to the Expression of Uncertainty in Measurement</i>, JCGM 100:2008], §5.2, correlated input quantities.</ref>
 
 == Traceability ==
 Metrological traceability is a property of a measurement result whereby the result can be related to a reference through a documented unbroken chain of calibrations, each contributing to uncertainty.
@@ -22,21 +22,21 @@ Traceability is not simply having an instrument certificate; the full chain and 
 
 The provider of a result is responsible for establishing its traceability. Users assess whether the evidence and uncertainty meet their application’s requirements. Document the specified reference, applicable timing and conditions, calibration links, and uncertainty evaluation. Traceability to the same reference does not imply identical uncertainty or prove that a result is fit for use.<ref>National Institute of Standards and Technology. [https://www.nist.gov/calibrations/traceability ''NIST Policy on Metrological Traceability''].</ref>
 
+{{#mermaid:classDiagram
+class LengthReference
+class TemperatureReference
+class LengthInput
+class TemperatureInput
+class LengthResult
+LengthReference --> LengthInput : supports gauge calibration
+TemperatureReference --> TemperatureInput : supports thermometer calibration
+LengthInput --> LengthResult : used in length model
+TemperatureInput --> LengthResult : used to correct thermal expansion
+}}
+''Illustrative calibration branches. The arrows show what enters a temperature-corrected length result, not a claim that all inputs are independent.''
+
 == Calibration ==
-Calibration establishes relations of the form:
-
-<pre>
-reference quantity value ↔ indication
-</pre>
-
-possibly with associated uncertainties.
-
-The resulting calibration function can later transform indications into measured values.
-
-Calibration should be distinguished from:
-* adjustment;
-* verification;
-* validation.
+The VIM distinguishes two steps: establish the relation between reference values (and their uncertainties) and indications (and their uncertainties); then use that relation to obtain a measurement result from an indication.<ref>Joint Committee for Guides in Metrology, [https://jcgm.bipm.org/vim/en/2.39.html <i>International Vocabulary of Metrology</i>, §2.39: calibration].</ref> A model of scale error and one of additive offset may agree at a single calibration point but disagree elsewhere. [[Measurement#One reference can hide a scale error|The canonical gauge example]] gives the numerical comparison. Calibration need not adjust the instrument and does not by itself verify a tolerance or validate an intended use.
 
 == Type A and Type B evaluation ==
 Traditional GUM terminology distinguishes uncertainty evaluation by method:
@@ -45,16 +45,16 @@ Traditional GUM terminology distinguishes uncertainty evaluation by method:
 
 '''Type B''' — evaluation using other information, such as calibration certificates, specifications, previous measurements, or scientific judgment.
 
-The distinction concerns evaluation method, not two fundamentally different ontological kinds of uncertainty.
+The distinction concerns evaluation method. A Type B evaluation can include information about a random effect, and a systematic-effect correction can carry uncertainty regardless of how its uncertainty was evaluated.<ref>National Institute of Standards and Technology, [https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-2-classification-components-uncertainty <i>NIST Technical Note 1297</i>, §2: Classification of Components of Uncertainty].</ref>
 
 == Propagation ==
 For approximately linear models, standard uncertainties can be propagated using sensitivity coefficients.
 
-For nonlinear or non-Gaussian cases, Monte Carlo propagation can represent output distributions more faithfully.
+A Monte Carlo evaluation samples the modeled inputs jointly when they are dependent, then evaluates the model for each draw. It can represent non-Gaussian or nonlinear output behavior that a linearized uncertainty does not summarize, but it cannot recover effects absent from the model.<ref>Joint Committee for Guides in Metrology, [https://doi.org/10.59161/JCGM101-2008 <i>Evaluation of measurement data — Supplement 1 to the GUM</i>, JCGM 101:2008], §§7.3–7.4, including dependent inputs.</ref>
 
 For first-order propagation, let <math>c_i=\partial f/\partial X_i</math> at the input estimates. Then
 :<math>u^2(Y)\approx\sum_i c_i^2u^2(X_i)+2\sum_{i<j}c_ic_j\,\operatorname{Cov}(X_i,X_j).</math>
-The covariance terms account for dependence among inputs. Their contribution can increase or decrease the uncertainty, depending on the signs of the sensitivities and covariances.<ref>[https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-law-propagation-uncertainty NIST Technical Note 1297, Appendix A: Law of Propagation of Uncertainty], equation A-3.</ref>
+The covariance terms account for dependence among inputs. Their contribution can increase or decrease the uncertainty, depending on the signs of the sensitivities and covariances.<ref name="gum" /><ref>[https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-law-propagation-uncertainty NIST Technical Note 1297, Appendix A: Law of Propagation of Uncertainty], equation A-3.</ref>
 
 For example, suppose two temperature readings share one additive calibration correction with standard uncertainty 0.20 °C and have independent random errors of standard uncertainty 0.10 °C each. Assume the correction is independent of the random errors and acts equally on both readings. The mean has standard uncertainty <math>\sqrt{0.20^2+0.10^2/2}=0.212</math> °C. Treating the readings as independent would give 0.158 °C and understate uncertainty: averaging does not remove an offset shared by both readings. In the difference, the common offset cancels under the stated assumptions, leaving standard uncertainty <math>\sqrt{2}\times0.10=0.141</math> °C. Calibration drift or unequal sensitivities can prevent that cancellation.
 
@@ -74,10 +74,11 @@ For constructs such as intelligence, pain, trust, or socioeconomic status, measu
 
 Precision of a numerical score cannot compensate for invalid construct representation.
 
+== Related reading ==
+* [[Measurement/Simple|Simple: from reading to result]]
+* [[Accuracy and precision/Technical|Comparing bias and dispersion]]
+* [[Propagation of uncertainty]]
+* [https://plato.stanford.edu/entries/measurement-science/ <i>Stanford Encyclopedia of Philosophy</i>: Measurement in Science]
+
 == References ==
 <references />
-
-* JCGM VIM3.
-* JCGM 100:2008, Guide to the Expression of Uncertainty in Measurement (GUM).
-* NIST TN 1297.
-* SEP — Measurement in Science.

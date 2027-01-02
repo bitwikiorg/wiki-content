@@ -9,6 +9,39 @@
 
 ''Reading depth:'' [[Electronic design automation/Simple|Simple]] · [[Electronic design automation/Technical|Technical]]
 
+== Worked example: the right bit can arrive at the wrong time ==
+Suppose three candidate implementations return the same expected bit in an ideal functional simulation. The tested values agree, but the simulation does not model when the signal changes. A separate timing analysis compares modeled arrival times against the path's requirements. A setup check asks whether the intended data can arrive early enough to be captured; a hold check asks whether a new change could arrive too soon for the captured data to remain stable during the required interval.<ref name="amd-timing">AMD, [https://docs.amd.com/r/2024.2-English/ug906-vivado-design-analysis/Timing-Path-Summary-Header-Information ''Vivado Design Suite User Guide: Design Analysis and Closure Techniques'', UG906 v2024.2, “Timing Path Summary Header Information”], Slack definitions.</ref>
+
+In the illustration below, the latest permitted arrival for setup is 2.0 ns, and the earliest permitted arrival for hold is 0.2 ns. All times share one time origin. Setup slack is 2.0 ns minus the modeled latest arrival; hold slack is the modeled earliest arrival minus 0.2 ns. A negative slack fails its check. A meets setup but fails hold, B meets both, and C fails setup but meets hold. The values are invented. Even B passes only these two checks under the stated model, not every path, physical rule, or test of a manufactured device.
+
+{{#mermaid:graph TD;
+ A["Functional test: expected bit in all three cases"] --> B["Separate analysis: when can the bit change?"];
+ B --> C["Setup: check the latest arrival"];
+ B --> D["Hold: check the earliest arrival"];
+ C --> E["A and B pass setup"];
+ D --> F["B and C pass hold"];
+}}
+''The correct bit alone does not tell us whether the setup or hold timing check passes.''
+
+{{Electronic design timing row|order=1|case=A|latest=1.8|earliest=0.1|setup=0.2|hold=-0.1}}
+{{Electronic design timing row|order=2|case=B|latest=1.8|earliest=0.3|setup=0.2|hold=0.1}}
+{{Electronic design timing row|order=3|case=C|latest=2.1|earliest=0.3|setup=-0.1|hold=0.1}}
+{{#cargo_query:tables=Electronic_Design_Timing
+|fields=CaseLabel=Candidate,LatestArrival=Latest arrival (ns),EarliestArrival=Earliest arrival (ns),SetupSlack=Setup slack (ns),HoldSlack=Hold slack (ns)
+|where=_pageName='Electronic design automation'
+|order by=CaseOrder ASC
+|limit=3
+|format=table
+}}
+
+== Knowledge graph ==
+EDA supports [[Related to::Integrated circuit|integrated circuit]] design and mapping to a [[Related to::Field-programmable gate array|field-programmable gate array]]. [[Related to::Wafer testing|Wafer testing]] concerns fabricated devices and supplies evidence a simulated check does not.
+
+{{#knowledgegraph:nodes=Electronic design automation|properties=Related to|depth=1|width=100%|height=350px}}
+
+== References ==
+<references />
+
 [[Category:Electronics]]
 [[Category:Engineering]]
 [[Category:Computer science]]

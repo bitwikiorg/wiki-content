@@ -11,26 +11,80 @@
 = Smart contract =
 
 == Overview ==
-'''Smart contract''' is program code and persistent state deployed to a distributed ledger or blockchain and executed according to that system's transaction and consensus rules.
+A '''smart contract''' is a term for software associated with the formal representation and automated performance of specified relationships or conditions. In the blockchain context, it denotes a program together with associated data, with computational results recorded in the shared digital ledger.<ref name="nist-gloss">National Institute of Standards and Technology (NIST), CSRC glossary, [https://csrc.nist.gov/glossary/term/Smart_contract “Smart contract,”] definition derived from NISTIR 8202, conceptual terminology only.</ref> The term does not by itself establish the existence of a legal contract, the accuracy of information, or the outcome of an actual event.
 
-Smart contracts can implement asset transfers, exchanges, lending, governance rules, registries, games, and other state transitions. Their outputs are validated by the network rather than by a single application server.
+Nick Szabo's 1997 article discusses formalizing relationships through networked computer systems, distinguishing this idea from arrangements documented through written terms and static forms.<ref name="szabo">Szabo, N. (1997), [https://firstmonday.org/ojs/index.php/fm/article/view/548 “Formalizing and Securing Relationships on Public Networks,”] ''First Monday'' 2(9), 1 September, DOI 10.5210/fm.v2i9.548, opening of original author abstract.</ref> This is a historical formulation of the idea, not an assertion that all subsequent uses of the term have the same technical or legal meaning.
 
-The term 'contract' is historical and can be misleading: a smart contract is not necessarily a legally enforceable contract, and code execution does not resolve all questions of legal interpretation or external facts.
+== Description, computation and records ==
+The NIST glossary distinguishes program functions and associated state information, and describes computational results being recorded on a ledger.<ref name="nist-gloss" /> A representation of a condition, the actual [[Computation|computation]] associated with it, and a record of a result are distinct objects of description.
 
-Smart contracts have limited direct knowledge of the external world. Systems that depend on off-chain facts often rely on oracles, attestations, or trusted/cryptographically verifiable data sources.
+NIST's 2018 report characterizes a blockchain as a shared distributed digital ledger.<ref name="nist-report">Yaga, D., Mell, P., Roby, N. and Scarfone, K. (2018), [https://csrc.nist.gov/pubs/ir/8202/final ''Blockchain Technology Overview''], NISTIR 8202, October, DOI 10.6028/NIST.IR.8202, publication-page abstract only.</ref> The glossary draws its definition from this report, so the two references are related manifestations rather than independent corroboration of the same definition.
 
-== Boundaries ==
-* smart contract ≠ legal contract by definition
-* smart contract ≠ automatically autonomous or secure
-* on-chain execution ≠ knowledge of external facts
+A program description is not a record of an actual computation. A recorded result is not by itself proof of an external event. These distinctions separate representations from the processes and states they purport to describe. They do not specify a method of implementing a program or a system.
 
-== Related concepts ==
-[[Blockchain]], [[Consensus mechanism]], [[Program (computing)]], [[Oracle (blockchain)]], [[Attestation]], and [[Computer security]] define the execution boundary.
+== Distinction from a legal agreement ==
+The Law Commission's 2021 project in England and Wales distinguishes a general use of smart contract for automatically operating software from its narrower subject of smart legal contracts, in which software is associated with obligations of a legally binding agreement.<ref name="lawcomm">Law Commission of England and Wales, [https://lawcom.gov.uk/project/smart-contracts/ ''Smart contracts''], public project description, advice dated 25 November 2021; terminology and scope of inquiry, not its legal conclusions.</ref> Not every use of the software term is a claim about a legal agreement.
+
+The 2025 United Nations publication of the UNCITRAL Model Law on Automated Contracting and its Guide to Enactment includes distinct topics concerning the recognition of automated contracting, the use of computer code and dynamic information, and the attribution of automated actions.<ref name="uncitral">United Nations Commission on International Trade Law (2025), [https://uncitral.un.org/sites/default/files/2424674e-mlautomatedcontracting-rev1-ebook.pdf#page=13 ''UNCITRAL Model Law on Automated Contracting with Guide to Enactment''], 2025 publication of the 2024 instrument, cover and table of contents, identity and scope only.</ref> Its existence illustrates the distinction between software and legal questions about automated activities. A model-law instrument is not a statement that a particular agreement exists or is legally effective in a jurisdiction. This is a conceptual distinction rather than an interpretation of any legal rule.
+
+== Worked example: fictional museum documentation ==
+Consider four invented documents referring to one fictional museum exhibit, X. They contain stipulated text fields and have different documentary roles. None is an executable program, a legal agreement or a record of an actual event.
+
+{{Smart contract museum catalogue illustration|order=1|record=A|role=Condition|evidence=Reviewed|limit=X}}
+{{Smart contract museum catalogue illustration|order=2|record=B|role=Observation|evidence=Reviewed|limit=X}}
+{{Smart contract museum catalogue illustration|order=3|record=C|role=Status|evidence=Ready|limit=X}}
+{{Smart contract museum catalogue illustration|order=4|record=D|role=Plan|evidence=Exhibit plan|limit=X}}
+{{#cargo_query:
+ |tables=SmartContractMuseumCatalogueIllustration
+ |fields=RecordLabel=ID,RoleLabel=Role,EvidenceLabel=Text,LimitLabel=Exhibit
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
+
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart LR
+ A["Exhibit X"] -->|A| B["Condition"]
+ A -->|B| C["Observation"]
+ A -->|C| D["Status"]
+ A -->|D| E["Plan"]
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' the arrows denote documentary relationships between one stipulated exhibit and four document roles. The arrow labels identify documents, not actions or an executable sequence.
+
+There are four distinct document identifiers, four distinct roles, three distinct text strings and one referenced exhibit. The label “Reviewed” occurs in both the condition description and the observation report. The string is the same, but its documentary role differs. A statement of a condition, a report that it holds and a status label are not interchangeable claims.
+
+The presence of the word “Ready” in a status document does not establish that a program determined the status, that an actual event occurred, or that a legal commitment exists. None of these outcomes is established by the four fictional documents.
+
+== Knowledge representation and provenance ==
+A representation of information may be accompanied by [[Metadata|metadata]] that identifies its role and context. [[Knowledge representation|Knowledge representation]] distinguishes what is represented from the notation used to express it.
+
+The W3C PROV data model describes [[Provenance|provenance]] in terms of the entities, activities and agents involved in producing records or other things, which can inform assessments of their reliability.<ref name="prov">W3C (2013), [https://www.w3.org/TR/prov-dm/ ''PROV-DM: The PROV Data Model''], Recommendation, 30 April, abstract, documentary provenance concept only.</ref> Provenance is distinct from [[Verification|verification]] of the represented claim; identifying a record's origin does not automatically establish its truth.
+
+A [[Scientific model|scientific model]] and a software specification each have a representational scope. Evidence about whether a particular computation occurred, or whether information corresponds to an actual event, is distinct from descriptions of what is supposed to happen. The fictional documentation provides no empirical [[Evidence|evidence]] of a smart contract's operation, legal effect or correctness.
+
+== Semantic relationships ==
+* [[Related to::Computation]]
+* [[Related to::Metadata]]
+* [[Related to::Provenance]]
+* [[Related to::Verification]]
+* [[Related to::Knowledge representation]]
+
+{{#knowledgegraph:nodes=Smart contract|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Smart contract]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* NIST CSRC glossary, “Smart contract”, derived from NIST IR 8202.
-* NIST IR 8202, ''Blockchain Technology Overview'' (2018).
-* Ethereum.org, “Introduction to smart contracts”, current technical documentation, as one implementation family.
+<references />
 
 [[Category:Computer science]]
 [[Category:Technology]]

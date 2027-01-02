@@ -7,7 +7,7 @@ In an isotropic material, the vector law is
 
 where '''q''' is the conductive heat flux (W/m²), ''T'' is temperature, and ''k'' is thermal conductivity (W/(m·K)). The gradient ∇''T'' is measured in K/m. The minus sign makes the flux oppose the temperature gradient when ''k'' is positive. A flux is a rate per unit area; the heat-transfer rate through a surface is obtained by integrating the component of the flux normal to that surface.<ref name="fourier" />
 
-In an anisotropic material, a conductivity tensor replaces the scalar ''k''. Its entries relate each flux component to the components of the temperature gradient. The flux need not be parallel to −∇''T'' for a general gradient; in principal directions the conductivity tensor of a symmetric material response becomes diagonal.<ref name="onsager">Lars Onsager, [https://journals.aps.org/pr/abstract/10.1103/PhysRev.37.405 ''Reciprocal Relations in Irreversible Processes. I.''], ''Physical Review'' 37, 405–426 (1931), doi:10.1103/PhysRev.37.405. Includes heat conduction in an anisotropic medium.</ref>
+In an anisotropic material, a conductivity tensor replaces the scalar ''k''. Its entries relate each flux component to the components of the temperature gradient, so the flux need not be parallel to −∇''T''.<ref name="beretta">Gian Paolo Beretta (2024), [https://ocw.mit.edu/courses/2-43-advanced-thermodynamics-spring-2024/mit2_43_s24_lec21.pdf#page=17 ''Advanced Thermodynamics''], MIT OpenCourseWare 2.43, lecture 21, slides 21.17–21.19.</ref> For a symmetric conductivity tensor, the principal directions can be chosen as orthogonal axes; in those coordinates the tensor is diagonal.<ref name="doitpoms">University of Cambridge, DoITPoMS, [https://www.doitpoms.ac.uk/tlplib/anisotropy/printall.php ''Introduction to Anisotropy''], “Mechanical analogy of anisotropic response” and “Anisotropic thermal conductivity.”</ref>
 
 == Worked example: a steady plane slab ==
 Take an illustrative slab 0.050 m thick with constant ''k'' = 2.0 W/(m·K). Its faces are maintained at 320 K and 300 K. Assume steady, one-dimensional conduction, no internal heat generation, and negligible edge losses. The temperature varies linearly; with ''x'' pointing from the warmer face to the cooler one,
@@ -17,13 +17,43 @@ Take an illustrative slab 0.050 m thick with constant ''k'' = 2.0 W/(m·K). Its 
 
 Across a face of area 0.15 m², the heat-transfer rate is 120 W toward the cooler face. This numerical result assumes a linear temperature profile; Fourier's law itself does not require one.<ref name="fourier" />
 
+=== What changes the flux, and what changes the rate? ===
+
+In the same ideal model, halving the cross-sectional area while keeping the same material and temperature gradient leaves the local flux at 800 W/m², but halves the heat-transfer rate to 60 W. If the modeled slab instead has a uniform temperature, the temperature gradient and conductive flux are zero, regardless of the area. These cases use a surface perpendicular to the flux, so multiplying by its area gives the rate.
+
+{{#mermaid:graph TD;
+ A["Temperature gradient and conductivity"] --> B["Local conductive flux"];
+ B --> C["Same gradient and material keep the same flux"];
+ B --> D["Use the flux normal to the face"];
+ D --> E["Multiply by area if flux is uniform"];
+ E --> F["Heat transfer rate"];
+}}
+
+Flux is a rate per unit area, not the total rate. Reversing the coordinate axis in the original example changes the gradient to +400 K/m and the flux component to −800 W/m², but heat still flows toward the original cooler face. The table keeps the original axis direction and reports positive flux and rate toward that side.
+
+{{Fourier flux row|order=1|case=Original slab|gradient=-400|area=0.150|flux=800|rate=120}}
+{{Fourier flux row|order=2|case=Half the face area|gradient=-400|area=0.075|flux=800|rate=60}}
+{{Fourier flux row|order=3|case=Uniform temperature|gradient=0|area=0.150|flux=0|rate=0}}
+
+{{#cargo_query:tables=Fourier_Conduction_Examples
+|fields=CaseLabel=Case,GradientKm=Gradient (K/m),AreaM2=Area (m²),FluxWm2=Flux (W/m²),RateW=Rate (W)
+|where=_pageID={{PAGEID}}
+|order by=CaseOrder ASC
+|limit=3
+|format=table
+}}
+
 == Relation to energy conservation ==
-The law gives the local flux for a known temperature field; it does not on its own give the temperature field or its change over time. Combining it with local [[Energy|energy]] conservation and a relation for stored thermal energy yields a heat equation under additional assumptions. [[Thermal diffusivity]] then describes a rate of spatial temperature smoothing, rather than the flux produced by a given gradient.<ref name="fourier" />
+The law gives the local flux for a known temperature field; it does not on its own give the temperature field or its change over time. Combining it with local [[Related to::Energy|energy]] conservation and a relation for stored thermal energy yields a heat equation under additional assumptions. [[Related to::Thermal diffusivity]] then describes a rate of spatial temperature smoothing, rather than the flux produced by a given gradient.<ref name="fourier" />
 
-The conductive flux is separate from energy carried by bulk fluid motion or thermal radiation. At an interface with appreciable thermal contact resistance, a macroscopic temperature jump may require a separate interface law instead of applying one bulk gradient across the interface.<ref>S. P. Carfagno (1967). [https://ntrs.nasa.gov/citations/19680007429 ''Review of literature on thermal contact conductance in a vacuum'']. NASA-CR-61556, §3.1.</ref>
+In a steady slab with no heat generated inside, the one-dimensional flux is the same at each cross-section. With an internal source, that need not hold: even at steady state the outgoing and incoming fluxes can differ, balancing the heat generated within the slab.<ref>MIT OpenCourseWare, [https://ocw.mit.edu/courses/2-051-introduction-to-heat-transfer-fall-2015/2013cba86d06ea09582d9e4d7558f514_MIT2_051F15_EqnSheet_Q1.pdf#page=1 ''Introduction to Heat Transfer: Quiz 1 Equation Sheet''], 2.051, p. 1, steady-state heat equation with energy generation.</ref>
 
-== See also ==
-* [[Thermodynamics]]
+The conductive flux is separate from energy carried by bulk fluid motion or thermal radiation. Thermal contact resistance can be modeled separately from conduction in the bulk material on either side. In a linear interface model the flux across the contact is proportional to the temperature difference between its two sides, rather than to a bulk gradient evaluated through the interface.<ref name="mit-interface">Gang Chen, [https://ocw.mit.edu/courses/2-57-nano-to-macro-transport-processes-spring-2012/2e4ecaa5cf55f03bcefbc8ccce79aed6_MIT2_57S12_lec_notes_2004.pdf#page=102 ''Nano-to-Macro Transport Processes''], MIT OpenCourseWare 2.57, lecture 14, “Interfacial thermal conductance,” p. 101.</ref>
+
+== Knowledge graph ==
+[[Related to::Thermodynamics]] supplies energy-balance context. The [[Related to::Fourier number|Fourier number]] describes elapsed diffusion time relative to a material and length scale; it is not the local heat-flux law.
+
+{{#knowledgegraph:nodes=Fourier's law of heat conduction|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
 <references />

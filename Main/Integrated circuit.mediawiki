@@ -11,6 +11,38 @@
 
 {{:Integrated circuit/Simple}}
 
+== Worked example: what does the diagram actually show? ==
+Four fictional sensor readouts all report a measurement and show it on a display. The function list is the same. What differs is the evidence about how the electronics are assembled.
+
+* '''A: One die.''' The drawing puts both function blocks inside a boundary explicitly labeled as one die.
+* '''B: One package, two dies.''' The drawing puts one function on each of two outlined dies inside a single package.
+* '''C: One board, two packages.''' The board assembly drawing identifies two separately mounted IC packages, one for each function. It does not show how many dies are inside either package.
+* '''D: Functions only.''' The drawing names both functions but shows no physical boundaries. It does not resolve which arrangement is used.
+
+Real documents can answer different parts of the question. A package cross-section can identify a die, a multi-chip package drawing can show how distinct dies share one package, and a board assembly drawing can identify separately mounted components without showing their internal construction.<ref name="ti-physical-boundaries">Texas Instruments, [https://www.ti.com/lit/an/spraa99c/spraa99c.pdf#page=4 nFBGA package cross-section], [https://www.ti.com/lit/an/snoa287/snoa287.pdf#page=3 multi-chip package drawing], and [https://www.ti.com/lit/ug/snau067b/snau067b.pdf#page=17 board assembly placement, Fig. 6-1]. Each locator supports only its illustrated example.</ref>
+
+{{#mermaid:graph TD;
+ Q["Physical outlines?"] -->|None| U["Layout unknown"];
+ Q -->|Shown| B["Read labels"];
+ B --> D["Die"];
+ B --> P["Package"];
+ B --> C["Board"];
+}}
+
+'''Reading the diagram:''' Start with the boundaries the drawing actually labels. A board assembly drawing can show where packages sit; it need not show the dies inside them. If the diagram lists functions without marking physical boundaries, the layout remains unknown.
+
+{{Integrated circuit assembly evidence row|order=1|case=A|evidence=Both functions inside one labeled die|conclusion=One die}}
+{{Integrated circuit assembly evidence row|order=2|case=B|evidence=Two dies inside one package outline|conclusion=Two dies in one package}}
+{{Integrated circuit assembly evidence row|order=3|case=C|evidence=Two package placements on one board|conclusion=Two packages; die counts unknown}}
+{{Integrated circuit assembly evidence row|order=4|case=D|evidence=Function labels without physical outlines|conclusion=Layout unknown}}
+{{#cargo_query:tables=Integrated_Circuit_Assembly_Evidence
+ |fields=CaseLabel=Case,EvidenceLabel=Documented evidence,ConclusionLabel=What the reader can conclude
+ |where=_pageName='Integrated circuit'
+ |order by=CaseOrder ASC
+ |limit=4
+ |format=table
+}}
+
 == Semantic relationships ==
 
 [[Related to::Logic gate|logic gates]] · [[Related to::Computer architecture|computer architecture]] · [[Related to::Electric current|electric current]] · [[Related to::Energy conversion|energy conversion]]
@@ -26,6 +58,9 @@
  |limit=30
  |default=''No incoming semantic relations have yet been recorded.''
 }}
+
+== Knowledge graph ==
+{{#knowledgegraph:nodes=Integrated circuit|properties=Related to|depth=1|width=100%|height=350px}}
 
 == Reading localizations ==
 

@@ -11,23 +11,78 @@
 = Web server =
 
 == Overview ==
-A '''web server''' is software or a network service that accepts Web requests and returns HTTP responses for resources it is authorized to serve.
+A '''web server''' is software, or a service built around such software, that receives Web requests and supplies HTTP responses. In the HTTP standard a server is a program performing the response-serving role in an exchange, whereas a client initiates requests.<ref name="HTTP">R. Fielding, M. Nottingham and J. Reschke (2022), RFC 9110: HTTP Semantics. [https://www.rfc-editor.org/rfc/rfc9110.html §§3.2–3.7, 6.4.2 and 15.5.4 conceptual semantics].</ref> The term web server also commonly denotes a computer hosting the serving software; this article uses the more general software or service sense.<ref name="MDNServer">MDN Web Docs, What is a web server?. [https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_web_server Summary and Static vs. dynamic content].</ref> The service is distinct from the individual physical machine and from the content made available through it.
 
-A web server may return static representations, invoke application code, proxy requests, enforce access rules, or coordinate with databases and other services.
+== HTTP roles and resources ==
+A Web resource is something identified by a URI; its representation conveys information about its state. A resource can have alternative representations, with the selected one depending on the interaction and supported formats. The Web is an information space of such identified resources, not a particular server.<ref name="WebArch">W3C (2004), Architecture of the World Wide Web, Volume One. [https://www.w3.org/TR/webarch/ Introduction, §§3.2–3.2.2 and glossary].</ref>
 
-The term can informally refer to a host machine, but the canonical computing concept is the serving software/service role rather than a specific physical computer.
+HTTP defines how clients and servers exchange requests and responses. A response reports the status of the request and may carry a representation or other content. An origin server can issue authoritative responses for a target resource, while an intermediary can participate in an exchange on behalf of another service. Consequently, receiving a response does not necessarily identify the original source or physical storage location of its content.<ref name="HTTP"/> This distinction separates a response observed by a client from the internal arrangement of the serving service.
 
-== Boundaries ==
-* web server ≠ physical machine necessarily
-* web server ≠ website
-* server response ≠ static file necessarily
+== Static and generated content ==
+A server can deliver stored content without generating a new representation for each request. Such content serving is often called static. A dynamic serving system can instead generate or transform content using application software; the response may depend on data from a database or another service.<ref name="MDNServer"/> The distinction concerns the production of the server's response, not whether the resulting page appears interactive to a browser.
+
+The HTTP responder can also be an intermediary acting as a gateway or reverse proxy. RFC 9110 distinguishes such an intermediary from the origin server: it can receive requests in a server role while relying on other services to provide responses.<ref name="HTTP"/> Application programming interfaces are rules through which software interacts with an application, distinct from a human-facing interface.<ref name="APIGlossary">MDN Web Docs, API—Glossary. [https://developer.mozilla.org/en-US/docs/Glossary/API opening definition].</ref> Thus, a serving role is not limited to returning page documents intended for direct viewing.
+
+== Responses and evidential limits ==
+An HTTP response is a message, not inherently a static file. Appropriate responses may indicate success, an error or refusal to fulfill the request; a correctly received response does not by itself show that the requested content was supplied. Some services also apply access rules that govern whether a request is fulfilled. The HTTP standard defines a refusal status for a request understood but not fulfilled.<ref name="HTTP"/> Such a report states an outcome, not necessarily its cause. A missing response record is different from a documented refusal.
+
+== Client, host and website ==
+The browser generally performs the client role for a Web request and interprets the received information, whereas the server supplies responses. A website is a collection of linked pages and associated resources, while the hosting service is the mechanism through which a client may obtain those resources. One host can serve multiple sites, so the visible website is not itself the host computer.<ref name="Browsing">MDN Web Docs, Browsing the web. [https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Environment_setup/Browsing_the_web Website, Web server and Search engine conceptual definitions].</ref>
+
+The response observed in a browser is not a complete description of the service's software, its physical host or the source of the data. The service role and the website, origin resource and returned representation are distinct concepts.
+
+== Worked example: fictional catalogue ==
+Four invented archive cards document abstract response records. They describe no real service, network exchange, address, deployment or access rule.
+
+{{Web server catalogue illustration|order=1|entry=A|wording=Stored content recorded|kind=Static source}}
+{{Web server catalogue illustration|order=2|entry=B|wording=Generated content noted|kind=Dynamic source}}
+{{Web server catalogue illustration|order=3|entry=C|wording=Request declined|kind=Refusal status}}
+{{Web server catalogue illustration|order=4|entry=D|wording=Origin not documented|kind=Unknown source}}
+
+{{#cargo_query:
+ |tables=WebServerCatalogueIllustration
+ |fields=EntryLabel=Card,WordingLabel=Record,TypeLabel=Kind
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
+
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ A["Response"] -->|may carry| B["Stored"]
+ A -->|may hold| C["Generated"]
+ A -->|reports| D["Status"]
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' a response may contain stored or generated material, and it reports a status. These are documentary distinctions, not an implementation or sequence of network actions.
+
+Card A explicitly records stored content; Card B records generated content. Neither appearance to a client nor the existence of a response alone distinguishes the two. Card C records a declined request, so it describes an outcome rather than confirming delivery of the requested material. Card D lacks information about the origin; this does not show that the response has no origin. None of these records identifies the physical host or demonstrates the accuracy of the supplied content.
 
 == Related concepts ==
-[[World Wide Web]], [[Client-server model]], [[Hypertext Transfer Protocol]], [[Application programming interface]], [[Computer security]] provide neighboring concepts.
+[[World Wide Web]] is the broader information space of resources. [[Client-server model]] identifies communication roles. [[Hypertext Transfer Protocol]] defines the message exchange. [[Application programming interface]] concerns software-to-software interaction. [[Computer security]] concerns the protection of services and the conditions of authorized access.
+
+== Semantic relationships ==
+* [[Related to::World Wide Web]]
+* [[Related to::Client-server model]]
+* [[Related to::Hypertext Transfer Protocol]]
+* [[Related to::Application programming interface]]
+* [[Related to::Computer security]]
+
+{{#knowledgegraph:nodes=Web server|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Web server]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* IETF RFC 9110, ''HTTP Semantics'' (2022), origin-server terminology.
-* W3C, ''Architecture of the World Wide Web, Volume One'', server/agent interaction model.
+<references />
 
 [[Category:Computer science]]
 [[Category:Technology]]

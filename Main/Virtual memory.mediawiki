@@ -5,36 +5,82 @@
  |status=Established
  |provenance=Linux kernel page-table documentation; RISC-V privileged architecture; Kilburn and colleagues (1962)
 }}
+{{Reading depth|base=Virtual memory|current=Core}}
 
 = Virtual memory =
 
-'''Virtual memory''' separates the addresses a program uses from the physical locations that hold its data. The processor and [[Operating system|operating system]] use this separation to give processes distinct address spaces, enforce access permissions, share selected regions, and bring data into physical memory when needed. Virtual memory is not synonymous with swapping: a machine can use address translation and protection even if it has no swap space.<ref name="linuxconcepts">Linux kernel documentation. [https://www.kernel.org/doc/html/latest/admin-guide/mm/concepts.html “Concepts overview.”] Memory management documentation.</ref><ref name="linuxpt">Linux kernel documentation. [https://www.kernel.org/doc/html/latest/mm/page_tables.html “Page Tables.”] Memory management documentation.</ref>
+== Overview ==
+'''Virtual memory''' separates the addresses used by a program from the locations that hold its information in the computer's memory. The system relates the two address spaces through address translation. Peter J. Denning's 1970 survey defines this separation between program-generated addresses and physical storage addresses as a central characteristic of virtual memory.<ref name="Denning">Peter J. Denning (1970). [https://denninginstitute.com/pjd/PUBS/VirtMem_1970.pdf#page=1 ''Virtual Memory'']. ACM Computing Surveys 2(3), 153–189, abstract.</ref> Virtual memory is therefore an abstraction of addressing and placement, not an assertion that physical memory has unlimited capacity.
 
-== Address translation ==
+== Historical context ==
+In their 1962 paper on the Atlas computer, Kilburn and colleagues described the concept of presenting two kinds of storage to the user as one level. Their work is an early documented example of the separation between the programmer's view of storage and its physical organization.<ref name="Atlas">T. Kilburn, D. B. G. Edwards, M. J. Lanigan and F. H. Sumner (1962). [https://www.cs.princeton.edu/courses/archive/fall09/cos375/Kilburn.pdf#page=1 ''One-Level Storage System'']. IRE Transactions on Electronic Computers EC-11(2), summary, p. 223.</ref> Denning's later survey identifies paging and segmentation as two important historical approaches to virtual memory, illustrating that the broad abstraction is not synonymous with one representation.<ref name="Denning"/>
 
-In a paged system a virtual address identifies a page and a byte offset within it. A page table maps the virtual page to a physical page frame and records attributes such as read, write, and execute permissions. A memory-management unit uses that mapping to form the physical address while preserving the offset. Different processes can use the same virtual address for different frames, or deliberately map one physical frame at different virtual addresses.<ref name="linuxpt" /><ref name="riscv">RISC-V International. [https://docs.riscv.org/reference/isa/v20250508/_attachments/riscv-privileged.pdf ''The RISC-V Instruction Set Manual, Volume II: Privileged Architecture''], supervisor-level address translation and Sv39.</ref>
+== Address spaces, pages and frames ==
+A virtual address belongs to a program's view of memory; a physical address denotes a location in the machine's physical memory space. The Linux kernel documentation explains that page tables record the relationship between these two kinds of address.<ref name="Linux">Linux kernel documentation. [https://docs.kernel.org/next/mm/page_tables.html ''Page Tables''], introductory definition, conceptual mapping organization and MMU/TLB description.</ref> A memory management unit (MMU) is hardware involved in virtual-to-physical translation. The address relationship is context-dependent: separate processes can have distinct views of memory.<ref name="Loyola">Loyola University Chicago. [https://os.cs.luc.edu/kernelmm.html ''Introduction to Operating Systems: Principles and Practice: Virtual Memory''], conceptual definitions of virtual memory, pages, page faults and backing store.</ref>
 
-For example, with 4 KiB pages, virtual address <code>0x00401234</code> has virtual page number <code>0x401</code> and offset <code>0x234</code>. If the page table maps it to physical frame number <code>0xA20</code>, the frame starts at <code>0x00A20000</code> and the resulting physical address is <code>0x00A20234</code>. The mapping, not the virtual page number, determines which frame gets accessed.<ref name="riscv" />
+In a paged model, a virtual page is a fixed-size portion of the virtual address space, while a page frame is a corresponding unit of physical memory. The MIT introductory paging notes distinguish these units and the relationship between them.<ref name="MIT">Martin Rinard, Massachusetts Institute of Technology. [https://people.csail.mit.edu/rinard/teaching/osnotes/h9.html ''Operating Systems Lecture Notes: Lecture 9, Introduction to Paging''], opening page and frame definitions.</ref> A mapping relates a virtual page to a physical frame when the corresponding information is resident there. Not every possible virtual address is necessarily mapped or resident at a particular time.
 
-== Cached translations and faults ==
+In its conceptual overview, the Linux project describes demand paging as allowing needed information to occupy physical memory, while virtual memory also supports separate process views and controlled sharing of data. One physical page may correspond to more than one virtual page.<ref name="LinuxConcepts">Linux kernel documentation. [https://docs.kernel.org/admin-guide/mm/concepts.html ''Concepts overview''], Virtual Memory Primer, conceptual opening.</ref> This is a property of the mapping relationships, not a claim that separate address spaces always correspond to separate storage.
 
-A '''translation lookaside buffer''' (TLB) caches recent address translations so that routine accesses need not consult the page table repeatedly. A TLB miss means the translation is not cached; it does not necessarily mean that the page is absent. A page-table walk or a software lookup can recover a valid mapping. Because translation entries are cached, an operating system changing a mapping must follow its architecture's rules for invalidating or synchronizing cached translations.<ref name="linuxpt" /><ref name="riscv" />
+== Granularity and representation ==
+Page size depends on the architecture.<ref name="LinuxConcepts"/> The organization of page tables also depends on the supported architecture. A hierarchical representation can avoid describing large unused ranges of virtual addresses individually. The Linux documentation notes that larger mapping granularity may reduce some translation overhead while posing allocation and memory-use trade-offs.<ref name="Linux"/> These are properties of the representation and its costs, not universal benefits or prescriptions for selecting a page size.
 
-A '''page fault''' can occur when a mapping is absent or the attempted access violates its permissions. How the system responds depends on the reason. A valid demand-paged file access may cause the operating system to load or map data; the first write to a copy-on-write page may create a private copy; an unauthorized access may instead cause a signal or other process error. Neither a TLB miss nor every page fault implies a disk transfer.<ref name="linuxpt" /><ref name="linuxconcepts" />
+== Translation caches, faults and storage ==
+A translation lookaside buffer (TLB) is a cache of address translations, not itself the store of the addressed data.<ref name="Linux"/> A TLB miss is the absence of a suitable cached translation; it does not alone establish that the underlying memory reference cannot be completed. A page fault is an exception associated with a reference that cannot be completed under the current mapping or status of the page. Nonresidency is one possible cause, but not the only one.<ref name="Loyola"/>
 
-== Trade-offs and history ==
+Backing storage is the recoverable storage associated with certain virtual pages that need not currently be resident in physical memory.<ref name="Loyola"/> This is distinct from the virtual address space and from the cache of translations. Some page faults concern mappings rather than missing stored data; a fault does not by itself demonstrate that a storage transfer took place. Virtual memory is thus not equivalent to swap storage.
 
-Multilevel page tables allow unmapped ranges to consume less page-table storage. Larger pages can cover more memory with each cached translation, but are a coarser unit of allocation and protection. These trade-offs depend on the architecture and the workload.<ref name="linuxpt" /><ref name="riscv" /> An early implementation was the Atlas computer's one-level store, described in 1962, which made fast core memory and slower drum storage appear as one addressed store to programs.<ref>Tom Kilburn, D. B. G. Edwards, M. J. Lanigan, and F. H. Sumner (1962). [https://www.chilton-computing.org.uk/acl/pdfs/atlas-1-level.pdf “One-Level Storage System.”] ''IRE Transactions on Electronic Computers'', EC-11(2), pp. 223–235. DOI: 10.1109/TEC.1962.5219356.</ref>
+== Worked example: fictional library catalogue ==
+A fictional library uses the same local label X in different rooms. Four catalogue records illustrate the difference between a label and the physical record to which it refers in a stated context. No actual addresses, hardware or memory operations are represented.
+
+{{Virtual memory catalogue illustration|order=1|entry=A|wording=Room A / X|kind=Shelf red}}
+{{Virtual memory catalogue illustration|order=2|entry=B|wording=Room B / X|kind=Shelf blue}}
+{{Virtual memory catalogue illustration|order=3|entry=C|wording=Room C / X|kind=No shelf assigned}}
+{{Virtual memory catalogue illustration|order=4|entry=D|wording=Room D / X|kind=Not recorded}}
+{{#cargo_query:
+ |tables=VirtualMemoryCatalogueIllustration
+ |fields=EntryLabel=Card,WordingLabel=Record,TypeLabel=Kind
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
+
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ A["Label X"] -->|Room A| B["Shelf red"]
+ A -->|Room B| C["Shelf blue"]
+ A -->|Room C| D["Unassigned"]
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' the same abstract label refers to different physical records in two stipulated contexts and has no assigned shelf in a third. It is not a memory translation procedure.
+
+Cards A and B preserve the same logical label but specify distinct physical destinations. Card C explicitly records no assigned shelf. Card D has no recorded mapping, so its status cannot be determined from this catalogue. The absence of a record is not equivalent to an explicit unassigned status. The analogy represents contextual identity, not a model of hardware, storage transfers or fault handling.
 
 == Related concepts ==
-* [[Computer architecture]]
-* [[Computer memory]]
-* [[Operating system]]
+An [[Operating system]] participates in organizing program memory. [[Computer architecture]] concerns the organization of the computing hardware, while [[Computer memory]] concerns its storage resources. [[Information]] concerns the represented contents rather than the location alone. [[Evidence]] concerns what a record establishes about a mapping.
+
+== Semantic relationships ==
+* [[Related to::Operating system]]
+* [[Related to::Computer architecture]]
+* [[Related to::Computer memory]]
+* [[Related to::Information]]
+* [[Related to::Evidence]]
+
+{{#knowledgegraph:nodes=Virtual memory|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Virtual memory]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
 <references />
 
 [[Category:Computer science]]
 [[Category:Engineering]]
-[[Related to::Operating system]]
-

@@ -8,7 +8,7 @@
 
 = Microstructure =
 
-A material's '''microstructure''' is the spatial arrangement of features such as grains, phase regions, pores and interfaces. It has more detail than a bulk average such as composition, while usually describing features larger than the atomic repeat of a [[Crystal structure|crystal structure]]. Two specimens can have the same composition and crystal phases but differ in grain shape, orientation, or how their phases are distributed. Those differences can affect the properties measured on the specimens.<ref name="nistguide">National Institute of Standards and Technology. [https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication960-11.pdf ''NIST Recommended Practice Guide: Data Evaluation Theory and Practice for Materials Properties''], NIST SP 960-11, materials-property classes.</ref><ref name="texture">National Institute of Standards and Technology. [https://www.nist.gov/programs-projects/ncal-quantifying-crystallographic-texture-and-phase-fraction “NCAL: Quantifying Crystallographic Texture and Phase Fraction.”]</ref>
+A material's '''microstructure''' is the spatial arrangement of features such as grains, phase regions, pores and interfaces. It has more detail than a bulk average such as composition, while usually describing features larger than the atomic repeat of a [[Crystal structure|crystal structure]]. Two specimens can have the same composition and crystal phases but differ in grain shape, orientation, or how their phases are distributed. Those differences can affect the properties measured on the specimens.<ref name="nistguide">National Institute of Standards and Technology. [https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication960-11.pdf ''NIST Recommended Practice Guide: Data Evaluation Theory and Practice for Materials Properties''], NIST SP 960-11, Table 2.2 and §6.3.1.4.</ref><ref name="texture">National Institute of Standards and Technology. [https://www.nist.gov/programs-projects/ncal-quantifying-crystallographic-texture-and-phase-fraction “NCAL: Quantifying Crystallographic Texture and Phase Fraction.”]</ref>
 
 == What a description can include ==
 
@@ -17,18 +17,58 @@ A material's '''microstructure''' is the spatial arrangement of features such as
 * '''Crystallographic texture''': a preference for some crystal orientations over others. Elongated grains do not by themselves imply a crystallographic texture.
 * '''Pores and interfaces''': pores vary in size, shape and connectivity; a [[Grain boundary|grain boundary]] also has its own orientation and character.<ref name="nistguide" /><ref name="texture" />
 
+== Same amount, different arrangement ==
+
+Imagine two drawings with the same fraction of a second phase. In one, it appears as isolated islands; in the other, it forms a band that connects opposite edges. The fractions agree, but only the drawing shows which regions connect. That comparison describes the two drawings, not the connectivity of a three-dimensional specimen.<ref name="texture" />
+
 == Choosing evidence ==
 
-The useful [[Measurement|measurements]] depend on the question. [[Scanning electron microscopy]] can reveal spatial contrast in a local field, and electron backscatter diffraction can map crystal orientations across that field. [[X-ray diffraction]] can supply evidence about phases and their preferred orientations in an illuminated volume, but an ordinary diffraction pattern does not give a direct map of where every grain sits. A local image may reveal a feature unobservable in a bulk average; a typical-looking field is not necessarily representative of the whole object.<ref name="ebsd">National Institute of Standards and Technology. [https://www.nist.gov/publications/need-standardization-ebsd-measurements-microstructural-characterization-thin-film “Need for Standardization of EBSD Measurements for Microstructural Characterization of Thin Film Structures.”]</ref><ref name="texture" />
+The useful [[Measurement|measurements]] depend on the question. [[Scanning electron microscopy]] can reveal spatial contrast in a local field, and electron backscatter diffraction can map crystal orientations across that field. [[X-ray diffraction]] can supply evidence about phases and their preferred orientations in an illuminated volume, but an ordinary diffraction pattern does not give a direct map of where every grain sits. A local image may reveal a feature unobservable in a bulk average; a typical-looking field is not necessarily representative of the whole object.<ref name="ebsd">National Institute of Standards and Technology. [https://www.nist.gov/publications/need-standardization-ebsd-measurements-microstructural-characterization-thin-film “Need for Standardization of EBSD Measurements for Microstructural Characterization of Thin Film Structures.”] Abstract and introduction.</ref><ref name="texture" />
 
 == Worked example: directional grain intercepts ==
 
-Suppose effectively long test lines with a combined length of 400 μm in each of two directions give 40 grain boundary crossings parallel to one specimen axis and 20 in the perpendicular direction. Dividing trace length by crossing count gives estimated mean lineal intercepts of 10 and 20 μm, respectively. In this synthetic example, the section shows a directional difference in the spacing of boundaries. The numbers do not determine the three-dimensional grain diameters or the orientation of the underlying crystal lattices. A report intended to represent bulk material should state the section orientation, the fields sampled, and the measurement convention.<ref name="astm">ASTM International. [https://store.astm.org/standards/e112 “Standard Test Methods for Determining Average Grain Size.”] ASTM E112, scope and intercept method.</ref><ref name="ebsd" />
+Suppose effectively long test lines with a combined length of 400 μm in each of two directions give 40 grain boundary crossings parallel to one specimen axis and 20 in the perpendicular direction. Dividing trace length by crossing count gives estimated mean lineal intercepts of 10 and 20 μm, respectively. In this synthetic example, the section shows a directional difference in the spacing of boundaries. The numbers do not determine the three-dimensional grain diameters or the orientation of the underlying crystal lattices. A report intended to represent bulk material should state the section orientation, the fields sampled, and the measurement convention.<ref name="astm">ASTM International. [https://store.astm.org/standards/e112 “Standard Test Methods for Determining Average Grain Size.”] ASTM E112, public listing, Scope and §4.1.3. The illustration is not a test conducted to the standard.</ref><ref name="ebsd" />
+
+The tracing directions are relative to the specimen axis, not to the crystal lattice. The perpendicular value is twice the parallel value in this fictional section. The comparison alone does not establish that the section represents the bulk material.
+
+{{#mermaid:
+flowchart TD
+ A["Lineal intercept"] --> B["Along: 10"]
+ A --> C["Across: 20"]
+}}
+'''Reading the diagram:''' With the same 400 μm of trace in each direction, the direction with fewer crossings gives the longer mean lineal intercept: 20 μm across the axis versus 10 μm along it. These are not three-dimensional grain diameters.
+
+{{Microstructure intercept row|order=1|direction=Parallel|length=400|crossings=40|intercept=10}}
+{{Microstructure intercept row|order=2|direction=Perpendicular|length=400|crossings=20|intercept=20}}
+{{#cargo_query:tables=Microstructure_Intercepts
+ |fields=Direction,LengthUm=Trace length (μm),Crossings,InterceptUm=Mean lineal intercept (μm)
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+}}
+
+== Semantic relationships ==
+[[Related to::Grain boundary]]
+[[Related to::Crystal structure]]
+[[Related to::Measurement]]
+
+== Knowledge graph ==
+{{#knowledgegraph:nodes=Microstructure|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+{{#ask:
+ [[Related to::Microstructure]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relations recorded.''
+}}
 
 == References ==
 <references />
 
 [[Category:Physics]]
 [[Category:Engineering]]
-[[Related to::Measurement]]
 

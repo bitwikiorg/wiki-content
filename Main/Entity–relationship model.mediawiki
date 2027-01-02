@@ -1,0 +1,56 @@
+{{Knowledge object
+ |title=Entity–relationship model
+ |domain=Computer science
+ |provenance=Peter P. Chen (1976), The Entity-Relationship Model: Toward a Unified View of Data
+}}
+{{Reading depth|base=Entity–relationship model}}
+
+An '''entity–relationship model''' describes the kinds of things a system keeps track of, their attributes, and the associations among them. An entity type describes a class of identifiable things. An association can have its own attributes, such as the role a person played on a work. Cardinality describes how many related instances are allowed; participation records whether a connection is required or optional in the model.<ref name="chen">Peter P. Chen (1976), [https://doi.org/10.1145/320434.320440 ''The Entity-Relationship Model: Toward a Unified View of Data''], ''ACM Transactions on Database Systems'' 1(1):9–36.</ref>
+
+== Choose the scope of each fact ==
+A person's display name belongs to a person record. A title belongs to a work record. Whether a person translated or edited a work belongs to their contribution on that work. Representing individual contributions avoids implying that every person linked to a work performed the same role. Translating that model into tables is a separate [[Related to::Relational model|relational design]] decision, not necessarily a one-box-to-one-table instruction.<ref name="chen" />
+
+{{#mermaid:classDiagram
+ class Work
+ class Person
+ class Contribution
+ Contribution --> Work : credited work
+ Contribution --> Person : credited person
+}}
+
+'''Reading the diagram:''' this is a view of what the record refers to. The number of allowed or required links needs to be specified separately.
+
+== Worked example: the same member borrows one copy twice ==
+A fictional lending library records physical copies, not just book titles. It admits registered members and catalogued copies with no loans. Each loan must refer to one registered member and one catalogued copy. Across the whole history, a member can borrow several copies and a copy can be borrowed by several members. This is a many-to-many association over time, not a rule allowing several simultaneous loans of one copy. Chen's conceptual model distinguishes relationships and their attributes and gives examples of different relationship cardinalities.<ref name="chen-relationship-sections">Peter P. Chen (1976), [https://userhome.brooklyn.cuny.edu/irudowsky/CIS717.1/articles/ERM_Chen1976.pdf#page=3 ''The Entity-Relationship Model: Toward a Unified View of Data''], §§2.2.2–2.2.3, pp. 11–12; [https://userhome.brooklyn.cuny.edu/irudowsky/CIS717.1/articles/ERM_Chen1976.pdf#page=11 §3.1], p. 19.</ref>
+
+{{#mermaid:graph TD;
+ A["Member M01"] --> B["Loan L01: days 1 to 4"];
+ A --> C["Loan L03: days 10 to 14"];
+ B --> D["Physical copy C07"];
+ C --> D;
+}}
+''Two completed loans link the same member and the same physical copy at different times.''
+
+The pair <code>(M01, C07)</code> answers whether M01 ever borrowed C07, but does not identify either borrowing event. Separate loan identifiers keep the intervals distinct. Checkout and return days belong to a loan, not permanently to the member or the copy. The invented history below contains completed loans only. The diagram and rows illustrate the model; they do not show what any database engine enforces.
+
+{{Entity relationship loan row|order=1|loan=L01|member=M01|copy=C07|out=1|back=4}}
+{{Entity relationship loan row|order=2|loan=L02|member=M01|copy=C08|out=2|back=3}}
+{{Entity relationship loan row|order=3|loan=L03|member=M01|copy=C07|out=10|back=14}}
+{{Entity relationship loan row|order=4|loan=L04|member=M02|copy=C07|out=18|back=21}}
+{{#cargo_query:tables=Entity_Relationship_Loans
+|fields=LoanId=Loan,MemberId=Member,CopyId=Physical copy,CheckoutDay=Checkout day,ReturnDay=Return day
+|where=_pageName='Entity–relationship model'
+|order by=CaseOrder ASC
+|limit=4
+|format=table
+}}
+
+== Knowledge graph ==
+An [[Related to::Entity|entity]] is something the model can describe; a [[Relational model|relational model]] provides one way to represent the result as tables.
+
+{{#knowledgegraph:nodes=Entity–relationship model|properties=Related to|depth=1|width=100%|height=350px}}
+
+== References ==
+<references />
+
+[[Category:Computer science]]

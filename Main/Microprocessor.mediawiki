@@ -2,7 +2,7 @@
  |title=Microprocessor
  |entity_type=Technology
  |domain=Computer science, Engineering, Electronics
- |provenance=Intel microprocessor education and 4004 archive; Intel packaging documentation
+ |provenance=Intel MCS-4 original data sheet and user manual; RISC-V RV32I specification
 }}
 
 '''Reading depth:''' [[Microprocessor/Simple|Simple]] · [[Microprocessor/Technical|Technical]]
@@ -10,11 +10,50 @@
 == Overview ==
 {{:Microprocessor/Simple}}
 
+== What belongs to the processor? ==
+A [[Integrated circuit|processor die]] can carry out the CPU role without containing every part of a computer. Intel's MCS-4 family illustrates that boundary: its 4004 was the CPU, the 4001 supplied program ROM, and the 4002 supplied data RAM. Those are historical component roles, not requirements for how processors are packaged today.<ref name="mcs4">Intel, [https://www.bitsavers.org/components/intel/MCS4/MCS4_Data_Sheet_Nov71.pdf#page=1 ''MCS-4 Data Sheet''], November 1971, first-page family diagram and description.</ref>
+
+{{#mermaid:
+flowchart TD
+  S["MCS-4 family"] --> C["4004: CPU"]
+  S --> R["4001: ROM"]
+  S --> M["4002: RAM"]
+}}
+'''Reading the diagram:''' These three roles belonged to separate components in this family. The CPU was not the whole computer. The branches show membership, not wiring or execution order.
+
+{{Microprocessor component row|order=1|component=4004|role=CPU|boundary=Executes instructions}}
+{{Microprocessor component row|order=2|component=4001|role=Program ROM|boundary=Holds program contents}}
+{{Microprocessor component row|order=3|component=4002|role=Data RAM|boundary=Holds working data}}
+{{#cargo_query:tables=Microprocessor_Components
+ |fields=Component,Role,Boundary=Role in this example
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+}}
+
+The 4004 used 4-bit arithmetic, but its program counter held a 12-bit address. These numbers describe different things: the width of data handled by arithmetic, and the width of a location used to select an instruction. Neither tells a reader which components are in a package.<ref name="mcs4" /><ref name="mcsmanual">Intel, [https://deramp.com/downloads/mfe_archive/011-Other%20Computers%20and%20Boards/Intel/MCS-4/MCS-4_UsersManual_Feb73.pdf#page=11 ''MCS-4 User’s Manual''], February 1973, CPU functional blocks following “Basic Instruction Cycle”.</ref>
+
+An instruction set describes what software can rely on, not how a die is laid out. For example, RV32I specifies that register x0 reads as zero; that rule does not prescribe the physical organization of the processor or how much memory it ships with.<ref name="rv32i">RISC-V International, [https://docs.riscv.org/reference/isa/v20240411/unpriv/rv32.html ''RV32I Base Integer Instruction Set, Version 2.1''], “Programmer’s Model for Base Integer ISA”.</ref>
+
 == Semantic relationships ==
 [[Related to::Integrated circuit]]
 [[Related to::Instruction set architecture]]
 [[Related to::Transistor]]
 [[Related to::Chiplet]]
+
+== Knowledge graph ==
+{{#knowledgegraph:nodes=Microprocessor|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+{{#ask:
+ [[Related to::Microprocessor]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relations recorded.''
+}}
 
 == References ==
 <references />

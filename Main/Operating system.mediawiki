@@ -1,62 +1,195 @@
-{{Source status|status=Wave 6 compiled article|note=Operating-system concept grounded in systems literature.}}
 {{Knowledge object
  |title=Operating system
  |entity_type=Concept
  |domain=Computer science
  |status=Established
- |provenance=V2 public corpus; Wave 6 compiled context
+ |provenance=Arpaci-Dusseau and Arpaci-Dusseau, Operating Systems: Three Easy Pieces (v1.10); ACM/IEEE-CS/AAAI CS2023; IEEE Std 1003.1-2024 scope; Ritchie and Thompson (1978)
 }}
-{{Reading depth|base=Operating system|current=Core}}
-
+{{Reading depth|base=Operating system}}
 = Operating system =
 
 == Overview ==
-An '''operating system''' is system software that manages hardware resources and provides abstractions and services for programs and users.
 
-Common responsibilities include processes, memory, files, storage, devices, scheduling, networking, protection, and isolation.
+An '''operating system''' is system software that coordinates a computer's resources and supplies abstractions and services to executing programs and their users. Instead of requiring every application to manage a processor, physical memory, storage device and peripheral directly, an operating system can offer common interfaces for execution, memory, files, input and output, communication and protection.
 
-== Processes and execution ==
-A program is stored code and data.
+An operating system is not a single universal arrangement of components. A desktop system supporting many interactive applications, a system coordinating shared server workloads, and a small system dedicated to a particular physical device may all expose different services. The common conceptual problem is the management of resources and the provision of an environment in which other software can perform useful work.
 
-A process is an executing instance with runtime state, address space, resources, and scheduling context.
+In the introductory chapter of ''Operating Systems: Three Easy Pieces'', Remzi H. Arpaci-Dusseau and Andrea C. Arpaci-Dusseau organize operating-system concerns around processor and memory abstractions, concurrency and persistent information.<ref name="ostepintro">Remzi H. Arpaci-Dusseau and Andrea C. Arpaci-Dusseau, ''Operating Systems: Three Easy Pieces'', version 1.10 (November 2023), [https://pages.cs.wisc.edu/~remzi/OSTEP/intro.pdf chapter 2, “Introduction”], pp. 1–2.</ref> These concerns describe important purposes of system software, not a requirement that every operating system implement the same features.
 
-Therefore:
+== The operating system and its components ==
+
+An [[Operating system kernel|operating system kernel]] is the core component responsible for protected system mechanisms, such as managing execution or mediating the use of critical resources. The wider system often contains supporting libraries, background services, management tools and interfaces used by applications and people. The exact boundary between the kernel and other components varies. An operating system may be distributed with additional programs that are not essential parts of its kernel.
+
+The distinction has historical as well as architectural significance. Ritchie and Thompson's 1978 description of UNIX discusses both the kernel and a wider environment that includes programs for manipulating information and developing software.<ref name="unix1978">Dennis M. Ritchie and Ken Thompson, [https://www.nokia.com/bell-labs/about/dennis-m-ritchie/cacm.html “The UNIX Time-Sharing System”], revised 1978 paper, abstract and §§ I–II. Historical description; not a claim about a current implementation.</ref> Its particular organization illustrates one operating-system design rather than defining what all operating systems must contain.
+
+{| class="wikitable"
+! Component or boundary
+! Principal role
+! What it should not be confused with
+|-
+| Hardware and firmware
+| Supply physical execution, storage and device facilities; some firmware establishes the initial system environment
+| The complete operating system
+|-
+| Kernel
+| Coordinate fundamental resources and protected operations
+| Every service or utility belonging to a software distribution
+|-
+| System libraries and services
+| Expose APIs, supply common operations and coordinate supporting functions
+| A guarantee that every API operation is executed within the kernel
+|-
+| Applications
+| Perform domain-specific work using system resources and services
+| The operating system's resource-management policy
+|-
+| User interfaces and utilities
+| Enable interaction with or management of the system
+| A required visual desktop or a universal method of system management
+|}
+
+A system's components can be arranged in several ways. Some place many services within the kernel; others provide a smaller privileged foundation and delegate additional services to separate components. The advantages of a placement depend on the relevant boundaries, workload and implementation. A classification of kernel architecture alone cannot establish whether one whole operating system is more reliable, more secure or faster than another.
+
+== Program, process and thread ==
+
+A [[Program (computing)|program]] is a representation of executable instructions and associated information. It may be stored without executing at all. A process is an execution instance represented and managed by the operating system. Its state may include an address-space representation, associated resources and the state of its executing threads. Two processes may originate from the same program without having identical runtime states.
 
 <pre>
 program ≠ process
 </pre>
 
-== Memory management ==
-Operating systems allocate memory, isolate address spaces, support virtual memory, map files, and coordinate shared memory.
+The process chapter of ''Operating Systems: Three Easy Pieces'' introduces a process as an executing program and distinguishes its execution state, memory and associated resources from the original program representation.<ref name="ostepproc">Arpaci-Dusseau and Arpaci-Dusseau, ''Operating Systems: Three Easy Pieces'', v1.10, [https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf chapter 4, “The Abstraction: The Process”], pp. 1–3, opening discussion and §§4.1–4.2.</ref> The distinction prevents a common mistake: counting stored programs is not equivalent to counting running processes, since one program can be used in several execution instances.
 
-Virtual memory separates a process's address view from immediate physical-memory placement.
+A thread is an execution context within a process in the conventional process-and-thread model. Threads of the same process may share its address space while maintaining distinct execution state. The authors' introduction to concurrency contrasts a single execution context with several contexts sharing one process's address space.<ref name="ostepthread">Arpaci-Dusseau and Arpaci-Dusseau, ''Operating Systems: Three Easy Pieces'', v1.10, [https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf chapter 26, “Concurrency: An Introduction”], p. 1, paragraphs introducing threads and shared address spaces.</ref> The exact representations and boundaries depend on the operating system. In particular, the number of threads, number of processes and number of simultaneous hardware execution contexts answer different questions.
 
-== Files and storage ==
-File systems organize persistent data into named structures with metadata, permissions, allocation, and recovery mechanisms.
+Concurrency concerns activities whose execution or progress overlaps in time. Parallel execution concerns activities that actually execute simultaneously. A system may support concurrent work even when it must interleave several tasks on a single processor execution context. Alternatively, activities may execute simultaneously on multiple contexts. One cannot infer the physical execution arrangement merely from the existence of several processes.
 
-Different operating systems support different filesystem and storage abstractions.
+== Coordination of resources ==
 
-== Devices and I/O ==
-Drivers mediate between generic OS interfaces and device-specific hardware.
+=== Processor time and scheduling ===
 
-Interrupts, DMA, buffering, queues, and asynchronous interfaces allow I/O to overlap computation.
+A scheduler participates in choices about which eligible execution contexts use processor resources and when. A scheduling policy describes how those choices are made; it is distinct from the mechanisms that make the choices possible.<ref name="ostepproc" /> Systems differ in whether they emphasize interactive responsiveness, completion of large workloads, deadlines, distribution of service among tasks, or energy constraints.
 
-== Protection ==
-Operating systems enforce privilege boundaries, identities, permissions, process isolation, and resource controls.
+Processor utilization, turnaround time, response time and throughput describe different aspects of activity. A model may define these quantities relative to particular job arrival and completion times or a specified observation window. A comparison needs the metric, workload and assumptions used to obtain it. The introductory scheduling model in ''Operating Systems: Three Easy Pieces'' explicitly states simplifying workload assumptions before defining a completion-related metric.<ref name="ostepsched">Arpaci-Dusseau and Arpaci-Dusseau, ''Operating Systems: Three Easy Pieces'', v1.10, [https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf chapter 7, “Scheduling: Introduction”], §§7.1–7.2 (workload assumptions and scheduling metrics).</ref>
 
-These mechanisms support [[Computer security]] but do not by themselves guarantee security.
+Elapsed duration, processor service received and time spent awaiting some other event are not generally equal. Nor does a process's share of recorded processor time measure how much useful work it performed. That requires further information about its workload and actual behavior.
 
-== Kernel and operating system ==
-The kernel is the privileged core that directly manages critical resources.
+=== Memory and address spaces ===
 
-An operating system usually includes much more: libraries, system services, utilities, boot components, management tools, and user-space infrastructure.
+An address space characterizes the set of addresses through which an execution environment views memory. Virtual-memory systems can present each process with an address representation different from the arrangement of physical memory, while permitting controlled sharing among processes when appropriate.<ref name="ostepvm">Arpaci-Dusseau and Arpaci-Dusseau, ''Operating Systems: Three Easy Pieces'', v1.10, [https://pages.cs.wisc.edu/~remzi/OSTEP/vm-intro.pdf chapter 13, “The Abstraction: Address Spaces”], §13.3, pp. 3–4.</ref>
 
-== Related concepts ==
-[[Computer architecture]], [[Software]], [[Program (computing)]], and [[Computer security]] connect operating-system abstractions to the hardware/software boundary and protection mechanisms.
+The amount of virtual address space assigned to a process is not in general the amount of unique physical memory currently occupied by that process. Some ranges may be unoccupied or not resident; different processes may map some of the same underlying information; and the system requires other memory for its own use. For example, Linux's version 6.12 memory documentation describes logical abstractions, limited physical memory and controlled sharing in systems equipped with a memory-management unit.<ref name="linuxvm">Linux kernel project, [https://docs.kernel.org/6.12/admin-guide/mm/concepts.html Concepts overview], Linux 6.12, opening scope and “Virtual Memory Primer”.</ref> Measurements of virtual extent, mapped extent, resident memory, and uniquely attributed physical memory must therefore identify which quantity they describe.
+
+Protection is also distinct from allocation. The existence of a memory assignment does not imply that all processes may read or change it. The relevant authority and isolation rules are properties of the system's supported operations, not of the numerical address by itself.
+
+=== Files, storage and persistence ===
+
+A file system offers an organization for persistent information that applications need not treat as a collection of physical storage locations. Files, names, directories and associated metadata are examples of abstractions that can support retrieval, modification and organization. Particular systems differ in the objects they expose and their guarantees about naming, consistency and persistence.
+
+For a Unix-like model, the files-and-directories chapter of ''Operating Systems: Three Easy Pieces'' describes files and directories as foundational storage abstractions.<ref name="ostepfiles">Arpaci-Dusseau and Arpaci-Dusseau, ''Operating Systems: Three Easy Pieces'', v1.10, [https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf chapter 39, “Interlude: Files and Directories”], §39.1, pp. 1–2 (Unix-like example).</ref> A file's name or a directory entry belongs to its logical organization, not necessarily to a fixed physical location on a storage medium.
+
+Runtime state and persistent state must be distinguished. Ending a process does not normally remove every saved file associated with its activity. Conversely, a change in volatile process memory is not by itself evidence that the change has been preserved in persistent storage. Systems may supply different ways to represent and report the completion of storage operations.
+
+=== Devices and communication ===
+
+Input and output connect computation with external information, storage and devices. Device interfaces differ in their underlying hardware behavior. An operating system can interpose services and drivers to give applications more consistent ways to request operations, while leaving device-specific work to appropriate components. The authors' chapter on I/O devices describes how driver-related abstractions allow some system layers to avoid depending directly on device-specific details.<ref name="ostepio">Arpaci-Dusseau and Arpaci-Dusseau, ''Operating Systems: Three Easy Pieces'', v1.10, [https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf chapter 36, “I/O Devices”], introduction and §§36.1, 36.7, pp. 1–2, 8 (system/device abstractions only).</ref>
+
+A device may have ongoing activity even when the application that requested it is not executing. The resource being managed, the application's request and the reported completion of that request are distinct. Depending on a platform's organization, an operation may be coordinated by a kernel component, an external service or a combination of components.
+
+Communication likewise involves abstractions and services for exchanging information between execution contexts or across networks. Local communication and communication between separate computers need not expose identical interfaces or failure behavior. A process's access to a communication service does not imply that every other process or remote participant is available.
+
+=== Concurrency, protection and recovery ===
+
+Sharing resources introduces questions of coordination. Where several activities can affect common information, their relationships and execution order may matter. Isolation can limit unwanted interference, while defined mechanisms for communication and sharing can permit intentional cooperation. The appropriate combination depends on the system's design and what its applications need.
+
+Protection concerns which operations or resource uses are permitted. It contributes to [[Computer security]] but is neither the entirety of that field nor a guarantee against all unwanted behavior. An operating-system design must also be understood in relation to hardware assumptions, the services it depends on, application behavior and the conditions of the environment.
+
+The ACM/IEEE-CS/AAAI ''Computer Science Curricula 2023'' Body of Knowledge categorizes important operating-system topics including execution, resource management and protection.<ref name="acm2023">ACM, IEEE Computer Society and AAAI, ''Computer Science Curricula 2023'', [https://csed.acm.org/wp-content/uploads/2024/04/3.1-Body-of-Knowledge-1.pdf#page=143 Body of Knowledge], Operating Systems area, preamble and OS-Purpose topics.</ref> This is an educational classification of subject matter, not evidence that a particular implementation is reliable or that any listed mechanism is sufficient to secure a system.
+
+== Interfaces and the interpretation of system behavior ==
+
+Operating-system interfaces are contracts through which other components express requests or receive results. An interface may define observable properties without specifying how an implementation internally achieves them. For example, the published scope of IEEE Std 1003.1-2024 identifies operating-system interfaces as its subject and relates that standardization to application portability.<ref name="posix2024">IEEE, [https://standards.ieee.org/ieee/1003.1/7700/ IEEE Std 1003.1-2024, Standard for Information Technology—Portable Operating System Interface (POSIX)], publisher's published scope (not normative text or evidence of certification of any implementation).</ref> A common documented interface can therefore support portability without implying identical kernels, performance or internal representations.
+
+A library function, a system call, an application-level operation and a physical device operation may occupy different positions in the path between a program's intention and an observable result. They need not correspond one-to-one. A useful interface can also report partial completion, an unavailable resource or a failed request. The fact that a requested operation is represented in an application does not establish that the physical or logical result has occurred.
+
+This distinction matters when studying information systems: an application observation can provide evidence about behavior at a particular interface, but attribution to a specific component requires additional evidence. The operating system acts as an intermediary between the application's view and the management of actual resources.
+
+== Worked example: one stored program and two process records ==
+
+Suppose a hypothetical system stores one program named Reader, and two distinct processes, P1 and P2, are executing instances of it. Over a fixed fictional 10 millisecond observation window on a single observed [[Central processing unit|CPU]] execution context, the record attributes 3 milliseconds of processor service to P1 and 2 milliseconds to P2. The process records also report mapped logical extents of 64 and 96 abstract memory units respectively. These numbers describe invented quantities, not a measured machine.
+
+{{#mermaid:
+graph TD
+ A[One program] --> B[Process P1]
+ A --> C[Process P2]
+ B --> D[P1 + P2: 5 ms]
+ C --> D
+}}
+
+'''Reading the diagram:''' one stored program is associated with two distinct process records. Each process contributes to the aggregate recorded processor service. The upper arrows express a common program origin, while the lower arrows express addition of two recorded values. They do not represent temporal order, concurrent physical execution, or a process dependency.
+
+{{Operating system process case|order=1|record=Stored Reader|state=Program representation|time=Not attributed|extent=Not applicable}}
+{{Operating system process case|order=2|record=Process P1|state=Executing instance|time=3 ms|extent=64 units}}
+{{Operating system process case|order=3|record=Process P2|state=Executing instance|time=2 ms|extent=96 units}}
+{{Operating system process case|order=4|record=Combined P1/P2|state=Aggregate record|time=5 ms|extent=Not totaled}}
+
+{{#cargo_query:
+ |tables=OperatingSystemProcessCases
+ |fields=RecordText=Record,StateText=State,TimeText=CPU service,ExtentText=Logical extent
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+ |default=''No records have been entered for this example.''
+}}
+
+The program count is one; the process count is two. The aggregate row is not a third process. Adding the two service quantities gives 3 + 2 = 5 milliseconds, or 50% of the stated observation window. The attribution is incomplete: the remaining 5 milliseconds could include activity by other processes, system activity or idle time. The total recorded service for these two instances is therefore not a measurement of total processor utilization.
+
+The separate logical extents illustrate a different type of observation. Their arithmetic sum, 64 + 96 = 160 units, gives the sum of the two reported extents, but does not necessarily give the number of distinct physical memory units in use. That conclusion would require information about the underlying mappings, sharing, residency and accounting conventions. The aggregate row accordingly leaves this measurement unresolved rather than claiming 160 units of physical RAM.
+
+The example teaches three independent distinctions: the identity of stored software is different from the identity of each execution instance; a sum of attributable work does not necessarily capture the use of the entire resource; and a sum of application-level memory descriptions is not automatically a measure of unique underlying physical resource usage. It establishes neither scheduling fairness nor resource efficiency and does not recommend a scheduling or memory-management policy.
+
+== Operating-system design and evidence ==
+
+Different designs partition resource management and services in different ways. A system may organize protected mechanisms centrally, delegate more functionality to separate service components, or combine features of several architectural patterns. Its suitability depends on what is meant by suitability: the ability to express required operations, latency and throughput under a specified workload, limits on interference, availability, compatibility or ease of maintenance.
+
+The presence of a mechanism and evidence that it works are separate matters. The availability of a documented protection interface is not the same as evidence of the protection properties of a given system. Nor does observed performance under one configuration establish that the same design will behave equivalently under another. Evaluation must state the relevant version, platform, workload, configuration, system boundary and measured or specified quantity.
+
+When comparing operating systems, it is useful to distinguish three questions:
+
+* What abstraction or service is presented to its users and applications?
+* How does the chosen system arrange the resource-management components that supply it?
+* What conditions and evidence support the claimed behavior in a particular system?
+
+These questions may have different answers even for systems offering similar documented interfaces. They clarify why a comparison of user environments, an engineering comparison of kernels and a controlled experiment on a particular workload are not interchangeable.
+
+== Semantic relationships ==
+
+An operating system spans software and hardware-related concepts. Its kernel supplies core protected mechanisms; a program uses the execution environment; computer architecture concerns the physical execution and resource facilities; software identifies the broader category; and computer security considers protection in a wider context. The links below denote related subjects, not identity or universal dependency on a particular implementation.
+
+* [[Related to::Computer architecture]]
+* [[Related to::Computer security]]
+* [[Related to::Operating system kernel]]
+* [[Related to::Program (computing)]]
+* [[Related to::Software]]
+
+{{#knowledgegraph:nodes=Operating system|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+Other knowledge objects may record relationships to operating systems. The results reflect annotations currently present in the wiki, not a complete map of every operating-system dependency.
+
+{{#ask:
+ [[Related to::Operating system]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming relationships recorded.''
+}}
 
 == References ==
-* Silberschatz, Galvin & Gagne, ''Operating System Concepts''.
-* Tanenbaum & Bos, ''Modern Operating Systems''.
-* ACM CS2023.
+
+<references/>
 
 [[Category:Computer science]]

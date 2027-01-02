@@ -11,46 +11,64 @@
 = Systems biology =
 
 == Overview ==
-'''Systems biology''' studies biological processes as interacting, dynamic systems by integrating experimental measurements with computational, mathematical, or network models.
+'''Systems biology''' examines biological organization and function through relationships among components of biological systems. The National Institute of General Medical Sciences describes this field in terms of integrating knowledge of interactions among components to understand biological function.<ref name="NIGMS">National Institute of General Medical Sciences. [https://www.nigms.nih.gov/education/glossary Glossary], entry Systems biology.</ref>
 
-Instead of isolating one component only, systems biology examines interactions among genes, proteins, metabolites, cells, tissues, organisms, and environments across scales. Feedback, regulation, network structure, and dynamic response are common concerns.
+== Parts, relationships and wholes ==
+Knowledge of individual components and knowledge of the organized whole answer different questions. In his overview, Hiroaki Kitano emphasizes system-level structure and dynamics rather than considering isolated characteristics alone.<ref name="Kitano2002">Kitano, Hiroaki (2002). [https://pubmed.ncbi.nlm.nih.gov/11872829/ Systems biology: a brief overview]. ''Science'' 295(5560):1662–1664. doi:10.1126/science.1069492.</ref> An inventory of parts is useful but does not by itself explain their relationships. A representation of a relationship is also distinct from an explanation of biological function.
 
-Systems biology is not defined by making a network diagram. Models can include differential equations, stochastic processes, constraint-based models, agent-based models, statistical networks, and multiscale approaches, each suited to different questions.
+== Worked example: fictional herbarium records ==
+These four invented catalogue records describe labels associated with a drawing of a plant, not a real specimen.
 
-A systems model remains a scientific model: its boundary, parameters, observability, validation data, uncertainty, and perturbation tests determine what conclusions are justified.
+{{Systems biology catalogue illustration|order=1|entry=Leaf|scope=Named|claim=Joins stalk}}
+{{Systems biology catalogue illustration|order=2|entry=Stalk|scope=Named|claim=Joins stem}}
+{{Systems biology catalogue illustration|order=3|entry=Stem|scope=Named|claim=Part of plant}}
+{{Systems biology catalogue illustration|order=4|entry=Sketch|scope=Unassigned|claim=Unstated}}
+{{#cargo_query:
+ |tables=SystemsBiologyCatalogueIllustration
+ |fields=EntryLabel=Entry,ScopeLabel=Status,ClaimLabel=Record
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
-== Boundaries ==
-* systems biology ≠ network diagram
-* systems biology ≠ systems science applied only metaphorically
-* large biological dataset ≠ systems-level explanation
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ A["Leaf"] -->|joins| B["Stalk"]
+ B -->|joins| C["Stem"]
+ C -->|part of| D["Plant"]
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' The three arrows depict connections explicitly stipulated by the fictional labels. The unassigned sketch has no stated relation, so it is not drawn as another connection.
 
-== Related concepts ==
-[[Complex system]], [[Network]], [[Feedback]], [[System boundary]], [[Scientific model]], [[Genomics]], [[Bioinformatics]], and [[Adaptation (systems)]] provide the systems context.
+There are three named records and one unassigned record. The named records describe a larger grouping rather than only a list of items. The diagram does not establish how an actual plant works or changes. A missing connection in this drawing is not evidence that a relation is absent in nature.
 
-== Model–experiment cycle ==
-A useful systems-biology study specifies the biological question, measurement scale, model structure and quantities that experiments can constrain. Models generate predictions; measured responses to perturbations can then support or challenge the proposed mechanism. Repeating that cycle is more informative than fitting a network model to a single dataset.
+These are fictional catalogue descriptions, not observations, experiments or biological mechanisms.
 
-== Dynamic feedback and regulatory control ==
-[[Related to::Feedback|Feedback]] occurs when the consequences of a system's state or output influence later behavior. Feedback motifs appear in gene regulation, metabolism, signaling and physiology, but a causal feedback loop should not be asserted solely from a correlation network. Delays, nonlinearities and noise can make a feedback mechanism stabilizing in one parameter regime and oscillatory in another.
+== Related concepts and limits ==
+A [[Complex system|complex system]] involves relationships among parts; [[Emergence|emergence]] concerns the description of properties of a whole. A [[Scientific model|scientific model]] is a representation rather than the biological system itself. [[Information|Information]] and [[Measurement|measurement]] concern records and quantities, not automatically the interpretation of function. A documentary claim is [[Evidence|evidence]] of what its record states, while [[Uncertainty|uncertainty]] remains where a relation or interpretation is not established.
 
-== Validation, identifiability and boundaries ==
-A model may reproduce observed data while having poorly identified parameters or omitted interactions. Validation should distinguish fitting/training observations from independent perturbation tests, document units and assumptions, and compare alternative explanations. [[Related to::System boundary|System boundaries]] determine which cells, molecules, compartments or environmental inputs are included; that choice can change the model's predictions.
+== Semantic relationships ==
+* [[Related to::Complex system]]
+* [[Related to::Emergence]]
+* [[Related to::Measurement]]
+* [[Related to::Information]]
+* [[Related to::Uncertainty]]
 
-== Biochemical energy systems as model targets ==
-[[Related to::Photosynthesis|Photosynthesis]] provides a concrete systems-biology research problem: light harvesting, electron transport, ATP/NADPH production, carbon fixation, regulation and respiration interact across molecular and cellular scales. A systems model may connect these processes with flux balances, kinetic constraints or perturbation data; it cannot infer a complete pathway merely from correlated expression measurements.
+{{#knowledgegraph:nodes=Systems biology|properties=Related to|depth=1|width=100%|height=350px}}
 
-The [[Related to::Carbon cycle|carbon cycle]] expands the accounting boundary to organisms, ecosystems, oceans, atmosphere and geological reservoirs. Such models cross disciplines and scales. Their outputs require explicit reservoir definitions, rates, uncertainties and observation time windows.
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Systems biology]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* [https://www.ncbi.nlm.nih.gov/books/NBK26819/ NCBI Bookshelf — Chloroplasts and Photosynthesis; biochemical energy conversion.]
-* [https://science.nasa.gov/earth/earth-observatory/the-carbon-cycle/ NASA Earth Observatory — The Carbon Cycle; reservoir and flux distinctions.]
-
-* [https://doi.org/10.1126/science.1069492 Hiroaki Kitano, “Systems Biology: A Brief Overview”, ''Science'' 295 (2002), 1662–1664.]
-* [https://www.ncbi.nlm.nih.gov/books/NBK559138/ NCBI Bookshelf — Physiology, Homeostasis; examples of physiological control and feedback.]
-
-* NIH/NIGMS systems-biology program definition: integration of experimental and computational approaches to biological interactions and dynamics.
-* Hiroaki Kitano, “Systems Biology: A Brief Overview”, ''Science'' 295 (2002).
-* systems-biology literature on quantitative, iterative experiment–model cycles.
+<references />
 
 [[Category:Biology]]
 [[Category:Systems science]]

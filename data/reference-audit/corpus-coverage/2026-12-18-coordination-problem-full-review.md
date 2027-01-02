@@ -1,0 +1,13 @@
+# Coordination problem: article review
+
+## Post-reset acceptance: Coordination problem
+
+The canonical page now distinguishes agreeing that it is better to match from agreeing on which match is best. The worked example uses two labs choosing one data format for a single exchange without conversion or revision. The payoff table is illustrative, not measured. Either match is a strict pure equilibrium; the labs rank the matches differently, and either loses interoperability if it switches alone. Credible shared confirmation may align expectations without changing which match each lab prefers. This complements, rather than repeats, the existing focal meeting and minimum-effort examples.
+
+Schelling's discussion of divergent interests supports the framing, not the invented numbers or a guarantee about recommendations. The original focal and empirical passages retain their distinct locators. A directly attached source supports the qualified free-riding example; the claim about information alone is conditional on the payoff comparison remaining unchanged. The revised canonical page has five citation calls across three works, plus a separately printed bibliography link. The protected Simple and Technical sources were unchanged.
+
+The comparator register contains 69 dispositions: 15 narrower, 5 broader, 2 adjacent, 37 bounded non-confirmations, 9 access holds, and 1 exclusion. Formal coordination games, focal points, and particular assurance games are not equivalent to the entire topic. The source records include 23 bibliography entries and 85 occurrences or dispositions, rather than 85 proven claims or original-source validations.
+
+Private reader validation used the exact revised canonical page, with the two protected reading depths and other pinned dependencies unchanged. The nine-cell table, including scoped headings, fit at 1440 px and at 390 px with or without JavaScript at a minimum text size of 16 px, without clipping or horizontal overflow. Each mode completed nine ordinary article visits, five citation round trips, seven depth clicks including the separately authored Simple link, and two category round trips. Twenty other pinned depth pages loaded directly in each mode. All three typed graph destinations opened in both JavaScript-enabled views; the narrow view used one zoom gesture. Without JavaScript, the prose routes remained usable independently of the graph. The unchanged protected Mermaid diagrams rendered in the JavaScript-enabled views. Scoped Ask, Browse and RDF checks separately confirmed three outgoing assertions and the incoming relation from Collective action. The private fixture blocked semantic maintenance requests; no reader route depended on them.
+
+No production configuration or live rollout was tested.

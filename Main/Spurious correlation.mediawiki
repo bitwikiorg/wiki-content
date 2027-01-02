@@ -11,55 +11,75 @@
 = Spurious correlation =
 
 == Overview ==
-A '''spurious correlation''' is an observed association that does not represent the stable task-relevant relationship one intends to learn and can disappear, reverse, or become misleading under intervention, environmental change, subgroup change, or new sampling.
+A '''spurious correlation''' is an observed statistical association that does not establish the substantive relationship it might appear to indicate. The expression can refer to associations arising through sampling variation, common dependence on another quantity, aggregation across groups or shared mathematical structure. A correlation may be a genuine and correctly calculated feature of the records while its proposed causal interpretation remains unsupported.<ref name="johansson">Johansson, L.-G. et al. (2024), [https://link.springer.com/chapter/10.1007/978-3-031-59135-8_7 “Inferences from Statistics to Causation,”] ''A Primer to Causal Reasoning About a Complex World'', pp. 81–91, DOI 10.1007/978-3-031-59135-8_7, author abstract and opening of §7.1.</ref>
 
-In machine learning, spurious correlations can support high benchmark accuracy while harming robustness or transfer.
+[[Correlation]] describes association; [[Causality]] addresses a different question about the relationships producing observations. Their distinction is not a claim that statistical associations lack value. An association is evidence of a pattern within its defined observation scope, but does not identify a causal explanation by itself.<ref name="nist">NIST/SEMATECH, [https://itl.nist.gov/div898/handbook/eda/section3/scatterp.htm ''e-Handbook of Statistical Methods'', §1.3.3.26 “Scatter Plot”,] conceptual opening and discussion of association versus causation.</ref>
 
-== Causes ==
-Spurious associations can arise from:
+== Historical scope ==
+In 1897 Karl Pearson discussed a specific mathematical source of spurious correlation: derived ratios sharing a denominator can exhibit association even when the original quantities have no pairwise correlation, under the random-variable assumptions of his example.<ref name="pearson489">Pearson, K. (1897), [https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Proceedings_of_the_Royal_Society_of_London_Vol_60.djvu/page524-1280px-Proceedings_of_the_Royal_Society_of_London_Vol_60.djvu.jpg “Mathematical Contributions to the Theory of Evolution.—On a Form of Spurious Correlation which may arise when Indices are used in the Measurement of Organs,”] ''Proceedings of the Royal Society of London'' 60, printed p. 489, original scan image; DOI 10.1098/rspl.1896.0076.</ref><ref name="pearson490">Pearson, K. (1897), [https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Proceedings_of_the_Royal_Society_of_London_Vol_60.djvu/page525-1280px-Proceedings_of_the_Royal_Society_of_London_Vol_60.djvu.jpg same article, printed p. 490,] original scan image, opening paragraph and definition.</ref> The observation concerns a particular shared mathematical structure, not every possible pair of ratios.
 
-* confounding;
-* selection effects;
-* measurement artifacts;
-* sampling imbalance;
-* background/context features;
-* acquisition pipelines;
-* temporal coincidence;
-* label leakage.
+G. Udny Yule's 1926 work on time series raised another issue: quantities observed over time can have large correlations and apparent conventional statistical significance without an established substantive relationship.<ref name="yule">Yule, G. U. (1926), [https://www.cambridge.org/core/books/abs/foundations-of-econometric-analysis/why-do-we-sometimes-get-nonsense-correlations-between-timeseries-journal-of-the-royal-statistical-society-vol-89-1926-pp-29-3041/E9BDC1E4817E8A6091D9EC145051AAB0 “Why Do We Sometimes Get Nonsense-Correlations between Time-Series?”,] opening author excerpt in Hendry and Morgan, eds., ''The Foundations of Econometric Analysis'', Cambridge University Press, 1995, ch. 9, pp. 141–158, selected original pp. 2–9, 30–41 (online 2012); DOI 10.1017/CBO9781139170116.012.</ref> These historical works describe different sources of misleading interpretation; neither provides a universal explanation of all correlated quantities.
 
-Different mechanisms require different analysis.
+== Distinctions and uncertainty ==
+A sample association can occur through chance even when a corresponding population association is absent. A population association, by contrast, can reflect a common cause rather than direct influence between the two observed quantities.<ref name="johansson" /> The distinction between sample and population matters even when the numerical magnitude is large. A further issue is [[Selection bias|selection bias]], where the scope of recorded observations is not representative of the proposed inference.
 
-== Noncausal does not always mean useless ==
-A predictor can be noncausal yet remain reliably predictive under a fixed deployment distribution.
+Aggregation can produce a different association from that visible in constituent groups. In Simpson's paradox, the direction of an association can reverse between pooled and conditional comparisons. Pearl's conceptual discussion emphasizes that interpreting such reversals requires causal context beyond the statistical pattern.<ref name="pearl">Pearl, J. (2013), [https://ftp.cs.ucla.edu/pub/stat_ser/r414.pdf#page=1 “Understanding Simpson's Paradox,”] UCLA Technical Report R-414, printed p. 1; introduction.</ref> Disappearance of an association after grouping is not necessarily a strict sign reversal. Different associations across contexts and [[Statistical interaction|statistical interaction]] should also not be treated as synonyms for spuriousness.
 
-Therefore:
+Pearson correlation summarizes linear association when the two variables have positive finite variances. A zero Pearson correlation does not generally imply independence: a nonlinear relationship can still be present.<ref name="chen">Chen, Y.-C. (2022 Autumn), [https://faculty.washington.edu/yenchic/20A_stat512/Lec5_prediction.html ''STAT 512 Lecture 5: Correlation, prediction, and regression'',] University of Washington, “Correlation” opening section.</ref> Consequently, neither a large correlation nor a zero correlation settles a general question about causality or dependence.
 
-<pre>
-spurious correlation ≠ every noncausal correlation
-</pre>
+== Worked example: fictional museum catalogue ==
+Eight equally weighted, invented object-description records each contain two counts, X and Y. Shelf class is stipulated as Small or Large. Each displayed row represents two distinct paired records: for A these are (1,1) and (1,2), rather than detached marginal counts. All four possible pairs within each shelf class occur exactly once.
 
-“Spurious” is a claim about relevance/stability relative to the task and intended environment, not simply about causality in the abstract.
+{{Spurious correlation museum catalogue illustration|order=1|record=A|role=Small|evidence=1|limit=1, 2}}
+{{Spurious correlation museum catalogue illustration|order=2|record=B|role=Small|evidence=2|limit=1, 2}}
+{{Spurious correlation museum catalogue illustration|order=3|record=C|role=Large|evidence=5|limit=5, 6}}
+{{Spurious correlation museum catalogue illustration|order=4|record=D|role=Large|evidence=6|limit=5, 6}}
+{{#cargo_query:
+ |tables=SpuriousCorrelationMuseumCatalogueIllustration
+ |fields=RecordLabel=ID,RoleLabel=Shelf,EvidenceLabel=X,LimitLabel=Y pairs
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
-== Machine learning ==
-If a model relies on a spurious feature that is strongly correlated with the target during training, performance can collapse when that correlation changes.
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ Z["Shelf class"] -->|stipulated| X["X range"]
+ Z -->|stipulated| Y["Y range"]
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' In one stipulated story, shelf class specifies the possible ranges of both counts. The diagram illustrates the assumed common source of variation; it contains no asserted direct influence between X and Y. The story is not an inference established from the table.
 
-This is a major source of out-of-distribution failure.
+For the four Small records both count means are 1.5; for the four Large records both means are 5.5. Within each class both variances are 1/4, covariance is zero and Pearson correlation is zero. In this constructed finite distribution the two variables are also conditionally independent because every possible within-class pair occurs with equal weight. Zero correlation alone would not establish that independence.
 
-== Shortcut learning ==
-[[Shortcut learning]] describes the learner's tendency to exploit easy predictive cues.
+When the eight records are pooled, both means are 3.5 and each variance is 17/4. The covariance is 4; dividing by the product of the standard deviations gives Pearson correlation 16/17, about 0.941. These moments are taken with divisor N for the equally weighted finite distribution; using N−1 in both covariance and variances leaves the correlation unchanged. The pooled positive association is absent within either shelf class.
 
-A spurious correlation is a property of the data/relation; shortcut learning is a pattern of learned behavior.
+These are fictional paired records, not experimental or population data. The common-cause account was stipulated; neither the pooled association nor the within-class zero identifies the causes of real observations.
 
-== Related concepts ==
-[[Correlation]], [[Causality]], [[Selection bias]], [[Distribution shift]], [[Shortcut learning]], and [[Generalization (machine learning)]] provide the statistical and learning context.
+== Interpretation and limitations ==
+The statistical observation and the proposed [[Scientific model|scientific model]] of its origins are separate. The observed measure is [[Evidence|evidence]] only for the defined pattern and scope. [[Uncertainty]] about sampling, record construction and causal context remains. A large coefficient may capture a substantial pattern without demonstrating a direct influence; a smaller or zero coefficient need not rule out a nonlinear dependence. The fictional example illustrates one particular aggregation pattern, not a causal decision rule.
 
-[[Robustness]] provides the broader perturbation-sensitive performance context in which dependence on unstable correlations becomes visible.
+== Semantic relationships ==
+* [[Related to::Correlation]]
+* [[Related to::Causality]]
+* [[Related to::Selection bias]]
+* [[Related to::Statistical interaction]]
+* [[Related to::Uncertainty]]
+
+{{#knowledgegraph:nodes=Spurious correlation|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Spurious correlation]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* causal-inference literature on confounding and selection.
-* Wang & Wang, “On the Effect of Key Factors in Spurious Correlation”, AISTATS 2024.
-* Qiu, Kuang & Goel, “Complexity Matters: Feature Learning in the Presence of Spurious Correlations”, ICML 2024.
+<references />
 
 [[Category:Mathematics]]
-[[Category:Science]]
-[[Category:Computer science]]

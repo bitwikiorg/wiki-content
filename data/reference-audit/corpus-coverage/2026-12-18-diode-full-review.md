@@ -1,0 +1,13 @@
+# Diode: article review
+
+## Post-reset acceptance: Diode
+
+The register records 69 dispositions. Fifteen are exact topical matches, including thirteen readable article or lexical bodies, one structured identity and one index-only lead. The comparison found six narrower and six adjacent results, 32 bounded nonmatches, nine inherited access holds and one exclusion. Standard Chinese and Cantonese are distinct exact bodies. The Portuguese page acknowledges other diode types but its substantive scope is semiconductor diodes, so it is narrower. Credited derivative articles and index-only hits were kept separate from original evidence.
+
+The canonical page now illustrates a point the existing readings leave implicit: the current and forward voltage depend on both the diode and the rest of the circuit. For a fictional 2.0 V source and an explicitly local teaching model, changing the series resistor from 200 Ω to 400 Ω shifts the calculated operating point from 5 mA at 1.00 V to 3 mA at 0.80 V. The values are neither measurements nor ratings. MIT's electronics lecture supports the method of finding the current and voltage consistent with both constraints, not the fictional device or its numbers. The original Simple projection and Technical reading are unchanged.
+
+The new comparison table is separate from the native viewer of the five pre-existing typed links: Voltage, Electric current, Resistor, Energy conversion, and Transistor. The incoming Ask table lists a separately witnessed link asserted by Transistor in the bounded private fixture; it is not an exhaustive reverse index.
+
+The source inventory records 208 identities or leads and 385 work sightings (374 comparator entries and 11 physically authored article entries). Sixteen unresolved leads and thirteen out-of-scope records are kept distinct; the unresolved leads are not treated as verified sources. The original MIT circuit lecture is distinct from the inherited MIT semiconductor-device notes.
+
+The exact candidate was tested in private MediaWiki at 1440 pixels, at 390 pixels, and at 390 pixels without JavaScript. The original operating-point table fits the narrow viewport. In both scripted runs all five graph destinations opened; the narrow graph required zoom and panning. Without JavaScript the canvas was absent and the five typed inline destinations and five separate projected ordinary routes remained usable. The scoped Ask result, author-provided depth links, citation note round trips and category journeys were tested separately. The original Simple and Technical content remained unchanged. These are private article checks, not production-parity or deployment claims.

@@ -1,0 +1,9 @@
+# Cognition: private capability repair
+
+This receipt supplements the [original review](2026-12-18-digital-organism-full-review.md#post-reset-acceptance-digital-organism). The existing acceptance, all original citations and comparator ledgers, and the entire article tracker remain unchanged. Historical register: 69 dispositions (blob `774df2201f45bc1b2a4d47cb06f8f0f50c0c2fac`); historical bibliography: 59 entries (`d7131c8dfb8e5fdb8e62c62ceffd6bd0617765ca`); historical occurrences: 196 (`b93f1e01dbe2692190a2fece52e94f1487cea77b`). This is not a new counted acceptance.
+
+## Reader scope
+The new static explanation separates a zero recorded in the previously sourced computational display from a hypothetical missing entry. The results and their existing source remain unchanged; the missing entry is not a third study condition. The article-only helper lets readers inspect the scoped educational cases through a real Cargo table. The historical display was retained byte-for-byte and separately verified in the final reader harness, including its caption, row labels, numeric results, and visual bars. It is not extended into biological applications.
+
+## Exact evidence
+Draft parent `9cd69c346fa18f6628cbbb37785a07fc3d17a12d`; private revision `r51/p49`; article SHA-256 `7c0278d5170c379bdef16dcb8a22e991a42275b219c48f6f94ee45f0acc1b863`; helper SHA-256 `6b1d7dd3fb7ff8ac1720602f63fb58af7caa5e2c2a4eb486c3d0a8e502b84606`. Two real Cargo rebuilds yielded identical rows with the foreign owner excluded from the article query. Native Mermaid and no-JavaScript fallback support the example. Typed SMW Ask and RDF agree with article relationships, and the independently interactive KnowledgeGraph navigation was checked. Desktop, 390px mobile and no-JavaScript readers passed with 5 Cite notes and 7 jumps; both pinned depth pages and their original content were preserved. No live changes or production parity are claimed.

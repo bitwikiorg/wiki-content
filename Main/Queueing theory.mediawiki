@@ -1,0 +1,148 @@
+{{Source status|status=Source-grounded synthesis|note=Mathematical queue models, boundary-consistent averages and fictional stationary examples.}}
+{{Knowledge object
+ |title=Queueing theory
+ |entity_type=Concept
+ |domain=Mathematics, Engineering, Computer science
+ |status=Established
+ |provenance=Kendall (1953); Little (1961); Gallager (2011); MIT course notes (2016, 2023)
+}}
+{{Reading depth|base=Queueing theory|current=Core}}
+
+= Queueing theory =
+
+== Overview ==
+
+'''Queueing theory''' studies systems in which units arrive, may wait for service, and depart. A mathematical queue model specifies the arrival process, the time required for service, the available service positions and the rule for selecting a waiting unit. The units may be individual objects or abstract requests. The number present at any instant and the time a unit spends inside are often random quantities. Their averages and distributions describe different aspects of the model.<ref name="kendall53">David G. Kendall (1953), [https://www.mathnet.ru/eng/mat748 Stochastic Processes Occurring in the Theory of Queues and their Analysis by the Method of the Imbedded Markov Chain], ''Annals of Mathematical Statistics'' 24(3), 338–354, doi:10.1214/aoms/1177728975; Russian translation by N. V. Yarovitsky, ''Matematika'' 3(6) (1959), 97–112, §§1–3, pp. 97–100.</ref>
+
+A queue is not defined by its mean arrival rate alone. Two mathematical systems may receive the same mean number of requests per hour but differ in the variability of arrival intervals or service durations. Distinguishing the waiting line from the whole service system is essential even when both descriptions concern the same units.
+
+== Model components ==
+
+The three-position notation A/B/c separates the distribution of interarrival times, the distribution of service times and the number of parallel servers. Kendall's 1953 work uses this kind of description. In the first position, M denotes memoryless interarrival intervals associated with a homogeneous [[Poisson process|Poisson process]], D denotes deterministic intervals, and G denotes a general distribution (GI emphasizes independent identically distributed intervals). In the second position M denotes exponentially distributed service durations, D fixed durations and G a general service-time distribution; c is the server count. The conventional description can be extended to specify finite total capacity and other assumptions. The shorthand alone is not a complete description of a real system.<ref name="kendall53"/><ref name="gallager">Robert G. Gallager (2011), [https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/3a19ce0e02d0008877351bfa24f3716a_MIT6_262S11_chap02.pdf Discrete Stochastic Processes, chapter 2: Poisson Processes], MIT OpenCourseWare, §2.3.2, Example 2.3.1, printed pp. 85–86.</ref>
+
+Additional choices include the service discipline (which waiting unit starts next), whether a server can remain idle while units wait, and whether every offered arrival is admitted. A first-come, first-served discipline selects according to order of arrival; with several servers, this does not guarantee departures in that order. A total capacity includes units currently receiving service, whereas waiting-room capacity excludes them. Finite capacity can introduce refusals; admission determines which units actually enter the measured system.<ref name="wu">Cathy Wu (2023), [https://web.mit.edu/1.041/spring2023/lectures/L8-queuing-models-2023sp.pdf Queuing models: Stochastic throughput], MIT 1.041/1.200, lecture 8, sections “Queueing models”, “Complete Kendall notation”, “Stationary analysis and Little's law” and “M/M/1: Detailed analysis”.</ref>
+
+A [[Probability distribution|probability distribution]] for service durations is not specified by its mean alone. Fixed service times and exponentially distributed service times are different assumptions even when their mean durations agree. Likewise, a Poisson count over an hour is not an assertion that exactly the expected number arrives during every hour. The conclusions of a queue model depend on its specified distributions, not only on the average rates.<ref name="gallager"/><ref name="wu"/>
+
+== Boundaries and Little's law ==
+
+In a system with waiting followed by service, let <math>L</math> denote the long-run mean number inside the entire system, including any units receiving service. Let <math>W</math> denote mean total residence time from admission through service completion, and let <math>\lambda</math> denote the corresponding admitted arrival rate, in units per unit time.
+
+[[Little's law]] relates these quantities:
+
+:<math>L=\lambda W.</math>
+
+For the waiting boundary alone, let <math>L_q</math> denote the mean number waiting, and let <math>W_q</math> denote mean time before service starts. If the same admitted population is counted, including units whose wait is zero, the corresponding identity is
+
+:<math>L_q=\lambda W_q.</math>
+
+Little's original 1961 proof establishes the relation under finite means, strict stationarity of the modeled processes and a metrically transitive (ergodic) interarrival process with positive mean. These are sufficient conditions for that proof, not a claim that all versions of the relation require these conditions. The result itself is not restricted to Poisson arrivals, exponential service durations or one particular service discipline. The meaning of the times, count and entry rate must remain consistent.<ref name="little">John D. C. Little (1961), [https://bpb-us-e1.wpmucdn.com/sites.mit.edu/dist/9/2055/files/2020/05/ContentServer.pdf A Proof for the Queuing Formula: L = λW], ''Operations Research'' 9(3), 383–387, Eq. 1, Theorems 1–2 and Discussion, doi:10.1287/opre.9.3.383 (original journal scan hosted by MIT).</ref>
+
+The relation can be understood by accounting for unit-time: every unit inside the boundary contributes its duration to the area under the occupancy curve. In a finite observation interval, units already present at the beginning or remaining at the end contribute partially observed durations. Their contributions must not be ignored when comparing time averages with durations for a selected cohort. The long-run identity is not a formula for inferring service speed or the entire distribution of waiting times from a single mean.<ref name="little"/>
+
+=== Offered and admitted arrivals ===
+
+A model may distinguish the offered rate of requests before admission from the rate of requests that actually enter a finite system. If full capacity prevents entry, the offered rate and admitted rate differ. In an equilibrium model where every admitted unit eventually completes service and the long-run count does not grow, completed throughput equals the admitted rate. It need not equal the offered arrival rate. A hypothetical archive that admits three of four offered requests per hour, with mean residence of one hour per admitted unit, has a mean of three admitted requests inside under the stated long-run conditions. Using the offered rate with the admitted-only mean would incorrectly give four. Little's paper also discusses an equivalent convention in which non-admitted units contribute zero time and the average is taken over all attempted arrivals.<ref name="little"/>
+
+The finite-capacity loss case is a different mathematical model from an unlimited waiting line. In a specified finite-state M/M/1/K case, with positive arrival and service rates and arrivals refused at the full state, the stationary probabilities can be normalized over finitely many states even when the offered rate is at least the service rate. This does not imply that all finite queue models satisfy stationarity, nor that arrivals must be admitted. The population included in an asserted mean still matters.<ref name="wu9">Cathy Wu (2023), [https://web.mit.edu/1.041/spring2023/lectures/L9-markov-chains-2023sp-v2.pdf Markov chains], MIT 1.041/1.200, lecture 9, slide 12, “M/M/c/K”.</ref>
+
+== A specific stationary model: M/M/1 ==
+
+The unlimited M/M/1 model used here assumes independent homogeneous Poisson arrivals at rate <math>\lambda>0</math>, independent identically distributed exponential service durations of mean <math>1/\mu</math> with <math>\mu>0</math>, independence between arrivals and service requirements, one work-conserving server, first-come first-served selection, no refusals or abandonment, and unlimited waiting space and potential arrival population. The stationary formulas below assume
+
+:<math>\rho=\lambda/\mu<1.</math>
+
+The parameter <math>\rho</math> is the stationary fraction of time the server is occupied in this model. It describes time occupancy, not a definition of a typical unit's delay, and cannot be interpreted as an arrival-based waiting fraction for an arbitrary queue.<ref name="gallager"/><ref name="mit">MIT OpenCourseWare (2016), [https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/927056a1af54772a587fd84ad4951e71_MIT2_854F16_Mm1Queue.pdf M/M/1 Queue], ''Introduction to Manufacturing Systems'', pp. 1–2.</ref>
+
+=== Why the mean depends on both rates ===
+
+Let <math>n</math> be the number inside the whole system. The memoryless assumptions make this count a continuous-time Markov process in the chosen model: new arrivals increase it by one, while completed service decreases it by one when the count is positive. A [[Markov chain|Markov chain]] observed at transition epochs need not have the same state frequencies as occupancy observed at arbitrary times; durations between transitions matter. In more general queue models, knowing the occupancy alone need not determine future transition probabilities. Kendall's discussion of embedded chains addresses this distinction.<ref name="kendall53"/><ref name="wu"/><ref name="gallager6">Robert G. Gallager (2011), [https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/39a87732501aeba518cb3cc47e7e3541_MIT6_262S11_chap06.pdf Discrete Stochastic Processes, chapter 6: Markov Processes with Countable State], MIT OpenCourseWare, Example 6.1.1.</ref>
+
+Write <math>p_n</math> for the stationary probability of finding n units inside at an arbitrary time. Balance between neighboring states gives
+
+:<math>p_{n+1}\mu=p_n\lambda.</math>
+
+Consequently <math>p_n=p_0\rho^n</math>. The geometric series is finite for <math>\rho<1</math>, and normalization yields
+
+:<math>p_n=(1-\rho)\rho^n.</math>
+
+The expected count in the entire system is the sum of each possible count weighted by its stationary probability. Summing the geometric distribution gives
+
+:<math>L=\frac{\lambda}{\mu-\lambda}.</math>
+
+Applying Little's law to this result, with time expressed in the same units as the rates, gives the total mean residence time:
+
+:<math>W=\frac{1}{\mu-\lambda}.</math>
+
+The mean waiting time excludes the mean time in service. In this particular model its value and the mean waiting count are
+
+:<math>W_q=W-\frac{1}{\mu}.</math>
+:<math>L_q=\lambda W_q.</math>
+
+These are stationary predictions of the specified model. If <math>\rho\geq1</math>, the unlimited M/M/1 geometric stationary occupancy cannot be normalized, and these finite stationary mean formulas are not applicable. This is not a claim that each individual unit must wait forever. Other arrival patterns, fixed service, multiple servers and finite loss models have different conditions and formulas.<ref name="wu"/><ref name="mit"/>
+
+== Worked example: a fictional archive ==
+
+Suppose a museum archive has two stipulated mathematical descriptions, A and B, of its reading-room requests. These are not measurements of a real facility. Both satisfy the unlimited stationary M/M/1 assumptions above. In each, the service rate is four per hour (mean service time 15 minutes). The admitted and offered rates coincide because the modeled queue has no loss. In A the arrival rate is two per hour, while in B it is three per hour. Each model produces two different pairs of means depending on the selected boundary. The table records times in minutes and the dimensionless mean count of requests inside the indicated boundary.
+
+{{Queueing boundary illustration|order=1|model=A|boundary=Waiting|arrival=2|service=4|minutes=15|count=0.5}}
+{{Queueing boundary illustration|order=2|model=A|boundary=Whole system|arrival=2|service=4|minutes=30|count=1.0}}
+{{Queueing boundary illustration|order=3|model=B|boundary=Waiting|arrival=3|service=4|minutes=45|count=2.25}}
+{{Queueing boundary illustration|order=4|model=B|boundary=Whole system|arrival=3|service=4|minutes=60|count=3.0}}
+
+{{#cargo_query:
+ |tables=QueueingBoundaryIllustration
+ |fields=ModelLabel=Model,BoundaryLabel=Boundary,ArrivalRate=Arrival per h,ServiceRate=Service per h,MeanMinutes=Mean min,MeanCount=Mean count
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No theoretical boundary records available.
+}}
+
+In A, the total mean residence is one half hour, and subtraction of the quarter-hour service mean gives a waiting mean of one quarter hour. Little's law with the rate of two per hour yields respectively one request inside and half a request waiting on average. In B, the predicted total mean residence is one hour and the mean wait is three quarters of an hour; the corresponding occupancy means are three and 2.25. These noninteger average counts describe time averages, not fractional requests. The total time changes from 30 to 60 minutes while the service mean stays 15 minutes; the waiting component changes from 15 to 45 minutes. This difference follows from the stipulated stochastic model, not an empirical causal estimate from observed museum visitors.<ref name="mit"/><ref name="little"/>
+
+At an offered and admitted rate of four per hour instead, this unlimited model would reach <math>\rho=1</math>, for which the displayed steady-state formula is undefined. This is an example of a model boundary, not an extrapolation of the table or a prediction of an individual wait.
+
+{{#mermaid:
+flowchart TD
+    A["Admitted entry"] --> B["Waiting"]
+    B --> C["Service"]
+    C --> D["Completion"]
+}}
+
+'''Reading the diagram:''' an admitted request may wait for zero or more time units before service starts. The waiting boundary ends at service start, whereas the whole-system boundary ends at completion in this model. These two boundaries have different counts and durations. A record of one stage is not [[Evidence|evidence]] for the duration of another unless the relation between the stages is specified.
+
+== Interpreting queue delays ==
+
+A queue residence time concerns progress through a specified waiting and service boundary. A [[Feedback delay|feedback delay]] is a different concept: a lag in the way a prior observation or output affects later system behavior. The two may be related in a particular system, but the one does not by itself establish the other. The queue model and the measurement convention determine which question an average can answer.
+
+== Semantic relationships ==
+
+* [[Related to::Little's law]]
+* [[Related to::Markov chain]]
+* [[Related to::Poisson process]]
+* [[Related to::Probability distribution]]
+
+{{#knowledgegraph:nodes=Queueing theory|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+The following links reflect recorded semantic annotations from other knowledge objects, not an exhaustive map of the subject.
+
+{{#ask:
+ [[Related to::Queueing theory]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
+
+== References ==
+
+<references />
+
+[[Category:Mathematics]]
+[[Category:Engineering]]
+[[Category:Computer science]]

@@ -1,0 +1,8 @@
+# Ironic process theory: article-by-article review
+
+The classroom examples distinguish observations made during the fictional report window, observations afterward, and unmeasured intervals. They do not test people or establish a universal result. Wegner's 1994 proposed distinction is cited to the author PDF leaf 1, printed p. 34; Niczyporuk's review is cited as a review, not an experiment. The 1987 comparator origin lead was discovered only and no study passage verified or relied on.
+
+69 outcomes: five exact opening comparisons, three narrower, 41 bounded, ten topical exclusions and ten unchanged inherited locks. Grouped discovery does not establish absence. English/HandWiki share a derivative framing; the read distinctions separate historical origins, proposed mechanisms and later rebound.
+
+## Post-reset acceptance: Ironic process theory
+Exact native r38/p17 SHA-256 8fa7d5e2a8ffa7d9eff36f0fd52b1dc65f02ce10911c91ca902a1b61676952fa. Desktop, 390px mobile and no-JavaScript native reader tests passed. Mermaid mobile label minimum 15.488 CSS px, prose alternative and visible table. Three owner Cargo rows, matching foreign-owner exclusion and two byte-identical rebuilds. One typed outgoing Ask/RDF Thought suppression edge; same-name fixture-local incoming Ask only. Separate native Thought suppression pointer selection in both scripted lanes. Two new notes with two jump/return pairs; protected Simple/Technical and their original sibling and canonical navigation unchanged. Native evidence SHA-256 2e0c7f559ecdda7f7b3c172104fe65cd564eeb03ff20b6ceaf9b35a89b2b187b. No experiment, clinical claim, physical touch, or production action.

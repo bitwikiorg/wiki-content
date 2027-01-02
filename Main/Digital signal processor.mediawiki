@@ -14,7 +14,41 @@
 [[Related to::Instruction set architecture]]
 <onlyinclude>{{:Digital signal processor/Simple}}</onlyinclude>
 
+== Why a fast stream can still miss a deadline ==
+
+A [[Digital filter|digital filter]] is a method for changing a sampled signal. A digital signal processor is hardware that can run that method, among many others. A general-purpose [[Central processing unit|CPU]] can run the same method; the distinction is which operations and data transfers the hardware makes efficient.
+
+The chip's [[Instruction set architecture|instruction set]] tells a programmer which operations are available. The [[Microarchitecture|microarchitecture]] determines how those operations move through the chip. For example, the Analog Devices ADSP-2181 can address program and data memory through separate paths. That is a property of this design, not a guarantee of the same behavior on every DSP or with every [[Computer memory|memory]] workload.<ref name="adi-arch">Analog Devices, [https://www.analog.com/en/resources/analog-dialogue/articles/dsp-101-part-2.html “Why use a DSP?”], “Memory Section” and Figure 6’s ADSP-2181 example.</ref>
+
+Suppose a fictional pipeline accepts a new independent sample at every clock boundary, does not stall, and finishes each sample three cycles after accepting it. Follow three consecutive samples:
+
+{| class="wikitable" style="font-size:16px;"
+|+ When each sample enters and leaves the pipeline
+! scope="col" | Sample
+! scope="col" | Enters at cycle
+! scope="col" | Ready at cycle
+|-
+! scope="row" | A
+| 0 || 3
+|-
+! scope="row" | B
+| 1 || 4
+|-
+! scope="row" | C
+| 2 || 5
+|}
+
+If that pattern continues, a result is ready every cycle after startup. That is its '''throughput'''. But each result takes three cycles from input to output. That is its '''latency'''. A requirement of one result per cycle is met after startup; a deadline of two cycles from each input is missed. The numbers illustrate the distinction and are not chip measurements.
+
+Real pipelines also separate related stages. Texas Instruments documents one example for C67x/C67x+ loads: the memory read occurs in its E3 execution phase and the destination register is written in E5. That instruction-level timeline is not a whole signal-processing deadline.<ref name="ti-pipeline">Texas Instruments, [https://www.ti.com/lit/ug/spru733a/spru733a.pdf#page=351 ''TMS320C67x/C67x+ DSP CPU and Instruction Set Reference Guide''], SPRU733A, §4.2.4, Table 4–6 and Figures 4–14 to 4–15, printed pp. 4–20 to 4–21.</ref>
+
+{{#knowledgegraph:nodes=Digital signal processor|properties=Related to|depth=1|width=100%|height=350px}}
+
 '''Choose reading depth:''' [[Digital signal processor/Simple|Simple]] · [[Digital signal processor/Technical|Technical]]
+
+== References ==
+
+<references />
 
 [[Category:Computer science]]
 [[Category:Electronics]]

@@ -11,34 +11,78 @@
 = Sequence alignment =
 
 == Overview ==
-'''Sequence alignment''' is the process and resulting arrangement of two or more biological sequences so that comparable positions are placed in correspondence under a scoring or probabilistic model.
+'''Sequence alignment''' is a representation of proposed correspondences between elements at positions within ordered records. The concept is used in the comparison of [[Biological sequence|biological sequences]] and other ordered descriptions. The National Library of Medicine’s controlled vocabulary describes biological sequence alignment as arranging records to express correspondence between regions with shared properties.<ref name="mesh">US National Library of Medicine, [https://meshb.nlm.nih.gov/record/ui?dcmsLinks=true&ui=D016415 “Sequence Alignment,”] MeSH descriptor D016415, opening scope definition only.</ref> The representation is distinct from the original records and from any procedure used to produce it.
 
-Pairwise or multiple alignments can be global, local, semi-global, structure-informed, or specialized for particular evolutionary or biological assumptions. Matches, substitutions, insertions, and deletions contribute to alignment scores.
+An ordinary order-preserving alignment expresses a proposed correspondence while retaining the order of elements in each original record. Equal positions within the original records are not automatically corresponding positions: the two notions describe different relationships. Conversely, correspondence does not require that the labels at the corresponding positions are identical. It is important to distinguish the recorded contents from the assertion that particular positions correspond.
 
-Alignment supports similarity search, homology analysis, functional inference, structural comparison, phylogenetics, and variant analysis. An alignment is a model of correspondence, not direct proof that positions are homologous or functionally equivalent.
+== Correspondence and scope ==
+An alignment represents a comparison, not a replacement for its inputs. A '''correspondence''' identifies positions treated as related within the comparison. A '''gap''' represents a place where the displayed comparison contains an element on one side but no corresponding element from another record. The gap belongs to the representation; it does not itself identify the history or reason for the missing counterpart.
 
-Different scoring matrices, gap penalties, algorithms, sequence quality, and evolutionary divergence can produce different alignments. Multiple-sequence alignment is especially model- and heuristic-dependent for large datasets.
+The glossary of Koonin and Galperin’s comparative genomics textbook distinguishes pairwise from multiple alignments, as well as full-record from partial-record comparisons.<ref name="glossary">Koonin, E. V. and Galperin, M. Y. (2003), [https://www.ncbi.nlm.nih.gov/books/NBK20257/ ''Sequence – Evolution – Function: Computational Approaches in Comparative Genomics'',] Kluwer Academic, glossary entries “Alignment” and “Gap,” indexed definitions only.</ref> These terms identify comparison scope. A comparison involving only a part of a record does not establish correspondence everywhere else. Similarly, comparing multiple records does not by itself settle ambiguities among the asserted correspondences.
 
-== Boundaries ==
-* alignment ≠ proof of homology
-* sequence similarity ≠ homology by definition
-* highest score ≠ biologically correct alignment under every model
+A representation need not uniquely establish the relationship it proposes. When a record contains repeated labels, two documentary positions may carry identical text while referring to distinct entities. The meaning of their correspondence cannot be determined from label equality alone.
 
-== Related concepts ==
-[[Biological sequence]], [[Algorithm]], [[Probability]], [[Uncertainty]], [[Phylogenetics]], and [[Sequence annotation]] provide the comparison context.
+== Identity, similarity and homology ==
+The term '''identity''' in the description of an alignment concerns exact equality of elements in corresponding places. Similarity is a more general comparison of resemblance under stated criteria. An exact label match is not automatically evidence of an identical underlying entity. The conceptual distinction is recognized in EMBL-EBI’s educational glossary discussion of sequence identity and similarity.<ref name="identity">EMBL-EBI, [https://www.ebi.ac.uk/training/online/courses/foundations-protein-structure/fundamentals-of-protein-composition/the-peptide-bond-and-primary-structure/ss/ “Primary structure: Why sequence matters,”] educational discussion of identity and similarity, indexed terminology only.</ref>
 
-== Alignment as a phylogenetic assumption ==
-Multiple-sequence alignment is often used before [[Related to::Phylogenetics|phylogenetic inference]] to define comparable molecular positions. This makes alignment uncertainty part of the evolutionary analysis: an incorrect correspondence can bias inferred substitutions and tree structure. Similarity search, homology assessment and phylogenetic reconstruction use related evidence but are not interchangeable operations.
+'''Homology''' in evolutionary biology concerns historical correspondence through shared ancestry, not merely equal observed labels or degree of resemblance. Ghiselin’s 2016 discussion distinguishes genealogical correspondence from resemblance and notes that related features can remain historically corresponding despite differences in observed form.<ref name="ghiselin">Ghiselin, M. T. (2016), [https://pmc.ncbi.nlm.nih.gov/articles/PMC4685577/ “Homology, convergence and parallelism,”] ''Philosophical Transactions of the Royal Society B'' 371(1685), 20150035, abstract only.</ref> Thus, an observed correspondence and an inferred relationship of common descent are different kinds of claims. Label identity cannot be equated with a historical relationship. An inferred historical relationship also does not imply identical present characteristics.
 
-== Reproducibility and interpretation ==
-A reported alignment should identify the source sequence accessions, database release, algorithm, scoring model, gap penalties and any filtering or masking. Two methods can produce different, defensible alignments under different biological assumptions. A high score may reflect composition bias or a short local match, so biological inference requires context beyond the score.
+== Representation and evidence ==
+An alignment can be viewed as a [[Scientific model|scientific model]] of positional correspondence. This does not mean that every displayed correspondence is correct or uniquely determined by the original records. The abstract distinction between an [[Algorithm|algorithm]] and its result matters: a result is a represented claim, not the description of how the claim was obtained or proof that it is true. No particular computational procedure is implied by the definition.
+
+[[Probability|Probability]] and [[Uncertainty|uncertainty]] concern the confidence placed in interpretations of a comparison. A correspondence may be plausible yet uncertain. A representation that does not preserve information about its provenance cannot, merely by its appearance, establish which original record or assumption supports a particular claim.
+
+== Worked example: fictional museum cards ==
+Imagine two fictional museum collections whose exhibit cards have been discussed by an archivist. The cases below describe different documentary situations already stipulated by the story; they are not instructions for constructing an alignment, ordered data or a biological example. The cards carry ordinary object labels.
+
+{{Sequence alignment museum correspondence illustration|order=1|record=A|role=Same label|evidence=Both cards say Vase|limit=Identity of physical specimen}}
+{{Sequence alignment museum correspondence illustration|order=2|record=B|role=Different labels|evidence=Bowl and Dish placed in same category|limit=Exact label equality}}
+{{Sequence alignment museum correspondence illustration|order=3|record=C|role=Unmatched card|evidence=Lantern card has no counterpart in comparison|limit=Which record changed or why}}
+{{Sequence alignment museum correspondence illustration|order=4|record=D|role=Ambiguous claim|evidence=Two possible Cup card correspondences|limit=Unique correspondence}}
+{{#cargo_query:
+ |tables=SequenceAlignmentMuseumCorrespondenceIllustration
+ |fields=RecordLabel=Case,RoleLabel=Role,EvidenceLabel=Documented claim,LimitLabel=Does not establish
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
+
+{{#mermaid:
+flowchart LR
+ A["Claims"] --> B["Same"]
+ A --> C["Differ"]
+ A --> D["Blank"]
+ A --> E["Unsure"]
+}}
+'''Reading the diagram:''' the four branches distinguish types of fictional documentation rather than stages of a process. In A identical text does not establish that both cards describe the same specimen. In B the asserted category relationship coexists with differing text. In C the missing counterpart is a property of the comparison, not proof of loss or change in one particular collection. In D repeated labels leave the proposed correspondence unresolved. These cases are an analogy for the interpretation of represented relationships, not an actual alignment or biological result.
+
+== Evidence and limitations ==
+A claim about correspondence is not interchangeable with [[Evidence|evidence]] of identity, function or history. Even if a displayed correspondence is internally consistent with its stipulated scope, its conclusions require appropriate independent support. This matters when distinguishing a record-level representation from proposed historical relationships or [[Sequence annotation|sequence annotation]]. An annotation is a descriptive claim about a record or region; an alignment represents relationships among positions in different records. These neighboring concepts do not establish any particular biological inference.
+
+The scope of a comparison, the original records, the correspondence being asserted and the uncertainty in its interpretation are distinct. Neither an omitted counterpart nor equal labels alone establish a causal explanation.
+
+== Semantic relationships ==
+* [[Related to::Phylogenetics]]
+* [[Related to::Algorithm]]
+* [[Related to::Probability]]
+* [[Related to::Uncertainty]]
+* [[Related to::Scientific model]]
+
+{{#knowledgegraph:nodes=Sequence alignment|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Sequence alignment]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* [https://openstax.org/books/biology-2e/pages/20-1-organizing-life-on-earth OpenStax, ''Biology 2e'', §20.1 — evolutionary relationships and model evidence.]
-
-* Stephen F. Altschul & Mihai Pop, “Sequence Alignment”, ''Handbook of Discrete and Combinatorial Mathematics'' (2017), via NCBI Bookshelf.
-* NCBI BLAST Glossary, “alignment”.
-* EMBL-EBI, ''A guide to sequence analysis tools'', reviewed February 2026.
+<references />
 
 [[Category:Biology]]
 [[Category:Computer science]]

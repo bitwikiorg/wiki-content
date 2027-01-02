@@ -1,0 +1,133 @@
+{{Source status|status=Source-grounded synthesis|note=Finite discrete memoryless source, expected distortion and a hypothetical fair binary example.}}
+{{Knowledge object
+ |title=Rate-distortion theory
+ |entity_type=Theory
+ |domain=Mathematics, Computer science
+ |provenance=Shannon (1959), Coding Theorems for a Discrete Source With a Fidelity Criterion
+}}
+{{Reading depth|base=Rate-distortion theory}}
+
+= Rate-distortion theory =
+
+== Overview ==
+
+'''Rate-distortion theory''' studies the smallest information rate needed to describe a source when a reconstruction may differ from the original according to a specified distortion measure. The limit depends on the source's probability law and on how reconstruction errors are assessed. It is a result in [[Information theory|information theory]], not a recipe for a particular compressor. Two descriptions of the same picture may be judged differently if one task values color and another values the positions of edges.<ref name="shannon">Claude E. Shannon (1959), [https://gwern.net/doc/cs/algorithm/information/1959-shannon.pdf Coding Theorems for a Discrete Source With a Fidelity Criterion], ''IRE National Convention Record'', vol. 7, part 4, 142–163; cited reprint, pp. 325–329, 332–335, 337–340, theorems 1–2.</ref>
+
+The rate in the model is measured per source symbol, not per second. A source symbol is a member of an alphabet; it is not necessarily a binary digit. Distortion is a numerical cost assigned to the original and reconstruction, not automatically an error probability or a measure of perceptual quality. The [[Rate-distortion theory/Simple|Simple presentation]] and [[Rate-distortion theory/Technical|Technical presentation]] offer complementary explanations.
+
+== The information limit ==
+
+Let X be a source symbol drawn independently on each use from the same finite-alphabet [[Probability distribution|probability distribution]] <math>p(x)</math>. Let <math>\hat X</math> be a reconstruction symbol from a finite alphabet and let the bounded, nonnegative function <math>d(x,\hat x)</math> be the cost of replacing x by the reconstruction. The source distribution is fixed. The choice in the information-theoretic minimization is the conditional distribution <math>q(\hat x\mid x)</math>, which determines the joint law.
+
+For a feasible expected distortion budget D, the rate-distortion function is
+
+:<math>R(D)=\min_{q:\mathbb E[d(X,\hat X)]\le D}I(X;\hat X).</math>
+
+The expectation averages over the joint law; <math>I(X;\hat X)</math> is the [[Mutual information|mutual information]] in bits when logarithms have base two. This function cannot increase when the distortion allowance grows: every conditional distribution feasible under a smaller budget remains feasible under a larger one. Its convexity in D is a property of the information function, not an assumption that every physical encoding device follows a convex performance curve.<ref name="shannon"/>
+
+{{#mermaid:
+flowchart TD
+    A["Source distribution"] --> C["Admissible joint laws"]
+    B["Distortion budget"] --> C
+    C --> M["Minimum mutual information"]
+    M --> T["Asymptotic rate limit"]
+}}
+
+'''Reading the diagram:''' the source law and distortion budget jointly constrain the mathematical choices. The smallest mutual information among those choices supplies the information limit. The coding theorem connects that limit to long-block descriptions. The arrows describe that logical connection, not a sequence of operations to compress a real file.
+
+=== Information minimum versus description rate ===
+
+For a block of n source symbols, a fixed-length description taking one of M possible values has a nominal rate <math>(\log_2 M)/n</math> bits per source symbol. The corresponding average distortion uses the sum of the n single-symbol costs divided by n, then averages over possible source blocks.
+
+Shannon's converse (theorem 1) bounds the required rate from below for an independent-letter source under its stated channel assumptions, including a finite-number-of-uses bound. His theorem 2 gives existence of long reconstruction blocks approaching the information limit with slack in rate and expected distortion. For finite independent identically distributed sources with bounded single-symbol distortion and a budget above the minimum possible distortion, the operational rate-distortion function equals the information minimum.<ref name="shannon"/><ref name="mit">Yury Polyanskiy and Yihong Wu, [https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/5d8f16adc3385c9ff2975b121bd620e4_MIT6_441S16_course_notes.pdf ''Lecture Notes on Information Theory''], MIT 6.441 (2016), §§23.2, 24.1–24.2, 25.1.1, theorems 24.1–24.2.</ref>
+
+A conditional distribution attaining the minimum is not itself a specification of a finite encoder or decoder. Likewise, a fractional rate is meaningful as a rate over blocks, not as a fractional count of physical binary digits stored for a single symbol. The result does not provide finite-block overhead, latency or a performance measurement of a real codec.
+
+== Worked example: fair independent bits ==
+
+Let the source take values zero and one independently with probability one half each. Assign a cost of zero for a matching reconstruction and one for a mismatch. This Hamming distortion gives <math>\mathbb E[d(X,\hat X)]=\Pr(X\ne\hat X)</math>. Define binary entropy, with zero terms interpreted by continuity:
+
+:<math>h_2(u)=-u\log_2 u-(1-u)\log_2(1-u).</math>
+
+For this particular source and distortion, the rate-distortion function is
+
+:<math>R(D)=1-h_2(D)\quad (0\le D\le 1/2),</math>
+:<math>R(D)=0\quad (1/2\le D\le 1).</math>
+
+The second expression includes a saturation boundary: increasing the budget beyond one half cannot give a negative rate, and the same zero-rate constant reconstruction already satisfies any such budget.<ref name="mit"/>
+
+=== Why this function is a minimum ===
+
+Write <math>E=X\oplus\hat X</math> for the binary mismatch indicator. Once the reconstruction is known, X and E determine each other, so
+
+:<math>H(X\mid\hat X)=H(E\mid\hat X)\le H(E)=h_2(e),</math>
+
+where <math>e=\Pr(E=1)\le D</math>. For D at most one half, binary entropy increases on the relevant interval. Because the source is fair, <math>H(X)=1</math>. Hence
+
+:<math>I(X;\hat X)\ge1-h_2(e)\ge1-h_2(D).</math>
+
+To see that the lower bound can be met in the information minimization, consider the joint law in which both symbols are fair and the conditional mismatch probability in either direction is D: the diagonal cells each have probability (1−D)/2, and the off-diagonal cells each have probability D/2. This is equivalent to either direction of a binary symmetric conditional distribution in this special fair-source case; the reversal need not preserve the same conditional probabilities for a different source law. The conditional entropy <math>H(X\mid\hat X)</math> is then <math>h_2(D)</math> and expected distortion is D. This joint law proves the mathematical minimum, while the coding theorem supplies the operational conclusion. Merely flipping bits independently is not an encoding procedure achieving the rate.<ref name="mit"/>
+
+=== Numerical limits ===
+
+The following records evaluate the same fair-source formula at selected budgets. Every record is theoretical; the rates are rounded to three decimal places and expressed in bits per source bit.
+
+{{Rate distortion binary illustration|order=1|budget=0|rate=1.000}}
+{{Rate distortion binary illustration|order=2|budget=10|rate=0.531}}
+{{Rate distortion binary illustration|order=3|budget=25|rate=0.189}}
+{{Rate distortion binary illustration|order=4|budget=50|rate=0.000}}
+{{Rate distortion binary illustration|order=5|budget=75|rate=0.000}}
+
+{{#cargo_query:
+ |tables=RateDistortionBinaryIllustration
+ |fields=DistortionPercent=Allowed mismatch percentage,RateText=Bits per source bit
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No theoretical binary-source records available.
+}}
+
+At zero allowed distortion, exact reproduction of the equally likely binary blocks requires one bit per source bit. This endpoint follows directly from counting the equally likely blocks, rather than extending the theorem past its stated strict distortion condition. At ten percent, the value is approximately 0.531. At fifty percent, a constant zero reconstruction has expected distortion one half and requires no source-dependent description. Allowing seventy-five percent does not require that three quarters of the symbols be wrong; the distortion budget is an upper bound, not a target.<ref name="mit"/>
+
+== Expected and realized distortion ==
+
+Even a distortion measure expressed as a mismatch fraction need not bound every realized block. For an exact hypothetical example, consider two independent fair source bits with the constant reconstruction 00. The four original blocks 00, 01, 10 and 11 are equally probable. Their realized mismatch fractions are zero, one half, one half and one.
+
+The expectation is one half. Nevertheless, the realized fraction exceeds one half when the original block is 11, which has probability one quarter. The example does not contradict the zero-rate result at an expected distortion budget of one half. It demonstrates that a requirement for every block, or for the probability of exceeding a threshold, is a different requirement from one on expected distortion.<ref name="mit"/>
+
+Equal-cost Hamming distortion also does not distinguish the importance of particular mismatches. If a rare symbol carries disproportionately important information, losing it can have little influence on average mismatch cost. A different distortion objective would change the mathematical problem, whereas reinterpreting the same numerical budget would not.
+
+== Scope and interpretation ==
+
+The distribution, reconstruction alphabet, distortion function and interpretation of the rate are part of the problem's definition. The binary formula above must not be transferred unchanged to dependent symbols, unequal source probabilities, a different alphabet or a different distortion measure. The [[Sampling theorem|sampling theorem]] concerns a different question about signal representation under its own assumptions; it does not imply the lossy source-coding limit derived here.
+
+To interpret [[Evidence|evidence]] about a real description system, distinguish a theoretical rate-distortion boundary from a measured result at a particular block length, source distribution and loss definition. A favorable value of R(D) alone establishes neither that an implementation has attained it nor that the chosen distortion measure captures every loss of interest.
+
+== Semantic relationships ==
+
+* [[Related to::Information theory]]
+* [[Related to::Mutual information]]
+* [[Related to::Probability distribution]]
+
+{{#knowledgegraph:nodes=Rate-distortion theory|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+The following links reflect recorded semantic annotations from other knowledge objects, not an exhaustive map of the subject.
+
+{{#ask:
+ [[Related to::Rate-distortion theory]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
+
+== References ==
+
+<references />
+
+[[Category:Mathematics]]
+[[Category:Computer science]]

@@ -11,24 +11,80 @@
 = World Wide Web =
 
 == Overview ==
-The '''World Wide Web''' is an information system of interrelated resources identified by URIs and accessed through Web protocols and representations.
+The '''World Wide Web''' (Web, WWW) is a global information system that connects resources through references and makes information about those resources accessible to software agents. Its architectural foundations are resource identification, interaction and representation. The Web is not one computer, document collection, browser, or network protocol; it is an information space realized through interoperating technologies.<ref name="WebArch">W3C (2004), Architecture of the World Wide Web, Volume One. [https://www.w3.org/TR/2004/REC-webarch-20041215/ 15 December 2004 Recommendation, abstract, §2, §5.1 and glossary].</ref>
 
-The Web commonly operates over the Internet, but it is not the Internet itself. Web architecture centers on identification of resources, interaction between agents and resources, and representations transferred between them.
+== Historical development ==
+In March 1989, Tim Berners-Lee proposed a distributed hypertext system at CERN to address the difficulty of retaining and finding information about changing, complex projects. The preserved proposal is dated March 1989 and May 1990.<ref name="BernersLee1989">Tim Berners-Lee (March 1989, May 1990), Information Management: A Proposal, CERN. [https://www.w3.org/History/1989/proposal-msw.html heading and opening proposal].</ref> On 12 November 1990, Berners-Lee and Robert Cailliau described a project called WorldWideWeb in which information formed a network of linked nodes rather than a fixed hierarchy. References could cross computer boundaries.<ref name="Proposal1990">Tim Berners-Lee and Robert Cailliau (12 November 1990), WorldWideWeb: Proposal for a HyperText Project. [https://www.w3.org/Proposal dated proposal, abstract and hypertext concepts].</ref>
 
-Browsers and servers are common Web agents. HTTP and URIs are foundational Web technologies, while many other Internet services do not use the Web.
+CERN records that the first Web browser and server were running by the end of 1990. The initial site explained the Web project itself, and the early browser also supported editing. The software became available within CERN in 1991 and was announced to the wider Internet that August. NCSA introduced Mosaic in early 1993; on 30 April 1993, CERN made the WorldWideWeb source software available without royalty payments.<ref name="CERNHistory">CERN, A short history of the Web. [https://home.cern/science/computing/the-birth-of-the-web/short-history-web/ Where the Web was born; How the Web began; The Web extends; Going global].</ref> These are different milestones: the proposal, the functioning demonstration, the wider distribution and the later release terms.
 
-== Boundaries ==
-* World Wide Web ≠ Internet
-* Web ≠ HTTP alone
-* Web resource ≠ physical file necessarily
+== Identity and representation ==
+A resource is the thing referred to, while a representation conveys information about its state. A resource may be a document, an abstract concept or a physical object; it need not be a single stored file. A description of a physical object is not the object itself. The W3C architecture distinguishes an information resource whose essential characteristics can be communicated in a message from the broader category of resources.<ref name="WebArch"/>
+
+A Uniform Resource Identifier (URI) serves to identify a resource. It does not guarantee that the thing identified can be accessed, and the identifier itself need not contain the information it identifies. A resource can be associated with representations that differ over time or in format; the representation of its state at one moment is not necessarily a permanent definition of its identity.<ref name="URI">T. Berners-Lee, R. Fielding and L. Masinter (2005), RFC 3986: Uniform Resource Identifier (URI): Generic Syntax. [https://www.rfc-editor.org/info/rfc3986/ §1.1 and §1.2.2 conceptual definitions].</ref> W3C emphasizes that identification, representation and interaction technologies can evolve separately, so a change in representation need not break references to a resource.<ref name="WebArch"/>
+
+== Links, agents and protocols ==
+Hypertext links express references between resources. These references support navigation without requiring the material to reside in one hierarchy or on one physical computer. The concept generalizes beyond textual documents; a referenced representation may be an image or other information format. A link denotes a relationship, not proof that a representation was obtained or that its contents are true.<ref name="Proposal1990"/><ref name="WebArch"/>
+
+HTTP is a family of application-level protocols based on exchanges of requests and responses. Its client and server are roles in a communication, not fixed categories of machine. The protocol represents each request with independently interpretable semantics; this does not mean Web applications cannot maintain state. A browser is a user-oriented Web agent, whereas the server provides responses in its serving role.<ref name="HTTP">R. Fielding, M. Nottingham and J. Reschke (2022), RFC 9110: HTTP Semantics. [https://www.rfc-editor.org/rfc/rfc9110.html §1.1 and §§3.3–3.5 conceptual architecture].</ref> HTML is the Web's principal markup language, originally concerned with scientific documents and subsequently extended to broader documents and applications.<ref name="HTML">WHATWG, HTML Living Standard, Introduction. [https://html.spec.whatwg.org/multipage/introduction.html §1.3 Background].</ref> HTTP, URI and HTML have distinct functions: interaction, identification and representation respectively.
+
+== Web and Internet ==
+The Internet is the broader network infrastructure over which the Web commonly operates. Not every service carried over the Internet is a Web service. CERN's historical account distinguishes Web activity from electronic mail and file transfer in the early Internet. The Web should therefore not be equated with the Internet, nor with HTTP alone or a single browser or server.<ref name="CERNHistory"/><ref name="WebArch"/>
+
+The Semantic Web develops the idea of interconnected data and explicit descriptions of relationships in machine-readable form. W3C's historical Semantic Web activity describes the sharing and combination of data across application boundaries using common representations such as RDF. This is a development of the Web's information space, not a replacement for the network infrastructure or a guarantee that all described relationships are true.<ref name="SemanticWeb">W3C, Semantic Web Activity, frozen 11 December 2013. [https://www.w3.org/2001/sw/ What is the Semantic Web? historical scope].</ref>
+
+== Documentary illustration: fictional catalogue ==
+A fictional museum catalogue identifies a vase record (A). A label assigned to that record (B) stands for its identifier; no actual URI or network location is used here. A textual depiction (C) and pictorial depiction (D) represent that same stipulated record in different forms.
+
+{{World Wide Web catalogue illustration|order=1|entry=A|wording=Vase record|kind=Resource}}
+{{World Wide Web catalogue illustration|order=2|entry=B|wording=Catalogue label|kind=Identifier}}
+{{World Wide Web catalogue illustration|order=3|entry=C|wording=Text description|kind=Representation}}
+{{World Wide Web catalogue illustration|order=4|entry=D|wording=Image description|kind=Representation}}
+
+{{#cargo_query:
+ |tables=WorldWideWebCatalogueIllustration
+ |fields=EntryLabel=Card,WordingLabel=Record,TypeLabel=Kind
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
+
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ A["Identifier"] -->|names| B["Resource"]
+ B -->|as text| C["Text"]
+ B -->|as image| D["Image"]
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' the identifier refers to the resource, and the two representations depict the resource in different formats. Each depiction is not a new identity simply because it differs in form.
+
+Cards C and D describe the same stipulated resource, not two separately identified objects. The four catalogue records distinguish what is identified from what represents it. A label without a documented representation does not establish whether the resource can be accessed. This example is entirely fictional: it says nothing about a live website or any network interaction.
 
 == Related concepts ==
-[[Internet]], [[Uniform Resource Identifier]], [[Hypertext Transfer Protocol]], [[Web browser]], [[Web server]], [[Semantic Web]] provide neighboring concepts.
+[[Internet]] supplies the wider network context. [[Uniform Resource Identifier]] concerns identity in the Web architecture. [[Hypertext Transfer Protocol]] concerns the communication semantics. [[Web browser]] is a user-oriented agent. [[Web server]] provides responses to clients. [[Semantic Web]] concerns represented data and relationships across systems.
+
+== Semantic relationships ==
+* [[Related to::Internet]]
+* [[Related to::Uniform Resource Identifier]]
+* [[Related to::Hypertext Transfer Protocol]]
+* [[Related to::Web browser]]
+* [[Related to::Web server]]
+
+{{#knowledgegraph:nodes=World Wide Web|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::World Wide Web]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* W3C, ''Architecture of the World Wide Web, Volume One'', Recommendation, 15 December 2004.
-* IETF RFC 3986, ''Uniform Resource Identifier (URI): Generic Syntax'' (2005).
-* IETF RFC 9110, ''HTTP Semantics'' (2022).
+<references />
 
 [[Category:Computer science]]
 [[Category:Technology]]

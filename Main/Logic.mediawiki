@@ -32,7 +32,30 @@ A deductive argument is valid when its conclusion follows from its premises unde
 
 Validity concerns the relationship between premises and conclusion, not whether the premises are actually true.
 
-A valid argument with true premises is commonly called sound.
+A valid argument with true premises is commonly called sound. An invalid argument can have a true conclusion. Invalidity means that some interpretation makes every premise true and the conclusion false.<ref name="forallx">Open Logic Project, [https://forallx.openlogicproject.org/html/Ch2.html ''forall x: Calgary'', chapter 2], §§2.1–2.4.</ref>
+
+=== Worked example: a gallery label ===
+Suppose every object on display has a label. The rule does not say that labels occur only on displayed objects.
+
+{{Logic gallery case row|order=1|rule=Every display object has a label|observed=On display|conclusion=Has a label|reading=Follows}}
+{{Logic gallery case row|order=2|rule=Every display object has a label|observed=Has a label|conclusion=On display|reading=Can fail}}
+{{#cargo_query:tables=Logic_Gallery_Cases
+ |fields=ObservedLabel=Given,ConclusionLabel=Claim,ReadingLabel=Result
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+}}
+
+A labeled object in storage is a '''countermodel''' to the second argument. The rule is still true and the object has a label, but it is not on display. One such case is enough; finding a different labeled object on display does not make the reverse argument valid.<ref name="models">Open Logic Project, [https://forallx.openlogicproject.org/html/Ch33.html ''forall x: Calgary'', chapter 33], “Using interpretations”.</ref>
+
+{{#mermaid:graph TD;
+ A["Label in storage"] --> B["Premises true"];
+ A --> C["Claim false"];
+}}
+'''Reading the diagram:''' A labeled object in storage keeps both premises true but makes the reverse conclusion false. The forward argument remains valid, but if someone asserts that the stored object is on display, the conclusion that it has a label is reached from a false premise. That argument is unsound even though its conclusion happens to be true.<ref name="forallx"/>
+
+=== Two uses of soundness ===
+An argument is sound when it is valid and its premises are true. A proof system is sound relative to a semantics when everything it derives from premises is a semantic consequence of those premises. Completeness is the reverse guarantee for that pairing: every semantic consequence can be derived. These are properties of the rules in relation to the semantics, not a claim that someone’s premises are actually true.<ref name="classical">Stewart Shapiro and Teresa Kouri Kissel, [https://plato.stanford.edu/entries/logic-classical/ “Classical Logic”], ''Stanford Encyclopedia of Philosophy'', §§2–5, especially theorems 18 and 21.</ref>
 
 == Classical and nonclassical logics ==
 Classical propositional and first-order logic are central reference systems.
@@ -59,7 +82,29 @@ Human reasoning does not need to be explicitly formalized in order to be studied
 == Related concepts ==
 [[Inference]], [[Reasoning]], [[Syntax]], [[Semantics]], and [[Formal language]] connect logic to the epistemic, linguistic, and computational layers developed in adjacent waves.
 
+The [[Inference|inference article]] distinguishes entailment from conclusions supported without being guaranteed.
+
+== Semantic relationships ==
+* [[Related to::Inference|Inference]] concerns drawing conclusions from stated grounds.
+* [[Related to::Reasoning|Reasoning]] includes the activity of drawing conclusions, distinct from a formal standard of consequence.
+
+{{#knowledgegraph:nodes=Logic|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+{{#ask:
+ [[Related to::Logic]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic links are recorded in this index.''
+}}
+
 == References ==
+<references/>
+
+== Further reading ==
 * Stanford Encyclopedia of Philosophy, “Classical Logic”.
 * Open Logic Project, ''Open Logic Text''.
 * standard mathematical-logic texts.

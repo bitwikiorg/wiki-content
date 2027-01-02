@@ -1,65 +1,120 @@
-{{Source status|status=source-grounded domain exemplar|note=Source-grounded domain exemplar; basic electronics definition cross-checked against an electronics textbook.}}
+{{Source status|status=Source-grounded synthesis|note=Conceptual electrical resistance, ideal model and conditional power arithmetic.}}
 {{Knowledge object
  |title=Resistor
  |entity_type=Concept
  |domain=Electronics
  |status=Established
- |provenance=OpenStax University Physics Volume 2, sections 9.3 and 9.5; All About Circuits, Resistors
+ |provenance=OpenStax University Physics Volume 2 sections 9.3–9.5; BIPM SI Brochure
 }}
-
 {{Reading depth|base=Resistor|current=Core}}
 
 = Resistor =
 
 == Overview ==
-A '''resistor''' is an electronic component designed to provide a specified electrical resistance in a circuit.
 
-== Definition ==
-Resistance relates voltage and current. In an ohmic component under appropriate conditions, Ohm's law expresses the relationship as V = IR, where V is voltage, I is current, and R is resistance.
+A '''resistor''' is a passive electrical component designed to provide a specified electrical resistance. It characterizes a relationship between the voltage across the component and the electric current through it. In the ideal resistive model, electrical energy absorbed by the component is dissipated rather than stored or generated. An ideal resistor is a mathematical representation, not a complete description of an actual component.
 
-== Scope & importance ==
-Resistors make currents and voltage drops controllable. They are among the fundamental components used to bias, divide, limit, sense, terminate, and dissipate electrical energy in circuits.
+The [[Resistor/Simple|Simple presentation]] and [[Resistor/Technical|Technical presentation]] provide other reading depths.
 
-== Core concepts ==
-Important characteristics include resistance value, tolerance, power rating, temperature coefficient, noise, and construction type.
+== Resistance and the ohmic model ==
 
-== Examples ==
-A series resistor can limit current through an LED. Two resistors can form a voltage divider. A precision shunt resistor can be used to infer current from a measured voltage drop.
+[[Electric current|Electric current]] describes the rate of transfer of electric charge. [[Voltage|Voltage]] describes electric potential difference. The ratio of voltage V to nonzero current I through a component defines its resistance at that point:
 
-== Applications / implications ==
-Resistors appear in analog and digital electronics, power systems, sensing, signal conditioning, timing networks, feedback networks, and circuit protection.
+:<math>R=\frac{V}{I},\qquad I\ne0.</math>
 
-== Epistemic notes ==
-The ideal resistor is a model. Real components have parasitic capacitance and inductance, finite power limits, temperature dependence, and manufacturing tolerance.
+For an ideal ohmic resistor with constant positive R, the linear relationship is
 
-== Resistor, current, and power ==
-[[Related to::Electric current|Electric current]] is the rate of electric charge flow through a cross-section. A resistor constrains the current–voltage relation and may convert electrical energy into heat. For an approximately ohmic resistor at stable temperature:
+:<math>V=IR.</math>
 
-<pre>
-V = I R
-P = V I = I² R = V² / R
-</pre>
+The ratio of voltage to current is not necessarily constant for a real component under all conditions. Ohm's law is an empirical relationship exhibited over suitable ranges by ohmic components, rather than a universal law requiring every electrical device to have a linear current–voltage characteristic. Temperature can alter the resistance of a real component.<ref name="openstax94">Samuel J. Ling, Jeff Sanny and William Moebs, [https://openstax.org/books/university-physics-volume-2/pages/9-4-ohms-law ''University Physics Volume 2'', §9.4 Ohm's Law], OpenStax, opening discussion, Eq. 9.11 and Example 9.8 discussion.</ref>
 
-Here V is the voltage across the component, I the current through it, R its resistance, and P the rate of electrical energy dissipation. The identities involving R assume the linear ohmic relation applies. A 100-ohm ideal resistor with 1 volt across it carries 0.01 ampere and dissipates 0.01 watt. A real device needs adequate power and temperature margins.
+The coherent SI unit of resistance is the ohm (Ω), equivalent to one volt per ampere. A volt is a watt per ampere, and a watt is a joule per second. These are relationships among units and quantities, not values that all resistors have.<ref name="bipm">Bureau International des Poids et Mesures, [https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf/2d2b50bf-f2b4-9661-f402-5f9d66e4b507?download=true&t=1780410776583&version=7.0#page=23 ''The International System of Units (SI Brochure)''], ninth edition, English version 4.01, §2.3.4 Table 4, p133.</ref>
 
 == Resistance versus resistivity ==
-'''Resistance''' describes a particular component or conductor and is measured in ohms. '''Resistivity''' describes a material property and is measured in ohm-metres. In a uniform conductor model, resistance increases with length and decreases with cross-sectional area; real component geometry and construction can be more complicated.
 
-== Practical design limitations ==
-Resistor values drift with temperature and ageing. Parasitic capacitance/inductance, voltage limits, thermal noise, tolerance and packaging can matter at higher frequencies or precision requirements. A resistor is not inherently an ideal current limiter under all faults or supply conditions.
+Resistance describes a particular component or conductive object. Resistivity, denoted ρ, describes the material's electrical response under specified conditions and is expressed in ohm-metres. In a homogeneous, ohmic and geometrically uniform conductor model with scalar resistivity, length L and cross-sectional area A, the relationship is
 
-== Information-bearing circuit applications ==
-A resistor is a passive electrical component. In signal circuits, the voltages and currents it establishes or measures can help encode electrical states. In a '''pull-up''' or '''pull-down''' arrangement, a resistor can bias an input toward a specified electrical state when another element is not driving it. Whether that state is interpreted as a digital 0 or 1 depends on the device's actual logic thresholds and noise margins.
+:<math>R=\rho\frac{L}{A}.</math>
 
-In a '''voltage divider''', a resistor network produces a voltage related to an input or measured quantity. An analog-to-digital converter may subsequently sample that voltage; the resistor itself does not perform the conversion. A '''current-sense shunt''' similarly produces a voltage drop related to current that measurement circuitry can read.
+This equation describes the model of a uniform conductor, not the geometry of every real resistor. Different objects made from the same material can have different resistances, while changing material properties or conditions can change resistivity.<ref name="openstax93">Samuel J. Ling, Jeff Sanny and William Moebs, [https://openstax.org/books/university-physics-volume-2/pages/9-3-resistivity-and-resistance ''University Physics Volume 2'', §9.3 Resistivity and Resistance], OpenStax, Resistivity and Resistance subsections, Eqs. 9.8–9.9, Material and shape dependence of resistance.</ref>
 
-Correct design depends on resistance tolerance, allowable dissipation, measurement loading, parasitic effects, temperature, noise and the receiving circuit's thresholds. A resistor therefore provides physical parameters and constraints in a signal pathway; its role depends on the surrounding circuit. See [[Voltage]], [[Electric current]] and [[Computer architecture]].
+== Energy transfer and power ==
+
+Electrical power is the rate of transfer of [[Energy|energy]]. With V measured across a component and I directed into the terminal identified as positive (the passive sign convention), absorbed power is
+
+:<math>P=VI.</math>
+
+For an ideal positive ohmic resistance this gives
+
+:<math>P=I^2R=\frac{V^2}{R}.</math>
+
+These two latter expressions are consistent for the same model case because V and I satisfy the same ohmic relation. Holding voltage fixed and holding current fixed, however, are two different conditions for comparison. Power describes a rate rather than a total amount of energy.<ref name="openstax95">Samuel J. Ling, Jeff Sanny and William Moebs, [https://openstax.org/books/university-physics-volume-2/pages/9-5-electrical-energy-and-power ''University Physics Volume 2'', §9.5 Electrical Energy and Power], OpenStax, Power in Electric Circuits, Eqs. 9.12–9.13 and Figure 9.26.</ref>
+
+== Worked example: three ideal model cases ==
+
+Imagine three entries on a fictional museum display explaining resistance. The labels specify mathematical cases, not actual electrical apparatus. In case A the ideal resistance is 100 Ω and the voltage is 1 V. In case B the ideal resistance is 200 Ω and the voltage is still 1 V. Case C instead stipulates the same current as case A, with the 200 Ω ideal resistance. The resulting values follow from the stated model.
+
+{{Resistor museum electrical model illustration|order=1|case=A|resistance=100|voltage=1|current=0.01|power=0.01}}
+{{Resistor museum electrical model illustration|order=2|case=B|resistance=200|voltage=1|current=0.005|power=0.005}}
+{{Resistor museum electrical model illustration|order=3|case=C|resistance=200|voltage=2|current=0.01|power=0.02}}
+
+{{#cargo_query:
+ |tables=ResistorMuseumElectricalModelIllustration
+ |fields=CaseLabel=Case,ResistanceLabel=Resistance (ohm),VoltageLabel=Voltage (V),CurrentLabel=Current (A),PowerLabel=Power (W)
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative model records available.
+}}
+
+{{#mermaid:
+flowchart TD
+    A["A: 0.01 W"] --> V["Same V"]
+    A --> I["Same I"]
+    V --> B["B: 0.005 W"]
+    I --> C["C: 0.02 W"]
+}}
+
+'''Reading the diagram:''' the two comparisons begin at the same model case but retain different quantities. The result for doubled resistance depends on whether voltage or current is unchanged.
+
+Under the stipulated ideal model, case B has half the current and half the power of case A, while case C has twice the voltage and twice the power of case A. The values are conditional arithmetic, not a prediction about actual apparatus or an assessment of safe operation. A resistance value alone does not determine the power; the applicable voltage or current is also needed.
+
+== Ideal and real components ==
+
+A nominal component value is a specified description, whereas a measured resistance is an observation under particular conditions. A tolerance describes allowed variation from a nominal value under its stated scope. A nominal value does not establish the measured value in an individual component. A change in temperature can produce a change in resistance, and an approximately linear model need not apply throughout all conditions.<ref name="openstax93"/><ref name="openstax94"/>
+
+[[Measurement|Measurement]] and model interpretation therefore serve different roles. A calculation under an ideal model establishes a relationship among stipulated quantities. Measurements may provide [[Evidence|evidence]] about whether a particular component follows that relationship under given conditions, but the calculation alone does not establish a component's actual behavior or temperature.
+
+== Information-bearing systems ==
+
+Resistors belong to the physical substrate of electrical systems. Voltage and current can represent information when interpreted according to the surrounding system's conventions. A resistor contributes an electrical relationship; it does not by itself assign digital meanings or perform computation. A description in [[Computer architecture|computer architecture]] concerns organization and interpretation at the system level, distinct from the electrical characteristics of an individual component.
+
+== Semantic relationships ==
+
+* [[Related to::Electric current]]
+* [[Related to::Voltage]]
+* [[Related to::Energy]]
+* [[Related to::Measurement]]
+
+{{#knowledgegraph:nodes=Resistor|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+The following links reflect recorded semantic annotations from other knowledge objects, not an exhaustive map of the subject.
+
+{{#ask:
+ [[Related to::Resistor]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* [https://openstax.org/books/university-physics-volume-2/pages/9-3-resistivity-and-resistance OpenStax, ''University Physics Volume 2'', §9.3 — resistivity, resistance and resistor components.]
-* [https://openstax.org/books/university-physics-volume-2/pages/9-5-electrical-energy-and-power OpenStax, ''University Physics Volume 2'', §9.5 — electrical power relations.]
 
-* [https://www.allaboutcircuits.com/textbook/direct-current/chpt-2/resistors/ All About Circuits — Resistors]
+<references />
 
 [[Category:Electronics]]
 [[Category:Domain exemplars]]

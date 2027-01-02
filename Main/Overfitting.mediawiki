@@ -1,76 +1,151 @@
-{{Source status|status=Wave 7 compiled article|note=Overfitting concept grounded in statistical learning and modern overparameterized-model evidence.}}
 {{Knowledge object
  |title=Overfitting
  |entity_type=Concept
  |domain=Computer science, Mathematics
  |status=Established
- |provenance=V2 public corpus; Wave 7 compiled context
+ |provenance=Cawley and Talbot (2010); Varma and Simon (2006); Belkin et al. (2019)
 }}
-{{Reading depth|base=Overfitting|current=Core}}
+{{Reading depth|base=Overfitting}}
 
 = Overfitting =
 
+'''Reading depths:''' [[Overfitting/Simple|Simple explanation]] · [[Overfitting/Technical|Technical explanation]]
+
 == Overview ==
-'''Overfitting''' occurs when a learning procedure adapts too strongly to finite-sample details, noise, artifacts, or the development process so that apparent fit is better than performance on genuinely unseen target data.
 
-Overfitting is about generalization, not model size alone.
+'''Overfitting''' is excessive adaptation to particular observations or development results at the expense of performance on genuinely new observations from the target setting. The fitted rule may reproduce accidental details in a finite sample rather than relationships that persist beyond that sample. The distinction concerns how the learning procedure generalizes, not merely how many parameters the resulting model has.
 
-== Training and evaluation ==
-A typical overfit model has lower training error than test error.
+An excellent fit to observed examples can coexist with poor predictions on new examples. Conversely, a model that reproduces all training observations exactly can sometimes predict new observations well. Thus neither a training error nor a model's size is sufficient by itself to diagnose overfitting. The evaluation must identify the prediction task, the relevant loss, and the observations to which the result is intended to generalize.
 
-However, the size of the gap depends on the metric, data, model, regularization, and evaluation process.
+Adaptation can happen both within a candidate model and in the choice of model, features or other parts of a pipeline. Cawley and Talbot (2010) examined overfitting of the criteria used to choose models, distinguishing this problem from fitting model parameters within a candidate.<ref name="ovfselection">Gavin C. Cawley and Nicola L. C. Talbot (2010). [https://www.jmlr.org/papers/volume11/cawley10a/cawley10a.pdf “On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation,” ''Journal of Machine Learning Research'' 11, 2079–2107], §4 and §4.1, pp. 2084–2086, Figure 2; §5.1, p. 2095.</ref>
 
-Repeated tuning on a validation set can overfit that validation set even when model parameters are never directly trained on it.
+== Simple explanation ==
 
-== Model capacity ==
-High model capacity can increase the ability to fit noise, but:
+Imagine a library catalogue has twenty examples of decorative objects with labels indicating whether each is a circle or a triangle. A rule may learn useful characteristics of the shapes, or it may happen to match incidental details specific to those twenty records. A rule that matches every record perfectly does not necessarily understand which characteristics matter on the next object.
 
-<pre>
-large model ≠ overfit model
-</pre>
+To find out whether it is useful, compare the rule's predictions with labels in genuinely new catalogue records. If the same rules are revised or chosen using those results, the records are no longer a completely independent test of the resulting choice. This is why a separate assessment matters even when no parameters were fitted directly to the records used to select a model.
 
-Modern overparameterized models can interpolate training data and still generalize well.
+A poor rule can make mistakes both on the records used to develop it and on new ones. Another rule may fit the development records perfectly but make more mistakes on new ones. The latter is a pattern consistent with overfitting, but neither pattern gives a complete diagnosis from a small sample.
 
-This is one reason the classical single U-shaped complexity story is not universal.
+== Training performance and generalization ==
 
-== Memorization ==
-Memorization can contribute to overfitting, but it is not identical to overfitting.
+Suppose a statistical rule makes a prediction ''f(x)'' for a case ''x'', and the relevant outcome is ''y''. A loss function gives a numerical discrepancy between the prediction and the outcome. The average loss on the examples used to develop the rule describes empirical performance on those examples. Expected loss on future cases from a specified target population is a different quantity.
 
-A model can memorize rare or exceptional examples and still generalize useful structure to new data.
+For instance, in a two-category classification task with 20 labeled cases, seven errors give a sample error rate of 7/20, or 35%. This measurement says exactly how often the particular rule erred in the observed cases. It does not establish a 35% error probability for any future case. Estimating future performance requires assumptions about the relationship between the evaluated cases and the target population.
 
-== Prevention and diagnosis ==
-Common tools include:
+A training error can be especially optimistic because the same observations are used to produce the rule and then to judge it. This is the central measurement distinction in [[Generalization (machine learning)|generalization]]. The training observations are not an independent assessment of a rule chosen partly because of how well it fits them.
 
-* held-out validation;
-* cross-validation;
-* regularization;
-* early stopping;
-* data augmentation;
-* larger or better-matched datasets;
-* leakage checks;
-* independent testing.
+{| class="wikitable"
+! Measurement
+! What it describes
+! What it does not establish by itself
+|-
+| Training loss || Observed discrepancies in data used to fit the rule || Expected discrepancy on new cases
+|-
+| Validation loss || Observed discrepancies used to compare candidates during development || Independent evaluation of the candidate selected with it
+|-
+| Final test loss || Observed discrepancies in cases excluded from model development || Error on a future population with different characteristics
+|-
+| Target expected loss || Expected discrepancy under a specified future distribution || Its exact value from a finite sample alone
+|}
 
-No single method guarantees generalization.
+Shalev-Shwartz and Ben-David discuss training, validation and testing in the context of model selection.<ref name="ovftextbook">Shai Shalev-Shwartz and Shai Ben-David (2014). [https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/understanding-machine-learning-theory-algorithms.pdf ''Understanding Machine Learning: From Theory to Algorithms''], Cambridge University Press, §11.2.5.</ref> The sample membership, prediction unit, loss function, data-generating setting and treatment of dependent observations all matter. A larger measured test error is compatible with overfitting but could also result from random sampling variation or a change in the target population. The difference in the two measured errors is not an estimate of the amount of noise the model learned.
 
-== Related concepts ==
-[[Generalization (machine learning)]], [[Validation set]], [[Test set]], [[Bias–variance tradeoff]], [[Model selection bias]], and [[Data leakage (machine learning)]] distinguish different forms of apparent performance failure.
+== Worked example: a fictional catalogue classification ==
 
-== Development can overfit without new parameter training ==
-Overfitting can occur at more than one level. In ordinary parameter fitting, a model may adapt to noise in its training observations. In hyperparameter search, the choice among many models can adapt to chance fluctuations in validation results. If the final test data are used repeatedly to choose prompts, checkpoints or architectures, the supposed test results also become part of the development process.
+Imagine a library wants to classify catalogue records according to whether a fictional decorative object is labeled as a circle or triangle. Four alternative rules have already been specified. They are called A, B, C and D. A development set contains twenty records for learning the rule, a separate validation set contains twenty records for comparing the resulting candidates, and an independently reserved test set contains twenty records for evaluation after selection. The examples are invented; nothing about real library records or a general performance ranking is inferred from them.
 
-== Appropriate diagnosis ==
-Compare training, validation and independent test performance using the same relevant metric, but state the sampling and population assumptions. A low training error with a larger test error can suggest overfitting; a high error on both sets can instead indicate [[Related to::Underfitting|underfitting]]. A small gap does not prove success when the target task or sample is unrepresentative.
+Each mistake counts equally. A has six training errors, four validation errors and five test errors. B has two training errors, two validation errors and three test errors. C fits all twenty training observations, but makes three errors on validation and six on the independent test. D makes one training error, five validation errors and seven test errors. The model-selection rule chooses the candidate with the smallest validation error; if two candidates tie, the ordering for breaking ties must have been specified before seeing the test set.
 
-== Limits of remedies ==
-Regularization, early stopping, cross-validation and data augmentation may help with particular overfitting mechanisms. They do not repair contaminated labels, invalid group splits or an evaluation population unrelated to deployment. Generalization must be supported by new, appropriately independent evidence.
+{{#mermaid:
+graph TD
+ A[Training records] --> B[Fit candidates]
+ B --> C[Validation comparison]
+ C --> D[Select B]
+ D --> E[Independent test]
+}}
+
+'''Reading the diagram:''' the arrows represent the order and information boundaries of a model-development example. The candidate is selected by validation results, then evaluated independently. The final test results do not flow back to the choice. If they influence a later choice, they have become development information and cannot serve as an untouched assessment of that later choice.
+
+The illustrative error counts below use the same denominator, twenty cases, for all displayed cells. Rows A, C and D include test results only to illustrate how one might compare predeclared alternatives in a separate evaluation; B was selected before any such test result was observed. Their test results must not be used to revise the reported winner while continuing to describe the same evaluation as independent.
+
+{{Overfitting catalogue comparison case|order=1|model=A|train=6|validation=4|test=5}}
+{{Overfitting catalogue comparison case|order=2|model=B|train=2|validation=2|test=3}}
+{{Overfitting catalogue comparison case|order=3|model=C|train=0|validation=3|test=6}}
+{{Overfitting catalogue comparison case|order=4|model=D|train=1|validation=5|test=7}}
+
+{{#cargo_query:
+ |tables=OverfittingCatalogueComparisonCases
+ |fields=ModelText=Rule,TrainErrors=Training errors,ValidationErrors=Validation errors,TestErrors=Test errors
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative catalogue comparisons recorded.
+}}
+
+Candidate B's validation error is 2/20 = 10%, less than A's 20%, C's 15% and D's 25%. Its independent test error is 3/20 = 15%. Candidate C's training error is 0%, whereas its test error is 6/20 = 30%. Its perfect training fit has not transferred to these particular test records.
+
+The fictional test result for C is worse than that for B even though C had fewer training errors. That is the pattern one would examine when investigating overfitting. The result does not demonstrate a difference between their population-level expected errors; twenty test cases give a limited measurement. If C represented a more flexible candidate, that would be a hypothesis about why it fitted more training cases. The observations themselves do not establish the explanation or imply that any sufficiently flexible rule must perform worse.
+
+== What can adapt during model selection ==
+
+A candidate can be fitted while keeping its validation observations separate, but the choice among candidates can still adapt to validation fluctuations. A case where one of several candidates happens to perform unusually well is not necessarily a case where that candidate has lower expected loss. Selecting the minimum observed error introduces a preference for fortunate fluctuations in the selection measurements.
+
+Cawley and Talbot distinguished the variance of the model-selection criterion from its bias. A criterion that is approximately unbiased for each individual candidate may still have enough variability that repeatedly searching it yields an overly optimistic selection. Their Figure 2 presents a synthetic experiment in which continued optimization of the model-selection criterion accompanied a later increase in independent test mean squared error. This is an empirical example of the two objectives diverging rather than a universal stopping rule.<ref name="ovfselection"/>
+
+This differs from the problem of selecting a truly inferior candidate because of noisy evaluation. Suppose two candidates have identical expected error. The validation winner may appear better than either candidate's true performance even though selecting the winner rather than the loser makes no difference to expected predictive quality. If the candidates' expected errors differ, noisy selection can both produce an optimistic estimate and choose a candidate with greater expected error. See [[Model selection bias]] for a more detailed treatment of these differences.
+
+In the catalogue example, selecting B from its validation results is one adaptive step. If the independent test results are later inspected and used to choose a different model, they become part of the selection evidence for the resulting rule. Giving those records the name “test set” does not restore their independence. The information that influenced a decision, rather than the label of a file, determines its role.
+
+== Capacity, interpolation and the limits of classical intuitions ==
+
+Greater flexibility may give a model more ways to match training observations, including irregularities that do not persist on new cases. Within a nested class of models, if the same training criterion can be globally minimized over each class, the best attainable training loss cannot increase as more admissible rules are added. This mathematical statement concerns the training objective only; it is not a law for the behavior of test loss, actual optimization results or model-selection procedures.
+
+A familiar illustration of the relation between model flexibility and test error has a minimum at intermediate flexibility. In that illustration, very rigid models fit persistent structure poorly and highly adaptable models reproduce accidental sample details. The resulting curve is a useful possibility rather than a universal shape.
+
+Belkin, Hsu, Ma and Mandal (2019) examined a different pattern, called double descent, in which test error in some modeling regimes increases near an interpolation threshold and then declines as capacity increases further. Their Figure 1 distinguishes the conceptual pattern from the usual classical curve; Figure 2 reports experiments including a subset of 10,000 MNIST observations, with a random-feature representation whose test error improved beyond the interpolation threshold. These are scoped examples, not a demonstration that increasing capacity must improve all interpolating models.<ref name="ovfbelkin">Mikhail Belkin, Daniel Hsu, Siyuan Ma and Soumik Mandal (2019). [https://pmc.ncbi.nlm.nih.gov/articles/PMC6689936/ “Reconciling modern machine-learning practice and the classical bias–variance trade-off,” ''Proceedings of the National Academy of Sciences'' 116(32), 15849–15854], Figures 1–2. DOI: 10.1073/pnas.1903070116.</ref>
+
+Interpolation is exact reproduction of the observed training targets. It does not, by definition, imply excessive test error. [[Underfitting|Underfitting]], by contrast, concerns an inadequate fit to relevant structure, rather than a mere preference for small models. A large training error accompanied by a large independent test error can be consistent with underfitting, but the observations alone cannot distinguish inadequate model capacity from other sources of error such as unsuitable features or inconsistent labels.
+
+Memorization is also a distinct consideration. A rule that retains the exact observed responses to some examples has not necessarily lost every transferable relationship. Nor does the absence of a recognizable stored record establish that the rule does not rely on finite-sample artifacts. The generalization question is about predictive behavior in the intended new setting.
+
+== Evaluation safeguards and limits ==
+
+The roles of a [[Validation set|validation set]] and a [[Test set|test set]] depend on how their results are used. Cross-validation can provide a set of evaluation measurements, each evaluating a model on observations excluded from its particular fitting step. When those measurements also choose the pipeline, their reported minimum is not an untouched estimate of the chosen procedure's performance. Varma and Simon (2006) studied this issue using simulations and evaluated nested cross-validation as a way to distinguish model selection from assessment. In their null-data simulations, the mean optimized cross-validation error in the shrunken-centroid classifier was 37.8%, whereas independent mean error was 50.0%. Nested cross-validation substantially reduced the bias in their setting; a reported nested mean of 54.2% has a different effective training-set size from the independent mean. The result demonstrates neither exact unbiasedness nor a universal error correction.<ref name="ovfvarma">Sudhir Varma and Richard Simon (2006). [https://brb.nci.nih.gov/techreport/Varma-Simon-CrossValid.pdf “Bias in error estimation when using cross-validation for model selection,” ''BMC Bioinformatics'' 7, article 91], Results and Table 1. DOI: 10.1186/1471-2105-7-91.</ref>
+
+A model fitted on one subset and examined on another is not automatically evaluated on new independent information. For example, nearly identical records describing the same library object could appear in different subsets. Then an apparent validation record may contain information already represented in the development sample. This is a problem even if the individual rows are different. The appropriate unit for separation depends on what counts as a new case in the intended task.
+
+Regularization, earlier stopping and restrictions on model complexity can reduce some forms of adaptation. They may also restrict the ability to learn actual structure. More observations can improve evidence when they represent the intended setting; more observations of the same unrepresentative kind do not automatically resolve a mismatch. Neither such methods nor independent evaluation eliminate uncertainty about what happens outside the range of conditions that have been observed.
+
+The relevant [[Evidence|evidence]] should therefore identify how the measured model was produced and what the observed data can establish about new observations. Independent evaluation is evidence about the particular target represented by its sampling scheme, not an automatic guarantee for every application. The objective is to learn rules that preserve useful relationships beyond the development observations, and to distinguish a measured demonstration of that property from a good fit to observations already encountered.
+
+== Semantic relationships ==
+
+* [[Related to::Generalization (machine learning)]]
+* [[Related to::Model selection bias]]
+* [[Related to::Test set]]
+* [[Related to::Underfitting]]
+* [[Related to::Validation set]]
+
+{{#knowledgegraph:nodes=Overfitting|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+The incoming table records semantic statements made elsewhere in the knowledge base. These relationships are navigational and descriptive; they do not establish causal connections or the completeness of the record.
+
+{{#ask:
+ [[Related to::Overfitting]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* [https://developers.google.com/machine-learning/crash-course/overfitting/overfitting Google Machine Learning Crash Course — Overfitting and Generalization Conditions.]
-* [https://www.jmlr.org/beta/papers/v11/cawley10a.html Cawley & Talbot (2010), “On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation”, ''JMLR'' 11:2079–2107.]
 
-* Hastie, Tibshirani & Friedman.
-* Shalev-Shwartz & Ben-David.
-* Burridge & Tosh, ''Inference in Statistical Modelling and Machine Learning'' (2026).
+<references />
 
 [[Category:Computer science]]
 [[Category:Mathematics]]

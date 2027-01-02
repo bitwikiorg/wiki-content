@@ -1,0 +1,9 @@
+# Digital ecosystem: article review
+
+## Post-reset acceptance: Digital ecosystem
+
+The 69-entry register includes five exact-topic records (one structured identity and one derivative article), ten narrower, two adjacent, 42 bounded nonmatches, nine access holds and one exclusion. Language editions were checked separately. They distinguish early distributed-service research from later business, platform and governance uses. Shared prose, translated citations and derivative appearances are not treated as corroboration. The bibliography has 50 work or identity keys, with 168 separate occurrence or disposition records.
+
+The original workshop example changes the outcome from finding a workshop to getting a confirmed place. The participants can stay the same while the coordination that matters changes. The visual makes that distinction without treating the fictional site as evidence. Adner’s ecosystem-as-structure account supports the method, not the example’s result. The two proceedings records for Briscoe and De Wilde are retained as one work; the European Commission volume is distinct from the cited chapter within it.
+
+The private MediaWiki tests covered both protected reading depths, wide and narrow reader views, and the narrow no-JavaScript reader path. At 390 pixels wide, the table fit the viewport with text at least 16 pixels. The graph needed zooming out to bring all of its nodes into view. The table is separate from the native KnowledgeGraph and from evidence of the actual semantic edges. All six existing outward graph relationships remained unchanged. Within the tested scope, Open-source software has one typed edge back to this article, and two ordinary backlinks are tracked separately. Both protected pages stayed unchanged. No production parity or deployment is claimed.

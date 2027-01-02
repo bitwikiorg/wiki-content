@@ -1,36 +1,122 @@
-{{Source status|status=Wave 10 compiled article|note=Public concept compiled from the Wave 10 decisions/incentives/collective-systems context.}}
+{{Source status|status=Source-grounded synthesis|note=Descriptive feedback systems and uncertainty; fictional museum information-card example.}}
 {{Knowledge object
  |title=Reputation system
  |entity_type=Concept
  |domain=Computer science, Systems science
  |status=Established
- |provenance=V2 public corpus; Wave 10 compiled context
+ |provenance=Resnick et al. (2000); Dellarocas (2002, 2003); Resnick and Zeckhauser (2002)
 }}
 {{Reading depth|base=Reputation system|current=Core}}
 
 = Reputation system =
 
 == Overview ==
-'''Reputation system''' collects, aggregates, and communicates information about participants' past behavior or evaluations to influence future decisions and incentives.
 
-Reputation systems can reduce uncertainty in repeated or distributed interactions where participants lack direct prior experience with one another. Ratings, reviews, transaction histories, endorsements, and peer feedback are common inputs.
+A '''reputation system''' collects reports about prior interactions, summarizes them and communicates the resulting information to other participants. Its purpose can be to make past experience accessible to people who did not directly observe it. Resnick and colleagues described reputation systems in terms of collecting, aggregating and distributing feedback about past behavior. They distinguished the challenge of informing future interactions from the potential effects on participants' behavior.<ref name="resnick">Paul Resnick, Richard Zeckhauser, Eric Friedman and Ko Kuwabara (2000), [https://scholar.harvard.edu/files/rzeckhauser/files/reputation_systems.pdf Reputation Systems], ''Communications of the ACM'' 43(12):45–48, DOI 10.1145/355112.355122, pp45–46,48.</ref>
 
-A reputation score is a model output, not a direct measurement of trustworthiness. Its meaning depends on identity persistence, sampling, aggregation rules, recency, context, strategic manipulation, and who is able or motivated to submit feedback.
+A reputation profile is not itself proof of identity, trustworthiness or future behavior. A rating is an observation or judgment recorded under particular conditions, and an aggregate is a summary of such records. The [[Reputation system/Simple|Simple presentation]] and [[Reputation system/Technical|Technical presentation]] provide other reading depths.
 
-Common failure modes include fake identities, collusion, retaliation, review bombing, whitewashing, selective participation, popularity bias, and transferring reputation across contexts where it no longer predicts behavior.
+== From feedback to a reported summary ==
 
-== Boundaries ==
-* reputation ≠ identity
-* reputation ≠ trust by definition
-* high score ≠ verified future behavior
+Feedback records can include an evaluation, its subject, the aspect evaluated, the circumstances and a time. A system may communicate a collection of reports or a numerical summary derived from them. Counts, proportions and means describe different things; the meaning of any aggregate depends on which reports it includes and how their values are interpreted.
 
-== Related concepts ==
-[[Incentive]], [[Governance]], [[Collective action]], [[Sybil attack]], [[Verification]], [[Identity]], and [[Network]] provide the surrounding trust/institution context.
+The 2002 draft of Dellarocas's survey describes online feedback as collecting submitted opinions and communicating aggregated profiles. The draft notes that scale and mediated communication create opportunities to share experience, while subjectivity, limited contextual information and identity volatility complicate interpretation. The subsequent 2003 working paper presents its subject as a survey of the possibilities and challenges of such mechanisms, not a universal effectiveness study.<ref name="dellarocas2002">Chrysanthos Dellarocas (2002), [https://ccs.mit.edu/dell/digitization%20of%20word-of-mouth.pdf The Digitization of Word-of-Mouth: Promise and Challenges of Online Reputation Mechanisms], author draft dated October 1, 2002, §§1, 2 and 6.</ref><ref name="dellarocas2003">Chrysanthos Dellarocas (2003), [https://dspace.mit.edu/entities/publication/5690c02e-0eab-477e-9038-8ceacc9ac274 The Digitization of Word-of-mouth: Promise and Challenges of Online Feedback Mechanisms], MIT Sloan Working Paper 4296-03, April 14, 2003, institutional abstract.</ref>
+
+The numerical summary may not preserve every detail of the original reports. For instance, an average alone does not describe the number of observations, the range of evaluated circumstances or agreement between observers. Resnick and colleagues explicitly discuss the contextual information lost in simple summaries.<ref name="resnick"/>
+
+== Worked example: museum reference cards ==
+
+Consider four fictional information cards used in a museum exhibition. Each is offered for evaluation on ten occasions. The prompt asks whether the card answered the visitor's reference question in that exhibition. A submitted yes is recorded as 1 and a submitted no as 0; a missing response has no recorded value. The evaluations concern the cards, not the people using them.
+
+Let y be the number of submitted yes responses and n the number of submitted responses. For this illustration the observed positive fraction is defined only when n is greater than zero:
+
+:<math>f_{\mathrm{observed}}=\frac{y}{n},\qquad n>0.</math>
+
+If N invitations were recorded and the number missing is N−n, the possible fraction of yes responses over all invitations, under a hypothetical completion of every missing response as either yes or no, is bounded by
+
+:<math>\frac{y}{N}\leq f_{\mathrm{complete}}\leq\frac{y+(N-n)}{N}.</math>
+
+These are logical bounds on a hypothetical completed record. They are not confidence intervals or predictions of the missing responses.
+
+{{Reputation museum catalogue illustration|order=1|card=A|yes=4|no=0|missing=6|observed=100%|bounds=40–100%}}
+{{Reputation museum catalogue illustration|order=2|card=B|yes=8|no=2|missing=0|observed=80%|bounds=80–80%}}
+{{Reputation museum catalogue illustration|order=3|card=C|yes=4|no=1|missing=5|observed=80%|bounds=40–90%}}
+{{Reputation museum catalogue illustration|order=4|card=D|yes=0|no=0|missing=10|observed=Undefined|bounds=0–100%}}
+
+{{#cargo_query:
+ |tables=ReputationMuseumCatalogueIllustration
+ |fields=CardLabel=Card,YesCount=Yes responses,NoCount=No responses,MissingCount=Missing,ObservedFraction=Observed positive,CompletionBounds=Completion bounds
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative card records available.
+}}
+
+{{#mermaid:
+flowchart TD
+    I["10 invitations"] --> S["Submitted responses"]
+    I --> M["Missing responses"]
+    S --> F["Observed fraction"]
+    M --> B["Possible completion bounds"]
+    S --> B
+}}
+
+'''Reading the diagram:''' the observed fraction only uses submitted responses. The possible completion bounds use both the submitted records and the number missing, without assigning specific values to missing responses.
+
+Card A has a positive fraction of 4/4, or 100%, among its four submitted evaluations. Card B has a fraction of 8/10, or 80%, with all ten responses present. Card C also has an observed fraction of 4/5, or 80%, but five responses are missing. The observed fraction for card D is undefined, not zero, because no evaluation was submitted.
+
+The same observed fraction can represent very different amounts of information. Card B and card C differ in coverage despite their equal observed positive fraction. Card A's higher percentage does not establish greater overall usefulness; its six missing responses allow several different possible completed records. The values are stipulated for teaching purposes, rather than measured feedback or an instruction for ranking people or objects.
+
+== Feedback and uncertainty ==
+
+A summary of submitted evaluations describes the responses that were obtained. The relationship between these and an unobserved population of experiences depends on who or what was evaluated, who submitted feedback, and the circumstances under which it was collected. If responses are optional, the submitted observations need not represent all experiences. A missing response cannot automatically be interpreted as positive, negative or neutral.
+
+Under an independent, identically distributed binary-observation model with a fixed success probability p, the sample fraction has variance p(1−p)/n. Such a model is not established merely by collecting n ratings. Correlated judgments, differing prompts, selection and context can affect what the observed record means. More observations can reduce sampling uncertainty under suitable assumptions, but greater quantity does not by itself remove systematic bias.
+
+== Historical empirical evidence ==
+
+In a 2002 descriptive study of an earlier online marketplace, Resnick and Zeckhauser examined a data extraction containing 36,233 items classified as sold, selected from items listed on February 20, 1999. The classification referred to listing outcomes, not verified successful completion of every interaction. Feedback was not always marked as belonging to a particular transaction; the researchers matched the first buyer-of-seller feedback within the six weeks following the transaction. Their Table 1 reports 18,569 positive, 62 neutral and 111 negative buyer-of-seller feedback records, alongside 17,491 cases with no corresponding feedback.<ref name="rz">Paul Resnick and Richard Zeckhauser (2002), [https://scholar.harvard.edu/files/rzeckhauser/files/trust_among_strangers.pdf Trust Among Strangers in Internet Transactions: Empirical Analysis of eBay's Reputation System], ''The Economics of the Internet and E-Commerce'', vol. 11, pp127–157, §§3 and 5 (Table 1, p141), §6 pp143–144.</ref>
+
+The counts give 18,742 matched evaluations, of which 18,569 (about 99.08%) were positive. They imply table-based matching coverage of 18,742/36,233, or about 51.73%; the accompanying prose gives 52.1%, a discrepancy not resolved by the table. The chapter also cautions that the prevalence of problematic feedback may understate the prevalence of problematic experiences. A high positive proportion among the matched evaluations does not establish the same proportion among all interactions. These figures describe a particular historical data extraction, not a current platform or a general measure of trustworthiness.<ref name="rz"/>
+
+== Reputation, identity and trust ==
+
+An [[Identity|identity]] distinguishes the subject of a record and permits reports to be associated with it across observations. A reputation profile depends on that association, but does not independently establish the identity or verify the accuracy of the history. The [[Verification|verification]] of a factual report is a separate question from the existence of an aggregate.
+
+Trust concerns expectations about a subject in a particular context. A collected profile can provide [[Evidence|evidence]] for those expectations, but it is not a direct measure of trustworthiness or a guarantee of a future outcome. Reports collected in one setting may not have the same relevance in another. Feedback is also distinct from a model's subsequent interpretation of the reports.
+
+== Collective information and governance ==
+
+A reputation system operates within a [[Network|network]] of participants and information flows. It can make past experience accessible beyond direct interactions, and may affect expectations or create an [[Incentive|incentive]] related to future evaluation. These are potential functions, not promises of uniform outcomes. The accuracy of reports, completeness of coverage and appropriateness of a summary remain independent questions.
+
+[[Governance|Governance]] concerns the institutional context in which records are gathered, communicated and used. A reputation profile can compress important details, and its operation may depend on assumptions about attribution and participation. Context loss, incorrect attribution and biased feedback can therefore limit interpretation; the existence of an aggregate does not establish that these issues have been resolved.<ref name="dellarocas2002"/>
+
+== Semantic relationships ==
+
+* [[Related to::Incentive]]
+* [[Related to::Governance]]
+* [[Related to::Identity]]
+* [[Related to::Network]]
+
+{{#knowledgegraph:nodes=Reputation system|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+The following links reflect recorded semantic annotations from other knowledge objects, not an exhaustive map of the subject.
+
+{{#ask:
+ [[Related to::Reputation system]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* Paul Resnick, Richard Zeckhauser, Eric Friedman & Ko Kuwabara, “Reputation Systems” (''Communications of the ACM'', 2000).
-* Chrysanthos Dellarocas, “The Digitization of Word of Mouth” (2003).
-* distributed-systems and online-marketplace literature on reputation and strategic manipulation.
+
+<references />
 
 [[Category:Computer science]]
 [[Category:Systems science]]

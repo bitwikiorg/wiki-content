@@ -11,24 +11,59 @@
 = FAIR data =
 
 == Overview ==
-'''FAIR data''' are data managed according to the FAIR Guiding Principles so that they are more Findable, Accessible, Interoperable, and Reusable for people and machines.
+'''FAIR data''' are data managed to be more Findable, Accessible, Interoperable and Reusable by people and computers. The FAIR Guiding Principles apply to both the data and their [[Metadata|metadata]], the information that describes them. A machine should be able to discover and interpret enough of that information to help a person evaluate or reuse the dataset.<ref name="wilkinson">Mark D. Wilkinson et al. (2016), [https://pmc.ncbi.nlm.nih.gov/articles/PMC4792175/ “The FAIR Guiding Principles for scientific data management and stewardship”], ''Scientific Data'' 3, article 160018; “The FAIR Guiding Principles” box. DOI: 10.1038/sdata.2016.18.</ref>
 
-FAIR emphasizes persistent identification, rich metadata, standardized access mechanisms, interoperable representations and vocabularies, provenance, licensing, and community standards.
+== Four questions to ask ==
+* '''Findable:''' Can a person or a program locate the record in a searchable catalogue? Rich metadata identify what the dataset contains and explicitly include its persistent identifier.
+* '''Accessible:''' Does that identifier lead to a documented, standard way to retrieve the metadata or request the data? The retrieval protocol can be open while access to a particular file requires authentication and authorization.
+* '''Interoperable:''' Can another system interpret the records without guessing what their fields mean? Shared representation languages, vocabularies and explicit links help different systems make the same distinctions.
+* '''Reusable:''' Can a later user decide whether the data fit a new question and whether the proposed use is permitted? Clear terms, provenance and documentation that follows relevant community standards support that decision.<ref name="wilkinson" />
 
-FAIR does not mean that all data must be openly downloadable. Controlled-access or sensitive data can be FAIR when metadata, identifiers, access conditions, and reuse requirements are clearly represented.
+These properties can come apart. A downloadable spreadsheet without field definitions may be open but hard to combine with anything else. A well-described archive with restricted files can make discovery and the route to approved access clear without granting everyone access.<ref name="openness">GO FAIR Foundation, [https://www.gofair.foundation/openness “Openness”], the foundation's interpretation of openness in FAIR implementation.</ref>
+
+== Worked example: the record is public, the files are not ==
+Imagine a school publishing a catalogue record for classroom light-level measurements. The measurements contain no personal data. Under a fictional short deposit hold while students prepare their reports, the files are limited to approved classroom-method comparisons. The record assigns a stable dataset identifier and documents the measured quantity, its unit, the version and why access is limited. It tells readers where to request access and what the approval covers.
+
+{{#mermaid:graph TD;
+ A["Search catalogue"] --> B["Open public metadata"];
+ B --> C["Check access terms"];
+ C --> D["Authorized reader"];
+ C --> E["No authorization"];
+ D --> F["Retrieve data files"];
+ E --> G["Metadata stays visible"];
+}}
+
+Anyone can find the public record and read the access terms. An authorized reader can retrieve the specified files; a reader without authorization can still see the metadata but cannot retrieve those files. These are different outcomes, not a failed catalogue search.
+
+{{FAIR example access row|order=1|item=Catalogue record|state=Public|action=Find the dataset identifier}}
+{{FAIR example access row|order=2|item=Measurement files|state=Controlled|action=Request access}}
+{{FAIR example access row|order=3|item=Field definitions|state=Public|action=Check symbols and units}}
+{{FAIR example access row|order=4|item=Reuse terms|state=Public|action=Read permitted uses}}
+
+{{#cargo_query:tables=FAIR_Example_Access
+|fields=RecordItem=Item,AccessState=Access,ReaderAction=Reader action
+|where=_pageName='FAIR data'
+|order by=CaseOrder ASC
+|limit=4
+|format=table
+}}
+
+The public field definitions help a reader compare the measurements with another study, and the reuse terms say which analyses are permitted. If the files are later withdrawn, an accessible catalogue record that reports the withdrawal still tells people what the identifier referred to. The original principles explicitly distinguish authorization for data access (A1.2) from keeping metadata accessible even when the files are no longer available (A2). A searchable record alone does not establish that every other FAIR principle has been met.<ref name="wilkinson" />
 
 == Boundaries ==
-* FAIR ≠ open
-* FAIR ≠ data quality
-* FAIR ≠ one implementation standard
+* '''FAIR is not the same as open.''' Access conditions and reuse terms matter even when the description is public.
+* '''FAIR is not a quality guarantee.''' A clearly documented measurement can still be wrong. For example, an identified, well-described light sensor might have drifted. Provenance helps someone investigate; it does not establish accuracy.
+* '''FAIR is not one implementation standard.''' The principles describe properties and leave room for different technologies and community conventions. The [https://www.gofair.foundation/fair-principles GO FAIR Foundation's principles reference] lists the criteria separately.<ref name="gofair">GO FAIR Foundation, [https://www.gofair.foundation/interpretations “Interpreting FAIR”], scope of the principles and choice of implementation.</ref>
+
+Institutions can incorporate these principles into broader research-data policies. For example, the US National Institutes of Health encourages management and sharing practices consistent with FAIR in its own data-management and sharing policy. This is an example of adoption, not a general rule about what access every repository must grant.<ref name="nih">National Institutes of Health, [https://grants.nih.gov/grants/guide/notice-files/NOT-OD-21-013.html “Final NIH Policy for Data Management and Sharing”], notice NOT-OD-21-013, “Purpose”, released October 29, 2020 and effective January 25, 2023.</ref>
 
 == Related concepts ==
-[[Dataset]], [[Metadata]], [[Interoperability]], [[Provenance]], [[Research data management]], [[Open science]] provide neighboring concepts.
+[[Related to::Metadata]] describes what can be found and understood about the dataset. [[Related to::Interoperability]] concerns whether systems can interpret and exchange the information. [[Related to::Provenance]] records where the data came from and how they changed. [[Dataset]], [[Research data management]], and [[Open science]] provide neighboring concepts.
+
+{{#knowledgegraph:nodes=FAIR data|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
-* Wilkinson et al., “The FAIR Guiding Principles for scientific data management and stewardship,” ''Scientific Data'' 3:160018 (2016).
-* GO FAIR, FAIR Principles and “What FAIR is not,” current explanatory resources.
-* NIH Data Management and Sharing guidance, which encourages practices consistent with FAIR principles.
+<references />
 
 [[Category:Science]]
 [[Category:Computer science]]

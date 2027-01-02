@@ -1,3 +1,4 @@
+{{Source status|status=Source-grounded synthesis|note=Research choices and evidential interpretation; fictional museum comparisons.}}
 {{Knowledge object
  |title=Researcher degrees of freedom
  |entity_type=Concept
@@ -7,13 +8,114 @@
 
 = Researcher degrees of freedom =
 
+== Overview ==
+
 {{:Researcher degrees of freedom/Simple}}
 
 ''Reader localizations:'' [[Researcher degrees of freedom/Simple|Simple]] · [[Researcher degrees of freedom/Technical|Technical]]
+
+Research decisions can be legitimate, necessary and responsive to an evolving understanding of the subject. The concern is whether the reported [[Evidence|evidence]] supports the interpretation attached to it. A finding developed from observations can be informative as a discovery, but the same observations do not necessarily offer the same evidential support as a test of a prediction made independently of them.
+
+== Research choices and inference ==
+
+Researcher degrees of freedom are not the numerical degrees of freedom of a mathematical distribution. They concern the discretion available when designing a study, specifying an analysis or interpreting a result. The significance of this discretion depends on the inferential question, how choices were determined and how uncertainty is represented.
+
+Simmons, Nelson and Simonsohn's 2011 paper examined how undisclosed flexibility can change false-positive rates in particular demonstrations and simulations. The authors discussed ordinary ambiguity and motivated reasoning, rather than attributing all analytic flexibility to intent to deceive. Their paper advocates disclosure and distinguishes exploratory work from confirmatory research. Its examples are not an estimate of the prevalence of misconduct or the false-positive rate of science in general.<ref name="simmons">Joseph P. Simmons, Leif D. Nelson and Uri Simonsohn (2011), [https://www2.psych.ubc.ca/~schaller/528Readings/SimmonsNelsonSimonsohn2011.pdf#page=1 False-Positive Psychology], ''Psychological Science'' 22(11):1359–1366, DOI 10.1177/0956797611417632, opening p1359 and discussion pp1364–1365.</ref>
+
+Gelman and Loken distinguish a specification fixed independently of the observations from one that depends on those observations. With data y and an analysis specification represented by φ, the statistic in the former case has the form
+
+:<math>T(y;\phi).</math>
+
+For a data-contingent specification the statistic instead has the form
+
+:<math>T(y;\phi(y)).</math>
+
+Even if exactly one analysis is performed on the observed dataset, different possible data could have led to different specifications. A general hypothesis stated beforehand need not uniquely specify the eventual statistic. The probability distribution relevant to evaluating a result therefore depends on the complete procedure, including any data dependence, not simply the number of calculations actually performed.<ref name="gelman">Andrew Gelman and Eric Loken (2014), [https://www.americanscientist.org/article/the-statistical-crisis-in-science The Statistical Crisis in Science], ''American Scientist'' 102(6):460–465, DOI 10.1511/2014.111.460, section How to Test a Hypothesis.</ref>
+
+== Worked example: museum comparisons ==
+
+Consider two fictional comparisons of discrepancies in museum reference-card counts. Stipulate that both null hypotheses are true and that each test has an exactly calibrated probability of false rejection of 0.05. Denote the rejection events by A and B. These are mathematical assumptions for illustration; they are not observations of an actual museum or a claim about a practical test.
+
+For a prespecified family containing only comparison A, the chance of any false rejection is 0.05. For a family containing both comparisons, the chance of at least one false rejection is the union probability
+
+:<math>P(A\cup B)=P(A)+P(B)-P(A\cap B).</math>
+
+When the two rejection events are independent, their joint probability is 0.0025. Equivalently,
+
+:<math>P(A\cup B)=1-(0.95)^2=0.0975.</math>
+
+If the two rejection events instead coincide, their union is the same event as A alone. Its probability remains 0.05. In general, their stipulated marginal probabilities imply
+
+:<math>0.05\leq P(A\cup B)\leq0.10.</math>
+
+These bounds apply to this pair under the stated assumptions. They do not assign an error rate to an unspecified collection of possible analyses.
+
+{{Researcher degrees museum comparison illustration|order=1|case=Single comparison|count=1|dependence=Not applicable|probability=0.05}}
+{{Researcher degrees museum comparison illustration|order=2|case=Independent pair|count=2|dependence=Independent|probability=0.0975}}
+{{Researcher degrees museum comparison illustration|order=3|case=Coincident pair|count=2|dependence=Same event|probability=0.05}}
+{{Researcher degrees museum comparison illustration|order=4|case=Unspecified pair|count=2|dependence=Unspecified|probability=0.05–0.10}}
+
+{{#cargo_query:
+ |tables=ResearcherDegreesMuseumComparisonIllustration
+ |fields=CaseLabel=Family,TestCount=Comparisons,DependenceLabel=Dependence,ProbabilityLabel=Any false rejection
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative comparison records available.
+}}
+
+{{#mermaid:
+flowchart TD
+    F["Test family"] --> S["Single test"]
+    F --> P["Two tests"]
+    P --> I["Independent"]
+    P --> C["Coincident"]
+}}
+
+'''Reading the diagram:''' the chance of any false rejection depends on the family of tests and the dependence between their rejection events. Two tests are not necessarily two independent opportunities for error.
+
+The example concerns the probability of at least one false rejection, not the probability that an observed result is false. It relates to [[Multiple testing|multiple testing]], but the potential comparisons in a data-dependent analysis may not constitute a known, finite set of independent tests. Even when both tests are openly declared in advance, their family-wise error under the stipulated independence assumption remains 0.0975, not 0.05. Declaring the family makes the question explicit; declaration by itself does not control its error probability.
+
+A [[P-value|p-value]] is interpreted with respect to a specified null model and analysis procedure. It is not the probability that the null hypothesis is true. A data-contingent statistic may require a reference distribution that represents that dependence, rather than a fixed-analysis interpretation. This is a question of statistical calibration under stated assumptions, not a verdict about the investigator.
+
+== Discovery and confirmation ==
+
+Within the [[Scientific method|scientific method]], exploratory analysis can identify patterns, develop explanations and expose limitations of an initial model. Confirmatory analysis evaluates how a prediction fares against evidence not used to formulate it, under an identified procedure. These roles are complementary, not a hierarchy in which exploration has no scientific value.
+
+Nosek and colleagues distinguish predictions tested against observations from explanations generated with the observations already in view. They argue that [[Preregistration (research)|preregistration]] can clarify this distinction by recording questions and analysis plans before observing the relevant outcomes. Prior familiarity with an existing dataset may weaken the separation; documenting that prior knowledge helps readers understand what the analysis can establish.<ref name="nosek">Brian A. Nosek, Charles R. Ebersole, Alexander C. DeHaven and David T. Mellor (2018), [https://pmc.ncbi.nlm.nih.gov/articles/PMC5856500/ The preregistration revolution], ''Proceedings of the National Academy of Sciences'' 115(11):2600–2606, DOI 10.1073/pnas.1708274114, opening and Mental Constraints on Distinguishing Predictions and Postdictions; Challenges 3–6.</ref>
+
+A prior record does not guarantee that the specified model is appropriate, the data are accurate or the inference is calibrated. Nosek and colleagues also distinguish an individual preregistered study from a program of studies whose results receive selective attention.<ref name="nosek"/> The same principle distinguishes [[Reproducible computational research|reproducible computational research]] from inferential validity: repeating a computation can show that a reported result follows from particular inputs and instructions, without independently establishing that the inference is warranted.
+
+== Boundaries ==
+
+The existence of multiple reasonable analytical choices does not establish that a reported result is false. Nor does a change in analysis establish that an investigator intended to mislead. The relationship between the result and its evidential interpretation depends on what was known, what was specified, what was done and how the complete procedure relates to uncertainty. Transparent exploration is valuable in its own right; it should not be confused with an independently specified prediction tested under the same inferential assumptions.<ref name="simmons"/><ref name="gelman"/>
+
+== Semantic relationships ==
+
+* [[Related to::Scientific method]]
+* [[Related to::Reproducible computational research]]
+* [[Related to::Multiple testing]]
+* [[Related to::Preregistration (research)]]
+
+{{#knowledgegraph:nodes=Researcher degrees of freedom|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+The following links reflect recorded semantic annotations from other knowledge objects, not an exhaustive map of the subject.
+
+{{#ask:
+ [[Related to::Researcher degrees of freedom]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
+
+== References ==
 
 <references />
 
 [[Category:Science]]
 [[Category:Mathematics]]
-[[Related to::Scientific method]]
-[[Related to::Reproducible computational research]]

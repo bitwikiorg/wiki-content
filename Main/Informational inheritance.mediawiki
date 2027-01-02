@@ -38,6 +38,31 @@ Natural selection changes the frequency of heritable variants across generations
 == Software, agents and provenance ==
 An agent may inherit stored tools, procedures, memories or task state from a predecessor. Valid continuity depends on authentication, versioning, provenance, permission scope and transformation rules. A copy should be represented as ''derived from'' its origin, not silently treated as the original identity. W3C PROV-O distinguishes entities, activities and agents in representing derivation and responsibility.
 
+=== Worked example: a copied archive listing ===
+A school archive copies a catalogue listing into a community archive. The title and date stay the same, but the receiving archive has its own record. A reader can ask three separate questions: Where did this listing come from? Whom does it credit? Who may edit it now?
+
+W3C PROV-O distinguishes a record's derivation from attribution to an agent.<ref name="prov-derivation">W3C (2013), [https://www.w3.org/TR/prov-o/#wasDerivedFrom ''PROV-O'', <code>prov:wasDerivedFrom</code>].</ref><ref name="prov-attribution">W3C (2013), [https://www.w3.org/TR/prov-o/#wasAttributedTo ''PROV-O'', <code>prov:wasAttributedTo</code>].</ref> The new listing can name the source record and still credit the school archive for compiling it. Neither fact tells the reader who may edit the new listing. In this example, that comes from the receiving archive's own rules.
+
+{{#mermaid:graph TD;
+ A["School archive listing"] -->|Copied into| B["Community archive listing"];
+ B --> C["Origin: school archive listing"];
+ B --> D["Credit: school archive"];
+ B --> E["Editing rights: check receiving archive rules"];
+}}
+
+'''Reading the diagram:''' The copy has an origin and can retain credit. Editing rights are a separate question.
+
+{{Informational inheritance archive case row|order=1|question=Origin|example=School archive listing|basis=Copy history}}
+{{Informational inheritance archive case row|order=2|question=Credit|example=School archive|basis=Attribution record}}
+{{Informational inheritance archive case row|order=3|question=Editing rights|example=Not established by the copy|basis=Receiving archive rules}}
+{{#cargo_query:tables=Informational_Inheritance_Archive_Cases
+ |fields=QuestionLabel=Question,ExampleLabel=Answer in this example,BasisLabel=Where to check
+ |where=_pageName='Informational inheritance'
+ |order by=CaseOrder ASC
+ |limit=3
+ |format=table
+}}
+
 == Information-theoretic caution ==
 [[Bit|Bits]] and [[Entropy]] can measure uncertainty or dependence in a modeled information channel; they do not by themselves define what is inherited or why it functions. Identical strings can have different roles, and inherited function depends on context, interpretation and environment. Shannon information, genetic inheritance, cultural transmission, and operational persistence must not be flattened into one ontology simply because all can involve information.
 
@@ -45,7 +70,10 @@ An agent may inherit stored tools, procedures, memories or task state from a pre
 The listed biological and computing mechanisms are established in their respective domains. The single label ''informational inheritance'' is a proposed bridge for comparison. A claim of universal substrate-independent inheritance law would require formal specification and evidence not supplied by the analogy.
 
 == Related concepts ==
-[[Information]], [[Information theory]], [[Genetics]], [[Genomics]], [[Systems biology]], [[Learning]], [[Memory]], [[Provenance]], [[State continuity]], [[Agent self-identity]], [[Consciousness]].
+[[Related to::Information|Information]], [[Information theory]], [[Genetics]], [[Genomics]], [[Systems biology]], [[Learning]], [[Memory]], [[Related to::Provenance|Provenance]], [[Related to::State continuity|State continuity]], [[Agent self-identity]], [[Consciousness]].
+
+== Knowledge graph ==
+{{#knowledgegraph:nodes=Informational inheritance|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
 * [https://doi.org/10.1038/s41579-021-00650-4 Arnold, Huang & Hanage (2022), "Horizontal gene transfer and adaptive evolution in bacteria", ''Nature Reviews Microbiology'' 20:206–218.]
@@ -53,6 +81,8 @@ The listed biological and computing mechanisms are established in their respecti
 * [https://www.w3.org/TR/prov-o/ W3C (2013), PROV-O: The PROV Ontology.]
 * [https://doi.org/10.1145/214451.214456 Chandy & Lamport (1985), distributed state snapshots.]
 * [https://doi.org/10.1002/j.1538-7305.1948.tb01338.x Shannon (1948), mathematical communication theory.]
+
+<references />
 
 [[Category:Systems science]]
 [[Category:Biology]]

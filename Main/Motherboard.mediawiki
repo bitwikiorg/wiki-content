@@ -2,13 +2,61 @@
  |title=Motherboard
  |entity_type=Technology
  |domain=Computer science, Electronics, Engineering
- |provenance=PCI-SIG PCIe overview, UEFI Forum specifications, Intel desktop power design guide
+ |provenance=PCI-SIG PCIe overview, UEFI Forum specifications, Intel desktop power design guide, ASUS PRIME B760-PLUS manual and specifications
 }}
 <onlyinclude>{{:Motherboard/Simple}}</onlyinclude>
 
 '''Reading depth:''' [[Motherboard/Simple|Simple]] · [[Motherboard/Technical|Technical]]
 
+== Integration roles ==
+The motherboard integrates distinct parts of a computer rather than performing all of their functions itself. Data interfaces carry information between components, regulated power supplies the components, and platform firmware supports initialization and provides an interface to system software. These roles belong to the same platform, but they are not interchangeable.<ref name="PCI-SIG">PCI-SIG. [https://pcisig.com/what-pci-express-pcie-architecture PCI Express architecture].</ref><ref name="UEFI">UEFI Forum. [https://uefi.org/specs/UEFI/2.11/01_Introduction.html UEFI Specification 2.11, §1].</ref><ref name="PI">UEFI Forum. [https://uefi.org/specs/PI/1.9/V1_Introduction.html PI Specification 1.9, §1].</ref><ref name="Intel">Intel. [https://www.intel.com/content/www/us/en/content-details/336521/atx-version-3-multi-rail-desktop-platform-power-supply-design-guide.html ATX Version 3 Multi Rail Desktop Platform Power Supply Design Guide].</ref><ref name="ASUS-power">ASUS. [https://www.asus.com/motherboards-components/motherboards/all-series/prime-b760-plus/ PRIME B760-PLUS], Precise Digital Power Control.</ref>
+
+{{#mermaid:
+graph TD
+ B[Motherboard] -->|Data| D[Interfaces]
+ B -->|Power| P[Regulation]
+ B -->|Startup| F[Firmware]
+}}
+
+'''Reading the diagram:''' Data interfaces connect components for communication; power circuitry provides regulated supply; firmware supports platform initialization. This is a conceptual role map, not a wiring diagram or a specific board layout.
+
+== Connector and electrical interface ==
+A PCI Express connector's physical size does not by itself identify the maximum lane width supported by the board.<ref name="PCI-SIG" /> For example, the specifications of the ASUS PRIME B760-PLUS distinguish two full-length PCIe x16 connectors: the processor-side connector supports PCIe 5.0 x16, while the chipset-side connector supports PCIe 4.0 x4 electrically.<ref name="ASUS-manual">ASUS. [https://dlcdnets.asus.com/pub/ASUS/mb/LGA1700/PRIME_B760-PLUS/E21602_PRIME_B760-PLUS_UM_WEB.pdf?model=PRIME+B760-PLUS PRIME B760-PLUS User Manual], E21602, printed pp. vi–vii.</ref><ref name="ASUS-spec">ASUS. [https://www.asus.com/motherboards-components/motherboards/all-series/prime-b760-plus/techspec/ PRIME B760-PLUS technical specifications], Expansion Slots and Memory.</ref>
+
+{{Motherboard expansion slot|order=1|origin=Processor|connector=x16|generation=PCIe 5.0|lanewidth=16}}
+{{Motherboard expansion slot|order=2|origin=Chipset|connector=x16|generation=PCIe 4.0|lanewidth=4}}
+
+{{#cargo_query:
+ |tables=MotherboardExpansionSlots
+ |fields=Origin=Platform connection,Connector=Connector format,Generation=PCI Express generation,LaneWidth=Documented lane width
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No documented connector examples recorded.
+}}
+
+Both connectors have the same physical x16 format, but their documented electrical widths differ. The values describe this particular board's supported interfaces, not negotiated link width under all conditions, measured throughput, or a general rule for every motherboard.
+
+A socket and chipset likewise do not determine memory generation: ASUS lists DDR5 for PRIME B760-PLUS, but DDR4 for the separately named PRIME B760-PLUS D4, despite the two models sharing the LGA1700 socket and B760 chipset.<ref name="ASUS-spec" /><ref name="ASUS-D4">ASUS. [https://www.asus.com/uk/motherboards-components/motherboards/prime/prime-b760-plus-d4/techspec/ PRIME B760-PLUS D4 technical specifications], CPU, Chipset and Memory.</ref>
+
 == Relationships ==
+The Computer bus node in the knowledge graph connects this topic to the general concept of data pathways. For the organization of the wider computing system, see [[Computer architecture|computer architecture]].
+
+{{#knowledgegraph:nodes=Motherboard|properties=Related to|depth=1|width=100%|height=350px}}
+
+{{#ask:
+ [[Related to::Motherboard]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relations recorded.''
+}}
+
+== References for overview ==
+<references />
+
 [[Category:Computer science]]
 [[Category:Electronics]]
 [[Related to::Central processing unit]]

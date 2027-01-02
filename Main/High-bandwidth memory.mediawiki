@@ -10,11 +10,44 @@
 * [[High-bandwidth memory/Simple|Simple]]
 * [[High-bandwidth memory/Technical|Technical]]
 
+== Worked example: what a wider bus changes ==
+
+A memory interface can carry bits in parallel across its data wires. Width tells us how many bits can move in one transfer; the transfer rate tells us how often that transfer can happen. Transfers per second are not necessarily the same as clock cycles per second. AMD's HBM topology guide, for example, describes a wide data interface and distinguishes its double data rate from its interface clock rate.<ref name="amd-hbm-topology">AMD, ''AXI High Bandwidth Memory Controller LogiCORE IP Product Guide'' (PG276), [https://docs.amd.com/r/en-US/pg276-axi-hbm/HBM-Topology HBM Topology], first three paragraphs.</ref>
+
+Suppose two fictional buses each make two billion transfers per second on every data wire, each wire carrying one bit per transfer. Bus A has 64 data wires: 2 billion × 64 ÷ 8 gives a theoretical peak of 16 GB/s, where 1 GB is one billion bytes. Bus B has 128 data wires, so its peak is 32 GB/s under the same assumptions. Neither bus is a real HBM configuration or a measured workload.
+
+{{High-bandwidth memory bandwidth case row|order=1|bus=A|rate=2|width=64|peak=16}}
+{{High-bandwidth memory bandwidth case row|order=2|bus=B|rate=2|width=128|peak=32}}
+{{#cargo_query:tables=High_Bandwidth_Memory_Bandwidth_Cases
+ |fields=BusLabel=Illustrative bus,WireRate=Transfers per wire (billions/s),WidthBits=Data wires,PeakGBps=Peak (GB/s)
+ |where=_pageName='High-bandwidth memory'
+ |order by=CaseOrder ASC
+ |limit=2
+ |format=table
+}}
+
+{{#mermaid:graph TD;
+ A["Bus width and transfer rate"] --> B["Theoretical peak in bytes per second"];
+ C["Data actually delivered and elapsed time"] --> D["Measured throughput in bytes per second"];
+ E["Request issued and response received"] --> F["Latency in seconds per request"];
+}}
+
+'''Reading the diagram:''' Peak bandwidth is a ceiling calculated from the interface. Throughput is the rate actually delivered over a measured interval. Latency is how long a particular request waits for its response.
+
+If half the available transfer opportunities go unused on bus B throughout an interval, its delivered rate in this simplified example is 16 GB/s. That equals the theoretical peak of bus A, not necessarily bus A's delivered rate. None of those numbers gives the time from issuing a particular request to receiving its response.
+
 == Related topics ==
-* [[Dynamic random-access memory]]
+* [[Related to::Dynamic random-access memory|Dynamic random-access memory]]: HBM is a form of DRAM.
+* [[Related to::Graphics processing unit|Graphics processing unit]]: one type of processor that can use HBM.
 * [[Computer memory]]
 * [[Semiconductor packaging]]
 * [[Memory controller]]
+== Knowledge graph ==
+{{#knowledgegraph:nodes=High-bandwidth memory|properties=Related to|depth=1|width=100%|height=350px}}
+
+== References ==
+<references />
+
 [[Category:Computer science]]
 [[Category:Electronics]]
 [[Category:Engineering]]

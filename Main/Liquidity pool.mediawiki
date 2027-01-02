@@ -11,26 +11,45 @@
 = Liquidity pool =
 
 == Overview ==
-'''Liquidity pool''' is a set of assets committed under shared rules so that participants or protocols can draw on those assets for trading, lending, settlement, or other liquidity-demanding operations.
+A '''liquidity pool''' is a shared reserve of assets set aside under common rules. This article focuses on trading pools, where the reserves are the assets available for exchange. The [[Related to::Automated market maker|automated market maker]] (AMM) is the mechanism that governs exchange against those reserves, not the assets themselves.<ref name="bis-amm">Bank for International Settlements (December 2021), [https://www.bis.org/publications/trading-defi-era-automated-market-maker “Trading in the DeFi era: automated market-maker”], Box A, BIS Quarterly Review; paragraphs on pool reserves, provider exposure and active liquidity.</ref>
 
-In an AMM, the pool commonly holds reserves against which traders execute swaps. Liquidity providers contribute assets and receive some claim on fees, reserves, or protocol accounting depending on the design.
+== Reserve, rule and claim ==
+A [[Related to::Liquidity provider|liquidity provider]] supplies assets to the pool. Depending on the design, a provider may have a claim on some reserves or fees. A claim on the pool should not be confused with ownership of the original deposit in its original composition or a guarantee that it retains its original value.<ref name="bis-amm" /><ref name="bis-dealers">Matteo Aquilina, Sean Foley, Leonardo Gambacorta and William Krekel (2024), [https://www.bis.org/publ/work1227.pdf#page=7 Decentralised dealers? Examining liquidity provision in decentralised exchanges], BIS Working Papers No. 1227, institutional background.</ref>
 
-A pool is not itself an automated market maker: the AMM is the pricing/execution mechanism, while the pool is the inventory or shared asset state on which that mechanism operates.
+{{#mermaid:graph TD;
+ A["Provider"] -->|supplies| B["Reserve"];
+ B -->|holds| C["Assets"];
+ D["Exchange rules"] -->|govern use| C;
+ A -->|may hold| E["Pool claim"];
+}}
+'''Reading the diagram:''' The reserve answers “what assets are available?” The mechanism answers “what rules govern exchanges?” The provider claim answers “what interest does a contributor hold under those rules?” Each answer requires different information.
 
-Pool risk can include smart-contract failure, asset/counterparty risk, adverse selection, price divergence, oracle dependencies, liquidity concentration, and protocol/governance risk.
+== Worked example: same share, different assets ==
+Imagine an exchange exhibit with two fictional assets, Cedar and Maple. The table shows the pool at two moments. The exhibit stipulates that one contributor has a claim on exactly one quarter of each component at both moments, with no fees in the example. The numbers are inventory snapshots, not prices or quotes; the example does not explain how the inventory changed.
+
+{{Liquidity pool reserve snapshot row|order=1|snapshot=Earlier|cedar=40|maple=20}}
+{{Liquidity pool reserve snapshot row|order=2|snapshot=Later|cedar=30|maple=30}}
+{{#cargo_query:tables=Liquidity_Pool_Reserve_Snapshot
+ |fields=SnapshotLabel=Snapshot,CedarUnits=Cedar units,MapleUnits=Maple units
+ |where=_pageID={{PAGEID}}
+ |order by=SnapshotOrder ASC
+ |format=table
+}}
+
+At the earlier snapshot, the claim corresponds to 10 Cedar units and 5 Maple units. At the later snapshot, it corresponds to 7.5 Cedar units and 7.5 Maple units. The fraction did not change, but the mix did. Adding the two unit counts cannot establish economic value: a Cedar unit and a Maple unit need not be worth the same amount. Neither snapshot tells us which exchange rule was used.
 
 == Boundaries ==
-* liquidity pool ≠ AMM
-* pool share ≠ guaranteed principal value
-* pooled liquidity ≠ unlimited market depth
+* '''Inventory is not market depth.''' Having reserves does not mean that an arbitrarily large order can be exchanged on unchanged terms. The reserves and exchange rule matter together when describing [[Price impact]].<ref name="bis-amm" />
+* '''A trading pool is not every pooled reserve.''' Some decentralized borrowing and lending arrangements also use pooled reserves, but for lending rather than exchange.<ref>Ravi Menon (2022), [https://www.bis.org/speeches/20220210-future-money-finance-and-internet “The future of money, finance and the internet”], section “Decentralised Finance,” paragraph on borrowing and lending.</ref> An experimental cross-border foreign-exchange design in Project Mariana illustrates one proposed use of an AMM during settlement, not a description of ordinary settlement systems.<ref name="bis-mariana">BIS Innovation Hub et al. (2023), [https://www.bis.org/publications/project-mariana-cross-border-exchange-wholesale-cbdcs-using-automated-market-makers-final-report Project Mariana: Cross-border exchange of wholesale CBDCs using automated market-makers], final report, official summary.</ref>
+* '''Fees do not guarantee a better result.''' In the design illustrated in the BIS example, fees do not necessarily offset losses relative to holding the assets outside the pool.<ref name="bis-amm" />
 
-== Related concepts ==
-[[Automated market maker]], [[Liquidity provider]], [[Token (blockchain)]], [[Price impact]], [[Slippage]], and [[Decentralized finance]] provide the liquidity context.
+== Semantic relationships ==
+The graph connects the reserve to the mechanism that uses it and to the contributor that supplies it. These are related roles, not alternate names for the same object. For more on exchange rules, see [[Automated market maker|the automated market maker article]]. For trading context, see [[Slippage]], [[Token (blockchain)]] and [[Decentralized finance]].
+
+{{#knowledgegraph:nodes=Liquidity pool|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
-* BIS, “Trading in the DeFi era: automated market-maker” (2021).
-* BIS Working Paper 1227, “Decentralised dealers? Examining liquidity provision in decentralised exchanges” (2024).
-* BIS Project Mariana final report (2023).
+<references />
 
 [[Category:Technology]]
 [[Category:Systems science]]

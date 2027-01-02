@@ -7,71 +7,69 @@
  |provenance=V2 public corpus; V1 durable signal independently re-researched during archive retirement
 }}
 
+{{Reading depth|base=Systems analysis}}
+
 = Systems analysis =
 
 == Overview ==
-'''Systems analysis''' is the systematic examination of a system, problem situation, or candidate solution in order to understand its components, relationships, behavior, constraints, alternatives, and consequences.
+'''Systems analysis''' is the study of a complex whole in terms of the parts, relationships and context relevant to a question. The National Agricultural Library Thesaurus places the formal study of complex systems in the context of decision-making.<ref name="NALT">National Agricultural Library Thesaurus. [https://lod.nal.usda.gov/nalt/en/page/55979 Systems analysis], concept 55979.</ref> A description of a whole is not itself a decision or a design.
 
-In systems engineering, system analysis supports technical decision-making by defining assessment criteria, evaluating candidate architectures or solutions, comparing alternatives, and examining performance, cost, risk, and other lifecycle considerations.
+== Scope and relationships ==
+Systems thinking distinguishes a system from its surrounding context by a boundary.<ref name="OU">Open University. [https://www.open.edu/openlearn/digital-computing/systems-thinking-and-practice/content-section-5.2 Systems thinking and practice, §5.2: The language of systems].</ref> In a documentary account, inclusion in the selected scope and relevance to the question are distinct. A list of parts does not establish all their relationships. An explicit connection is a recorded claim; a missing connection is not proof that the relationship does not exist.
 
-The term is broader than simply decomposing a system into parts. Depending on the field and problem, analysis may include models, simulations, trade studies, causal structures, feedback, uncertainty, stakeholder criteria, and boundary choices.
+== Worked example: fictional museum records ==
+The following stipulated records describe a museum exhibit. Each row records the source and what the document explicitly says. The scope is the exhibit, not the entire collection.
 
-== Analytical boundary ==
-Every systems analysis depends on a [[Related to::System boundary|system boundary]].
+{{Systems analysis catalogue illustration|order=1|entry=Guide|scope=In|claim=Names label}}
+{{Systems analysis catalogue illustration|order=2|entry=Label|scope=In|claim=Names vase}}
+{{Systems analysis catalogue illustration|order=3|entry=Index|scope=Out|claim=Names vase}}
+{{Systems analysis catalogue illustration|order=4|entry=Note|scope=Unknown|claim=Unstated}}
+{{#cargo_query:
+ |tables=SystemsAnalysisCatalogueIllustration
+ |fields=EntryLabel=Entry,ScopeLabel=Scope,ClaimLabel=Record
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
-The analyst must specify what is inside the system of interest, what belongs to the environment, which interfaces cross the boundary, which time horizon is relevant, and which outcomes count.
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ A["Guide"] -->|names| B["Label"]
+ B -->|names| V["Vase"]
+ C["Index"] -->|names| V
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' The arrows are stipulated documentary statements, not causal relationships. The loose note is not plotted because it states no connection. Its lack of a recorded relation is not a demonstrated absence.
 
-Changing those choices can change the apparent problem and the preferred solution.
+Of the four fictional records, two are explicitly inside the selected exhibit scope, one outside it, and one has unknown status. The collection index is outside the exhibit but mentions the same vase as its label. An account of the whole collection may include that index; the note remains unclassified without additional evidence.
 
-== Components and relationships ==
-A useful analysis identifies relevant components but also examines how they interact.
+These are fictional catalogue descriptions, not observations of an actual museum or operational processes.
 
-Important questions include:
+== Related concepts and limits ==
+A [[Complex system|complex system]] may be described in terms of many relationships; [[Emergence|emergence]] concerns properties described at the level of a whole. A [[Scientific model|scientific model]] is a description, not the whole itself. [[Information|Information]] in a documentary record may be relevant without establishing every relationship. [[Measurement|Measurement]] is distinct from interpreting a record. A stated relation supplies [[Evidence|evidence]] of what the document contains; [[Uncertainty|uncertainty]] remains where a claim is not established.
 
-* Which components are necessary to explain the behavior of interest?
-* Which relationships are causal, informational, material, organizational, or merely correlational?
-* Which interfaces connect the system to its environment?
-* Which dependencies create bottlenecks or common failure modes?
+== Semantic relationships ==
+* [[Related to::Complex system]]
+* [[Related to::Emergence]]
+* [[Related to::Measurement]]
+* [[Related to::Information]]
+* [[Related to::Uncertainty]]
 
-A component inventory without relationships is not a systems explanation.
+{{#knowledgegraph:nodes=Systems analysis|properties=Related to|depth=1|width=100%|height=350px}}
 
-== Feedback and dynamics ==
-[[Related to::Feedback|Feedback]], delay, accumulation, nonlinear response, and changing state can make system behavior differ from what static decomposition predicts.
-
-Where dynamics matter, analysis may use differential equations, discrete-event simulation, agent-based models, control models, network models, or other representations appropriate to the problem.
-
-The model must remain tied to its assumptions and domain of validity.
-
-== Alternatives and trade studies ==
-For engineered systems, analysis often compares candidate solutions against explicit criteria.
-
-A trade study may consider:
-
-* required behavior and performance;
-* cost and schedule;
-* safety, security, reliability, and maintainability;
-* technical and programmatic risk;
-* stakeholder preferences and constraints;
-* uncertainty and sensitivity to assumptions.
-
-A numerical score does not remove judgment. Weighting criteria, selecting models, and defining acceptable risk are themselves decisions that should remain inspectable.
-
-== Emergence and limits of decomposition ==
-In a [[Complex system|complex system]], behavior can depend strongly on interactions among components. Analysis should therefore test whether subsystem-level explanations are sufficient or whether collective dynamics, feedback, adaptation, or emergent behavior must be modeled explicitly.
-
-Likewise, a model that reproduces one observed outcome may fail outside its calibration range. Validation, sensitivity analysis, independent data, and alternative models help expose these limits.
-
-== Relation to systems engineering and systems thinking ==
-Systems analysis is one activity within the wider systems approach.
-
-'''Systems engineering''' uses analysis throughout the lifecycle to support requirements, architecture, verification, validation, risk management, and technical decisions.
-
-'''Systems thinking''' more broadly emphasizes wholes, relationships, boundaries, context, feedback, and multiple perspectives. Some problem situations cannot be reduced to a single well-defined objective function or engineering trade study.
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Systems analysis]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* SEBoK. [https://sebokwiki.org/wiki/System_Analysis ''System Analysis''] — systems-engineering analysis, trade studies, effectiveness, cost, and risk.
-* SEBoK. [https://sebokwiki.org/wiki/Systems_Analysis_Approach ''Analysis and Selection between Alternative Solutions''] — use of assessment criteria and iterative trade studies.
-* INCOSE. [https://www.incose.org/docs/default-source/professional-development-portal/isecf.pdf ''Systems Engineering Competency Framework''] — systems modeling and analysis as support for lifecycle understanding and decision-making.
+<references />
 
 [[Category:Systems science]]
 [[Category:Engineering]]

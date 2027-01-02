@@ -11,126 +11,80 @@
 = State misbinding (artificial intelligence) =
 
 == Overview ==
-In artificial-agent systems, '''state misbinding''' is the retrieval, interpretation, use, or writeback of state under the wrong agent identity, user, tenant, task, session, scope, or referent.
+'''State misbinding''' is used here as a local descriptive label for a mismatch between the intended referent of a record and the subject or edition to which that record is represented as belonging. It is not presented as an established or standardized category of artificial-intelligence failures. The sources below describe adjacent concepts in reference, identity, provenance and knowledge representation; they do not establish the focal term as a recognized AI taxonomy.
 
-The state can be internally valid and still be misbound.
+The distinction concerns the relation between a description and the thing described, not necessarily the correctness of its content. A statement may be accurately recorded yet assigned to the wrong subject or edition. Conversely, a statement may refer to the intended subject but be factually inaccurate. Neither relation is an assurance of truth.
 
-For example, a correct preference belonging to Agent A becomes harmful if Agent B retrieves it as its own persistent state.
+== Reference and identity ==
+A [[Reference|reference]] identifies or points to something within a context. Dublin Core distinguishes an identifier of a resource from version relations between resources.<ref name="dcmi">DCMI Usage Board (2020), [https://www.dublincore.org/specifications/dublin-core/dcmi-terms/ ''DCMI Metadata Terms'',] 20 January 2020 edition; identifier in the terms namespace, hasVersion and isVersionOf definitions.</ref> General subject identity and identity of a particular edition are therefore separate descriptive questions.
 
-== Binding ==
-A '''binding''' connects a state object to the context in which it is valid.
+In heritage documentation, the CIDOC Conceptual Reference Model distinguishes an appellation (a sign used for reference through a convention and context) from the more specific identifier used to identify an entity within an organizational scope.<ref name="cidoc">CIDOC CRM Special Interest Group, Bekiari et al., eds. (2024), [https://cidoc-crm.org/sites/default/files/Documents/cidoc_crm_version_7.1.3.html ''Volume A: Definition of the CIDOC Conceptual Reference Model'',] version 7.1.3, February 2024, E41 Appellation and E42 Identifier scope notes; heritage-documentation context.</ref> Equal-looking descriptive words are not sufficient to establish [[Identity|identity]] of the entities described. The E42 class has a specific scope caveat concerning machine-generated identifiers not used by people; it is cited here for the human-readable documentary analogy, not as an AI model.
 
-Possible binding dimensions include:
+The RDF data model likewise distinguishes a resource identified by an identifier from a literal value, and a statement expresses a relation between denoted resources. The specification does not itself fix the particular referent of most identifiers.<ref name="rdf">W3C (2014), [https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/ ''RDF 1.1 Concepts and Abstract Syntax'',] Recommendation, 25 February 2014, §§1.2–1.3, resource, statement and referent definitions.</ref> Thus the representation of a relation is not itself an independent observation that the asserted relationship is accurate.
 
-* persistent agent identity;
-* user or principal;
-* tenant;
-* task or workflow;
-* conversation/session;
-* environment;
-* resource;
-* time/version;
-* permission scope;
-* provenance source.
+== Provenance and edition scope ==
+[[Provenance]] describes aspects of the origin and production of a record. In PROV-DM a revision connects a revised entity and its predecessor, a specialization describes more specific aspects of a common entity, and alternate entities may represent different aspects of the same subject without implying an influence relation.<ref name="provdm">W3C (2013), [https://www.w3.org/TR/prov-dm/ ''PROV-DM: The PROV Data Model'',] Recommendation, 30 April 2013, §§5.2.2, 5.5.1 and 5.5.2.</ref> A record concerning a specific edition need not describe another edition correctly merely because both concern the same general subject.
 
-A state store that records content without enough binding information can make later reconstruction ambiguous.
+Provenance information may support assessment of a record's quality, reliability and trustworthiness, but it is not itself a guarantee of correctness.<ref name="provoverview">W3C (2013), [https://www.w3.org/TR/prov-overview/ ''PROV-Overview'',] Working Group Note, 30 April 2013, abstract and §1, non-normative overview.</ref> [[Metadata]] describing the intended scope of a record is distinct from the content of the record. A provenance statement is also a statement whose interpretation depends on the scope and evidence supporting it.
 
-== Misinformation versus misbinding ==
-Misbinding is not the same as false content.
+== Worked example: fictional museum paper notes ==
+Two invented catalogue entries K and L are stipulated to describe distinct paper exhibits. K1 and K2 identify two editions of K; L1 and L2 identify two editions of L. Four fictional note cards have an independently stipulated intended referent and a recorded association, as shown below. The cards are documentary descriptions rather than actions.
 
-<pre>
-false state: the content is wrong
-misbound state: the content may be right, but for the wrong referent/scope
-</pre>
+{{State misbinding museum catalogue illustration|order=1|record=A|role=K1|evidence=K1|limit=Agrees}}
+{{State misbinding museum catalogue illustration|order=2|record=B|role=K1|evidence=K2|limit=Edition mismatch}}
+{{State misbinding museum catalogue illustration|order=3|record=C|role=L1|evidence=K1|limit=Subject mismatch}}
+{{State misbinding museum catalogue illustration|order=4|record=D|role=L2|evidence=Not recorded|limit=Unresolved}}
+{{#cargo_query:
+ |tables=StateMisbindingMuseumCatalogueIllustration
+ |fields=RecordLabel=Card,RoleLabel=Intended,EvidenceLabel=Recorded,LimitLabel=Relation
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
-This distinction matters because ordinary factual validation may not detect a binding error.
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ K["K1"] -->|A agrees| A["K1"]
+ K -->|B differs| B["K2"]
+ L["L1"] -->|C differs| A
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' The left/source labels denote intended editions and the destination labels denote recorded editions for A, B and C. A agrees; B differs only in the edition of the stipulated subject; C differs in the subject itself. D is not drawn as an association because no recorded attachment is supplied.
 
-== Examples ==
-State misbinding can occur when:
+A agrees with its intended referent. B refers to the correct general catalogue subject K, but the recorded edition K2 differs from the intended K1. C has a recorded subject K instead of the stipulated subject L. For D, the intended referent L2 is known but the recorded association is not supplied, so its correctness cannot be determined.
 
-* an agent loads another agent's memory namespace;
-* a cross-tenant cache returns a record from the wrong tenant;
-* a task-specific instruction is promoted to a global preference;
-* a user's delegated authority is reused for a different user or task;
-* a checkpoint is restored under the wrong persistent identity;
-* a tool result is attributed to the wrong run;
-* a memory write omits the identity or scope that justified it.
+Of the three comparable cards, one agrees and two differ: 2/3 of comparable cards exhibit an explicit mismatch. Across all four cards the proportion with an explicitly documented mismatch is 2/4, while one card remains unresolved. These two denominators answer different descriptive questions. The missing record cannot be counted as either a confirmed match or a confirmed mismatch.
 
-== Relation to the confused deputy ==
-The classic '''confused deputy''' problem occurs when a more-privileged program is induced to misuse its authority because the designation of an object/action is not correctly bound to the requester's authority.
+The missing record is not proof that no association exists. In OWL's open-world interpretation, an assertion that is not recorded can remain unknown rather than false.<ref name="owl">W3C (2012), [https://www.w3.org/TR/owl2-primer/ ''OWL 2 Web Ontology Language Primer'',] second edition, 11 December 2012, opening comparison discussion of the open-world assumption; informative primer.</ref> This interpretation is limited to the stipulated incomplete-record example, not a claim about every database or formalism.
 
-State misbinding is broader and concerns state association rather than only privilege escalation, but the structural lesson is similar:
+These are fictional paper notes, not observations of AI behavior. The cards establish only the stipulated comparison, neither the truth of a note nor the cause of an association error.
 
-<pre>
-content/designator without trustworthy context
-can be interpreted under the wrong authority or referent
-</pre>
+== Interpretation and limitations ==
+[[Knowledge representation|Knowledge representation]] makes distinctions among subject, version, statement and reference explicit. A [[Scientific model|scientific model]] of documentary relations is a description of aspects of a subject, not independent [[Evidence|evidence]] of how an actual system behaves. The local descriptive label used here does not establish an accepted taxonomy, a particular mechanism, a frequency of occurrence or a diagnosis.
 
-Modern agent systems intensify this risk because tools, memory, user context, and delegated authority can be assembled dynamically.
+An observed discrepancy between an intended and recorded referent is distinct from missing information, and an association that agrees may still carry an inaccurate assertion. These distinctions explain the scope of the term in this article without assigning any behavior to real systems.
 
-== Identity and provenance ==
-[[Agent self-identity]] establishes which persistent agent is the intended subject.
+== Semantic relationships ==
+* [[Related to::Provenance]]
+* [[Related to::Identity]]
+* [[Related to::Metadata]]
+* [[Related to::Knowledge representation]]
+* [[Related to::Reference]]
 
-[[Provenance]] records where state came from and how it was generated or transformed.
+{{#knowledgegraph:nodes=State misbinding (artificial intelligence)|properties=Related to|depth=1|width=100%|height=350px}}
 
-Together they support stronger bindings:
-
-<pre>
-state
-+ owning subject
-+ scope
-+ source/provenance
-+ version
-+ authority
-</pre>
-
-No single field guarantees correctness, but missing context increases ambiguity.
-
-== Retrieval and writeback ==
-Misbinding can occur on both reads and writes.
-
-'''Read misbinding''' supplies the wrong state to the current agent or task.
-
-'''Write misbinding''' stores a result into the wrong namespace or promotes task-local state to a broader scope.
-
-Write misbinding is especially consequential when the result becomes persistent and is later retrieved as trusted context.
-
-== Failure cascade ==
-A typical cascade can be:
-
-<pre>
-wrong identity/scope selected
-→ valid state retrieved under wrong binding
-→ agent acts on it
-→ result written as if locally valid
-→ persistent state becomes contaminated
-→ later runs inherit the contamination
-</pre>
-
-Thus state misbinding can be an upstream cause of [[Persistent state contamination (artificial intelligence)|persistent state contamination]] and [[Identity drift (artificial intelligence)|identity drift]].
-
-== Prevention patterns ==
-Useful controls include:
-
-* explicit identity-scoped namespaces;
-* tenant/task/session partitioning;
-* object-level authorization;
-* capability or authority binding;
-* provenance metadata;
-* versioned state;
-* typed scope fields rather than implicit global defaults;
-* fail-closed behavior when ownership is ambiguous;
-* tests that deliberately attempt cross-agent and cross-tenant reads/writes.
-
-== Epistemic notes ==
-"State misbinding" is a BITwiki label for a recurrent systems pattern, not a mature standardized AI term. Its mechanisms overlap with well-established problems in authorization, multi-tenant isolation, provenance, session management, and confused-deputy security. The new term is useful only if those boundaries remain explicit.
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::State misbinding (artificial intelligence)]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* Norman Hardy, “The Confused Deputy (or why capabilities might have been invented)”, ''ACM SIGOPS Operating Systems Review'' 22(4), 1988.
-* [https://cwe.mitre.org/data/definitions/441.html MITRE CWE-441 — Unintended Proxy or Intermediary ('Confused Deputy').]
-* [https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.html AWS IAM — The confused deputy problem.] Practical identity/context binding example.
-* [https://www.w3.org/TR/prov-o/ W3C, ''PROV-O: The PROV Ontology'' (2013).]
-* [https://csrc.nist.gov/pubs/other/2026/02/05/accelerating-the-adoption-of-software-and-ai-agent/ipd NIST NCCoE agent identity and authorization concept paper (2026).]
-* [https://en.wikipedia.org/wiki/Confused_deputy_problem Wikipedia — Confused deputy problem.] Used as orientation to the original Hardy reference.
+<references />
 
 [[Category:Computer science]]

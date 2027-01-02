@@ -1,61 +1,31 @@
-{{Source status|status=Wave 2 compiled article|note=Public philosophy/information-science concept grounded in SEP, Gruber, knowledge engineering, and ISO top-level ontology standards.}}
 {{Knowledge object
  |title=Ontology
  |entity_type=Concept
  |domain=Philosophy, Computer science
  |status=Established
- |provenance=V2 public corpus; Wave 2 compiled context
+ |provenance=Aristotle; Quine (1948); Gruber (1993); W3C RDFS (2014) and OWL 2 (2012); ISO/IEC 21838-1:2021 publisher abstract
 }}
 {{Reading depth|base=Ontology|current=Core}}
 
-= Ontology =
-
 == Overview ==
-'''Ontology''' has two major related meanings.
 
-In philosophy, ontology studies what exists and the most general kinds, structures and relations of what exists.
+'''Ontology''' concerns what kinds of things there are, or how a system explicitly represents what kinds of things it takes there to be. These are related but different questions.
 
-In information science and artificial intelligence, an ontology is an explicit, often formal specification of a conceptualization or domain vocabulary used to represent entities, categories, properties, relations and constraints.
+In philosophy, ontology investigates existence and the general kinds and structures of what exists. In information science and knowledge engineering, an ontology is a specification of a conceptualization: it makes distinctions and commitments about a domain explicit enough to be shared, and commonly expresses them in a formal language.<ref name="gruber">T. R. Gruber (1993), ''A Translation Approach to Portable Ontology Specifications'', Knowledge Acquisition 5(2), 199–220, DOI 10.1006/knac.1993.1008, [https://tomgruber.org/writing/ontolingua-kaj-1993.pdf author-hosted report, abstract and §§1–3].</ref>
 
-These senses influence each other but should not be treated as identical.
+A catalog may distinguish manuscripts from other catalog items, and catalog items from resources more generally. A formal specification of those categories can make some unstated memberships derivable. It does not thereby establish that the catalog is correct, that its classification is appropriate for every purpose, or that these categories are the fundamental kinds of things in reality.
 
 == Philosophical ontology ==
-Philosophical ontology asks questions such as:
 
-* What exists?
-* What kinds of things exist?
-* Are properties or relations entities?
-* What makes an object the same object over time?
-* Are events, processes, numbers or fictional objects real?
-* Which distinctions are fundamental?
+The philosophical investigation is part of [[Metaphysics]]. Aristotle's ''Metaphysics'' IV.1 characterizes a general inquiry into being as such and its attributes, in contrast to inquiries into particular portions of what exists.<ref name="aristotle">Aristotle, ''Metaphysics'', trans. W. D. Ross, [https://classics.mit.edu/Aristotle/metaphysics.4.iv.html IV.1], 1003a21–32.</ref> Contemporary philosophical questions include whether properties, events, relations or numbers exist; whether kinds are fundamental or dependent on others; and what makes an object the same object across change. Answers are contested rather than entailed by the name of the discipline.
 
-Ontology is usually treated as a part of metaphysics.
+A related question is '''ontological commitment''': what must exist for a theory's assertions to hold? In Quine's influential account, the criterion concerns what the bound variables of a theory must range over, not simply what expressions occur as names. Quine distinguishes assessing what a theory says exists from determining what really exists.<ref name="quine">W. V. Quine (1948), ''On What There Is'', Review of Metaphysics 2(5), 21–38, [https://eclass.uoa.gr/modules/document/file.php/PHS634/Quine-1948.pdf pp. 32–35].</ref> This is a particular philosophical criterion, not a neutral settlement of all debates over existence.
 
-It also studies ontological commitment: what entities a theory or language commits us to accepting.
+A catalog ontology may represent a fictional manuscript without asserting that the manuscript exists outside the catalog's intended domain of discourse. Choosing how to represent the fictional object and deciding whether such objects really exist are separate questions.
 
-== Information-science ontology ==
-In knowledge engineering, an ontology makes a conceptual model explicit enough to share and reuse.
+== Conceptualizations and their specifications ==
 
-An ontology can define:
-
-* classes or categories;
-* [[Entity|entities]] or individuals;
-* [[Relation|relations]];
-* [[Property|properties]];
-* definitions;
-* domain/range restrictions;
-* equivalence/disjointness;
-* axioms;
-* constraints or rules, depending on the formalism.
-
-Thomas Gruber's influential 1993 work described an ontology as a specification of a conceptualization for a shared domain of discourse.
-
-== Conceptualization ==
-A conceptualization is an abstract view of a domain: what kinds of things are relevant and how they can relate.
-
-The ontology is a representation/specification of that view.
-
-This gives an important separation:
+In knowledge engineering, Gruber's influential account treats an ontology as the explicit specification of a conceptualization for a domain of discourse. The conceptualization is an abstraction: it selects relevant objects, distinctions and relationships rather than reproducing everything about the domain. A specification supplies vocabulary and commitments that govern how those terms are interpreted.<ref name="gruber" />
 
 <pre>
 domain
@@ -65,97 +35,125 @@ domain
 ≠ serialization
 </pre>
 
-The same conceptualization can be encoded using different languages.
+{| class="wikitable"
+! Level
+! Catalog example
+! Question
+|-
+| Domain || Manuscripts and their cataloguing || What is being described?
+|-
+| Conceptualization || Manuscripts are treated as catalog items, and catalog items as resources || Which distinctions and relationships matter for the task?
+|-
+| Ontology specification || Classes and subclass axioms for those distinctions || What commitments are made explicit?
+|-
+| Ontology language || OWL syntax and semantics for class axioms || What expressions are permitted and what do they mean?
+|-
+| Serialization || An encoding of an ontology document in a particular syntax || How are the expressions stored or exchanged?
+|}
 
-== Domain and top-level ontologies ==
-A '''domain ontology''' models concepts and relations for a particular subject area such as medicine, finance or materials science.
+A representation may contain individuals, classes, [[Relation|relations]], [[Property|properties]] and axioms constraining their interpretation. Which constructs are available depends on the language. Two language implementations may express common commitments, but not every language can express every axiom with the same meaning. Gruber's approach to portability concerns shared specifications and translation, not universal preservation of every reasoning operation.<ref name="gruber" />
 
-A '''top-level ontology''' defines highly general categories intended to support interoperability across domains.
+== Ontology, taxonomy and schema ==
 
-ISO/IEC 21838 specifies requirements and examples for top-level ontologies.
+A [[Taxonomy]] often organizes categories by a hierarchical relationship. A taxonomy can be part of an ontology; an ontology specification may also describe relationships other than classification and include equivalence, disjointness or identity commitments. This is a distinction of structure and purpose, not an assertion that all taxonomies lack formal axioms.
 
-A top-level ontology does not replace domain knowledge; it provides general organizing distinctions with which domain ontologies can align.
+A [[Schema]] specifies some structure. Database schemas often guide record representation and impose constraints on acceptable stored records. Ontologies often give vocabulary explicit semantic commitments. These tasks overlap in practice, as Gruber's comparison with conceptual schemas illustrates.<ref name="gruber" />
 
-== Ontology and taxonomy ==
-A [[Taxonomy]] usually organizes concepts or categories, often through broader–narrower or parent–child hierarchy.
+RDF Schema (RDFS) is an example of why names alone do not separate these tasks. RDFS defines semantic vocabulary: a subclass statement means that members of one class are members of the other, and subclass inclusion is transitive. Its domain and range statements license inferences about the types of subjects and objects of a property statement. They do not by themselves act like conventional tests requiring an explicit type field in every submitted record.<ref name="rdfs">W3C (2014), ''RDF Schema 1.1'', Recommendation of 25 February 2014, [https://www.w3.org/TR/2014/REC-rdf-schema-20140225/ §§2–4], especially §§3.1–3.4 and 3.6.</ref> A separate application could require that every record explicitly state its type and reject incomplete input. The same data could therefore pass an entailment test but fail an explicit record-completeness test.
 
-An ontology can include taxonomy but normally expresses richer semantics such as:
-* multiple relation types;
-* constraints;
-* identity;
-* disjointness;
-* property characteristics;
-* logical axioms.
+== Formal interpretation and inference ==
 
-A taxonomy can therefore be part of an ontology without being equivalent to an ontology.
+In a simplified presentation, write an ontology as <code>O = (V, A)</code>, with a vocabulary ''V'' and axioms ''A''. An interpretation assigns meanings to the vocabulary according to the chosen formal semantics. A model is an interpretation satisfying the axioms; an ontology is consistent if it has at least one such model. A statement is entailed when it is true in every model of the ontology. This model-theoretic account is formalized, for example, in the direct semantics of OWL 2.<ref name="owlsem">W3C (2012), ''OWL 2 Web Ontology Language Direct Semantics (Second Edition)'', Recommendation of 11 December 2012, [https://www.w3.org/TR/2012/REC-owl2-direct-semantics-20121211/ §§2.3.1, 2.3.6–2.5], including Tables 5 and 10.</ref>
 
-== Ontology and schema ==
-A [[Schema]] specifies expected structure.
+For a consistent specification, neither a proposition nor its negation need follow: one model may satisfy the proposition and another may not. An interpretation witnessing failure of a proposed conclusion is a '''countermodel'''. This is the distinction between an unstated fact and a fact established to be false. OWL's open-world approach also does not infer that different individual names denote different objects merely because their spellings differ.<ref name="owlprimer">W3C (2012), ''OWL 2 Web Ontology Language Primer (Second Edition)'', Recommendation of 11 December 2012, [https://www.w3.org/TR/2012/REC-owl2-primer-20121211/ §§2 and 4.7].</ref>
 
-Some schemas and ontologies overlap in practice, but their primary purposes often differ.
+Even a consistent ontology may have a poor conceptualization of the actual domain. A formal reasoner examines consequences of the stated commitments; corroborating those commitments against observations, documents or expert knowledge is a different kind of work.
 
-A database schema commonly constrains how records are stored.
+=== Worked example: inference and missing facts ===
 
-An ontology commonly describes the meaning and relationships of represented domain concepts.
+A fictional catalog uses two identifiers, ''a'' and ''b'', both with the display label ''Atlas''. It asserts the following three propositions and no additional identity or membership axiom:
 
-RDF Schema is an important boundary case: despite its name, it provides semantic vocabulary constructs and entailments rather than ordinary closed-world record validation.
+* <code>a ∈ M</code> (a is a manuscript).
+* <code>M ⊆ C</code> (every manuscript is a catalog item).
+* <code>C ⊆ R</code> (every catalog item is a resource).
 
-== Ontology languages ==
-An '''ontology language''' supplies syntax and formal semantics for writing ontologies.
+The classes are Manuscript (''M''), CatalogItem (''C'') and Resource (''R''). The label is descriptive text rather than an identity key, consistent with the use of an RDFS label as human-readable annotation.<ref name="rdfs" />
 
-Examples include:
-* Common Logic;
-* frame languages;
-* [[Web Ontology Language|OWL]];
-* description-logic-based formalisms.
+{{#mermaid:
+graph TD
+ A[Stated catalog axioms] --> B[a is a manuscript]
+ A --> C[b membership unknown]
+ B --> D[a is a catalog item]
+ D --> E[a is a resource]
+}}
 
-An ontology is the content expressed in such a language; the language itself is not the ontology.
+'''Reading the diagram:''' the branches summarize what the stated catalog axioms establish and what they leave undecided. The chain from a's manuscript membership to resource membership follows subclass inclusion; the separate branch shows that b's manuscript membership has not been established. The shared label ''Atlas'' supplies no identity axiom.
 
-== Ontology engineering ==
-Ontology engineering includes:
+To see why the unknowns cannot be inferred, consider a tiny, fixed universe of two abstract objects, 0 and 1. Suppose a denotes 0, and M, C and R are each the set {0}. If b also denotes 0, b is a manuscript and a and b denote the same object. If b instead denotes 1, b is not a manuscript and a and b denote distinct objects. Both interpretations satisfy the three stated axioms. The latter is a countermodel to both the proposed membership of b and the proposed identity of a and b; the former is a countermodel to the proposed negated membership and inequality.
 
-* scoping;
-* competency questions;
-* term/identifier selection;
-* class/relation design;
-* reuse and alignment;
-* axiom design;
-* consistency checking;
-* documentation;
-* versioning;
-* governance.
+Enumerating all permitted assignments of the two names to the two objects, and all subsets for the three classes, gives 16 admissible interpretations in this restricted positive fragment. In all 16, a belongs to CatalogItem and Resource. In 10, b belongs to Manuscript; in 6 it does not. In 8, a and b denote the same object; in 8, they denote distinct objects.
 
-Over-modeling can be as damaging as under-modeling. A distinction should justify its cost through improved meaning, interoperability, queries or reasoning.
+{{Ontology catalog case|order=1|claim=a is a catalog item|result=True in 16 of 16|boundary=Follows from the subclass inclusion}}
+{{Ontology catalog case|order=2|claim=a is a resource|result=True in 16 of 16|boundary=Follows through both inclusions}}
+{{Ontology catalog case|order=3|claim=b is a manuscript|result=True in 10 of 16; false in 6|boundary=Neither membership nor nonmembership follows}}
+{{Ontology catalog case|order=4|claim=a and b denote one object|result=True in 8 of 16; false in 8|boundary=Neither identity nor inequality follows}}
 
-== Ontology alignment ==
-Different ontologies may model related domains using different assumptions.
+{{#cargo_query:
+ |tables=OntologyCatalogCases
+ |fields=CaseClaim=Proposed statement,ModelResult=Illustrative model count,BoundaryText=Entailment boundary
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative cases recorded.
+}}
 
-Alignment can state:
-* exact equivalence;
-* broader/narrower mappings;
-* related concepts;
-* class/property correspondences;
-* transformation rules.
+The two positive entailments follow from set inclusion over any universe under the stated assumptions. The two explicit countermodels demonstrate the absence of the other entailments; no estimated probability of membership or identity follows from the counts. The finite enumeration is a pedagogical calculation, not a full RDF or OWL reasoner, a benchmark, or a claim about the inference capabilities of the wiki.
 
-Similarity of labels is not enough to justify equivalence.
+In OWL, an identity assertion such as <code>owl:sameAs</code> represents equality of the denoted individual, rather than a tentative similarity match. The direct semantics for equality and inequality constrain interpretations of the names.<ref name="owlsem" /><ref name="owlprimer" /> Incorrectly identifying a and b would introduce a new commitment with consequences for their other memberships.
 
-== Open-world reasoning ==
-Many ontology languages such as OWL operate under an open-world assumption.
+== Scope, alignment and evaluation ==
 
-Failure to assert a fact does not imply that the fact is false.
+A domain ontology represents a chosen subject area. A top-level ontology supplies broad distinctions intended to support the organization and interoperability of more specialized ontologies. Compatibility matters: two domains may classify the same subject differently or use the same label for different concepts. ISO/IEC 21838-1:2021 concerns requirements for domain-neutral top-level ontologies. Its publisher abstract identifies that purpose but excludes ontology languages, reasoning methods and versioning principles; it is not evidence that a particular ontology complies with the full standard.<ref name="iso">ISO/IEC 21838-1:2021, ''Information technology — Top-level ontologies (TLO) — Part 1: Requirements'', [https://www.iso.org/standard/71954.html publisher abstract and scope].</ref>
 
-This differs from many database-validation contexts where missing required data can constitute failure.
+Alignment is an assertion about meaning, not merely matching text. An ontology may distinguish physical manuscripts from digital descriptions of them; another may use one record class for both. A correspondence can be broader, narrower, related or equivalent, according to the actual commitments. Equivalence should not be inferred solely from shared terminology.
 
-== BITwiki application ==
-BITwiki has a project-specific architecture at [[BITwiki:Ontology]] describing its entity types, relationships and semantic properties.
+A practical evaluation asks whether the ontology answers the questions it was introduced to support, whether its distinctions are clear, whether its axioms are mutually satisfiable, and whether the intended interpretations are adequately represented. It also asks how identifiers, definitions and mappings can be maintained when source knowledge changes. A query that succeeds proves neither completeness of the data nor empirical correctness of the conceptualization. Language choice affects which axioms can be stated and which reasoning problems have guarantees; the restrictions in OWL 2's direct semantics are relevant to decidability of specified reasoning problems, not a promise that arbitrary ontology languages or uses are decidable.<ref name="owlsem" />
 
-That is an information-science ontology application. It is not the definition of ontology itself and does not settle philosophical ontology.
+== Semantic relationships ==
+
+The philosophical inquiry concerns entities and their relations; the engineering discipline expresses some such distinctions through knowledge representation. Taxonomic structure and formal ontology languages are relevant but are not synonymous with ontology.
+
+* [[Related to::Metaphysics]]
+* [[Related to::Entity]]
+* [[Related to::Relation]]
+* [[Related to::Property]]
+* [[Related to::Taxonomy]]
+* [[Related to::Knowledge representation]]
+* [[Related to::Web Ontology Language]]
+
+{{#knowledgegraph:nodes=Ontology|properties=Related to|depth=1|width=100%|height=350px}}
+
+The [[BITwiki:Ontology|BITwiki ontology]] is the project's particular architecture for entity types, relationships and semantic properties, rather than the definition of ontology itself.
+
+Related reading: [[Relation/Simple|Relation (simple)]], [[Property/Simple|Property (simple)]], [[Taxonomy/Simple|Taxonomy (simple)]], [[Web Ontology Language/Simple|Web Ontology Language (simple)]], [[Description logic/Technical|Description logic (technical)]].
+
+== Incoming semantic relationships ==
+
+The following table lists recorded incoming relationships; it reflects existing wiki annotations rather than a complete inventory of ontology-related concepts.
+
+{{#ask:
+ [[Related to::Ontology]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* [https://plato.stanford.edu/entries/logic-ontology/ Stanford Encyclopedia of Philosophy — Logic and Ontology]
-* Thomas R. Gruber, "A Translation Approach to Portable Ontology Specifications", ''Knowledge Acquisition'' 5(2), 199–220 (1993). DOI: 10.1006/knac.1993.1008.
-* Rudi Studer, V. Richard Benjamins, Dieter Fensel, "Knowledge engineering: Principles and methods", ''Data & Knowledge Engineering'' 25 (1998). DOI: 10.1016/S0169-023X(97)00056-6.
-* ISO/IEC 21838-1:2021, ''Top-level ontologies — Requirements''.
+
+<references />
 
 [[Category:Philosophy]]
 [[Category:Computer science]]

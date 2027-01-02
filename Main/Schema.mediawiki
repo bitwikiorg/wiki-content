@@ -1,174 +1,99 @@
-{{Source status|status=Wave 2 compiled article|note=Public data/knowledge-structure concept separating validation schemas from semantic ontology languages.}}
+{{Source status|status=Wave 2 compiled article|note=Data and knowledge-structure concept distinguishing representation, validation and semantic inference.}}
 {{Knowledge object
  |title=Schema
  |entity_type=Concept
  |domain=Computer science
  |status=Established
- |provenance=V2 public corpus; Wave 2 compiled context
+ |provenance=V2 public corpus; Wave 2 compiled context; source-reviewed synthesis
 }}
 {{Reading depth|base=Schema|current=Core}}
 
 = Schema =
 
 == Overview ==
-A '''schema''' is an explicit specification of the expected or permitted structure of data, documents, messages, databases or knowledge artifacts.
+A '''schema''' specifies a structure or system of rules for representing data. A data instance contains particular values represented according to some structure. A schema may describe fields, types, relationships, cardinalities, keys or constraints; precisely which rules it expresses depends on the language and its intended use.
 
-A schema can define:
-* fields;
-* data types;
-* required values;
-* relationships;
-* keys;
-* cardinalities;
-* nesting;
-* constraints.
+For example, a museum catalogue could require an identifier and an integer object count. A particular catalogue record might have an identifier and the count 4. These are different levels: the rule applies to records; the record supplies an instance. A record with the count 5 can still conform even when an independent observation finds four objects.
 
-Schemas help systems validate, interpret and exchange structured information.
+Schemas can describe documents, database relations and graph data. Some describe structural constraints; others provide semantic vocabulary and rules for inference. These functions can coexist without being equivalent.
 
-== Data and schema ==
-A schema describes structure.
+== Representation and relational structure ==
+In the relational model, Codd distinguished a relation defined over domains from particular representations of that relation, and discussed keys as identifying tuples within relations. The abstract relation is not the physical storage arrangement. The meaning assigned to a domain and the identity of an object cannot be inferred from a field label alone.<ref name="codd">Codd, E. F. (1970). A relational model of data for large shared data banks. ''Communications of the ACM'' 13(6), 377–387. [https://course.ccs.neu.edu/cs3200sp18s3/ssl/readings/codd.pdf#page=3 Original article], §1.3, pp. 379–380, doi:10.1145/362384.362685.</ref>
 
-A data instance supplies particular values.
+A [[Scientific model|scientific model]] may be expressed using structured records, but the structure does not establish whether the model is adequate to observed phenomena.
 
-For example:
+== A catalogue example ==
+Suppose version 1 of a fictional catalogue schema requires a text identifier and an integer count. Each of the four records below has a text identifier. Independently, the example stipulates a real count of four for each; the numbers and records are invented.
 
-<pre>
-schema:
-  Person has name:string
-  Person has birthDate:date
+{{Schema museum record illustration|order=1|record=A|count=4|shelf=Absent|vone=Pass|vtwo=Fail|agreement=Yes}}
+{{Schema museum record illustration|order=2|record=B|count=Word four|shelf=Present|vone=Fail|vtwo=Fail|agreement=Not assessed}}
+{{Schema museum record illustration|order=3|record=C|count=Absent|shelf=Present|vone=Fail|vtwo=Fail|agreement=Not assessed}}
+{{Schema museum record illustration|order=4|record=D|count=5|shelf=Present|vone=Pass|vtwo=Pass|agreement=No}}
 
-instance:
-  Person123 name Alice
-</pre>
+{{#cargo_query:
+ |tables=SchemaMuseumRecordIllustration
+ |fields=RecordLabel=Record,CountLabel=Count,ShelfLabel=Shelf,VOneLabel=V1,VTwoLabel=V2,AgreementLabel=Agreement
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
-The schema and the instance are different layers.
+{{#mermaid:
+flowchart TD
+ I["Record"] --> V["Check rules"]
+ V --> P["Conforms"]
+ V --> F["Fails"]
+ I --> E["Check facts"]
+ E --> T["Compare evidence"]
+}}
+'''Reading the diagram:''' structural conformance and comparison with facts are separate questions. Conformance can be evaluated against stated rules; factual agreement requires independent information about the world.
 
-== Database schema ==
-A relational database schema can define:
-* tables;
-* columns;
-* data types;
-* primary keys;
-* foreign keys;
-* uniqueness;
-* nullability;
-* indexes;
-* constraints.
+In version 1, the word “four” fails the integer requirement even though it can express the same quantity in ordinary language. Record C fails because the count is missing. Record D passes the structural check but its recorded count disagrees with the stipulated observation. Version 2 additionally requires a shelf label; record A no longer conforms because the new required field is absent. This is one directional counterexample to automatic compatibility, not a general conclusion about all consumers or versions.
 
-The schema organizes how data can be stored and related.
+== Structural validation ==
+JSON Schema's Draft 2020-12 validation vocabulary separates the type keyword, which restricts an instance's type, from the required keyword, which checks that specified object property names occur. Required presence does not by itself specify the value's type. This is a distinction between constraints, not a guarantee about the real-world event represented by a value.<ref name="jsonschema">JSON Schema. Draft 2020-12, ''JSON Schema Validation: A Vocabulary for Structural Validation of JSON''. [https://json-schema.org/draft/2020-12/json-schema-validation Specification], §§6.1.1 and 6.5.3.</ref>
 
-It does not automatically capture all of the domain meaning.
+An inferred schema summarizes patterns observed in a collection of instances. That description need not be the intended rule: a field absent from every observed record could still be required by the intended specification. Conversely, a field present in every observed record need not be required.
 
-== Document schema ==
-Document formats can have schemas.
+== Semantic vocabulary and inference ==
+RDF Schema 1.1 (RDFS) is a W3C Recommendation dated 25 February 2014. It extends the Resource Description Framework with vocabulary for describing classes and properties. In RDFS, a property's declared domain and range support statements about the types of subjects and objects, respectively. Multiple domain or range statements apply together, not as a choice among alternative classes.<ref name="rdfs">W3C. (2014). RDF Schema 1.1. [https://www.w3.org/TR/2014/REC-rdf-schema-20140225/ Recommendation of 25 February 2014], §§1, 3.1–3.5.</ref>
 
-Examples include:
-* XML Schema;
-* JSON Schema;
-* Protocol Buffers schemas;
-* Avro schemas.
+For example, in a fictional graph suppose the property “locatedIn” has domain MuseumObject and range Gallery. If card A is related by that property to room B, the stipulated vocabulary supports the conclusions that card A is a MuseumObject and room B is a Gallery. These conclusions are consequences of the graph assertions and vocabulary, not independent confirmation of the objects' real-world identities. A missing relationship alone does not establish that it cannot hold.
 
-These define permitted document/message structure.
+An ontology may express a semantic conceptualization, whereas a particular validation schema specifies how represented data will be judged against constraints. The word schema alone does not say whether a construct is an inferential rule or a validation constraint.
 
-They are often used for validation and code generation.
+== Graph validation ==
+SHACL, the W3C Shapes Constraint Language Recommendation of 20 July 2017, specifies validation of a data graph against a shapes graph. Its constraints address selected focus nodes and can distinguish the datatype of present values from minimum or maximum cardinality. A datatype rule alone need not require any values. A minimum count requirement for the same selected node can report nonconformance when insufficient values are present in the graph being validated.<ref name="shacl">W3C. (2017). Shapes Constraint Language (SHACL). [https://www.w3.org/TR/2017/REC-shacl-20170720/ Recommendation of 20 July 2017], abstract, §§1.5, 2.1, 4.1.2 and 4.2.1–4.2.2.</ref>
 
-== Schema and validation ==
-A validation schema can answer:
+The Recommendation permits an optional entailment regime: when one is explicitly demanded but unsupported, validation cannot simply assume that it has occurred; a supported demanded regime includes its entailments for validation. Thus it matters which graph and inference assumptions define the validation context. RDFS domain and range entailments are not interchangeable with a SHACL requirement that a particular value be present.
 
-<blockquote>Does this data instance conform to the required structure?</blockquote>
+== Schema evolution and evidential limits ==
+A schema can change independently of its instances. The version 2 example shows that adding a required field may make a previously conforming record fail the new rules. Whether existing readers accept newer records, or newer readers accept older records, depends on the actual constraints and consumer semantics, rather than on the version number itself.
 
-For example, a schema may require:
-* exactly one identifier;
-* a date field;
-* an integer in a range.
+Metadata can record a schema's identity, version and provenance. Such metadata identifies the rules used; it does not prove that a record was checked under those rules or that the check succeeded. Structural conformance, inferred consequence and factual accuracy are separate claims with different kinds of [[Evidence|evidence]].
 
-A validation failure does not necessarily mean the real-world claim is false.
+A conforming record may contain a false claim.
 
-It means the representation violates the schema.
+== Related knowledge objects ==
+* [[Related to::Ontology]]
+* [[Related to::Metadata]]
+* [[Related to::Resource Description Framework]]
+* [[Related to::Validation]]
 
-== Schema and ontology ==
-A [[Ontology|ontology]] primarily describes the meaning and conceptual relationships of a domain.
+{{#knowledgegraph:nodes=Schema|properties=Related to|depth=1|width=100%|height=350px}}
 
-A schema often focuses on representation structure and constraints.
-
-The two can overlap.
-
-A domain model can act as both a semantic ontology and an implementation schema.
-
-But they should not be treated as synonyms.
-
-== RDF Schema ==
-'''RDF Schema''' (RDFS) is a particularly important naming trap.
-
-Despite the word "Schema", RDFS provides semantic vocabulary constructs such as:
-* class;
-* subclass;
-* property;
-* subproperty;
-* domain;
-* range.
-
-Its domain/range statements support inference.
-
-They are not ordinary closed-world record-validation constraints.
-
-== SHACL and graph validation ==
-RDF graphs can be validated using shape languages such as SHACL.
-
-A shape can specify:
-* required properties;
-* counts;
-* datatypes;
-* allowed classes;
-* value constraints.
-
-This is distinct from RDFS/OWL semantic entailment.
-
-A system can use both ontology semantics and validation shapes.
-
-== Schema evolution ==
-Schemas change.
-
-Evolution issues include:
-* adding fields;
-* removing fields;
-* renaming fields;
-* changing types;
-* splitting entities;
-* changing keys.
-
-Backward/forward compatibility depends on serialization and application rules.
-
-Versioning should therefore be explicit.
-
-== Schema inference ==
-Some systems infer a schema from existing data.
-
-This can reveal common structure, but observed data may be incomplete or inconsistent.
-
-An inferred schema describes patterns in current data, not necessarily intended rules.
-
-== Schema and metadata ==
-[[Metadata]] can describe a schema itself:
-* title;
-* version;
-* creator;
-* license;
-* creation date.
-
-Metadata and schema are therefore different but complementary.
-
-== BITwiki application ==
-BITwiki's <code>bitwiki-runtime-schema.json</code> contains compiler-facing controlled vocabularies and deterministic metadata.
-
-It is one project schema, not the general definition of schema and not the whole BITwiki ontology.
-
-== Epistemic notes ==
-Structural validity is not semantic truth. Data can conform perfectly to a schema while encoding false or misleading claims.
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Schema]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* W3C, ''RDF Schema 1.1''.
-* W3C, ''Shapes Constraint Language (SHACL)''.
-* Standard database/schema literature.
+<references />
 
 [[Category:Computer science]]

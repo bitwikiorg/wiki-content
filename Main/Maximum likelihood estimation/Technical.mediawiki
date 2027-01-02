@@ -1,0 +1,34 @@
+{{Reading depth|base=Maximum likelihood estimation|current=Technical}}
+
+= Maximum likelihood estimation =
+
+== Likelihood and optimization ==
+For independent observations with a common density or mass function <math>f_\theta</math> relative to a fixed measure, the likelihood is
+:<math>L(\theta;x)=\prod_{i=1}^n f_\theta(x_i),\qquad
+\widehat\theta\in\operatorname*{arg\,max}_{\theta\in\Theta} L(\theta;x).</math>
+For dependent observations use their joint model, not this independent product. The log likelihood preserves the maximizers where the likelihood is positive; zero likelihood corresponds to log likelihood minus infinity. Multiplication by a positive factor depending only on the data does not change the maximizer. The argmax can be empty or contain multiple points. [[Bayesian inference]] requires a prior and uses the likelihood to form a posterior; maximizing likelihood does not supply either one.<ref name="mit">[https://ocw.mit.edu/courses/14-381-statistical-method-in-economics-fall-2018/2eb7af31864f5f340b0b62ec8d3368ab_MIT14_381F18_lec7.pdf MIT 14.381, Lecture 7: Maximum Likelihood Estimation, §1]</ref><ref name="fisher">[https://doi.org/10.1098/rsta.1922.0009 R. A. Fisher, “On the Mathematical Foundations of Theoretical Statistics”, §6 (1922)]</ref>
+
+== An interior maximum and an endpoint ==
+For five independent Bernoulli observations with three successes,
+:<math>L(p)=p^3(1-p)^2,\qquad
+\ell'(p)=\frac3p-\frac2{1-p}.</math>
+Here the log likelihood is strictly concave on <math>0<p<1</math>, and the endpoint likelihoods are zero. The score vanishes at <math>p=3/5</math>, the unique maximum. If all five observations instead succeed, the likelihood increases to its maximum at <math>p=1</math> in the closed parameter space <math>[0,1]</math>. Restricting the space to <math>(0,1)</math> removes this maximizer but leaves the supremum.<ref name="psu">[https://online.stat.psu.edu/stat415/Lesson04 Penn State STAT 415, Lesson 4: Maximum Likelihood Estimation, binomial likelihood and Example 4.11]</ref>
+
+For independent observations 1, 2 and 8 from a uniform model with density chosen to be <math>1/\theta</math> on <math>[0,\theta]</math> and zero outside,
+:<math>L(\theta)=\theta^{-3}\mathbf{1}_{\{\theta\geq8\}},\qquad \theta>0.</math>
+The positive part decreases strictly, so the maximum is at <math>\widehat\theta=8</math>, without a zero of the score. The endpoint convention is explicit; using an upper-exclusive version of this density instead makes the supremum unattained at the sample maximum. The [[Method of moments/Technical|first-moment estimate]] on these same observations is <math>22/3</math>, giving zero likelihood for this dataset.<ref name="psu"/>
+
+{{#mermaid:
+sequenceDiagram
+ participant F as Fitted model
+ participant S as Support check
+ participant M as Maximization
+ F->>S: Fix the observations and candidate parameters
+ S->>M: Keep feasible values and record the boundary
+ M-->>F: Compare interior candidates, boundaries, and unattained limits
+}}
+
+The sequence emphasizes that differentiating alone does not establish a maximum. A good fit also does not verify the probability model. For a misspecified likelihood, a unique Kullback–Leibler minimizing parameter can be the large-sample target under appropriate conditions; it need not describe the true distribution. Regular interior-limit approximations do not automatically cover a moving-support endpoint or a missing maximizer.<ref name="white">[https://doi.org/10.2307/1912526 Halbert White, “Maximum Likelihood Estimation of Misspecified Models”, §2, Theorem 2.2 (1982)]</ref><ref name="mit"/>
+
+== References ==
+<references />

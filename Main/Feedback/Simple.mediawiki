@@ -1,21 +1,28 @@
-{{Source status|status=Simple depth derivative|note=Plain-language surface of [[Feedback]].}}
-{{Reading depth|base=Feedback|current=Simple}}
+{{Source status|status=Simple depth derivative|note=Plain-language presentation of [[Feedback]].}}
+{{Reading depth|base=Feedback}}
+
 = Feedback — Simple =
 
-'''Feedback''' happens when what a system does affects what the system does next.
+'''Feedback''' happens when a result comes back into a process and changes what the process does next. To find feedback, follow the effect back to something that helped produce it. One reaction to an outside signal is not enough to make a loop.
 
-A thermostat is a simple example: it measures temperature and changes heating based on the result.
+== Two ways a loop can act ==
+A heater warms a room. A thermostat reads the room's temperature and switches off the heat when the room is warm enough. The warming changes the later heating. That is '''negative feedback''': the response tends to oppose the departure from the target. In a microphone and loudspeaker system, some of the speaker's sound can return to the microphone and be amplified again. That is a '''positive feedback''' path: the returned signal can reinforce the sound under the right conditions.<ref name="am">Karl J. Åström and Richard M. Murray, [https://www.cds.caltech.edu/~murray/books/AM05/pdf/am08-complete_22Feb09.pdf ''Feedback Systems: An Introduction for Scientists and Engineers''], first edition, ch. 1, §1.4, “Drawbacks of Feedback” and “Positive Feedback”.</ref>
 
-'''Negative feedback''' pushes against a change and often helps stabilize a system.
+{{#mermaid:graph LR;
+T["Room temperature"] -->|Higher temperature reduces heat| H["Heating output"];
+H -->|More heat raises temperature| T;
+S["Speaker produces sound"] --> M["Microphone picks up some sound"];
+M --> A["Amplifier sends the signal to the speaker"];
+A --> S;
+}}
+''The thermostat loop counteracts warming; the microphone loop sends some sound around again. The arrows indicate effects, not that every loop has the same strength or timing.''
 
-'''Positive feedback''' reinforces a change and can make it grow.
+The words ''negative'' and ''positive'' do not mean harmful and helpful. A late thermostat measurement may keep the heat on after the room is warm enough; see [[Feedback delay/Simple|Feedback delay]]. A timer that turns the heater off after one hour regardless of temperature, by contrast, does not use temperature feedback for that decision.
 
-Negative does not mean bad, and positive does not mean good.
+== Related reading ==
+* [[Feedback/Technical|Technical: diagram and stability]]
+* [[Systems analysis/Simple|Systems analysis: which interactions matter]]
+* [[System boundary/Simple|System boundary: what belongs in the loop]]
 
-== When corrections arrive late ==
-Imagine a thermostat that reads an older temperature. The room may already be warm enough while the thermostat still calls for heat. Later it may keep the heat off after the room has cooled. The rule still aims to correct the temperature, but late corrections can make the temperature swing more rather than less. The timing of the loop matters as much as the direction of the correction.
-
-== Sources ==
-* Wiener, ''Cybernetics''.
-* [https://www.cds.caltech.edu/~murray/FBS/Frequency_Domain_Analysis.html Åström and Murray, ''Feedback Systems'': frequency-domain analysis and delay margin.]
-* [[Feedback/Technical|Technical explanation]]
+== References ==
+<references />

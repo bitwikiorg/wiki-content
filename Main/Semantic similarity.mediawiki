@@ -11,92 +11,99 @@
 = Semantic similarity =
 
 == Overview ==
-'''Semantic similarity''' is the degree to which linguistic expressions, senses, concepts, or represented items are alike in meaning under a specified representation and measure.
+'''Semantic similarity''' is the degree to which linguistic expressions, senses, concepts or other representations are alike in meaning under a specified conception of likeness. It concerns comparative meaning rather than the mere appearance of a word or symbol.
 
-It is widely used in linguistics, information retrieval, natural-language processing, knowledge systems, and machine learning.
+Two words may be alike in meaning, connected by association, or both. For example, a bowl and a cup share certain properties, whereas a bowl and a shelf may occur together without being alike in the same way. Which relationship matters depends on the task, the representation and the measure.
 
-Similarity is always relative to a notion of representation, comparison, and task.
+== Similarity and semantic relations ==
+Meaning similarity is not identical to association, synonymy, reference or identity. [[Lexical semantics]] concerns word meanings and relations among them; the similarity of two senses may inform an analysis without making the senses interchangeable in every context. An association can reflect a shared topic, regular co-occurrence or a relationship between quite different objects.
 
-== Similarity and relatedness ==
-Semantic similarity should be distinguished from broader '''semantic relatedness''' or association.
+Hill, Reichart and Korhonen's SimLex-999 benchmark explicitly separates ratings of meaning similarity from association. The authors also note that the two relations can coexist. Finer distinctions, such as category inclusion or part–whole relations, are not simply alternative names for graded similarity.<ref name="simlex">Felix Hill, Roi Reichart and Anna Korhonen (2015). “SimLex-999: Evaluating Semantic Models With (Genuine) Similarity Estimation.” ''Computational Linguistics'' 41(4), 665–695. DOI 10.1162/COLI_a_00237. [https://aclanthology.org/J15-4004.pdf Original article], pp. 665–668, 678–679, 681–682 and 689 (Fig. 11).</ref>
 
-For example:
+A similar distinction appears in models of human judgment. Tversky's feature-based account compares features held in common and features that distinguish items, rather than assuming that every judgment is a distance in a geometric space. Its contrast model depends on stated assumptions about representations and feature salience. It can account for some context effects and asymmetries; it does not imply that all human similarity judgments are asymmetric or have one universal mathematical form.<ref name="tversky">Amos Tversky (1977). “Features of Similarity.” ''Psychological Review'' 84(4), 327–352. DOI 10.1037/0033-295X.84.4.327. [https://worthylab.org/wp-content/uploads/2021/08/tversky1977_featuresofsimilarity_psychreview.pdf Original article], pp. 327–328 and 332.</ref>
 
-* ''dog'' and ''cat'' are semantically similar because both are animals with many shared properties;
-* ''dog'' and ''leash'' are strongly related but are not similar in the same way.
+== Representations and comparison measures ==
+A lexical taxonomy can relate concepts through classes and their superclasses. For example, Resnik's 1995 measure evaluates taxonomic similarity by the information content of a common subsumer. For a concept with probability 0 &lt; p ≤ 1 under the particular estimates and a logarithm base greater than 1, its finite information content is −log p. The measure selects the most informative common subsumer, allowing multiple inheritance. A rare, specific shared category can therefore contribute more information than a very broad one. A hierarchy's granularity and probability estimates matter; an edge count assumes comparable link distances that may not hold. The original study combined an English noun taxonomy and corpus-derived estimates with selected human rating data; its findings do not establish universal superiority over every alternative.<ref name="resnik">Philip Resnik (1995). [https://ijcai.org/proceedings/1995/59 Using Information Content to Evaluate Semantic Similarity in a Taxonomy]. ''IJCAI-95'', pp. 448–452, §§2–3 and conclusion.</ref>
 
-A dataset or model that mixes these notions measures a broader relation than similarity narrowly understood.
-
-== Similarity and synonymy ==
-Synonyms are words or expressions with closely overlapping meanings in some contexts.
-
-Semantic similarity is graded and much broader.
-
-Two items can be highly similar without being substitutable or synonymous.
-
-Therefore:
-
-<pre>
-semantic similarity ≠ synonymy
-similarity ≠ identity
-</pre>
-
-== Ways to measure similarity ==
-Methods include:
-
-* human ratings;
-* lexical taxonomies;
-* ontology/path measures;
-* feature overlap;
-* corpus co-occurrence;
-* [[Distributional semantics|vector representations]];
-* contextual embeddings;
-* supervised or learned similarity functions.
-
-Different methods can disagree because they operationalize different information.
+In [[Distributional semantics]], representations instead reflect linguistic context. Their geometric comparison is distinct from a taxonomic relation. The historical vector-space model of Salton, Wong and Yang represented documents by weighted index-term vectors and considered different ways of comparing the vectors, including angular comparisons.<ref name="salton">G. Salton, A. Wong and C. S. Yang (1975). “A Vector Space Model for Automatic Indexing.” ''Communications of the ACM'' 18(11), 613–620. DOI 10.1145/361219.361220. [https://openlib.org/home/krichel/courses/lis618/readings/salton75.pdf Original article], §1, p. 613.</ref> Representations based on features, context or taxonomic categories do not encode identical information and their scores are not intrinsically on comparable scales.
 
 == Cosine similarity ==
-For nonzero vectors x and y, cosine similarity is:
+For two nonzero real vectors in the same Euclidean vector space, the cosine of their angle is the dot product divided by the product of their lengths:<ref name="cos">OpenStax. [https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product ''Calculus Volume 3'', §2.3, The Dot Product], Theorem 2.4 and Eq. 2.5.</ref>
 
-<pre>
-cos(x,y) = (x · y) / (||x|| ||y||)
-</pre>
+:<math>s(x,y)=\frac{x\cdot y}{\|x\|\,\|y\|}</math>
 
-It measures angular proximity in a vector space.
+The possible values range from −1 to 1 for real vectors. A zero value denotes orthogonal directions; a value of 1 denotes the same direction, even when lengths differ. Positive rescaling does not change this geometric comparison. Zero vectors have no defined cosine score under the formula. A score does not acquire a meaning interpretation until the representation has justified semantic relevance.
 
-A high cosine score means that two vectors are close under that geometric measure. It does not by itself prove synonymy, reference, identity, or human conceptual equivalence.
+== Worked example: geometry is not meaning ==
+Imagine four fictional catalogue entries labeled jar (A), display stand (B), bowl (C) and vessel (D). Their vectors are stipulated purely for comparison: A=(1,0), B=(2,0), C=(1,1) and D=(0,1). Their lengths are 1, 2, √2 and 1 respectively. The normalized unit vectors of A and B are equal, C is (1/√2, 1/√2), and D is (0,1).
 
-== Semantic textual similarity ==
-Sentence- or text-level tasks estimate how close two texts are in meaning.
+No feature definitions, actual word ratings or learned embeddings are supplied. The labels do not determine the coordinates. The following table shows four specified geometric comparisons, with the decimal cosine scores rounded to four places where needed.
 
-This is harder than word similarity because compositional structure, negation, quantification, reference, discourse, and pragmatic information can matter.
+{{Semantic similarity museum vector illustration|order=1|pair=A–B|dot=2|norms=2|cosine=1}}
+{{Semantic similarity museum vector illustration|order=2|pair=A–C|dot=1|norms=√2|cosine=0.7071}}
+{{Semantic similarity museum vector illustration|order=3|pair=A–D|dot=0|norms=1|cosine=0}}
+{{Semantic similarity museum vector illustration|order=4|pair=C–D|dot=1|norms=√2|cosine=0.7071}}
+{{#cargo_query:
+ |tables=SemanticSimilarityMuseumVectorIllustration
+ |fields=PairLabel=Pair,DotLabel=Dot product,NormLabel=Length product,CosineLabel=Cosine
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
-Two sentences can share many words while making opposite claims.
+{{#mermaid:
+flowchart TD
+ A["A (1,0)"] -->|1| B["B (2,0)"]
+ A -->|0.7071| C["C (1,1)"]
+ A -->|0| D["D (0,1)"]
+ C -->|0.7071| D
+}}
+'''Reading the diagram:''' each labeled arrow depicts one cosine comparison, not a logical or semantic relationship. Each score is symmetric; the arrows only identify which pairs are shown. A and B have the same geometric direction despite their differing lengths. A and D are orthogonal despite the independently supplied labels. Neither comparison establishes a word-meaning judgment.
 
-== Evaluation limits ==
-Human similarity judgments vary with instructions, context, population, scale design, and whether annotators interpret “similarity” as association.
+Define a dissimilarity d(x,y)=1−s(x,y). In the example, distinct vectors A and B have zero dissimilarity. Moreover, even between three distinct directions, this dissimilarity violates the triangle inequality:
 
-Benchmark scores therefore depend on task construction.
+:<math>d(A,D)=1</math>
+:<math>d(A,C)+d(C,D)=2-\sqrt{2}\approx0.5858<1</math>
 
-== Applications ==
-Semantic similarity supports:
+Thus 1−cosine is not generally a metric distance. A related geometric score may still be useful as a comparison of specified representations. The fictional example is not a semantic experiment, and none of its numbers estimates human similarity.
 
-* search and retrieval;
-* clustering;
-* duplicate detection;
-* recommendation;
-* ontology alignment;
-* lexical substitution;
-* evaluation of representations;
-* document matching.
+== Textual similarity and meaning ==
+Text-level judgments concern graded equivalence of meaning. Agirre and colleagues' 2012 Semantic Textual Similarity pilot used human ratings on a defined 0–5 scale, covering pairs from paraphrase and machine-translation evaluation resources and additional test data. The task differs from a directional binary entailment decision. Its authors identify word sense, reference, scope and discourse among the factors that can matter to broader textual meaning.<ref name="sts">Eneko Agirre, Daniel Cer, Mona Diab and Aitor Gonzalez-Agirre (2012). [https://aclanthology.org/S12-1051.pdf SemEval-2012 Task 6: A Pilot on Semantic Textual Similarity]. ''*SEM'', pp. 385–393, abstract and §§1–4.</ref>
 
-The measure should be chosen for the application rather than treated as a universal semantic distance.
+For instance, “The jar is in the case” and “The jar is not in the case” share most of their wording yet assert different conditions about the object at the same time and context. Word overlap does not resolve negation, reference, quantification or scope. Conversely, paraphrases can use different wording. A [[Meaning representation|meaning representation]] can make relevant distinctions explicit, but its adequacy also requires evidence.
+
+== Empirical evaluation and its limits ==
+Similarity benchmarks operationalize a particular question rather than measure an unrestricted property of meaning. SimLex-999 contains 111 adjective pairs, 666 noun pairs and 222 verb pairs. Of 500 recruited US residents who self-confirmed that English was their native language, the authors applied a one-point calibration adjustment to nonendpoint ratings from 32 respondents, then excluded 99 under response-quality criteria that included agreement-based screening. At least 36 retained ratings per pair were averaged and rescaled from 0–6 to 0–10. The reported post-processing average pairwise Spearman agreement was approximately 0.67.<ref name="simlex"/>
+
+In the STS pilot, agreement of system scores with the reference human ratings was evaluated using Pearson correlation separately for each dataset. The organizers found one concatenated aggregate did not correspond well to the individual datasets, adopted alternative aggregation measures and dropped a single main metric.<ref name="sts"/> Agreement on a fixed set of rating pairs is not equivalent to agreement about every contextual use, inference, identity or real-world truth. [[Measurement]] choices and annotation instructions define what the reported score supports.
+
+== Knowledge organization and evidence ==
+An [[Ontology|ontology]] or [[Semantic network|semantic network]] can make explicit the category or relation that a comparison concerns. A [[Knowledge graph|knowledge graph]] may contain those distinctions alongside provenance and factual statements. Similarity scores alone do not tell which type of relation exists, whether two identifiers denote the same object, or whether any recorded assertion is correct.
+
+[[Semantics]] concerns meaning and interpretation; geometry measures a property of a representation. Establishing that a chosen geometric measure captures a particular meaning relation requires separate [[Evidence|evidence]], such as an independently defined comparison task or valid reference judgments.
+
+== Related knowledge objects ==
+* [[Related to::Distributional semantics]]
+* [[Related to::Lexical semantics]]
+* [[Related to::Semantics]]
+* [[Related to::Knowledge graph]]
+* [[Related to::Meaning representation]]
+
+{{#knowledgegraph:nodes=Semantic similarity|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Semantic similarity]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* Daniel Jurafsky & James H. Martin, ''Speech and Language Processing'', current 3rd-edition online manuscript.
-* WordNet-based lexical-similarity literature.
-* Semantic Textual Similarity shared-task literature.
-* distributional semantics and sentence-representation literature.
+<references />
 
 [[Category:Linguistics]]
 [[Category:Computer science]]

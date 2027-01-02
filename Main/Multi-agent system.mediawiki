@@ -4,89 +4,96 @@
  |entity_type=Concept
  |domain=Computer science, Systems science
  |status=Established
- |provenance=V2 public corpus; Wave 8 compiled context
+ |provenance=V2 public corpus; Shoham and Leyton-Brown; Wooldridge and Jennings; van Steen and Tanenbaum; Hutchins; Du et al.; Wang et al.
 }}
 {{Reading depth|base=Multi-agent system|current=Core}}
 
 = Multi-agent system =
 
 == Overview ==
-A '''multi-agent system''' ('''MAS''') is a computational system composed of multiple interacting agents.
+A '''multi-agent system''' ('''MAS''') is a computational system composed of multiple interacting agents. A defining concern is how the decisions of one agent affect what another can observe, decide or accomplish. The agents may cooperate, compete or pursue a mixture of shared and separate objectives. There is no universally agreed boundary for the term: Shoham and Leyton-Brown emphasize independently acting entities whose information or interests can differ.<ref name="shoham">Yoav Shoham and Kevin Leyton-Brown. [https://www.masfoundations.org/download.html ''Multiagent Systems: Algorithmic, Game-Theoretic, and Logical Foundations''], Cambridge University Press, author-hosted manuscript (2009), Introduction, pp. xiii–xv.</ref>
 
-The agents can cooperate, compete, negotiate, coordinate, share information, pursue separate objectives, or combine these behaviors.
-
-Multi-agent systems are an established area of artificial intelligence and predate large language models by decades.
+An agent need not imitate a person or use a large language model. Wooldridge and Jennings described forms of agency in terms of control of local state and action, interaction, responsiveness and goal-directed initiative in 1995.<ref name="agency">Michael Wooldridge and Nicholas R. Jennings (1995). [https://www.cs.ox.ac.uk/people/michael.wooldridge/pubs/ker95/subsubsectionstar3_1_1_1.html Intelligent agents: theory and practice], ''The Knowledge Engineering Review'' 10(2):115–152, A Weak Notion of Agency.</ref> Multi-agent research therefore predates modern LLM-based systems by decades.
 
 == Agents and interaction ==
-The agents in a multi-agent system can have:
-
-* local observations;
-* separate internal states;
-* individual or shared goals;
-* different capabilities;
-* communication channels;
-* incomplete knowledge of the global system.
-
-System behavior emerges from both individual agent policies and their interactions.
+Agents can have local observations, distinct internal states, different abilities, individual or shared objectives, and limited access to the global state. They may exchange messages or interact indirectly through shared resources. A model of a particular system needs to specify what the individual agents decide, what information they can use, and what outcomes depend on their combined behavior.<ref name="agency" /><ref name="shoham" /> A system-wide pattern is not necessarily a property possessed by any individual agent.
 
 == Coordination ==
-Multi-agent problems can involve:
+Coordination concerns the relationships among actions or decisions. Cooperation concerns the alignment of interests. Agents sharing an objective can still duplicate effort, miss a dependency or disagree about a local observation. Agents with differing objectives can still coordinate on a common constraint.
 
-* task allocation;
-* communication;
-* distributed planning;
-* coordination;
-* negotiation;
-* coalition formation;
-* consensus;
-* competition;
-* mechanism design.
+The field encompasses task allocation, communication, distributed planning, negotiation, coalition formation, consensus, competition and mechanism design. Different assumptions about knowledge, objectives and interaction motivate different mathematical models.<ref name="shoham" /> A multi-agent system need not lack a central coordinator: a designer may specify a common goal while leaving individual actions to agents. Distributing a problem becomes relevant when centralized resolution is impractical or when local resources are useful.<ref name="cooperation">Yoav Shoham and Kevin Leyton-Brown. [https://www.cambridge.org/core/books/abs/multiagent-systems/distributed-constraint-satisfaction/D0A390CFBB37EBE08EC072AB682A248D Distributed Constraint Satisfaction], ''Multiagent Systems'', chapter 1, pp. 1–18, opening discussion (publisher chapter summary).</ref>
 
-The appropriate model depends on whether agents share goals, have conflicting incentives, or operate under mixed motives.
+== Worked example: four museum catalog records ==
+Suppose a fictional museum wants four distinct records checked. Agents A and B can each choose and check two records correctly during the available work period. They know the catalog identifiers but cannot observe one another's choices before submitting results. The following are two stipulated cases, not measurements of a deployed system.
+
+* '''Uncoordinated:''' A chooses records 1 and 2; B also chooses records 1 and 2. Four attempts check two distinct records and repeat two checks. Records 3 and 4 remain unchecked.
+* '''Coordinated:''' A is allocated records 1 and 2; B is allocated records 3 and 4. Each agent carries out its own checks. Four attempts cover four distinct records without repetitions.
+
+{{Multi-agent catalog case|order=1|scenario=Uncoordinated|attempts=4|distinct=2|repeated=2}}
+{{Multi-agent catalog case|order=2|scenario=Coordinated|attempts=4|distinct=4|repeated=0}}
+
+{{#cargo_query:
+ |tables=MultiAgentCatalogCases
+ |fields=Scenario=Scenario,Attempts=Attempts,DistinctCompleted=Distinct records,RepeatedAttempts=Repeated attempts
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No catalog cases recorded.
+}}
+
+{{#mermaid:
+graph TD
+ Q[Coordinator] -->|Records 1 and 2| A[Agent A]
+ Q -->|Records 3 and 4| B[Agent B]
+ A -->|Report| C[Catalog]
+ B -->|Report| C
+}}
+
+'''Reading the diagram:''' The coordinator allocates disjoint record pairs; both agents return their results to the same catalog. The arrows depict assignment and reporting, not correctness or a requirement for centralized control.
+
+Coverage rises from 2/4 (50%) to 4/4 (100%) in these particular cases. This is a difference in which records are checked, not in the ability of either agent. The comparison holds the number of checking attempts constant but excludes coordination time and messages; it does not establish a speed or total-resource advantage. If both agents follow the same erroneous rule, all four records could still be checked incorrectly. Repeated checks can also be deliberate and valuable when checking accuracy rather than maximizing coverage.
 
 == Multi-agent systems and distributed systems ==
-A [[Distributed system]] contains computational components distributed across multiple machines or processes.
-
-A multi-agent system specifically models multiple components as agents with action-selection or objective-directed behavior.
-
-The concepts can overlap, but:
-
-<pre>
-multi-agent system ≠ distributed system
-</pre>
+A [[Distributed system|distributed system]] is concerned with computational elements operating independently yet presenting a coherent service. Van Steen and Tanenbaum describe those elements as devices or software processes.<ref name="distributed">Maarten van Steen and Andrew S. Tanenbaum (2016). [https://link.springer.com/article/10.1007/s00607-016-0508-7 A brief introduction to distributed systems], ''Computing'' 98:967–1009, §2 and §2.1.</ref> MAS instead emphasizes the decisions and interactions of agents. Multiple cooperating programs can be agents on one machine; multiple computers offering a service do not necessarily need to be modeled as agents. The two concepts overlap without being equivalent.<ref name="agency" />
 
 == Multi-agent systems and distributed cognition ==
-[[Distributed cognition]] studies cognition across people, artifacts, and environments.
-
-A multi-agent system is a computational architecture/research field.
-
-They should not be equated.
+[[Distributed cognition]] investigates cognitive activity across people, artifacts and environments. Hutchins argues that social and material organization can contribute cognitive properties not predictable from an individual's abilities alone.<ref name="hutchins">Edwin Hutchins (1995). [https://pages.ucsd.edu/~ehutchins/citw.html ''Cognition in the Wild''], author-hosted Introduction.</ref> MAS is a computational architecture and research field. An account of human cognitive activity distributed among people and tools is not necessarily a multi-agent computational model.
 
 == LLM-based multi-agent systems ==
-Modern systems sometimes use multiple LLM-based agents with different roles.
+Modern systems may use multiple LLM instances as components of interacting agents. Merely calling a language model several times does not establish that a system has multiple agents: the roles, state, action choices and interactions matter. In their 2024 study, Du and colleagues report improvements on selected reasoning and factuality tasks when model instances exchange and revise answers.<ref name="du">Yilun Du, Shuang Li, Antonio Torralba, Joshua B. Tenenbaum and Igor Mordatch (2024). [https://proceedings.mlr.press/v235/du24e.html Improving Factuality and Reasoning in Language Models through Multiagent Debate], ''Proceedings of Machine Learning Research'' 235:11733–11763, abstract.</ref> A separate evaluation by Wang and colleagues found that a strongly prompted single agent could nearly match the best discussion approaches over their tested reasoning tasks; differences depended on prompting conditions.<ref name="wang">Qineng Wang, Zihao Wang, Ying Su, Hanghang Tong and Yangqiu Song (2024). [https://aclanthology.org/2024.acl-long.331/ Rethinking the Bounds of LLM Reasoning: Are Multi-Agent Discussions the Key?], ''Proceedings of ACL'', pp. 6106–6131, abstract.</ref> These findings are task- and comparison-specific; more agents alone do not establish better answers. Agreement among agents that share assumptions or evidence is not independent confirmation.
 
-This is one application of MAS ideas, not the definition of the field.
-
-A pipeline that merely calls the same model several times is not necessarily a multi-agent system unless the components function as interacting agents.
+A useful evaluation distinguishes verified completion and correctness, elapsed time, work and communication costs, and redundant effort under comparable task conditions. A single-agent baseline with a comparable resource budget helps separate the effect of interaction from simply expending more computation.
 
 == Related concepts ==
-[[Intelligent agent]], [[AI agent]], [[Distributed system]], [[Distributed cognition]], [[Computer network]], and [[Autonomous agent (artificial intelligence)]] provide the surrounding coordination context.
-
-[[Network]] describes the relational structure through which agents may interact, while [[Complex system]] provides a broader systems lens for collective dynamics; neither is synonymous with a multi-agent system.
-
+[[Intelligent agent]], [[AI agent]], [[Distributed system]], [[Distributed cognition]], [[Computer network]], and [[Autonomous agent (artificial intelligence)]] provide the surrounding coordination context. [[Network]] describes a structure of relationships through which agents may interact. [[Complex system]] provides a wider lens on collective patterns; neither is synonymous with MAS.
 
 == Related knowledge objects ==
+The Distributed artificial intelligence node connects this topic to the field concerned with multiple computational entities and distributed problem solving. The other related nodes locate topics such as collective and swarm intelligence, graph connectivity and emergent algorithms; they do not assert that these properties characterize every multi-agent system.
+
 * [[Related to::Distributed artificial intelligence]]
 * [[Related to::Collective intelligence]]
 * [[Related to::Swarm intelligence]]
 * [[Related to::Connectivity (graph theory)]]
 * [[Related to::Emergent algorithm]]
 
+{{#knowledgegraph:nodes=Multi-agent system|properties=Related to|depth=1|width=100%|height=350px}}
+
+{{#ask:
+ [[Related to::Multi-agent system]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relations recorded.''
+}}
+
 == References ==
-* Michael Wooldridge, ''An Introduction to MultiAgent Systems'', 2nd ed. (2009).
-* Yoav Shoham & Kevin Leyton-Brown, ''Multiagent Systems'' (2009).
-* MIT Press, ''Multiagent Systems'', 2nd ed. (2013).
-* contemporary LLM multi-agent literature as an application layer.
+<references />
+
+== Further reading ==
+* Michael Wooldridge (2009). [https://www.cs.ox.ac.uk/people/michael.wooldridge/pubs/imas/IMAS2e.html ''An Introduction to MultiAgent Systems''], 2nd ed., Wiley.
+* Gerhard Weiss (ed., 2013). [https://mitpress.mit.edu/9780262018890/multiagent-systems/ ''Multiagent Systems''], 2nd ed., MIT Press.
 
 [[Category:Computer science]]
 [[Category:Systems science]]

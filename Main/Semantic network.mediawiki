@@ -11,128 +11,90 @@
 = Semantic network =
 
 == Overview ==
-A '''semantic network''' is a graph representation in which nodes denote concepts, entities or propositions and labeled links denote semantic relations among them.
+A '''semantic network''' is a representation of concepts, entities or other information as nodes connected by links that carry meaning. In a museum catalogue, an object might be connected to its class by an instance relation, to its material by a property relation, and to another object by an association. The relationships, not just the items, are part of what the representation communicates.
 
-Semantic networks have been used in:
-* artificial intelligence;
-* cognitive science;
-* linguistics;
-* knowledge organization;
-* education;
-* expert systems.
+The term spans symbolic [[Knowledge representation|knowledge representation]] and cognitive models of [[Memory|memory]]. A semantic network is a kind of [[Network|network]], but its interpretation depends on what the nodes and relations stand for. A diagram of connected names is not automatically a formal theory, a model of human memory or a verified description of the world. John Sowa's account distinguishes networks emphasizing definitions, assertions, implications, attached computation, learning and combinations of those forms. He treats the boundaries between representation families as imprecise.<ref name="sowa">John F. Sowa. [https://www.jfsowa.com/pubs/semnet.htm Semantic Networks], author-updated version of the 1992 encyclopedia article, introduction.</ref>
 
-They are historically important predecessors and relatives of modern [[Knowledge graph|knowledge graphs]] and frame-based representations.
+== Structure and interpretation ==
+A link can represent class membership, class inclusion, part–whole relationships, association or another meaningful relation. Membership and inclusion are different: a named object can belong to a class, whereas a subclass restricts what its members are. Direction matters, and inference rules must be declared rather than read off the visual appearance of an arrow.
 
-== Basic structure ==
-A simple semantic network might contain:
+For instance, RDF Schema defines an instance relation and a subclass relation with different meanings. Subclass inclusion applies universally to members of the narrower class, and subclass inclusion is transitive.<ref name="rdfs">W3C. [https://www.w3.org/TR/2014/REC-rdf-schema-20140225/ RDF Schema 1.1], Recommendation, 25 February 2014, §§3.3–3.4.</ref> These definitions are an example of explicit formal semantics, not requirements on all networks bearing semantic labels.
 
-<pre>
-Canary ──isA────> Bird
-Bird ───hasPart─> Wing
-Bird ───can─────> Fly
-</pre>
+A class may also be associated with a property usually true of its members. This is a default rather than an unrestricted universal claim. Frame-based knowledge representations can supply default slot values unless an exception overrides them; taxonomic inheritance can also be defeasible.<ref name="defaults">Ronald Brachman and Hector Levesque (2004). ''Knowledge Representation and Reasoning'', Morgan Kaufmann, [https://www.oreilly.com/library/view/knowledge-representation-and/9781558609327/OEBPS/B9780080489322500960.htm Chapter 11, Defaults], opening licensed preview.</ref> A strict logical consequence cannot simultaneously be a rule that is simply withdrawn whenever a typical exception appears. Differing conventions for inheritance must therefore be distinguished.
 
-The graph structure makes relationships visible.
+== Historical development and cognitive evidence ==
+Quillian's 1967 research used dictionary-derived associations to construct a computational memory model and formulate a hypothesis about human conceptual memory. It distinguished nodes that represent a word meaning from other nodes linked to such a meaning. Its scope was denotative, factual information in an already developed memory rather than a theory of all mental content or of concept acquisition.<ref name="quillian">M. Ross Quillian (1967). “Word concepts: A theory and simulation of some basic semantic capabilities.” ''Behavioral Science'' 12(5), 410–430. DOI 10.1002/bs.3830120511. [https://cse.buffalo.edu/~rapaport/Papers/Papers.by.Others/quillian67.pdf Original article reprint], abstract and “A Memory Model”, reprint pp. 98–99.</ref> The later chapter “Semantic Memory” (1968) is a separate historical publication.<ref name="q1968">M. Ross Quillian (1968). “Semantic Memory.” In Marvin Minsky (ed.), ''Semantic Information Processing'', MIT Press. [https://ocw.mit.edu/courses/mas-962-special-topics-in-media-technology-computational-semantics-fall-2002/pages/readings/ MIT OpenCourseWare bibliography], historical citation only.</ref>
 
-Depending on the system, links can support inheritance or activation.
+Collins and Quillian (1969) tested a model in which storing general properties at class nodes could avoid duplication but require more retrieval time when a property must be inferred. They used sentence-verification reaction times with selected semantic hierarchies. Three experiments recruited eight employee volunteers each; only three provided usable data in the third experiment. The authors analyzed mean times for correct responses; the average error rate was about 8%. In the three-level runs, the level effect was statistically significant (F(2,60) = 5.68, p &lt; .01), while the interaction of sentence type and level was not significant (F &lt; 1).<ref name="cq">Allan M. Collins and M. Ross Quillian (1969). “Retrieval time from semantic memory.” ''Journal of Verbal Learning and Verbal Behavior'' 8(2), 240–247. DOI 10.1016/S0022-5371(69)80069-1. [https://worthylab.org/wp-content/uploads/2021/08/collinsquillan_1969_retrievaltimefromsemanticmemory.pdf Original article], pp. 240–242 and 244–247, Figs. 1–2.</ref>
 
-== Historical development ==
-M. Ross Quillian's work on semantic memory in the 1960s modeled word meanings and concepts as nodes connected through semantic relationships.
-
-Later psychological work by Collins and Quillian, and Collins and Loftus, used networks to model semantic memory, category structure and spreading activation.
-
-AI research also developed semantic nets as symbolic knowledge representations.
-
-== Inheritance ==
-Some semantic networks use hierarchical inheritance.
-
-If:
-
-<pre>
-Canary isA Bird
-Bird hasProperty canFly
-</pre>
-
-a system may infer:
-
-<pre>
-Canary canFly
-</pre>
-
-But exceptions such as penguins show that default inheritance is not the same as strict logical entailment.
-
-Different semantic-network systems handled inheritance differently.
+The same paper cautions that real memories need not be ordered into such clean hierarchies and may store familiar properties at multiple levels. Its identity-sentence results also departed from the expected trend. The study supports a limited retrieval hypothesis in the selected conditions; it does not prove that all concepts occupy a hierarchical network, that every link has equal latency, or that the model identifies a literal brain structure.
 
 == Spreading activation ==
-Cognitive semantic-network models often use '''spreading activation'''.
+Collins and Loftus (1975) developed Quillian's account into a broader spreading-activation theory. In that proposal, processing a concept can make related concepts more accessible. The organization and accessibility of links matter, and paths encountered during search still require evaluation. The authors distinguish semantic relatedness across multiple paths from shortest-path distance; the two need not agree.<ref name="cl">Allan M. Collins and Elizabeth F. Loftus (1975). “A Spreading-Activation Theory of Semantic Processing.” ''Psychological Review'' 82(6), 407–428. DOI 10.1037/0033-295X.82.6.407. [https://bpb-us-e2.wpmucdn.com/faculty.sites.uci.edu/dist/c/571/files/2024/08/CollinsLoftus_PsychReview_75.pdf Original article], pp. 407–413, including Fig. 1 and note 8, and pp. 415–416, 423–424.</ref>
 
-Activating one concept increases activation of nearby concepts through weighted links.
+This is a cognitive theory intended to account for selected patterns of experimental findings, including priming and categorization. It does not assert that every activated node corresponds to a true proposition. Nor does accounting for some results exclude all alternative explanations. Associative accessibility and logical validity are distinct.
 
-This can model:
-* priming;
-* associative retrieval;
-* semantic distance.
+== Worked example: different meanings of links ==
+Suppose a fictional museum catalogue records that JarA belongs to Ceramic, Ceramic is a subclass of Artifact, BowlB belongs to Artifact, and JarA is associated with BowlB. Stipulate that subclass means universal class inclusion and instance membership carries through that inclusion. In a separate default layer, Ceramic objects are normally displayed, but JarA is explicitly recorded as not displayed. Define the default convention to withhold the tentative displayed conclusion when an explicit exception applies.
 
-Spreading activation is a cognitive/computational mechanism, not a logical proof procedure.
+The table compares five statements under these stipulated conditions. Explicit refers to whether the positive statement itself is written in the fictional record. Status distinguishes explicit and strict information from conclusions not established or defeated under the separate default convention.
 
-== Semantic network and ontology ==
-A semantic network can represent concepts and relations without supplying a fully formal [[Ontology|ontology]].
+{{Semantic network museum relation illustration|order=1|subject=JarA|relation=Member|object=Ceramic|explicit=Yes|status=Explicit}}
+{{Semantic network museum relation illustration|order=2|subject=JarA|relation=Member|object=Artifact|explicit=No|status=Strict consequence}}
+{{Semantic network museum relation illustration|order=3|subject=BowlB|relation=Member|object=Ceramic|explicit=No|status=Not established}}
+{{Semantic network museum relation illustration|order=4|subject=JarA|relation=Associated|object=BowlB|explicit=Yes|status=Explicit}}
+{{Semantic network museum relation illustration|order=5|subject=JarA|relation=Displayed|object=Yes|explicit=No|status=Default defeated}}
+{{#cargo_query:
+ |tables=SemanticNetworkMuseumRelationIllustration
+ |fields=SubjectLabel=Subject,RelationLabel=Relation,ObjectLabel=Object,ExplicitLabel=Explicit,StatusLabel=Status
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
-Early semantic nets often used link labels whose exact logic was implicit or system-specific.
+{{#mermaid:
+flowchart TD
+ A["JarA"] -->|Member| B["Ceramic"]
+ B -->|Subclass| C["Artifact"]
+ A -->|Association| D["BowlB"]
+ A -->|Entailed| C
+}}
+'''Reading the diagram:''' the Member and Subclass arrows are the two premises that establish the Entailed membership arrow. Association is a separately asserted relationship. It does not transfer membership from JarA to BowlB. For clarity, the diagram omits BowlB's explicitly recorded Artifact membership and the separate display default.
 
-Formal ontology languages later emphasized explicit model-theoretic semantics and carefully defined relation properties.
+Under the stipulated rule, JarA belongs to Artifact even though this membership is not explicitly stored. This is the same kind of membership consequence specified by RDFS entailment pattern rdfs9.<ref name="rdfsem">W3C. [https://www.w3.org/TR/2014/REC-rdf11-mt-20140225/ RDF 1.1 Semantics], Recommendation, 25 February 2014, §9.2.1, patterns rdfs9 and rdfs11.</ref> The association alone does not establish that BowlB belongs to Ceramic. Class membership could be present or absent in interpretations satisfying the stipulated strict premises.
 
-== Semantic network and knowledge graph ==
-Modern [[Knowledge graph|knowledge graphs]] share graph-based representation.
+The default about display is defeated in JarA's case by the explicit exception. The strict Artifact classification is unaffected. If the arrows were only arbitrary graph labels without the stipulated meaning, the strict conclusion would not follow from the drawing alone. These are fictional comparisons, not actual statements asserted about museum objects. Cargo stores descriptions of the example rows rather than the hypothetical network's inferred claims.
 
-The distinction is historical and practical rather than absolute.
+== Frames, ontologies and knowledge graphs ==
+Frames and semantic networks emphasize different aspects of representation. Frames organize properties into named slots and values; networks emphasize relations among represented units. A class hierarchy can economize descriptions because shared information need not be repeated at every member.<ref name="inheritance">Ronald Brachman and Hector Levesque (2004). ''Knowledge Representation and Reasoning'', Morgan Kaufmann, [https://www.oreilly.com/library/view/knowledge-representation-and/9781558609327/OEBPS/B9780080489322500959.htm Chapter 10, Inheritance], opening licensed preview.</ref> Whether properties pass along an edge strictly or by default remains a matter of the system's semantics.
 
-Knowledge graphs often add:
-* globally scoped identifiers;
-* schema/ontology;
-* provenance;
-* large-scale data integration;
-* graph queries;
-* deductive or learned completion.
+An [[Ontology|ontology]] can make the classes, relations and their constraints explicit. A [[Knowledge graph|knowledge graph]] may use structured relations and formal vocabularies, together with information about sources and identity. The categories overlap: the distinction is not an absolute boundary between graph-based approaches. The [[Semantic Web]] is a family of Web standards, rather than a requirement that every semantic network be on the Web.
 
-Semantic networks often emphasize conceptual/cognitive links and older KR traditions.
+== Evidence and limits ==
+[[Logic]] distinguishes conclusions that follow from given assumptions from mere associations. Under explicit semantics, the question of validity differs from whether the premises are supported by [[Evidence|evidence]]. A graph may contain incorrect assertions, incomplete information or relation labels whose interpretation differs across applications. [[Semantics]] specifies what the representation means but does not itself verify that it describes reality. Models of associative retrieval and systems for formal inference can coexist, without turning their different kinds of conclusions into the same thing.
 
-== Semantic network and Semantic Web ==
-A semantic network is not the [[Semantic Web]].
+== Related knowledge objects ==
+* [[Related to::Knowledge graph]]
+* [[Related to::Ontology]]
+* [[Related to::Semantic Web]]
+* [[Related to::Knowledge representation]]
+* [[Related to::Semantics]]
 
-The Semantic Web is a standards-based Web architecture using technologies such as RDF, OWL and SPARQL.
+{{#knowledgegraph:nodes=Semantic network|properties=Related to|depth=1|width=100%|height=350px}}
 
-A semantic network is a more general representation pattern.
-
-It can exist entirely outside Web standards.
-
-== Link semantics ==
-Semantic networks can use relations such as:
-* is-a;
-* part-of;
-* causes;
-* associated-with;
-* has-property;
-* instance-of.
-
-The semantic force of these relations depends on definitions.
-
-A graph with visually labeled links does not automatically specify which inferences are valid.
-
-== Frames ==
-Frame systems developed alongside semantic networks.
-
-A frame represents a concept or situation using named slots and values.
-
-Networks and frames can be intertranslated in many cases, but frames emphasize structured records while networks emphasize relational topology.
-
-== Epistemic notes ==
-Semantic networks are useful for representing association and conceptual structure, but the word "semantic" does not guarantee formal semantics. The inference behavior must be specified separately.
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Semantic network]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* M. Ross Quillian, "Semantic Memory", in Marvin Minsky (ed.), ''Semantic Information Processing'' (1968).
-* Allan M. Collins and Elizabeth F. Loftus, "A Spreading-Activation Theory of Semantic Processing", ''Psychological Review'' 82(6), 407–428 (1975).
-* Ronald J. Brachman and Hector J. Levesque, ''Knowledge Representation and Reasoning''.
+<references />
 
 [[Category:Computer science]]
 [[Category:Philosophy]]

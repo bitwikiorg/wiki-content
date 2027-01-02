@@ -1,0 +1,26 @@
+# Thermodynamics — bounded review
+The reviewed canonical Main defines thermodynamics generally and distinguishes system, surroundings, boundary and state. Four stipulated fictional terminology cards identify the selected subject, outside selection, delimiting distinction and description of condition; the Mermaid diagram shows those conceptual relationships. No real physical system, practical procedure, design, equations, application, calculations or apparatus is supplied.
+Two independent bounded conceptual sources: OpenStax Biology §6.3 L29 first two conceptual sentences, and University of Texas at Austin teaching definitions L3 sentences 3–4 and L15 sentences 2–3 only. Two named notes/calls. Historical material remains opaque: eight bibliography positions, two provenance tokens, six historical URL occurrences/three distinct digests, two identical opaque PRE wrappers in Main and Technical; Simple PRE0; ref/math wrappers zero. Three source-status metadata lines separate. Historical material not interpreted, followed, evaluated or recertified; protected own depth originals not imported.
+Comparator register: 69 ordered title/discovery dispositions, 18 exact, 1 broader, 1 narrower, 9 adjacent, 11 no confirmed, 19 out of scope, 10 inaccessible. All ten frozen raw rows unchanged. Ten language title identities exact only (Q11473 registry corroborates the seven additional languages). No comparator body comparison, content-equivalence or corpus-absence assertion.
+Native testing was Main-only. All three lanes passed: four Cargo rows, two native notes/jumps, five typed relationships and RDF/graph, zero scoped incoming fallback, six exact missing identities (three old routes, one target depth, two own source-only). No protected route followed. Desktop/mobile/noJS raw −1/0/0 and positive overflow all zero. JS diagrams four nodes, three directed edges, seven labels measured 17.9994 CSS px; mobile chart 250.609375 × 266.40625; right 274.609375 <390. NoJS has explanation and four table rows, no interactive chart or graph. Listener cleanup independently observed. Static first PASS, first actual exact V1 PASS. No adapter correction or runtime HOLD. Does not assert live production or historical/depth audit.
+
+## Immutable evidence receipts
+- thermodynamics-comparator69.tar.gz: `141ae0849fc80f18ed0e741a1f6d82c428230899efd372a6466868134c6d3da7`
+- thermodynamics-root-intake.tar.gz: `297aa932bb1afaf381d4e5e71a02607263e520b1967ca98e0fc3c6d4ff6cd21f`
+- thermodynamics555-editorial-v1.tar.gz: `a4bde822b7628a1e7bd9ed9b34e7f9b584878b2c7ebb4b83f68ed9a5f546e5cb`
+- thermodynamics555-held-v1.tar.gz: `84272d5fdab71a86a96605067febb771b0824651a74a30f24923394a91f1a0dc`
+- thermodynamics555-independent-native-v1.tar.gz: `c6865dbefe799ea2a3a277dbbf08debdecf505f5c46b8f5cf4c7a6e0f5a82cc2`
+- thermodynamics555-independent-source-loci.tar.gz: `435c5439d3b48992b3bddb6e3c0c4c8b8870412103d452a493e77838ffc0978f`
+- thermodynamics555-native-v1-PASS.tar.gz: `22c50930ef86b53fd07d30fd6700a829c14c137c76ad0dd78c8bd35db07cb71e`
+- thermodynamics555-static-v1.tar.gz: `d4371ef7b42232569e97a0417d11a8d42e4dbd883dcd9a2d9a4d40f0363a9b6b`
+- thermodynamics557-author-v1.tar.gz: `3219116ab2eee09e95299217d46329be7d3992f78f51e7c254f056d7e858e26f`
+- thermodynamics557-empty-baseline.tar.gz: `8eff6c15ce9d31a9c0f6e7a315a6ce768e0b80e8fc4984ecf75f049b3f5b3887`
+- thermodynamics557-independent-baseline.tar.gz: `04ee42f80419548e21d93c1df653ebeeb4bc2bb3334b6c63cfdabfb9404dd5c4`
+- thermodynamics557-independent-opaque.tar.gz: `b396205341a7a26cadd87b7211831d176e38db4246306fe7c2b058ca92c6a3b5`
+
+Root receipt `8c546dd388805686226c282d92d7cc5db9c35bc8e191b3896454fbd5560cec46`; structural count oracle `e95827f2b2158e9ca29cc388e68c0bb137967aa4b45eb4f6b2efd60119cec9c7`; scoped helper absence `ad53972f59d22d22e643ebe960fc2d5d5b4e063e703a7a27ae863a81db235115`; author receipt `734ca7bdcf6740538882b7feff4be4bf5e14df6b63199fe46098bbeae87c354a`; editorial receipt `0dc251584aacac3820f342016ee264732b72a3865fab0d31f69111c0d1f80e7f`; static V1 `fe9f1c2d17005430faffc2dea1550f2e66e4375eaed8bb5e9a07f7c178d13a31`; held V1 skeleton `e624e6d5fa7e8c0c68bbace678e1d56c9080ed2dea11978c67f56fa6ee16fe6c`.
+Native summary `a7b5be1226d29fbbca96ad3ebb419696f48375e5e308625e15416bf0e199a6f1`; raw API `9273d25b7414fc64a6e18b62537fb0b1f7b00266c0714eb3ca693f81bdca258f`; reader `1b1918fbc4e9d00120cbb11ec5c9a8a0fa557ef5ec8d7fba70216f92d66a491d`; XML `ec081af655ca64940b7bf14d63fe0f282adb276af2c7eec91e1c5dfa6aaeedd7`; raw listener `5d94cbeb95f6be1bdd987cdc2be1ed2c5e2b8bbdfd67f553e6ffde806dff23de`; combined listener `3df9c0d571b4bc51e67971080ceafeb352f9878736dfb96dd8b98d91102665fe`; cleanup `69db8d7a8998afbbda8938e602a0327927e1b9e6fdef217510435021d5be3681`; independent native receipt `2427cbf4b07ee43f9056e4b53f0de9e12e650d07a8a27854de3f0fc4ba19bfa8`.
+
+## Post-reset acceptance: Thermodynamics
+
+Exact eight-file proposal for draft PR #166: only tracker physical1538 edited, own1539/1540 unchanged, separate deferred1516–1518 and1537 unchanged and uncounted. Extension coverage exact prefix plus11 rows. Proposed count 555 accepted / 385 direct Main four-feature receipts / 170 historical gaps. First actual exact V1 independent native PASS. No production merge, deployment or live changes. Count advances only upon authorized guarded draft update and exact head/tree/source/ledger readback.

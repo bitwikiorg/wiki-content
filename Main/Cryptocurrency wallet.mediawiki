@@ -19,6 +19,20 @@ Wallet architectures include self-custodial, externally hosted, multi-signature,
 
 Loss or compromise of private keys can cause loss of control unless the account or wallet design includes recovery, social authorization, key rotation, or another mechanism.
 
+== Authorization is not ledger inclusion ==
+
+In a Bitcoin payment example, a wallet can prepare a proposed transaction that is reviewed and signed before it is sent to the network. In the Partially Signed Bitcoin Transaction format, signing, finalizing the required inputs, and extracting a transaction ready to send are distinct roles. They can be performed by the same software or by separate systems. A signature helps authorize the proposed transaction; it is not a notice that the transaction is already on the ledger.<ref>[https://bips.dev/174/ Bitcoin Improvement Proposal 174], “Roles” (Signer, Input Finalizer, and Transaction Extractor).</ref>
+
+{{#mermaid:flowchart TD;
+    R["Review request"] --> A["Authorize"];
+    A --> S["Submit"];
+    S --> I["If included: ledger record"];
+}}
+
+'''Reading the diagram:''' review what the request would authorize before approving. If you cannot check that it matches your intent using a trusted display, stop before authorization. After signing and any required finalization, submission sends the transaction to the network; it still might not be included. Bitcoin nodes check the validity of transactions in proposed blocks before accepting the blocks. Inclusion in an accepted block is a separate event from signing or submission.<ref>Satoshi Nakamoto, [https://bitcoin.org/bitcoin.pdf ''Bitcoin: A Peer-to-Peer Electronic Cash System''], §5, “Network,” steps 1–5.</ref>
+
+This example distinguishes stages, not mandatory wallet screens. Other ledgers and custody designs can distribute authority and verification differently.
+
 == Boundaries ==
 * wallet ≠ storage location of coins on the ledger
 * wallet ≠ private key only
@@ -26,6 +40,16 @@ Loss or compromise of private keys can cause loss of control unless the account 
 
 == Related concepts ==
 [[Public-key cryptography]], [[Digital signature]], [[Token (blockchain)]], [[Blockchain]], [[Identity]], and [[Computer security]] provide the custody context.
+
+== Semantic relationships ==
+
+* [[Related to::Digital signature]]
+* [[Related to::Blockchain]]
+
+{{#knowledgegraph:nodes=Cryptocurrency wallet|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Notes ==
+<references />
 
 == References ==
 * NIST CSRC glossary, “Wallet”, sourced from NIST IR 8202 and NIST IR 8301.

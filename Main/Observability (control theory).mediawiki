@@ -1,0 +1,128 @@
+{{Knowledge object
+ |title=Observability (control theory)
+ |entity_type=Concept
+ |domain=Engineering, Mathematics
+ |status=Established
+ |provenance=MIT Dynamic Systems and Control, chapter 24; Stanford EE263, Observability and state estimation
+}}
+{{Reading depth|base=Observability (control theory)}}
+
+In control theory, '''observability''' is a property of a model and its measurements: it asks whether the initial state is uniquely determined by a history of known inputs and exact outputs. A state may not be directly visible in any individual measurement, yet its effect on successive observations can distinguish it from other states. If two possible initial states give identical outputs under the same known input, the observations alone cannot tell which state was present.<ref name="mit">M. Dahleh, M. A. Dahleh and G. Verghese, ''Lectures on Dynamic Systems and Control'', chapter 24, “Observability,” MIT OpenCourseWare, 6.241J, Spring 2011, [https://ocw.mit.edu/courses/6-241j-dynamic-systems-and-control-spring-2011/2f03f88e1a714f3ccdb0b7b3f05a2c55_MIT6_241JS11_chap24.pdf §§24.2–24.3, Definition 24.1 and Theorems 24.1–24.2].</ref>
+
+Observability is about the [[Information|information]] available in observations relative to a specified model, not the mere quantity of recorded data. It differs from observability in software operations, where the word commonly concerns understanding system behavior from telemetry. It also differs from the accuracy of an estimate made from noisy data.
+
+== Distinguishability rather than visibility ==
+
+Consider a quantity that depends on two unknowns. Knowing the quantity can narrow the possibilities without establishing either unknown separately. A second observation can resolve the ambiguity if it provides a different constraint. Repeating precisely the same constraint does not necessarily narrow the possibilities at all.
+
+In a deterministic linear model, the difference between two initial states evolves according to the model's homogeneous dynamics when their known inputs are identical. The question of uniqueness therefore does not require examining every initial state separately: it can be expressed as the question of whether some nonzero state difference produces zero differences in all outputs. A zero difference in outputs is not evidence that the internal states themselves are zero.<ref name="mit" />
+
+Three concepts need to remain distinct:
+
+{| class="wikitable"
+! Concept !! Question
+|-
+| State || What variables describe the model at the specified time?
+|-
+| Output || What combination of those variables is represented in a measurement?
+|-
+| Observability || Can the exact output history distinguish all allowed initial states in this fixed model?
+|}
+
+These distinctions are relative to the model. An unmodeled quantity does not become inferable merely because the modeled state is observable.
+
+== Worked example: two trays ==
+
+Imagine two fictional trays containing arbitrary quantities. A meter reports only their sum. Two possible initial pairs are (6, 4) and (5, 5). Both produce exactly the same first reading, 10. From that first reading alone it is impossible to identify the pair.
+
+Now suppose that the first quantity stays unchanged while the second is known to halve between the two readings. These are assumptions of the invented example, not claims about actual tray contents. The next sums are 6 + 2 = 8 and 5 + 2.5 = 7.5. The second reading distinguishes those two initial pairs. By contrast, if neither quantity changes, the repeated reading is 10 in both cases and the ambiguity remains.
+
+{{#mermaid:
+graph TD
+ A[First total: 10] --> B[Tray 2 halves]
+ A --> C[Neither changes]
+ B --> D[8 or 7.5]
+ C --> E[10 either way]
+}}
+
+'''Reading the diagram:''' the different dependence of the second reading matters, not simply the number of readings. The branches represent alternative stipulated models, not changes made to a real system. The initial sum is the same for the two pairs in both models, but only the first model produces different second readings.
+
+{{Observability tray case|order=1|model=Tray 2 halves|pair=(6, 4)|history=10 then 8}}
+{{Observability tray case|order=2|model=Tray 2 halves|pair=(5, 5)|history=10 then 7.5}}
+{{Observability tray case|order=3|model=Neither changes|pair=(6, 4)|history=10 then 10}}
+{{Observability tray case|order=4|model=Neither changes|pair=(5, 5)|history=10 then 10}}
+
+{{#cargo_query:
+ |tables=ObservabilityTrayCases
+ |fields=ModelCase=Model,InitialPair=Initial pair,ReadingHistory=Readings
+ |where=_pageName='Observability (control theory)'
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative cases recorded.
+}}
+
+The histories are calculated values, not measurements. The table makes the two types of ambiguity explicitly comparable. Its rows do not establish that a particular instrument is accurate, that the assumed changes are correct, or that two readings are sufficient for every model.
+
+=== Why the result is not limited to these two pairs ===
+
+In the first stipulated model, write the two initial quantities as ''a'' and ''b''. The first reading is ''a'' + ''b''; the second is ''a'' + ''b''/2. Their difference is ''b''/2, so exact readings uniquely specify ''b'' and then ''a''. The two equations are independent. In the unchanged model, the second equation is identical to the first. Even an unlimited repetition of the same equation leaves every pair with the same total indistinguishable.
+
+This is the finite-dimensional linear-algebra distinction between a map that separates distinct states and one that maps distinct states to the same observations. Both examples are deliberately limited to known equations and exact numbers.
+
+== Formal criterion for a fixed linear model ==
+
+A discrete-time linear time-invariant model may be written as <math>x_{t+1}=Ax_t+Bu_t</math> and <math>y_t=Cx_t+Du_t</math>. Here ''x'' is an ''n''-dimensional state, ''u'' is the known input and ''y'' is the output; the matrices, including any direct input-to-output term ''D'', are assumed known and fixed. The starting state is the unknown of interest.
+
+When comparing two states under the same known input, the forcing contributions cancel. Alternatively, one can subtract the known forcing contributions from an exact output history. The remaining observation equations are represented by the matrix with block rows ''C'', ''CA'', and so on through ''CA''<sup>''n''−1</sup>. This is called the observability matrix for the discrete-time linear model.<ref name="mit" /><ref name="stanford">S. Boyd and S. Lall, “Observability and state estimation,” EE263, Stanford University, [https://ee263.stanford.edu/lectures/observ.pdf pp. 2–7], especially the setup and exact linear equations for the initial state.</ref>
+
+Full column rank ''n'' means that the only state difference mapped to zero is the zero difference; this establishes uniqueness for those exact observations. If the matrix is rank deficient, a nonzero difference in its null space produces an ambiguity. The Cayley–Hamilton theorem explains why adding further powers of ''A'' cannot remove a null space already present after those first ''n'' block rows in the fixed finite-dimensional LTI model.<ref name="mit" />
+
+For the tray model with halving, the two coefficient rows are (1, 1) and (1, 1/2); the determinant is −1/2, so the corresponding map has rank two. For the unchanged model both rows are (1, 1), giving rank one. These calculations concern a hypothetical two-dimensional linear map only.
+
+=== Assumptions and scope ===
+
+The rank result is an ideal uniqueness statement, not evidence about a real-world measurement device. The fixed matrices and input, exact readings and specified state space are part of the statement. The same criterion must not be transferred without additional justification to nonlinear systems, unknown inputs, time-varying models or simultaneous recovery of unknown model parameters. Continuous-time observability also concerns distinguishability over an observation interval; that setting is not identical to the discrete sample sequence used above.<ref name="mit" />
+
+== Uniqueness and accuracy ==
+
+An observable model may have a very poorly conditioned observation map. Two mathematically distinct output histories can be close enough that imperfect readings do not clearly distinguish them. Rank tests exact uniqueness, whereas conditioning describes sensitivity of the solution of an equation to perturbations. In ordinary numerical linear algebra, an invertible matrix with a large inverse norm can amplify small errors in its input data.<ref name="svd">Stanford University, EE263, “SVD applications,” [https://ee263.stanford.edu/lectures/svd-v2.pdf#page=22 pp. 22–24], sensitivity of linear equations to data error and conditioning.</ref>
+
+For example, consider the purely mathematical records obtained when the two coefficient rows are (1, 1) and (1, 0.999). They have full rank, since their determinant is −0.001, but their difference is very small. In the exact arithmetic example, a 0.01-unit change in the second recorded sum alone changes the second inferred initial quantity by −10 units and the first by +10. This is a constructed perturbation of a pair of equations, not a calibration result or empirical uncertainty estimate. It illustrates why numerical distinguishability should not be confused with reliable estimation.
+
+In contrast, if the two rows coincide exactly, there is no unique solution even with perfect data. Rank deficiency and sensitivity to error therefore represent different limitations: in the first case some distinct states are mathematically indistinguishable; in the second case the ideal solution is unique but unstable with respect to data error. The uncertainty of an actual estimate also depends on model and error assumptions.<ref name="svd" /><ref name="stanford" />
+
+== Neighboring questions ==
+
+* State estimation concerns the inference of a state under the assumptions of measurements, model and possible errors. An estimator is distinct from the exact-data uniqueness property of the model.<ref name="stanford" />
+* System identification concerns inference about the model or its parameters. Even if every initial state of one fixed model is observable, the model itself need not be uniquely identifiable.
+* Measurement concerns the formation of observations, whose exactness is an assumption of the ideal rank result.
+* Uncertainty concerns the limits of empirical inference; a rank result alone does not quantify the errors of an estimate.
+* Inference is the broader activity of drawing conclusions from evidence and assumptions. Observability specifies one limited mathematical version of the uniqueness of an inference.
+
+The subject is established as a formal property within the stated mathematical scope. The toy examples demonstrate claims about their specified maps, not general effectiveness, performance or accuracy claims about actual systems.
+
+== Semantic relationships ==
+
+* [[Related to::Inference]]
+* [[Related to::Measurement]]
+* [[Related to::State estimation]]
+* [[Related to::System identification]]
+* [[Related to::Uncertainty]]
+
+{{#knowledgegraph:nodes=Observability (control theory)|properties=Related to|depth=1|width=100%|height=350px}}
+
+{{#ask:
+ [[Related to::Observability (control theory)]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relations recorded.''
+}}
+
+== References ==
+<references />
+
+[[Category:Engineering]]
+[[Category:Mathematics]]

@@ -1,0 +1,17 @@
+{{Reading depth|base=Gray code|current=Technical}}
+
+== Encode and decode a reflected label ==
+In the binary reflected ordering for a nonnegative index <math>k</math>, the label is <math>g=k\mathbin{\oplus}(k\gg1)</math> at the chosen fixed width. If the index bits are <math>b_i</math>, where <math>i=0</math> is least significant, then <math>g_i=b_i\oplus b_{i+1}</math> and the bit above the top is zero. Decode from the most significant end: keep the first bit, and XOR each next label bit with the previously decoded bit. For example, Gray label 110 decodes to binary 100. The equations describe the same reflected ordering as the canonical recursion.<ref>[https://patents.google.com/patent/US2632058A/en Frank Gray, Pulse code communication, US 2,632,058 (1953), figure 2 and reflected-code description]</ref>
+
+{{#mermaid:graph LR;
+ A[Gray bits 1 1 0] --> B[Keep the leading 1];
+ B --> C[1 XOR 1 gives 0];
+ C --> D[0 XOR 0 gives 0];
+ D --> E[Binary bits 1 0 0];
+}}
+
+== Why an adjacent increment flips exactly one label bit ==
+On a nonwrapping increment, the index flips its trailing ones and the zero just above them. Consider a pair of adjacent index bits. If both flip, their XOR stays fixed. If neither flips, it also stays fixed. Exactly one adjacent pair straddles the changed block and the unchanged bits above it (using the fixed top zero when needed), so only that label bit changes. The reflected list also wraps with one bit changing, but an arbitrary one-bit change in a label is not necessarily an adjacent step in the list. A label set that uses all words has no spare invalid words to flag all single-bit faults; the distinct goal of [[Hamming distance/Technical|error detection]] needs redundancy.<ref>[https://patents.google.com/patent/US2632058A/en Frank Gray, Pulse code communication, US 2,632,058 (1953), figure 2 and reflected-code description]</ref>
+
+== References ==
+<references />

@@ -1,0 +1,27 @@
+{{Reading depth|base=Control chart}}
+
+A '''control chart''' compares a sequence of observations or subgroup statistics to a reference model for a specified process. Choose the statistic based on the change you need to detect: location, within-subgroup spread, counts, or another feature. An X-bar chart monitors changes in subgroup means, while a companion range or standard-deviation chart addresses within-subgroup variation.<ref name="subgroups">NIST/SEMATECH, [https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc321.htm Shewhart X-bar and R and S Control Charts], ''e-Handbook of Statistical Methods''.</ref>
+
+== Baseline, monitoring and investigation ==
+{{#mermaid:sequenceDiagram
+ participant B as Reference period
+ participant M as Monitoring period
+ participant I as Investigation
+ B->>M: Set statistic and limits from baseline
+ Note over M: Plot new observations in time order
+ M->>I: Signal under a fixed decision rule
+ I-->>M: Check measurements, conditions and sampling
+ Note over M: Reset only with a justified new baseline
+}}
+
+'''Reading the diagram:''' use a specified baseline to test new observations. Investigation is separate from recomputing a chart. A change in measurement or sampling can alter a signal even when the process mechanism did not change.
+
+== Conditional calibration ==
+For independent normal measurements with known process mean <math>\mu</math> and standard deviation <math>\sigma</math>, subgroup size <math>n</math> gives the mean standard deviation <math>\sigma/\sqrt n</math>. The simple three-sigma rule compares each mean with <math>\mu\pm 3\sigma/\sqrt n</math>. NIST also gives constructions for estimating the unknown process variation from preliminary subgroup data rather than assuming it known.<ref name="subgroups" />
+
+Using two-sided tail probability <math>p=2[1-\Phi(3)]\approx0.0027</math>, the chance of at least one false signal among 100 independent in-control points is <math>1-(1-p)^{100}\approx0.237</math>. A per-point signaling probability is not the false-signal probability for a campaign. Shared estimates, correlation and overlapping run rules can invalidate the independence calculation. State whether limits were fixed in advance, what rule generated the signal, and how subgroups were formed.<ref name="monitoring">NIST/SEMATECH, [https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc31.htm What are Control Charts?], ''e-Handbook of Statistical Methods''. The 100-point expression is a calculation under the assumptions stated here, not a handbook estimate for a particular factory.</ref>
+
+A rule based on runs or trends can signal even when every point lies inside the limits. Nelson published supplementary tests for special causes; applying extra rules changes the baseline signaling rate, so report which tests ran rather than interpreting them as the single-point three-sigma rule.<ref>Lloyd S. Nelson, [https://doi.org/10.1080/00224065.1984.11978921 ''The Shewhart Control Chart: Tests for Special Causes''], ''Journal of Quality Technology'' 16, 237–239 (1984).</ref>
+
+== References ==
+<references />

@@ -15,7 +15,35 @@
 
 Federated systems can share identity assertions, messages, content, or services without requiring one operator to own every participating system. Federation is therefore an architectural and governance relationship rather than a synonym for decentralization.
 
-Single sign-on can be implemented through federation, but federation is broader than single sign-on.
+Single sign-on can be implemented through federation, but federation is broader than single sign-on. NIST describes identity federation as a case in which a relying service relies on an assertion from an identity provider instead of directly verifying the user’s authenticator.<ref name="nistc">National Institute of Standards and Technology (2025), [https://pages.nist.gov/800-63-4/sp800-63c.html#introduction ''Digital Identity Guidelines: Federation and Assertions''], SP 800-63C-4, introduction.</ref> NIST discusses this alongside, but separately from, identity proofing and authentication.<ref name="nist">National Institute of Standards and Technology (2025), [https://pages.nist.gov/800-63-4/sp800-63.html ''Digital Identity Guidelines''], SP 800-63-4.</ref>
+
+== What crosses the boundary? ==
+
+Imagine two book clubs, Maple and Cedar. Each club runs its own website. They agree to exchange reading-event notices so Cedar can show Maple's upcoming public reading, and Maple can show Cedar's. Each club still decides which notices its own website accepts and displays. Their members keep separate accounts on the two websites, and their local rules are not shared.
+
+{{#mermaid:graph TD;
+ A["Maple website"] --> B["Shared notice format"];
+ C["Cedar website"] --> B;
+ B --> D["Event notices can travel"];
+ A --> E["Maple keeps its accounts and rules"];
+ C --> F["Cedar keeps its accounts and rules"];
+}}
+
+The clubs share notices, not control. A single website operated by one club for both would not illustrate federation merely because it displayed the same two calendars. Conversely, a shared sign-in arrangement might let someone use an identity from one club at the other without exchanging either calendar. These fictional examples describe different scopes of cooperation, not features required of every federated system.<ref name="nistc" />
+
+{{Federation exchange row|order=1|feature=Public event notices|exchange=Both clubs can send notices in a shared format|control=Each club chooses what to display}}
+{{Federation exchange row|order=2|feature=Member accounts|exchange=Not exchanged in this example|control=Each club administers its own accounts}}
+{{Federation exchange row|order=3|feature=Local site rules|exchange=Not exchanged in this example|control=Each club sets and applies its own rules}}
+
+{{#cargo_query:tables=Federation_Exchange_Boundaries
+|fields=Feature=Feature,Exchange=What is shared,LocalControl=Who decides
+|where=_pageName='Federation (information technology)'
+|order by=CaseOrder ASC
+|limit=3
+|format=table
+}}
+
+The W3C's ActivityPub Recommendation is a real example of federation for content and notifications. It distinguishes server-to-server exchange from actions a user performs through a client on a server. The clubs illustrate the distinction without assuming they use ActivityPub or share an identity service.<ref name="activitypub">World Wide Web Consortium (2018), [https://www.w3.org/TR/activitypub/#server-to-server-interactions ''ActivityPub''], Recommendation, abstract and §7.</ref>
 
 == Boundaries ==
 * federation ≠ decentralization
@@ -23,12 +51,12 @@ Single sign-on can be implemented through federation, but federation is broader 
 * federation ≠ one administrative domain
 
 == Related concepts ==
-[[Interoperability]], [[Authentication]], [[Identity]], [[Distributed system]], [[Online platform]] provide neighboring concepts.
+[[Related to::Interoperability]] is the ability to work together across the boundary. [[Related to::Authentication]] concerns verifying identity and is relevant when the exchange includes identity assertions. A [[Related to::Distributed system|distributed system]] may have components in multiple places without having multiple administrators. [[Identity]] and [[Online platform]] provide further context.
+
+{{#knowledgegraph:nodes=Federation (information technology)|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
-* NIST SP 800-63C-4, ''Digital Identity Guidelines: Federation and Assertions'', final, July 2025.
-* W3C, ''ActivityPub'', Recommendation, 23 January 2018.
-* NIST SP 800-63-4, federation terminology.
+<references />
 
 [[Category:Computer science]]
 [[Category:Technology]]

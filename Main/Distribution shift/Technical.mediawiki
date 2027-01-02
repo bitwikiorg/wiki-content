@@ -28,21 +28,20 @@ P_s(X|Y) = P_t(X|Y)
 
 Other conditional/concept shifts alter the predictive relationship itself.
 
-== Identifiability ==
-Shift correction generally requires assumptions.
+== Why observing inputs is not enough ==
+Suppose the source and target both show equal numbers of red and blue items. In the source, only red items have label 1. The same unlabeled target data fit two explanations: the rule is unchanged, or the rule has reversed and only blue items have label 1. A classifier that predicts 1 for red goes from zero error in the first explanation to total error in the second. No test based on the input frequencies alone can tell these explanations apart.
 
-Without labels or structural assumptions in the target domain, multiple target distributions can be observationally compatible.
+An estimator can use unlabeled data under additional assumptions. For example, Lipton, Wang, and Smola estimate label proportions under label shift using a fixed classifier and an invertible source confusion matrix. This does not justify the label-shift assumption itself.<ref name="Lipton">Z. C. Lipton, Y.-X. Wang, and A. Smola (2018). [https://proceedings.mlr.press/v80/lipton18a.html Detecting and Correcting for Label Shift with Black Box Predictors]. ''Proceedings of Machine Learning Research'' 80:3122–3130.</ref>
 
 == Importance weighting ==
-Under covariate shift, target risk can sometimes be expressed through source samples weighted by density ratio:
+Under covariate shift the conditional loss for a fixed predictor at a given input is unchanged. If the target input distribution is absolutely continuous with respect to the source input distribution (every source-null set is also target-null), target risk can be recovered in expectation by reweighting source loss:<ref name="Sugiyama">M. Sugiyama, M. Krauledat, and K.-R. Müller (2007). [https://www.jmlr.org/papers/v8/sugiyama07a.html Covariate Shift Adaptation by Importance Weighted Cross Validation]. ''Journal of Machine Learning Research'' 8:985–1005.</ref>
 
 <pre>
 w(x) = p_t(x) / p_s(x)
+R_target(h) = E_source[w(X) × loss(h(X), Y)]
 </pre>
 
-when support/estimation assumptions hold.
+For a discrete example, suppose 80% of source cases are indoor and 20% outdoor, but the target mix is 40% indoor and 60% outdoor. The weights are 0.5 and 3 respectively. If errors remain 5% indoors and 25% outdoors, source error is 9%, while weighted source error and target error both equal 17%. If the target also includes underwater cases that never occur in the source, these weights cannot recover the missing conditional error there. Even with overlap, large weights can let a few source observations dominate an estimate. See [[Generalization (machine learning)/Technical]] for the distinction between a population change and sampling uncertainty.
 
 == References ==
-* Quiñonero-Candela et al.
-* Sugiyama & Kawanabe.
-* domain adaptation / shift literature.
+<references />

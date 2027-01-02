@@ -1,0 +1,38 @@
+{{Reading depth|base=Regression toward the mean|current=Technical}}
+
+'''Regression toward the mean''' describes the relation between conditional averages, not a force acting on an individual observation. Standardize both measurements separately as <math>Z_X=(X-\mu_X)/\sigma_X</math> and <math>Z_Y=(Y-\mu_Y)/\sigma_Y</math>, with finite positive standard deviations. When the conditional mean is linear, <math>E[Z_Y\mid Z_X=z]=\rho z</math>, where <math>\rho=\operatorname{Corr}(X,Y)</math>. This follows by taking the covariance with <math>Z_X</math>; the intercept is zero because both means are zero. Bivariate normal measurements are one case with a linear conditional mean.<ref name="bland">J. Martin Bland, [https://www-users.york.ac.uk/~mb55/talks/regmean.htm “Regression towards the mean”], University of York, sections on statistical explanation, comparisons and control groups.</ref>
+
+== Shrinkage under the linear mean ==
+If <math>0\lt \rho\lt 1</math>, a selected group with mean standardized first reading above zero has a second conditional mean closer to zero. Under the canonical toy model, measurements have the same mean 100 and standard deviation 10, with <math>\rho=0.6</math>. A reading 130 is three standard deviations high; the conditional mean of the repeat is 1.8 standard deviations high, or 118. Individual repeat readings can be above 130. If the scales differ, a comparison of raw deviations need not have the same direction.<ref name="bland"/>
+
+== Same correlation, extremes still repeat ==
+Assign equal probability to the four synthetic pairs below. Both marginals have mean zero and variance <math>5/2</math>; covariance is <math>3/2</math>, so the correlation is still 0.6. But conditional means at <math>X=-2</math> and <math>X=2</math> are −2 and 2. Neither extreme conditional mean shrinks. The best linear predictor has slope 0.6; it is not the actual conditional mean in this case.
+
+{| class="wikitable"
+! First reading !! Repeat reading
+|-
+| −2 || −2
+|-
+| −1 || +1
+|-
+| +1 || −1
+|-
+| +2 || +2
+|}
+
+{{#mermaid:
+sequenceDiagram
+    participant C as Same correlation 0.6
+    participant L as Linear conditional mean model
+    participant D as Four-point counterexample
+    C->>L: Given first standardized value z
+    L-->>C: Conditional mean is 0.6 times z
+    C->>D: Given largest available first value
+    D-->>C: Largest repeat is certain
+}}
+
+== Reading a selected comparison ==
+A before-and-after design selecting on the baseline does not on its own distinguish the intervention from the untreated selected trajectory. Randomization with concurrent follow-up can estimate an average causal contrast under its own assumptions; an untreated improvement is not evidence that the repair failed. [[Selection bias]] and [[Survivorship bias]] distinguish selecting on baseline measurements from losing observations before follow-up.<ref name="bland"/>
+
+== References ==
+<references />

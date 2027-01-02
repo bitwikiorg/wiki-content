@@ -29,13 +29,49 @@ Let <math>S</math> be a source alphabet and <math>T</math> a code alphabet. A sy
 
 where <math>T^*</math> is the set of finite strings over <math>T</math>. Extending <math>C</math> by concatenation gives a mapping from source strings to encoded strings.
 
-This simple formalism already raises an important issue: distinct codewords do not guarantee that concatenated messages can be decoded uniquely. For example, if codewords include <math>0</math>, <math>01</math>, and <math>1</math>, the string <math>01</math> can be parsed in more than one way. A '''uniquely decodable''' code prevents such ambiguity. A '''prefix code''' is a stronger construction in which no codeword is a prefix of another, allowing codeword boundaries to be recognized immediately.
+Assigning a different codeword to each symbol does not guarantee that a sequence of symbols can be recovered. With the codewords <math>0</math>, <math>01</math> and <math>1</math>, for example, <math>01</math> could be one codeword or two. A code is '''uniquely decodable''' if no two different finite source strings produce the same encoded string. A '''prefix code''' (or '''prefix-free code''') assigns distinct codewords, none of which begins with another. From a known starting boundary, the decoder can then recognize each codeword as soon as it ends.<ref name="gallager-codes">Robert Gallager (2006), [https://ocw.mit.edu/courses/6-450-principles-of-digital-communications-i-fall-2006/5fd6b5c839a76dd0c52d8480c3dad224_book_2.pdf#page=4 “Coding for Discrete Sources”], ''Principles of Digital Communications I'', MIT OpenCourseWare, §§2.3–2.3.3 and exercises 2.6 and 2.11. The codewords in row A are from p. 18, with the source symbols relabelled. Exercise 2.6 asks for a suffix-free example with the same lengths.</ref>
 
-For a <math>D</math>-ary prefix code with codeword lengths <math>l_i</math>, the Kraft inequality requires
+For a finite list of positive integer codeword lengths <math>l_i</math> and a code alphabet of <math>D\geq 2</math> symbols, the Kraft inequality is
 
 <math>\sum_i D^{-l_i}\leq 1.</math>
 
-The Kraft–McMillan theorem connects this condition with prefix and uniquely decodable codes and is foundational in source coding.<ref name="cover-thomas">Cover, T. M. and Thomas, J. A. (2006), ''Elements of Information Theory'', 2nd ed., Wiley; see [https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/pages/readings/ MIT OCW 6.441 readings].</ref>
+By the Kraft–McMillan theorem, every uniquely decodable code with those lengths satisfies the inequality. Conversely, if the lengths satisfy it, some prefix-free code has those lengths. Meeting the bound does not guarantee that a particular assignment of codewords is uniquely decodable.<ref name="mcmillan">B. McMillan (1956), [https://doi.org/10.1109/TIT.1956.1056818 “Two Inequalities Implied by Unique Decipherability”], ''IRE Transactions on Information Theory'' 2(4), 115–116, equation (1) and discussion on p. 115.</ref><ref name="cover-thomas">Cover, T. M. and Thomas, J. A. (2006), ''Elements of Information Theory'', 2nd ed., Wiley; see [https://ocw.mit.edu/courses/6-441-information-theory-spring-2010/pages/readings/ MIT OCW 6.441 readings].</ref>
+
+=== One bit string, three codebooks ===
+
+Suppose <code>010</code> is the entire encoded message. The receiver knows both message boundaries and the codebook. No bits have changed, and no separators were sent. Each row assigns codewords of lengths 1, 2 and 2 to X, Y and Z, so all three have the same Kraft sum: <math>1/2+1/4+1/4=1</math>.
+
+{| class="wikitable"
+|+ Binary codewords by source symbol
+! scope="col" | Codebook
+! scope="col" | X
+! scope="col" | Y
+! scope="col" | Z
+|-
+! scope="row" | A
+| <code>0</code> || <code>10</code> || <code>11</code>
+|-
+! scope="row" | B
+| <code>0</code> || <code>01</code> || <code>11</code>
+|-
+! scope="row" | C
+| <code>0</code> || <code>01</code> || <code>10</code>
+|}
+
+In '''A''', the initial <code>0</code> can only be X. The remaining <code>10</code> is Y, giving '''XY'''. This code is prefix-free.<ref name="gallager-codes" />
+
+In '''B''', the first <code>0</code> could start either X or Y. The last <code>0</code>, however, can only be X, leaving <code>01</code> for Y. The message is '''YX'''. This code is '''suffix-free''': no codeword ends with another codeword. Working from the known end therefore fixes the last symbol of any nonempty valid message. Repeating that step gives a unique decoding, even though B is not prefix-free.<ref name="gallager-codes" />
+
+In '''C''', '''XZ''' gives <code>0 · 10</code> and '''YX''' gives <code>01 · 0</code>. The dots mark codeword boundaries. Both messages produce the same three bits: <code>010</code>.
+
+{{#mermaid:graph TD;
+ XZ["XZ"] --> P["0 · 10"];
+ YX["YX"] --> Q["01 · 0"];
+ P --> S["010"];
+ Q --> S;
+}}
+
+A single collision rules out unique decoding for C. By contrast, decoding one example successfully would not prove uniqueness for A or B. Their boundary rules work for every finite encoded message.
 
 == Source coding and compression ==
 
@@ -89,7 +125,7 @@ The particular numbering convention is not the mathematical point; what matters 
 
 Every encoding changes representation, but ordinary encoding should not be confused with encryption. NIST defines encryption as a cryptographic transformation of plaintext into ciphertext that conceals the original meaning from unauthorized parties.<ref name="nist-encryption">[https://csrc.nist.gov/glossary/term/encryption NIST Computer Security Resource Center, “encryption” glossary entry.]</ref>
 
-Historically, a '''code''' in cryptography could replace words or phrases with code groups from a codebook, whereas a '''cipher''' transforms smaller units or representations according to a cryptographic system. Modern cryptography includes confidentiality, integrity, authentication, and related security goals and is represented in BITwiki by [[Cryptography]]. A character encoding such as UTF-8 provides no secrecy.
+Historically, a '''code''' in cryptography could replace words or phrases with code groups from a codebook, whereas a '''cipher''' transforms smaller units or representations according to a cryptographic system. Modern [[Cryptography|cryptography]] includes confidentiality, integrity, authentication, and related security goals. A character encoding such as UTF-8 provides no secrecy.
 
 == Codes in communication and practical systems ==
 
@@ -130,6 +166,10 @@ A code is a relation between representations; it does not by itself supply seman
 When the term “code” is transferred between computing, communication, biology, cognition, and culture, the correspondence should therefore be stated explicitly: what are the source objects, what are the code symbols, what performs encoding and decoding, and what evidence supports treating the mapping as a code rather than a metaphor?
 
 == Semantic relationships ==
+
+The limits of compression are a question for [[Information theory|information theory]]. The physical carrier of a message is a [[Signal|signal]]. The graph links related topics, not equivalent mechanisms.
+
+{{#knowledgegraph:nodes=Code|properties=Related to|depth=1|width=100%|height=350px}}
 
 * [[Related to::Information]]
 * [[Related to::Information theory]]

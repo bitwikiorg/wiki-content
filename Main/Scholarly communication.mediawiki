@@ -1,34 +1,94 @@
-{{Source status|status=Wave 14 compiled article|note=Public concept compiled from the Wave 14 scholarly-communication/open-research context.}}
+{{Source status|status=Wave 14 compiled article|note=Scholarly communication as a research-information system, source-reviewed synthesis.}}
 {{Knowledge object
  |title=Scholarly communication
  |entity_type=Concept
  |domain=Science, Technology, Systems science
  |status=Established
- |provenance=V2 public corpus; Wave 14 compiled context
+ |provenance=V2 public corpus; Wave 14 compiled context; source-reviewed synthesis
 }}
 {{Reading depth|base=Scholarly communication|current=Core}}
 
 = Scholarly communication =
 
 == Overview ==
-'''Scholarly communication''' is the system of processes, institutions, technologies, and practices through which research is created, evaluated, disseminated, discovered, preserved, discussed, and reused.
+'''Scholarly communication''' encompasses the practices and institutions through which researchers exchange, evaluate, disseminate, discover, preserve and reuse research. It includes scholarly conversation, conference presentations, manuscripts, publication, repositories, indexing, citations, data and software. A formal journal publication is one pathway within this broader system, not its entirety.<ref name="acrl">Association of College and Research Libraries. (2003). Principles and Strategies for the Reform of Scholarly Communication. [https://www.ala.org/acrl/publications/whitepapers/principlesstrategies Official foundation statement], Scholarly Communication Defined; approved 24 June 2003.</ref>
 
-It includes informal exchange, manuscripts, peer review, publication, repositories, indexing, citation, data and software sharing, and long-term preservation.
+A manuscript can circulate before formal publication; an article can be formally published before it is widely discoverable; a reader can obtain an article without obtaining its data. These are distinct events and properties. Neither communication nor publication alone establishes that a research conclusion is correct.
 
-Scholarly communication is broader than academic publishing. Publishing is one institutional pathway inside a larger research-information system.
+The publisher's description of Christine L. Borgman's 2007 ''Scholarship in the Digital Age'' situates digital research infrastructure within a larger social, technical and institutional context across research disciplines and stages of a project.<ref name="borgman">Borgman, C. L. (2007). ''Scholarship in the Digital Age: Information, Infrastructure, and the Internet''. MIT Press, ISBN 9780262026192. [https://mitpress.mit.edu/9780262026192/scholarship-in-the-digital-age/ Publisher description and edition record]. Scope of this citation: publisher's description, not the book's full text.</ref>
 
-== Boundaries ==
-* scholarly communication ≠ academic publishing only
-* communication ≠ validation
-* dissemination ≠ preservation
+== A manuscript throughout its history ==
+A version is a particular state of an intellectual work, whereas a copy is another manifestation of a state. The NISO/ALPSP 2008 recommended practice for journal articles distinguishes seven stages including the author's original, submitted manuscript under review, accepted manuscript, proof, version of record, corrected version of record and enhanced version of record. In that terminology, acceptance concerns a publication decision; the version of record concerns a fixed article formally declared published. An additional copy or format does not in itself make another version of record. A correction addresses an error in the published content; an enhanced version includes supplemental material incorporated into the published content. These are recommended distinctions for journal versions, not a requirement that every research output pass through all seven stages.<ref name="niso">NISO/ALPSP. (2008). Journal Article Versions (JAV): Recommendations of the NISO/ALPSP JAV Technical Working Group. RP-8-2008. [https://www.niso.org/sites/default/files/2017-08/RP-8-2008.pdf Original recommended practice], Recommended Terms and Definitions, pp. 1–4, doi:10.3789/niso-rp-8-2008.</ref>
 
-== Related concepts ==
-[[Scientific literature]], [[Academic publishing]], [[Peer review]], [[Citation]], [[Open access]], [[Open science]] provide neighboring concepts.
+Consider this fictional museum research account. The team first reports 12 catalogued objects and later discovers that an existing record was omitted. A corrected dataset includes the omitted record, and the publisher issues a corrected version. There is no fresh set of observations in this example.
+
+{{Scholarly communication manuscript illustration|order=1|version=M0|state=Preprint|count=12|dataset=D1}}
+{{Scholarly communication manuscript illustration|order=2|version=M1|state=Accepted|count=12|dataset=D1}}
+{{Scholarly communication manuscript illustration|order=3|version=M2|state=Published|count=12|dataset=D1}}
+{{Scholarly communication manuscript illustration|order=4|version=M3|state=Corrected|count=13|dataset=D2}}
+
+{{#cargo_query:
+ |tables=ScholarlyCommunicationManuscriptIllustration
+ |fields=VersionLabel=Version,StateLabel=State,ReportedCount=Count,DatasetLabel=Dataset
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
+
+{{#mermaid:
+flowchart TD
+ A["Preprint"] --> B["Accepted"]
+ B --> C["Published"]
+ C --> D["Corrected"]
+ C --> E["Copies"]
+}}
+'''Reading the diagram:''' the first chain is a possible progression of one manuscript, while the branch represents additional copies of the published version. The arrows do not imply that all research must proceed this way or that versions carry equal evidential weight.
+
+The correction changes the reported count by one, from 12 to 13, while the underlying observations remain the same by stipulation. Two repositories can hold identical copies of M2. This gives two locations for that version, not two independent measurements of the museum collection.
+
+== Citation and relationships ==
+Citations and identifiers help readers refer to particular research objects and their relationships. Crossref's relationship documentation provides separate terms for preprint relations, versions, supplements, references and reviews. For DOI pairs, its described service can construct a reciprocal relation from the registered claimant's metadata without independently obtaining the assertion in the other object's deposit.<ref name="crossref">Crossref. Relationships. [https://www.crossref.org/documentation/schema-library/markup-guide-metadata-segments/relationships/ Official documentation], Declaring relationship types, intra-work and inter-work relationship tables, General typed relations (claimant distinction).</ref>
+
+DataCite's Metadata Schema version 4.6 defines the direction of a related-resource relation from the resource described by the metadata to the related object. Its controlled relation vocabulary distinguishes citation from supplement and newer or previous edition relationships. A relation pointing from D2 to D1 as a newer edition does not mean an independently repeated measurement has occurred.<ref name="datacite">DataCite. Metadata Schema 4.6, [https://datacite-metadata-schema.readthedocs.io/en/4.6/appendices/appendix-1/relationType/ Appendix 1, controlled relationType definitions], Cites, IsSupplementTo, IsNewVersionOf and IsPreviousVersionOf.</ref>
+
+In the museum example, M2 can cite D1 and M3 can cite D2. Identifying the dataset and manuscript versions helps explain the difference in reported counts. These links do not prove that the correction is accurate: that requires comparing the source records with the claim. A citation may provide a route to [[Evidence|evidence]], but neither a citation nor a reciprocal metadata link supplies independent confirmation by itself.
+
+== Completeness of relationship records ==
+Metadata systems contain recorded relationships, not necessarily every relationship that exists. In an original Crossref report dated 7 December 2023, Dominika Tkaczyk described a dataset merging publisher-asserted preprint–journal article relationships with those found by a matching strategy. Its rounded figures were about 296,000 relationships in both sets, 331,000 found only by the strategy and 15,000 supplied only by publishers.<ref name="tkaczyk">Tkaczyk, D. (2023, December 7). Discovering relationships between preprints and journal articles. [https://www.crossref.org/blog/discovering-relationships-between-preprints-and-journal-articles/ Original Crossref report], introductory summary and introduction, doi:10.64000/dpcc9-k4564.</ref>
+
+Using those rounded counts, the combined dataset has about 642,000 distinct relationship pairs, not the sum of the two overlapping sets counted separately. The strategy contributes approximately 627,000 pairs including overlap, while publishers contributed approximately 311,000. These figures describe that report's dataset and are not a census of all preprints, an estimate of current coverage or independent validation of each matched pair. Missing metadata alone does not establish that no relationship exists.
+
+== Access, reuse and preservation ==
+The UNESCO Recommendation on Open Science adopted on 23 November 2021 places research communication in an inclusive framework including public access and reuse, collaboration, evaluation and broader participation. It also recognizes research products beyond publications, including software, data and metadata, and calls for long-term preservation and stewardship infrastructures.<ref name="unesco">UNESCO. (2021). Recommendation on Open Science. [https://www.unesco.org/en/legal-affairs/recommendation-open-science Official adopted text], §II paragraphs 6–7 and §IV paragraph 18(d).</ref>
+
+[[Open access]] concerns access to research outputs, whereas [[Open science]] encompasses broader research practices and infrastructure. An accessible manuscript today does not establish that the same file, dataset or version will remain accessible in the future. A preserved object might not currently be accessible to every reader. These conditions can differ across outputs of one project.
+
+== Communication and validation ==
+Submission, review, publication, correction, citation and archiving provide a traceable history of actions. Peer review evaluates aspects of a research claim but is distinct from reproducing an analysis or independently replicating an observation. Publication status, visibility and the number of copies therefore cannot substitute for a review of the actual source and the claim it supports.
+
+Two copies of a manuscript are not two independent observations.
+
+== Related knowledge objects ==
+* [[Related to::Scientific literature]]
+* [[Related to::Academic publishing]]
+* [[Related to::Peer review]]
+* [[Related to::Citation]]
+
+{{#knowledgegraph:nodes=Scholarly communication|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Scholarly communication]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* UNESCO, ''Recommendation on Open Science'' (2021).
-* Christine L. Borgman, ''Scholarship in the Digital Age'' (2007), scholarly communication and digital research infrastructure.
-* Crossref and DataCite documentation, for scholarly metadata, persistent links, and research-output relationships.
+<references />
 
 [[Category:Science]]
 [[Category:Technology]]

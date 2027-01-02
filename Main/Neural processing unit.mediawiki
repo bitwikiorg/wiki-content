@@ -1,19 +1,95 @@
+{{Reading depth|base=Neural processing unit}}
+
 {{Knowledge object
  |title=Neural processing unit
  |entity_type=Technology
  |domain=Computer science, Electronics, Engineering
- |provenance=Sze et al. (2017), Arm Ethos-U integration documentation, Jouppi et al. TPU paper
+ |provenance=Sze et al. (2017); Chen et al. (2017); Jouppi et al. (2017); Arm Ethos-U documentation
 }}
-<noinclude>{{DISPLAYTITLE:Neural processing unit}}</noinclude>
+
+= Neural processing unit =
+
+== Overview ==
+A '''neural processing unit''' (NPU) is a hardware processor designed to accelerate selected forms of arithmetic used in artificial neural networks. The accelerator can be a component inside a larger chip or a separate device. It is not the neural-network model itself, nor a universal specification of the arithmetic, data formats or software that every such processor supports. The survey by Sze and colleagues in 2017 describes the computational demands of neural networks and the distinct roles of general-purpose and specialized hardware in meeting those demands.<ref name="sze">Vivienne Sze, Yu-Hsin Chen, Tien-Ju Yang and Joel S. Emer (2017), ''Efficient Processing of Deep Neural Networks: A Tutorial and Survey'', ''Proceedings of the IEEE'' 105(12), 2295–2329, DOI 10.1109/JPROC.2017.2761740. [https://arxiv.org/pdf/1703.09039 Author manuscript], section V and section V.B, figures 17, 21 and 22; sections VIII and IX.</ref>
+
+The distinction concerns what hardware does, not whether a system is intelligent. A model supplies a mathematical relationship between inputs and outputs. Hardware executes calculations representing that relationship, within the supported operations and numerical conventions. The application, the model and the processor are different parts of the overall computing system.
+
+== Arithmetic and data ==
+Many neural-network layers combine input values with numerical coefficients called weights. Multiplication followed by addition to an accumulated total is called a multiply–accumulate step (MAC). The same elementary operation is possible on different kinds of processor; its availability alone does not identify an NPU. Sze and colleagues describe these repeated operations in convolutional and fully connected layers and discuss different kinds of processing hardware.<ref name="sze" />
+
+Arithmetic requires access to values as well as logic that calculates with them. An accelerator has to obtain input values and coefficients and make its results available. The arithmetic units and the associated [[Computer memory|memory]] are therefore distinct considerations. A device with many arithmetic units does not necessarily operate at their theoretical capacity, because data must also be available to them. The survey discusses this distinction through its account of memory hierarchies and the cost of data access.<ref name="sze" />
+
+== Worked example: a classroom calculation ==
+Imagine a teacher writing three pairs of ordinary integers on the board, and asking students to multiply each pair and add the three products to an initial total of one. This is a fictional arithmetic exercise, not a real model, a processor design or a device benchmark. A useful part of its arithmetic is the form of a small weighted sum, which appears in elementary descriptions of neural-network layers.
+
+{{#mermaid:
+graph TD
+ A[Input pairs] --> B[Products]
+ B --> C[Sum with one]
+ C --> D[Result]
+}}
+
+'''Reading the diagram:''' The three pairs produce three products. Adding them to the initial value gives one result. The arrows describe the relationship between steps in a calculation, not the wiring, timing or dataflow of an actual processor.
+
+{{Neural processing unit arithmetic case|order=1|input=2|weight=4|product=8}}
+{{Neural processing unit arithmetic case|order=2|input=3|weight=1|product=3}}
+{{Neural processing unit arithmetic case|order=3|input=4|weight=2|product=8}}
+
+{{#cargo_query:
+ |tables=NeuralProcessingUnitArithmeticCases
+ |fields=InputValue=Input value,WeightValue=Coefficient,ProductValue=Product
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No arithmetic cases recorded.
+}}
+
+The products are eight, three and eight. Adding them to the starting value of one gives the same result as evaluating the arithmetic expression
+
+: <math>1+(2\times4)+(3\times1)+(4\times2)=20.</math>
+
+Counting one multiplication and one addition for each pair yields three multiplications and three additions in this direct description. An alternative convention counts the three combined multiply–accumulate steps instead of six separate arithmetic operations. Neither description provides a clock-cycle count, an execution-time measurement or an energy measurement. The result twenty also says nothing about whether a real model would interpret an input correctly.
+
+== Relationship to other processors ==
+The [[Central processing unit|central processing unit]] (CPU) performs a broad range of program and system-control tasks. A GPU provides widely parallel arithmetic originally associated with graphics and also used for numerical computation. An NPU has a narrower emphasis on the arithmetic associated with neural-network operations. These are architectural roles rather than mutually exclusive lists of capabilities; CPUs and GPUs can execute neural-network operations too, and specializations vary among individual implementations.
+
+Arm's documentation for its Ethos-U family illustrates a system in which an NPU is separate from the CPU that handles general application tasks. The division of supported calculations between processors in that example is implementation-specific; it does not define every NPU.<ref name="arm">Arm, [https://learn.arm.com/courses/executorch-on-arm/ethos-u-acceleration/introduction/what-is-an-arm-ethos-u-npu/ ''What is an Arm Ethos-U NPU?''], opening explanation of the separate CPU and NPU responsibilities.</ref>
+
+== Examples in research ==
+Chen and colleagues described Eyeriss in a 2017 journal paper. It is a specialized processor developed to address the arithmetic and data-movement costs of convolutional neural networks. The work concerns a particular research implementation and workload, not the performance of neural-processing hardware in general.<ref name="eyeriss">Yu-Hsin Chen, Tushar Krishna, Joel S. Emer and Vivienne Sze (2017), [https://eems.mit.edu/wp-content/uploads/2016/11/eyeriss_jssc_2017.pdf ''Eyeriss: An Energy-Efficient Reconfigurable Accelerator for Deep Convolutional Neural Networks''], ''IEEE Journal of Solid-State Circuits'' 52(1), 127–138, DOI 10.1109/JSSC.2016.2616357, accepted manuscript abstract and introduction.</ref>
+
+Jouppi and colleagues reported the Tensor Processing Unit (TPU) as a custom chip aimed at neural-network inference in a datacenter. Their 2017 paper evaluates that particular accelerator in a stated system and compares it with contemporaneous processors. TPU is the name of a particular family of accelerators, not a synonym for all NPUs.<ref name="jouppi">Norman P. Jouppi et al. (2017), [https://research.google/pubs/in-datacenter-performance-analysis-of-a-tensor-processing-unit/ ''In-Datacenter Performance Analysis of a Tensor Processing Unit''], International Symposium on Computer Architecture (ISCA), author publication abstract.</ref>
+
+== Measurement and limitations ==
+A count of arithmetic operations characterizes work in an explicitly defined calculation. A hardware specification can characterize supported operations or a nominal processing capacity. An application measurement describes what happened under particular conditions. These kinds of evidence are not interchangeable. Even hardware comparisons can become misleading if the numerical representations, counted operations, model accuracy criteria, or scope of the measurements differ. Sze and colleagues discuss the need to consider factors beyond the arithmetic count when evaluating processors.<ref name="sze" />
+
+A specialized processor does not make unsupported calculations supported or establish the accuracy, reliability, privacy or suitability of a model by itself. Conclusions about an application must also account for the model and the rest of the computing system. No real device is measured or ranked in the classroom example above.
+
+== Related knowledge objects ==
+Neural processing units belong to the broader study of computing hardware, memory and specialized arithmetic for artificial neural networks.
+
+* [[Related to::Machine learning]]
+* [[Related to::Computer architecture]]
+* [[Related to::Artificial intelligence]]
+* [[Related to::Semiconductor]]
+* [[Related to::Application-specific integrated circuit]]
+* [[Related to::Computer memory]]
+
+{{#knowledgegraph:nodes=Neural processing unit|properties=Related to|depth=1|width=100%|height=350px}}
+
+{{#ask:
+ [[Related to::Neural processing unit]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relations recorded.''
+}}
+
+== References ==
+<references />
+
 [[Category:Computer science]]
 [[Category:Electronics]]
 [[Category:Artificial intelligence]]
-[[Related to::Machine learning]]
-[[Related to::Computer architecture]]
-[[Related to::Artificial intelligence]]
-[[Related to::Semiconductor]]
-[[Related to::Application-specific integrated circuit]]
-[[Related to::Computer memory]]
-<onlyinclude>{{:Neural processing unit/Simple}}</onlyinclude>
-
-'''Choose reading depth:''' [[Neural processing unit/Simple|Simple]] · [[Neural processing unit/Technical|Technical]]

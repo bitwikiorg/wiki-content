@@ -1,36 +1,131 @@
-{{Source status|status=Wave 11 compiled article|note=Public concept compiled from the Wave 11 decentralized-systems context.}}
 {{Knowledge object
  |title=Oracle (blockchain)
  |entity_type=Concept
  |domain=Computer science, Technology
  |status=Established
- |provenance=V2 public corpus; Wave 11 compiled context
+ |provenance=NIST IR 8202 (2018); NIST IR 8301 (2021); NIST CSRC glossary
 }}
-{{Reading depth|base=Oracle (blockchain)|current=Core}}
-
+{{Reading depth|base=Oracle (blockchain)}}
 = Oracle (blockchain) =
 
 == Overview ==
-'''Oracle (blockchain)''' is a mechanism or service that supplies data or results from outside a blockchain's native state to smart contracts or other on-chain logic.
 
-Blockchains and smart contracts cannot independently observe arbitrary external facts. Oracles bridge that boundary by importing prices, events, sensor readings, randomness, computation results, or other data.
+An '''oracle''' in a blockchain context is a source or mechanism that supplies information from outside the blockchain's own information environment for use by an application. The NIST Computer Security Resource Center glossary defines the term in relation to external inputs to smart contracts.<ref name="nistglossary">NIST Computer Security Resource Center. [https://csrc.nist.gov/glossary/term/oracle “Oracle”]. Glossary definition and source attribution to NIST IR 8301.</ref> An oracle bridges an information boundary; it does not by definition establish that the information crossing the boundary is true.
 
-An oracle does not magically turn external data into truth. Its security depends on sources, aggregation, incentives, signatures, update rules, latency, governance, and the ability to detect or withstand manipulation and outages.
+A [[Blockchain|blockchain]] can maintain records according to its own rules, but a record of a statement about a physical event is not the event itself. A program may consume the statement and produce an outcome consistent with its rules while the external state described by the statement remains unknown.
 
-Some oracle systems are centralized; others aggregate multiple reporters, use cryptographic attestations, stake/slashing, trusted hardware, cross-validation, or optimistic dispute mechanisms.
+The term here concerns an informational relationship between an external source and an application. It is not the computational oracle of complexity theory, nor does its use imply a capacity to predict future events.
 
-== Boundaries ==
-* oracle ≠ truth source by definition
-* decentralized oracle ≠ assumption-free oracle
-* oracle data ≠ native blockchain state
+== External information and determinate execution ==
 
-== Related concepts ==
-[[Smart contract]], [[Attestation]], [[Verification]], [[Decentralized finance]], [[Price impact]], and [[Information]] provide the data-boundary context.
+In a blockchain system supporting smart contracts, participants executing a contract with the same relevant recorded inputs need consistent results. NIST IR 8202 distinguishes determinate contract execution from obtaining information about external circumstances; it describes oracles in connection with supplying that information.<ref name="nist8202execution">Yaga, Dylan; Mell, Peter; Roby, Nik; Scarfone, Karen (2018). [https://nvlpubs.nist.gov/nistpubs/ir/2018/NIST.IR.8202.pdf#page=43 ''Blockchain Technology Overview'']. NIST IR 8202, §6, printed p. 32. DOI: 10.6028/NIST.IR.8202.</ref>
+
+The distinction concerns two kinds of correctness. An application could display exactly the status contained in a recorded notice. This is consistency with the input, not evidence that the status corresponds to the external world. An application can also misinterpret a perfectly accurate report. Neither correct execution nor accurate external reporting alone establishes the other.
+
+NIST IR 8202 further distinguishes agreement on recorded information from the accuracy of reports about physical circumstances. Reports can contain incorrect information even when a system reliably preserves them.<ref name="nist8202external">Yaga, Dylan; Mell, Peter; Roby, Nik; Scarfone, Karen (2018). [https://nvlpubs.nist.gov/nistpubs/ir/2018/NIST.IR.8202.pdf#page=47 ''Blockchain Technology Overview'']. NIST IR 8202, §7.3, printed p. 36, opening paragraph.</ref> The scope is systems that consume such information; not all blockchains provide smart contract facilities, and not all applications depend on external observations.
+
+{| class="wikitable"
+! Object or relationship
+! Meaning
+! What it does not establish
+|-
+| External state || The condition about which a statement is made || That anyone observed or reported it correctly
+|-
+| Report || A statement attributed to a source || That the stated condition holds
+|-
+| Recorded input || The report information available to the application || That it is the latest report or a complete history
+|-
+| Application result || An outcome obtained using the application's rules and input || That the reported external event occurred
+|}
+
+A fictional museum might publish whether a reading room is available. A notice about the room, a copy of that notice in another system, and the actual room availability are distinguishable objects. Two copies of the notice need not represent two independent observations.
+
+== Worked example: a versioned reading-room notice ==
+
+Suppose a fictional museum visitor-information desk issues a notice RR-17 v1 at 09:00 describing its reading room as open. At 10:00 the same desk issues RR-17 v2, reporting the room closed. Both times and all statements are invented for illustration. No actual museum, blockchain record, system execution, or instrument measurement is involved.
+
+At 10:15 the application could have received a copy of either version. Its displayed status in this example is simply the reported status of the particular record available to it, not an independent observation of the room.
+
+{{#mermaid:
+graph TD
+ A[External room notice] --> B[Received report]
+ B --> C[Recorded input]
+ C --> D[Displayed notice]
+}}
+
+'''Reading the diagram:''' the arrows distinguish the external notice from the received report, the recorded input and the displayed notice. They describe information correspondence in the fictional example; they are not an implementation plan. The room's actual condition is not established by these links.
+
+The table distinguishes the original reports from two hypothetical records at 10:15. The two latter records describe alternative illustrative situations, not two simultaneous application states or additional independent reports.
+
+{{Oracle notice case|order=1|record=Desk notice v1|issue=09:00|status=Open|age=75 min}}
+{{Oracle notice case|order=2|record=Desk notice v2|issue=10:00|status=Closed|age=15 min}}
+{{Oracle notice case|order=3|record=Copy of v1|issue=09:00|status=Open|age=75 min}}
+{{Oracle notice case|order=4|record=Copy of v2|issue=10:00|status=Closed|age=15 min}}
+
+{{#cargo_query:
+ |tables=OracleNoticeCases
+ |fields=RecordText=Record,IssueText=Report issued,StatusText=Reported state,AgeText=Age at 10:15
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative notices recorded.
+}}
+
+The report age is the elapsed time from its stipulated issue time to 10:15. For v1 it is 75 minutes, and for v2 it is 15 minutes. If the application has only v1, displaying Open is faithful to that report, even though the desk has issued a later report stating Closed. If the application has v2, displaying Closed is faithful to that report. Neither display independently establishes the room's actual condition at 10:15.
+
+Receiving a copy of v1 at 10:15 does not make its issue time 10:15: the copy still describes the earlier notice. Likewise, the newer report is not necessarily more accurate. Its recency establishes only a temporal relation between stipulated reports. Even if both notices were accurate when issued, neither would establish that the room stayed in the reported state throughout the intervening time.
+
+This example illustrates why retaining historical reports and identifying the currently relevant report are different informational purposes. A history containing both statements is compatible with a change in the reported state; it does not make both statements current at once. The displayed values and report ages are not empirical evidence about a real facility.
+
+== Trust, provenance and timeliness ==
+
+NIST IR 8301 discusses external-data integration under §5.4 and separates contract execution from mechanisms for assessing external sources. Those mechanisms involve additional assumptions about the trustworthiness of information supplied beyond the blockchain itself.<ref name="nist8301external">Lesavre, Loïc; Varin, Priam; Yaga, Dylan (2021). [https://nvlpubs.nist.gov/nistpubs/ir/2021/NIST.IR.8301.pdf#page=52 ''Blockchain Networks: Token Design and Management Overview'']. NIST IR 8301, §5.4, printed p. 42, opening discussion and “Data Providers” paragraph. DOI: 10.6028/NIST.IR.8301.</ref> Establishing that a statement came from a particular source is distinct from establishing whether the source accurately describes the event.
+
+In the museum example, four questions have different answers and evidence:
+
+* '''Provenance:''' is the statement attributable to the visitor-information desk?
+* '''Content:''' does the statement concern the intended reading room and the intended meaning of availability?
+* '''Accuracy:''' did the report describe the relevant condition correctly?
+* '''Timeliness:''' does the report's stated time and version support interpreting it as relevant to the present question?
+
+A report could have well-established provenance and an obsolete status. A recent report could be wrong. A statement could accurately describe a different room and therefore be inappropriate for the application. These are conceptually distinct problems; the age calculation above is an illustrative reasoning aid, not an industry standard or a claim about any particular system's timestamp conventions.
+
+The trust assumptions are those necessary for a particular inference to be justified. For instance, the confidence warranted by a statement depends in part on what is known about its source and circumstances, not merely on how many stored copies exist. The origin, persistence, or reproducibility of a report alone cannot establish the factual claim it contains.
+
+== Relationship to other knowledge objects ==
+
+A [[Smart contract|smart contract]] represents rules for execution within a system; its external data may represent circumstances that the contract does not observe on its own. An [[Attestation|attestation]] is a statement about a subject or property whose evidential force depends on its scope. Attributing an attestation to a source does not necessarily demonstrate the claimed external condition.
+
+[[Verification|Verification]] is the broader concept of checking whether a specified claim or requirement is supported. It matters whether the claim being checked concerns the origin of a report, fidelity to a recorded input, or accuracy about a physical condition. A conclusion about one of these is not automatically a conclusion about the others.
+
+[[Information|Information]] provides the general context for distinguishing reported content from the physical or institutional circumstances that the content describes. An application that reproduces a report accurately has communicated information about the report. Interpreting that result as a fact about the world requires further evidence and appropriate assumptions.
+
+== Semantic relationships ==
+
+* [[Related to::Smart contract]]
+* [[Related to::Attestation]]
+* [[Related to::Verification]]
+* [[Related to::Information]]
+
+{{#knowledgegraph:nodes=Oracle (blockchain)|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+The table displays recorded semantic links toward this concept. It is not an exhaustive inventory of oracle applications. A related-concept link does not itself indicate causation, trustworthiness, equivalence or factual accuracy.
+
+{{#ask:
+ [[Related to::Oracle (blockchain)]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic links are yet recorded.''
+}}
 
 == References ==
-* NIST CSRC glossary, “Oracle”, sourced from NIST IR 8301.
-* NIST IR 8202, ''Blockchain Technology Overview'' (2018), data-oracle discussion.
-* Shayan Eskandari et al., “SoK: Oracles from the Ground Truth to Market Manipulation” (2021 preprint / subsequent research line).
+
+<references/>
 
 [[Category:Computer science]]
 [[Category:Technology]]

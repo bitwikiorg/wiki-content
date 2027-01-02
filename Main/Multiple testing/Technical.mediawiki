@@ -1,0 +1,19 @@
+{{Reading depth|base=Multiple testing}}
+
+For a fixed family of tests, let <math>V</math> be the number of true null hypotheses rejected. The '''familywise error rate''' is <math>\Pr(V\ge1)</math>. Control under every true-null subset is stronger than control only when all null hypotheses are true. Under 20 independent true nulls with exact per-test rejection probability 0.05, <math>\mathbb E[V]=1</math> and <math>\Pr(V\ge1)=1-0.95^{20}\approx0.642</math>. These are different quantities.
+
+== Holm on four tests ==
+Order four valid [[P-value|p-values]] as (0.010, 0.026, 0.031, 0.110). At family level 0.05, the first Holm cutoff is 0.05/4 = 0.0125 and the smallest p-value passes. The second cutoff is 0.05/3, which is below 0.026. The rule stops and rejects only the first null. Under the same numbers the [[False discovery rate/Technical|Benjamini–Hochberg comparison]] selects three. This does not make one result more accurate; the two rules target different error quantities and have different conditions.<ref>Sture Holm, [https://www.jstor.org/stable/4615733 ''A Simple Sequentially Rejective Multiple Test Procedure''], ''Scandinavian Journal of Statistics'' 6, 65–70 (1979).</ref>
+
+{{#mermaid:stateDiagram-v2
+ state "Four hypotheses remain" as A
+ state "Reject smallest p-value" as B
+ state "Stop before next rejection" as C
+ A --> B: 0.010 at most 0.0125
+ B --> C: 0.026 exceeds 0.05 divided by 3
+}}
+
+'''Reading the diagram:''' unlike a step-up procedure, Holm stops at the first failed comparison. Its familywise guarantee does not require independence of the tests, but the individual p-values must be valid for their stated tests. Multiplicity correction does not repair a biased sample, a failure to define the family, or unreported data-dependent testing.
+
+== References ==
+<references />

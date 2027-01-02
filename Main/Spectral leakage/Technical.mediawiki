@@ -1,0 +1,29 @@
+{{Reading depth|base=Spectral leakage|current=Technical}}
+
+= Spectral leakage =
+
+== Shifted window response ==
+For a complex tone <math>x_n=Ae^{2\pi i f_0 n/f_s}</math>, the transform of the finite weighted record at frequency <math>f</math> is <math>A W(f-f_0)</math>, where <math>W</math> is the transform of the window. The spread in this model comes from the window, not from additional frequencies in the original tone. A rectangular window gives a finite geometric sum whose squared magnitude has sidelobes. It can still have zero leakage ''on the unpadded DFT grid'' for a bin-centered tone: the other grid points happen to fall on zeros of the response.<ref name="harris">[https://doi.org/10.1109/PROC.1978.10837 Fredric J. Harris, “On the Use of Windows for Harmonic Analysis with the Discrete Fourier Transform”, sections II–III and Fig. 10 (1978)]</ref>
+
+== Eight-sample example ==
+Take a unit-amplitude complex tone, no taper beyond taking eight samples, and <math>f_s=8\,\mathrm{Hz}</math>. The unpadded bin spacing is 1 Hz. At 2 Hz, all the DFT-bin mean square is in bin 2. At 2.5 Hz the tone is equally far from bins 2 and 3. Each bin's fraction of the total mean square is
+:<math>\frac{|X[k]|^2}{8^2}
+=\frac{1}{64\sin^2(\pi/16)}
+\approx 0.41053,\qquad k=2,3.</math>
+The two bins together contain about 82.11%, leaving about 17.89% in the other six bins. The source signal still consists of one tone. The division by <math>8^2</math> gives bin contributions here, not a per-hertz density. To compare physical units in general, use [[Power spectral density/Technical|the periodogram normalization]] and multiply by bin width to recover a bin contribution.<ref name="harris"/><ref name="scipy">[https://docs.scipy.org/doc/scipy-1.16.1/tutorial/signal.html#spectral-analysis SciPy User Guide, Spectral Analysis: windowed DFT and normalizations]</ref>
+
+{{#mermaid:
+sequenceDiagram
+ participant T as Same 2.5 Hz tone
+ participant R as Eight recorded samples
+ participant D as DFT display
+ T->>R: Observe at 8 samples per second
+ R->>D: Eight transform points put tone between bins
+ R->>D: Sixteen transform points include tone frequency
+ Note right of D: The recorded duration and response width stay fixed
+}}
+
+Zero-pad these eight samples to sixteen before transforming and the chart spacing falls to 0.5 Hz. Now there is a bin at 2.5 Hz, but the other sampled values of the shifted window response have not vanished. The finite observation still sets the response width. A longer real observation or a different window changes that response. A taper that suppresses distant sidelobes can widen the main lobe, so the best choice depends on whether you need to resolve close tones or find a weak line farther from a strong one.<ref name="harris"/><ref name="scipy"/>
+
+== References ==
+<references />

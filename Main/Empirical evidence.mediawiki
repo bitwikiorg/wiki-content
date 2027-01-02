@@ -50,6 +50,34 @@ A measurement result can include:
 
 Instrument output becomes empirical evidence only after the relation between the instrument, the target, and the result is understood.
 
+=== Classroom example: repeatability is not a calibration check ===
+Suppose a class measures a strip with a length gauge. The readings are 100.3, 100.4 and 100.5 mm. They are close together, but that does not establish that the strip is longer than 100 mm. Using the same gauge and setup, the class reads a reference with an assigned length of 100.0 mm as 100.2, 100.3 and 100.4 mm. The reference readings average 100.3 mm, suggesting that the gauge reads high near the length being tested. These readings are invented.
+
+{{#mermaid:graph TD;
+ A["Repeat the strip reading"] --> B["Strip mean: 100.4 mm"];
+ C["Check a 100.0 mm reference"] --> D["Reference mean: 100.3 mm"];
+ B --> E["If the offset is shared, estimate: 100.1 mm"];
+ D --> E;
+ E --> F["Assess uncertainty before claiming a difference"];
+}}
+''The strip readings and reference check supply different information. The corrected estimate relies on the offset carrying over to the strip.''
+
+If the indication difference is an additive offset shared by the strip and reference measurements, subtracting 0.3 mm from the strip mean gives an estimate of 100.1 mm. This inference depends on the reference value, the gauge resolution and whether the correction carries over to the strip. The 0.2 mm spread in each set is just its observed range, not a confidence interval or a combined uncertainty. Repeating with the same gauge does not remove a shared offset. The corrected estimate alone does not establish that the strip differs from 100.0 mm.<ref name="nist-correction">Barry N. Taylor and Chris E. Kuyatt (1994), [https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-5-combined-standard-uncertainty ''Guidelines for Evaluating and Expressing the Uncertainty of NIST Measurement Results''], NIST Technical Note 1297, §5.2.</ref>
+
+{{Empirical evidence gauge reading|object=Reference|order=1|trial=1|reading=100.2}}
+{{Empirical evidence gauge reading|object=Reference|order=1|trial=2|reading=100.3}}
+{{Empirical evidence gauge reading|object=Reference|order=1|trial=3|reading=100.4}}
+{{Empirical evidence gauge reading|object=Strip|order=2|trial=1|reading=100.3}}
+{{Empirical evidence gauge reading|object=Strip|order=2|trial=2|reading=100.4}}
+{{Empirical evidence gauge reading|object=Strip|order=2|trial=3|reading=100.5}}
+{{#cargo_query:tables=Empirical_Evidence_Gauge_Readings
+|fields=SampleLabel=Measured object,TrialNumber=Reading number,IndicationMm=Gauge indication (mm)
+|where=_pageName='Empirical evidence'
+|order by=SampleOrder ASC,TrialNumber ASC
+|limit=6
+|format=table
+}}
+
 == Data and empirical evidence ==
 A dataset is a recorded collection of values, observations, events, or representations.
 
@@ -114,6 +142,11 @@ Different methods did not make every input independent or remove disagreements. 
 
 == Epistemic notes ==
 "Empirical" does not mean "certain" or "uninterpreted." Empirical evidence is evidence rooted in worldly observation/interaction, but its epistemic strength depends on method, relevance, measurement, and inference.
+
+== Knowledge graph ==
+[[Related to::Evidence|Evidence]] is the broader category. [[Related to::Measurement|Measurement]] supplies the observations in the gauge example, while [[Related to::Uncertainty|uncertainty]] limits what can be claimed from them.
+
+{{#knowledgegraph:nodes=Empirical evidence|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
 <references />

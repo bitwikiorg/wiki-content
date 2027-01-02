@@ -1,32 +1,164 @@
-A '''permutation test''' compares an observed test statistic with the distribution obtained by rearranging data or labels under a specified [[Hypothesis|null hypothesis]]. The allowed rearrangements must be justified by the assignment design or the probability model. A large difference between groups is assessed relative to those rearrangements, not relative to every possible way of generating new observations.<ref name="pitman">E. J. G. Pitman, [https://academic.oup.com/jrsssb/article/4/1/119/7026447 ''Significance Tests Which May be Applied to Samples from Any Populations''], ''Supplement to the Journal of the Royal Statistical Society'' 4, 119–130 (1937), doi:10.2307/2984124.</ref>
+{{Knowledge object
+ |title=Permutation test
+ |entity_type=Concept
+ |domain=Mathematics, Science
+ |status=Established
+ |provenance=Pitman (1937); Chung and Romano (2013); Phipson and Smyth (2010); exact permutation reference calculations
+}}
+
+= Permutation test =
+
+== Overview ==
+
+A '''permutation test''' is a statistical test that compares an observed test statistic with a reference distribution obtained from rearrangements of data, labels or other specified components of a dataset. The rearrangements must be justified by a null model or an assignment design. The question is whether the measured result is unusual among the reference configurations, not whether it is unusual under every conceivable way of generating observations.
+
+Many such tests preserve the observed values while reassigning their group labels. The same statistic is calculated for each permitted allocation. The proportion of reference statistics at least as extreme as the observed value, under an appropriate reference weighting, gives the p-value. In other designs, rearrangements may be limited to exchanges within matched pairs or blocks.
+
+The distribution used for testing is therefore conditional on the specific reference construction. In an exact calculation, the permitted configurations and their probabilities determine the reference distribution, without requiring a particular large-sample normal approximation. Exactness is a property relative to the stipulated null and design; it is not a guarantee about the validity of the null assumptions in an application. The history of permutation testing includes E. J. G. Pitman's 1937 paper on significance tests for samples from general populations.<ref name="permpitman">E. J. G. Pitman (1937). [https://academic.oup.com/jrsssb/article/4/1/119/7026447 “Significance Tests Which May be Applied to Samples from Any Populations,” ''Supplement to the Journal of the Royal Statistical Society'' 4(1), 119–130], publisher bibliographic record. DOI: 10.2307/2984124.</ref>
+
+== Simple explanation ==
+
+Suppose a teacher has four numbered cards, 1, 2, 4 and 5. Two go into box A and two into box B. The observed arrangement puts 1 and 2 in A and 4 and 5 in B, making the difference between the group averages three units in magnitude.
+
+Imagine the cards could have been assigned to the labeled boxes in any of the six ways that preserve two cards in each box, with all six allocations equally likely. Some allocations produce the same difference in averages, while others produce smaller differences. The permutation calculation asks how often the reference allocations produce a difference at least as great as the observed one. For this example the answer is two of six.
+
+If the teacher instead had a rule requiring particular pairs of cards to remain in opposite boxes, not all six assignments would be possible. The permitted arrangements would change, and the appropriate calculation would use that different reference. Randomly mixing labels in a way that ignores the original rule would answer a different statistical question.
+
+The proportion of unusually large differences is not the chance that the assignment rule was fair. It is a quantity computed assuming the stipulated reference rule and comparing the observed statistic with the results it would permit.
+
+== Technical explanation: transformations and the reference distribution ==
+
+Let ''x'' denote the observed data, including labels or other relevant information. Let ''T(x)'' be a test statistic whose larger values are declared more extreme, and let ''G'' be a finite collection of permitted transformations. In a setting where these transformations constitute an appropriate group and a uniformly weighted null distribution is invariant under them, the exhaustive permutation p-value is
+
+:<math>p(x)=\frac{\#\{g\in G:T(gx)\geq T(x)\}}{|G|}.</math>
+
+Here ''gx'' is the data configuration obtained by applying transformation ''g'' to ''x''. The statistic uses the same definition for every transformed configuration. Ties at the observed statistic are included in the numerator. The identity transformation, which leaves the observed configuration unchanged, is part of the reference group. The inclusive tail probability under the stated null invariance is valid in the sense that the probability of reporting a p-value below or equal to any threshold is no greater than that threshold. It need not be uniformly distributed, particularly when possible statistic values are discrete or tied.<ref name="permhemerik">Jesse Hemerik and Jelle Goeman (2018). [https://link.springer.com/article/10.1007/s11749-017-0571-1 “Exact testing with random permutations,” ''TEST'' 27, 811–825], §2.2, §3.3 Theorem 2 and §3.4. DOI: 10.1007/s11749-017-0571-1.</ref>
+
+Distinct transformations can yield the same data configuration, for example when observations share a value or when relabeling individual units leaves their group membership unchanged. Transformations must be counted with their appropriate multiplicities or the equivalent weighted distribution over distinct configurations. The six-allocation example below has equal allocation probabilities; it is not necessary to artificially multiply the count by within-group ordering when every allocation has the same multiplicity.
+
+When the reference calculation derives from an experimental randomization rather than a uniform transformation distribution, assignments may instead have specified unequal probabilities. Then the p-value is the sum of their reference probabilities for qualifying assignments, not necessarily the fraction of distinct assignments. Uniform counting is a special case of this more general reference-probability calculation.
+
+The connection with a [[Probability distribution|probability distribution]] is therefore more precise than the informal idea of shuffling observations: the relevant distribution is that of the chosen statistic induced by the transformations and their stipulated probabilities. A procedure must justify that distribution before interpreting its tail probabilities.
 
 == Exchangeability and assignment ==
-In a two-sample test with independent observations, the null that both samples come from the same distribution makes the pooled observations exchangeable under reassignment of group labels with fixed group sizes. In a randomized experiment, a sharp null of no effect on any unit can instead justify computing a reference distribution over assignments allowed by the original randomization. If the design is paired or blocked, free rearrangement across all observations may be invalid: use the transformations justified by the design or model.<ref name="pitman" /><ref name="chung">EunYi Chung and Joseph P. Romano, [https://arxiv.org/abs/1304.5939 ''Exact and asymptotically robust permutation tests''], ''Annals of Statistics'' 41, 484–507 (2013), doi:10.1214/13-AOS1090.</ref>
 
-Equality of population means alone does not make observations exchangeable when the distributions differ. For that weaker null, the ordinary unstudentized difference of means with unrestricted label permutation does not generally give an exact test. A suitable studentized procedure can have different guarantees that depend on further conditions.<ref name="chung" />
+In two independent samples, the null hypothesis that observations in both samples come from the same distribution, with independence within and across samples, can make the pooled observations exchangeable under relabelings of their sample membership with fixed sample sizes. Reference assignments that interchange labels can then be given equal weight. The calculation does not require the observed sample means to be equal; it assesses how the observed statistic compares with the reference distribution under the null.
 
-== Worked example: all six allocations ==
-Take observed groups ''A'' = {1, 2} and ''B'' = {4, 5}. Assume that under the null the six allocations obtained by choosing two of the four values for labeled group ''A'' are equally probable. Use the absolute difference of the group means as the test statistic. The observed statistic is |1.5 − 4.5| = 3.
+An important distinction is between equality of distributions and equality of means. Two distributions can have identical means while differing in variance, shape or other properties. Equality of their means alone does not imply exchangeability of all pooled observations. Pooling and unrestricted relabeling can consequently fail to produce a valid exact reference for a test of the weaker equal-means null. A suitable studentized statistic under further assumptions can provide asymptotic guarantees under some weaker nulls; such guarantees are distinct from finite-sample exactness. For example, differences between the variances of independent groups can affect the limiting distribution of the unstudentized sample-mean statistic relative to the permutation distribution. Under specific conditions including positive finite variances, increasing group sizes with a limiting nonzero proportion for each group and the theorem's consistency conditions, an appropriately studentized statistic can have asymptotic validity for equality of means. Chung and Romano (2013) address this distinction between identical distributions and equality of parameters in permutation testing.<ref name="permchung">EunYi Chung and Joseph P. Romano (2013). [https://arxiv.org/pdf/1304.5939 “Exact and asymptotically robust permutation tests,” ''The Annals of Statistics'' 41(2), 484–507], §2, Theorem 2.1, Remark 2.1, Example 2.1 and Theorem 2.2. DOI: 10.1214/13-AOS1090.</ref>
+
+A second justification comes from a randomized assignment design. A sharp null that the assigned condition has no effect on any individual unit can make each unit's outcome known under each permitted alternative assignment: its outcome is unchanged. Applying the statistic across the assignments then refers to the original randomization probabilities. A null hypothesis that only the average effect is zero need not determine every unit's outcome under every allocation. Thus an exact reference justified by the sharp null cannot automatically be transferred to that weaker null.<ref name="permimbens">Guido W. Imbens and Donald B. Rubin (2015). [https://www.cambridge.org/core/books/abs/causal-inference-for-statistics-social-and-biomedical-sciences/fishers-exact-pvalues-for-completely-randomized-experiments/23AF990D2EF9C90D0A424D555FACE578 ''Causal Inference for Statistics, Social, and Biomedical Sciences'', chapter 5, “Fisher's Exact P-Values for Completely Randomized Experiments”], Cambridge University Press, official chapter summary.</ref>
+
+Paired, blocked or otherwise constrained allocations require additional attention. If a fictional design forms two pairs of cards with one member of each pair assigned to A and the other to B, there are four equally likely allocations when each pair independently determines its A member with probability one-half. The unrestricted six-allocation reference includes possibilities that put both members of one pair together and is inappropriate for that design. Rosenbaum discusses the independent one-of-two assignment model within pairs as a reference randomization setup.<ref name="permrosenbaum">Paul R. Rosenbaum (2010). [https://faculty.wharton.upenn.edu/wp-content/uploads/2012/04/Design.pdf “Design sensitivity and efficiency in observational studies,” ''Journal of the American Statistical Association''], author manuscript, §2.2.</ref> Similar reasoning applies to other restrictions: configurations are justified by the actual assignment or null model, not simply by the ability to enumerate them.
+
+== Worked example: six equally probable allocations ==
+
+The four fixed values are 1, 2, 4 and 5, representing fictional catalogue records with numerical scores. Two are allocated to labeled group A and the remaining two are allocated to labeled group B. Assume the six choices of two distinct records for A are equally probable under the stipulated null reference. The actual allocation is A = {1, 2}, B = {4, 5}. Define the signed statistic as the mean of A minus the mean of B, and predeclare its absolute value as the statistic for a two-sided test.
+
+The observed signed difference is 1.5 − 4.5 = −3. The magnitude is 3. The six allowable allocations have signed differences −3, −1, 0, 0, +1 and +3 respectively. Their absolute differences are 3, 1, 0, 0, 1 and 3. They can be computed directly by averaging the two values in each group.
+
+{{#mermaid:
+graph TD
+ A[Null rule] --> B[6 assignments]
+ B --> C[6 statistics]
+ C --> D[Tail: 2/6]
+}}
+
+'''Reading the diagram:''' the arrows describe the calculation after the allowable reference assignments and statistic have been defined. The six allowed assignments each produce a statistic. Two of those statistics meet the observed extremeness criterion, so their combined reference probability is two sixths. The diagram shows the order of the reference calculation, not a causal process generating the four values.
+
+The following table records every allowable allocation. The signed difference is A minus B; the absolute difference is the statistic for the stipulated two-sided test. A row qualifies for the tail if its absolute difference is at least three. Each row has reference probability 1/6. These are exact calculations for a fictional dataset rather than measurements from an empirical study.
+
+{{Permutation test allocation case|order=1|a=1, 2|b=4, 5|signed=-3|absolute=3|tail=Yes}}
+{{Permutation test allocation case|order=2|a=1, 4|b=2, 5|signed=-1|absolute=1|tail=No}}
+{{Permutation test allocation case|order=3|a=1, 5|b=2, 4|signed=0|absolute=0|tail=No}}
+{{Permutation test allocation case|order=4|a=2, 4|b=1, 5|signed=0|absolute=0|tail=No}}
+{{Permutation test allocation case|order=5|a=2, 5|b=1, 4|signed=1|absolute=1|tail=No}}
+{{Permutation test allocation case|order=6|a=4, 5|b=1, 2|signed=3|absolute=3|tail=Yes}}
+
+{{#cargo_query:
+ |tables=PermutationTestAllocationCases
+ |fields=GroupA=A values,GroupB=B values,SignedDiff=Signed difference,AbsoluteDiff=Absolute difference,TailText=In tail
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative allocations recorded.
+}}
+
+The observed allocation itself produces magnitude three. Exchanging the groups entirely produces signed difference +3 and the same magnitude. Those two allocations comprise the tail, giving p = 2/6 = 1/3. The four remaining allocations have smaller magnitude. If ties at three were excluded instead of counted, the numerator would incorrectly be zero for the stipulated inclusive reference rule.
+
+A different, predeclared lower-tail test using the signed statistic would count signed differences no greater than −3 and give p = 1/6. The observed data are unchanged, but the reference question differs. Choosing that directional test after looking at the observed sign would not in general give the advertised calibration of a procedure that specified the direction in advance.
+
+The magnitude of the observed difference, three score units, is a separate statistic from its reference probability. The p-value of one third is neither an estimate that the difference is one third of a score unit nor a probability that the null hypothesis is true. The [[P-value|p-value]] is a tail probability under the reference assumptions.
+
+== Exhaustive and randomly sampled transformations ==
+
+In a finite exhaustive calculation, every permissible transformation or allocation is accounted for in the reference distribution. For the six equally likely allocations, the exact answer is two divided by six. There is no Monte Carlo correction to add after enumerating the complete set.
+
+When a reference set is large, it may instead be sampled. In one convention, take ''B'' independent uniform draws with replacement from an appropriate finite transformation group, and include the observed arrangement separately. Let ''b'' count how many of the sampled statistics meet or exceed the observed statistic. Under the conditions that make the original randomization comparison and the sampled reference valid, the rank-based Monte Carlo p-value is
+
+:<math>\frac{b+1}{B+1}.</math>
+
+The numerator includes the observed reference statistic, and the denominator counts it along with the ''B'' generated statistics. If the random draws include the original arrangement, those draws are retained with their ordinary sampling multiplicity; the separately included observation accounts for the additional one. Other sampling schemes require their own justification. This rank-based p-value is valid under the specified group-invariance null and sampling conditions; it is not necessarily uniformly distributed and need not equal the full-enumeration result.<ref name="permhemerik"/>
+
+For example, if nine random transformations are generated and two sampled statistics meet the tail rule, this Monte Carlo convention gives 3/10 = 0.30. If no sampled statistics qualify, it gives 1/10 rather than zero. These figures describe hypothetical samples of the reference distribution; they do not replace the exact 1/3 obtained by exhausting the stipulated six allocations.
+
+Phipson and Smyth (2010) discuss the difference between reference p-values based on random permutations and ordinary estimates of tail proportions, including the possibility of an erroneous reported zero.<ref name="permphipson">Belinda Phipson and Gordon K. Smyth (2010). [https://gksmyth.github.io/pubs/PermPValuesPreprint.pdf “Permutation P-values should never be zero: calculating exact P-values when permutations are randomly drawn,” ''Statistical Applications in Genetics and Molecular Biology'' 9, article 39], author corrected manuscript, §§4–6, particularly §6.1. DOI: 10.2202/1544-6115.1585.</ref> The plus-one convention belongs to the specified random-sampling procedure; it is not a general correction to every permutation or simulation result.
+
+Even when the reference group and statistical validity are established, finite random draws can produce different numerical results. The number of draws and the sampling convention therefore affect numerical precision and the smallest p-value the procedure can report. Exact enumeration has no such sampling variation from selecting transformations, though the original data and the applicability of the reference model remain uncertain.
+
+== Relationship to other resampling procedures ==
+
+Permutation tests and the ordinary nonparametric [[Bootstrap (statistics)|bootstrap]] both construct reference quantities from the observed data but serve different purposes. A permutation test rearranges components under a justified null reference. The standard nonparametric bootstrap draws observations with replacement from an empirical distribution to approximate the sampling behavior of a statistic under an estimation procedure.
 
 {| class="wikitable"
-! Values allocated to A !! 1, 2 !! 1, 4 !! 1, 5 !! 2, 4 !! 2, 5 !! 4, 5
+! Procedure
+! Illustrative reference construction
+! Principal goal
 |-
-! Difference of means, A minus B
-| −3 || −1 || 0 || 0 || +1 || +3
+| Exact permutation test || All allowable label allocations with reference probabilities || Null-reference comparison
+|-
+| Monte Carlo permutation test || Sampled transformations with a defined rank or tail convention || Approximate or randomized null-reference procedure
+|-
+| Nonparametric bootstrap || Resample observations with replacement from the empirical distribution || Sampling variability of a statistic or estimator
 |}
 
-Two of six allocations give an absolute difference at least as large as 3, so the exact two-sided p-value for this statistic and design is 2/6 = 1/3. Count ties at the observed extremeness, including the observed allocation. This p-value measures tail probability under the stated null and allocation rule; it is not the [[Probability|probability]] that the null is true.<ref name="pitman" />
+Both methods require assumptions. Drawing from observed values does not automatically reproduce the dependence structure or the process generating new observations. Resampling individual entries from dependent or clustered data, for instance, may alter important features of the relevant sampling process. The appropriate reference should reflect the design and question of the analysis.
 
-== Randomly drawn permutations ==
-Exhaustive enumeration is not always feasible. For a Monte Carlo test with ''B'' independent uniform draws from the allowed transformations and the observed arrangement included separately, one valid convention under the corresponding exchangeability condition is (''b'' + 1)/(''B'' + 1), where ''b'' counts sampled statistics at least as extreme as the observed one. Reporting ''b''/''B'' alone can give a misleading zero. The Monte Carlo convention is not an extra correction applied to the exact six allocations above.<ref name="phipson">Belinda Phipson and Gordon K. Smyth, [https://pubmed.ncbi.nlm.nih.gov/21044043/ ''Permutation P-values should never be zero: calculating exact P-values when permutations are randomly drawn''], ''Statistical Applications in Genetics and Molecular Biology'' 9, article 39 (2010), doi:10.2202/1544-6115.1585.</ref>
+== Interpretation and reporting ==
 
-The ordinary nonparametric [[Bootstrap (statistics)|bootstrap]] instead resamples observations with replacement to estimate sampling variability. State the null, permitted reallocations, test statistic, tail rule, and whether enumeration or simulation was used when reporting a permutation result.
+The numerical p-value depends on the [[Hypothesis|hypothesis]], allowable transformations or allocations, statistic, extremeness rule and reference probabilities chosen. It also depends on whether the distribution was enumerated exactly or evaluated by a stated sampling procedure. A report must distinguish which of these aspects were specified before seeing the results and which decisions arose during analysis.
 
-== See also ==
-* [[Scientific method]]
-* [[Reproducibility]]
+A small reference-tail probability can indicate a discrepancy between the observed statistic and the null assumptions, but it does not identify which assumptions or scientific explanations account for the discrepancy. When the intended null is equality of a parameter, an exact test justified by equality of full distributions may address a stronger null than intended. Interpreting the result in terms of that parameter alone requires additional analysis rather than just repeating the procedure's label.
+
+The [[Evidence|evidence]] supporting a permutation result includes records of the observed data, assignment or sampling design, statistic, reference transformations, tail rule and calculation details. Retaining the random sampling convention and relevant computational state when simulation is used helps [[Reproducibility|reproducibility]] of the reported calculation. It does not, by itself, establish generalizability to a different collection of observations.
+
+Permutation tests are particularly useful when a well-defined null or design specifies which transformations preserve the appropriate reference distribution. Their interpretation depends not simply on how many possible shuffles exist, but on why those rearrangements represent the statistical comparison being made.
+
+== Semantic relationships ==
+
+* [[Related to::Bootstrap (statistics)]]
+* [[Related to::Hypothesis]]
+* [[Related to::P-value]]
+* [[Related to::Probability distribution]]
+* [[Related to::Reproducibility]]
+
+{{#knowledgegraph:nodes=Permutation test|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+The table records relationships asserted elsewhere in the knowledge base. These links do not establish equivalence among the different procedures or guarantee that all relevant topics have been recorded.
+
+{{#ask:
+ [[Related to::Permutation test]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
+
 <references />
 
 [[Category:Mathematics]]

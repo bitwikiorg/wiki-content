@@ -1,0 +1,2 @@
+# Randomized block design: Technical
+The earlier Wikibooks and Wikipedia comparison stays intact. Two new equivalences (StatWiki and MathWorld) point to an actual coverage gap: the existing example only handles complete blocks. The examples now contrast pair balance with equal marginal replication, using Yates's historical paper as the source for the design family. No claims about outcomes are made. The two new comparator bibliographies were inventoried; original verification of remaining candidates and full review are pending.

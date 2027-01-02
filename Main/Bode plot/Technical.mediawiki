@@ -1,0 +1,29 @@
+{{Reading depth|base=Bode plot}}
+
+== Check a corner without relying on the straight-line approximation ==
+Let a first-order model have response <math>H(i\omega)=1/(1+i\omega\tau)</math>. Write <math>r=\omega\tau</math>, with <math>\omega</math> in radians per second and <math>\tau</math> in seconds. Then <math>20\log_{10}|H|=-10\log_{10}(1+r^2)</math>, and the phase is <math>-\arctan r</math>. Well above the corner, the magnitude trace approaches a slope of −20 dB per decade; the straight-line approximation meets the low-frequency line at 0 dB, but the actual corner value is about −3.010 dB.<ref name="am">Karl J. Åström and Richard M. Murray, [https://www.cds.caltech.edu/~murray/books/AM08/pdf/am08-xferfcns_28Sep12.pdf ''Feedback Systems''], ch. 8, The Bode Plot.</ref>
+
+{| class="wikitable"
+! Frequency relative to corner !! Magnitude in dB !! Phase in degrees
+|-
+| 0.1 || −0.043 || −5.71
+|-
+| 1 || −3.010 || −45.00
+|-
+| 10 || −20.043 || −84.29
+|}
+
+{{#mermaid:graph LR;
+ A[Pick 0.1, 1 and 10 times the corner] --> B[Even spacing on log frequency axis];
+ A --> C[Compute separate magnitude and phase values];
+ B --> D[Align two panels];
+ C --> D;
+}}
+
+'''Reading the diagram:''' frequency positions are equal in log space; the data in the table give the associated vertical coordinates. Do not substitute the asymptote for the exact value near the corner.
+
+== Equal magnitude does not imply equal phase ==
+Multiplying <math>H(i\omega)</math> by <math>e^{-i\omega T}</math> preserves every magnitude but changes the unwrapped phase. Compare phase traces with the same sign convention and explicit wrapping choices. This also prevents one from silently converting a measured flat gain into a claim of no delay.<ref name="am" /><ref>Hendrik W. Bode (1940), [https://doi.org/10.1002/j.1538-7305.1940.tb00839.x ''Relations Between Attenuation and Phase in Feedback Amplifier Design''], ''Bell System Technical Journal'' 19:421–454.</ref>
+
+== References ==
+<references />

@@ -5,14 +5,89 @@
  |status=Established
  |provenance=MIT 6.031 Software Construction, Abstract Data Types and Abstraction Functions & Rep Invariants
 }}
+{{Reading depth|base=Abstract data type|current=Core}}
 
 = Abstract data type =
 
-{{:Abstract data type/Simple}}
+== Overview ==
+'''Abstract data type''' (ADT) denotes a collection of possible data values together with precisely described operations, considered independently of a particular computational representation. The term is concerned with what the values and operations mean, rather than how those values are stored or processed. In the NIST Dictionary of Algorithms and Data Structures, the definition specifies this separation explicitly.<ref name="NISTADT">Black, P. E. (2005). Abstract data type. Dictionary of Algorithms and Data Structures, NIST. [https://xlinux.nist.gov/dads/HTML/abstractDataType.html Definition and conceptual note].</ref>
 
-''Reader localizations:'' [[Abstract data type/Simple|Simple]] · [[Abstract data type/Technical|Technical]]
+Data abstraction developed in computer science during the early 1970s. Barbara Liskov's 1992 historical account describes the concept as emerging from work on programming methodology. It records her collaboration with Stephen Zilles, an early 1973 paper and the subsequent 1974 conference publication ''Programming with Abstract Data Types''. Her account distinguishes abstract objects and their operations from an encapsulated internal representation. This is an attributed history, not a claim that the concept had a single inventor or origin.<ref name="Liskov1992">Liskov, B. (April 1992). A History of CLU. MIT Laboratory for Computer Science, MIT-LCS-TR-561. [https://publications.csail.mit.edu/lcs/pubs/pdf/MIT-LCS-TR-561.pdf#page=2 Introduction, §2 and bibliographic identities].</ref>
 
+== Specification and observable behavior ==
+The specification of an ADT describes the possible values and the meaning of its operations. The operations and their specifications collectively characterize the abstract type. A mere label or list of operation names is not equivalent to a specification of what the operations mean. MIT's 6.031 course describes operations as the abstraction available to users of the type, distinct from the representation associated with a particular realization.<ref name="MITADT">MIT 6.031 Software Construction, Spring 2022, Reading 10: Abstract Data Types. [https://web.mit.edu/6.031/www/sp22/classes/10-abstract-data-types/ User-defined types; abstract types and representation independence].</ref>
+
+An abstract state is information about a value at the level of that abstraction. The notion of observable behavior concerns what the specified operations can reveal about values or their changes. It does not mean that every aspect of the internal computational state is necessarily observable. In Liskov's historical account, access to abstract objects is mediated by operations that describe observations or changes, while their storage representation remains distinct.<ref name="Liskov1992"/>
+
+== Abstract data type versus data structure ==
+A data structure is a way of organizing information. Terminology can overlap, because a name may denote an abstract type in one discussion and a particular organization of data in another. NIST treats data structure and abstract data type as related but separately defined terms.<ref name="NISTStructure">Black, P. E. (2024). Data structure. Dictionary of Algorithms and Data Structures, NIST. [https://xlinux.nist.gov/dads/HTML/dataStructure.html Definition].</ref>
+
+The ADT level describes values and specified behavior; the representation level describes the form in which those values are realized. A particular data structure can serve as a representation of an ADT, but the abstract description need not determine a unique data structure. Conversely, naming a data structure does not establish the abstract behavior or conformance of a particular realization.<ref name="MITADT"/>
+
+== Abstract and representation values ==
+The abstract value space and the representation value space are different mathematical descriptions. The former concerns values of the type as seen at the abstract level; the latter concerns the concrete values associated with a particular representation. Different concrete values can denote the same abstract value without being identical as concrete records.<ref name="MITRep">MIT 6.031 Software Construction, Spring 2021, Reading 11: Abstraction Functions & Rep Invariants. [https://web.mit.edu/6.031/www/sp21/classes/11-abstraction-functions-rep-invariants/ Rep invariant and abstraction function].</ref>
+
+An abstraction function is a mathematical description of the correspondence from admissible representation values to abstract values. A representation invariant expresses the condition defining which representation values are considered well-formed. These concepts differ: the invariant concerns admissibility, while the abstraction function concerns meaning. A well-formed representation alone is not a specification of the behavior of every operation.<ref name="MITRep"/>
+
+== Representation independence and limits ==
+Representation independence means that use of the abstract type is not defined in terms of a particular internal form. Different representations can realize the same specified behavior; the fact that they are different internally does not itself establish an abstract difference. Nor does a shared type name alone establish equivalent observable behavior. Equivalence here is relative to the relevant specifications, not necessarily equality of runtime, storage or other properties outside their scope.<ref name="MITADT"/>
+
+Immutability and mutability concern whether the abstract value associated with an object can change, as reflected in the behavior of its operations. They do not merely classify the underlying representation. A difference in representation therefore need not imply a difference in abstract state or a change to the stated type.<ref name="MITADT"/>
+
+== Specification approaches ==
+The 1979 MIT report ''Abstract Model Specifications for Data Abstractions'' distinguishes abstract-model and axiomatic approaches to the specification of data abstractions. At the conceptual level, this is a distinction between approaches to describing abstract behavior, not two particular choices of internal storage. Both address the need for descriptions independent of the representation; the report's abstract presents that research scope, not a proof that any particular software satisfies a specification.<ref name="MITTR221">Berzins, V. A. (July 1979). Abstract Model Specifications for Data Abstractions. MIT-LCS-TR-221. [https://dspace.mit.edu/entities/publication/a52e21dd-f8c8-4800-acac-6d0a299f97f0 Repository abstract].</ref>
+
+== Documentary illustration: fictional catalogue ==
+Four fictional museum labels catalogue documents about an imaginary type, not actual computer systems. Card A identifies a document describing the type's behavior. Cards B and C name two proposed forms of representation. Card D has no stated behavior. The catalogue supplies no representation description, operational rule, actual value or conformance finding.
+
+{{Abstract data type catalogue illustration|order=1|entry=A|wording=Type behavior|kind=Specification}}
+{{Abstract data type catalogue illustration|order=2|entry=B|wording=Form A|kind=Representation}}
+{{Abstract data type catalogue illustration|order=3|entry=C|wording=Form B|kind=Representation}}
+{{Abstract data type catalogue illustration|order=4|entry=D|wording=Behavior unspecified|kind=Context gap}}
+
+{{#cargo_query:
+ |tables=AbstractDataTypeCatalogueIllustration
+ |fields=EntryLabel=Card,WordingLabel=Record,TypeLabel=Kind
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
+
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ A["Specification"] -->|describes| B["Abstract state"]
+ C["Form A"] -->|may map| B
+ D["Form B"] -->|may map| B
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' a specification describes the abstract state and two different forms might represent it. The arrows denote conceptual relations, not a procedure or evidence that these forms actually realize a specified type.
+
+Suppose the catalogue's description identifies an abstract value labelled "Blue" (a stipulated documentary label only). If both Form A and Form B were stipulated to denote that abstract value under their respective interpretations, they would agree at that level despite having distinct names. The catalogue itself does not establish those interpretations. Card D records the absence of a specification, not evidence that no behavior exists. The records cannot establish behavioral equivalence across all operations.
+
+== Related concepts ==
+A [[Data structure]] concerns information organization and may be discussed at a concrete representation level. [[Abstraction]] concerns the separation of relevant properties from details of realization. A [[State machine]] is another abstract description of state and behavior, not a synonym for ADT. [[System boundary]] concerns what falls inside a described entity; [[Software]] is the broader context in which data abstractions can appear. These are conceptual relationships, not assertions that each related concept is an ADT.
+
+== Semantic relationships ==
+* [[Related to::Data structure]]
+* [[Related to::Abstraction]]
+* [[Related to::State machine]]
+* [[Related to::System boundary]]
+* [[Related to::Software]]
+
+{{#knowledgegraph:nodes=Abstract data type|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Abstract data type]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
+
+== References ==
 <references />
 
 [[Category:Computer science]]
-[[Related to::Data structure]]

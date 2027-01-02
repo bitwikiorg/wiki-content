@@ -7,38 +7,79 @@
 
 = Semantic MediaWiki =
 
-'''Semantic MediaWiki''' (SMW) is a MediaWiki extension that allows wiki pages to store typed semantic properties and relationships and query those annotations as structured data.
+== Overview ==
+'''Semantic MediaWiki''' (SMW) is an extension of [[MediaWiki]] that represents information from wiki pages as named properties and values. A wiki can use these structured statements to search, browse and display knowledge across pages, rather than relying on prose and ordinary links alone.
 
-Instead of treating links and prose as the only machine-readable connections between pages, SMW can represent assertions such as a page's type, domain, provenance state, dependency, implementation relationship, or other explicitly defined property.
+The extension manual describes semantic annotations as a means of attaching meaningful properties to page links and data values, and querying the resulting data to produce representations such as tables and lists.<ref name="manual">MediaWiki contributors. Extension:Semantic MediaWiki. [https://www.mediawiki.org/w/index.php?title=Extension:Semantic_MediaWiki&oldid=8800483 Official extension documentation, revision 8800483], extension description and overview, observed in the current manual with this revision.</ref> SMW extends the host platform; its existence does not mean that every MediaWiki installation has the extension or that every page contains semantic annotations.
+
+== Properties, values and evidence ==
+An ordinary link connects readers to another page without specifying why the two subjects are related. A semantic annotation instead records a named relationship or attribute. The SMW data-model documentation describes property assignments to subjects, whose values may be pages, numbers, dates or other supported types. An object may have zero, one or multiple values for a property; the datatype participates in the identity and interpretation of the value.<ref name="datamodel">Semantic MediaWiki project. [https://doc.semantic-mediawiki.org/md_content_extensions_SemanticMediaWiki_docs_architecture_datamodel.html Data model], “Fact statement” and “User perspective.”</ref>
+
+The technical term ''fact'' in a data model describes a represented statement. It does not ensure that the statement is true, complete, supported or current. A stored association can be wrong; two repeated equal statements are not automatically independent [[Evidence|evidence]]. The representation of a statement and the provenance of its information must be distinguished. A missing property value does not establish a negative fact about the real subject.
+
+== Queries and representation ==
+Semantic information can be used to retrieve pages matching specified conditions and to display requested properties. SMW's documentation identifies its inline Ask parser function and describes rendering query results within a page.<ref name="askparser">Semantic MediaWiki project. [https://doc.semantic-mediawiki.org/classSMW_1_1ParserFunctions_1_1AskParserFunction.html AskParserFunction class reference], detailed description and query-result processing.</ref> The documented MediaWiki API also offers semantic query interfaces; conditions identify matching subjects, while printout requests determine which values to present.<ref name="api">Semantic MediaWiki project. [https://doc.semantic-mediawiki.org/md_content_extensions_SemanticMediaWiki_docs_technical_api.html API documentation], Ask and Askargs descriptions and subject browsing.</ref> The results reflect the semantic information available in the queried installation, not necessarily everything true in the world.
+
+SMW can also serialize semantic information as [[RDF]] (Resource Description Framework). The official developer documentation identifies the special page ExportRDF as exporting annotations and metadata as RDF.<ref name="export">Semantic MediaWiki project. [https://doc.semantic-mediawiki.org/classSMWSpecialOWLExport.html SMWSpecialOWLExport class reference], detailed description, generated 6 December 2026.</ref> An RDF export is not the same capability as a SPARQL service. The W3C SPARQL 1.1 Protocol specifies a protocol for communicating with a SPARQL processing service; the presence of a serialization facility does not establish that an instance also provides such a service.<ref name="sparql">W3C. [https://www.w3.org/TR/2013/REC-sparql11-protocol-20130321/ SPARQL 1.1 Protocol], W3C Recommendation, 21 March 2013, abstract.</ref>
+
+== Worked example: a fictional museum catalogue ==
+Imagine four catalogue records about museum objects. In this fictional example, North and South are gallery names. Record A contains an ordinary link to North but no recorded location assignment. B explicitly records North as the location. C explicitly records South. D has neither a gallery link nor a location assignment. The table contains descriptions of the cases, not actual semantic statements asserted about existing museum pages.
+
+{{Semantic MediaWiki museum assertion illustration|order=1|record=A|link=North|location=Not recorded|result=No match}}
+{{Semantic MediaWiki museum assertion illustration|order=2|record=B|link=North|location=North|result=Match}}
+{{Semantic MediaWiki museum assertion illustration|order=3|record=C|link=South|location=South|result=No match}}
+{{Semantic MediaWiki museum assertion illustration|order=4|record=D|link=Not recorded|location=Not recorded|result=No match}}
+{{#cargo_query:
+ |tables=SemanticMediaWikiMuseumAssertionIllustration
+ |fields=RecordLabel=Record,LinkLabel=Link,LocationLabel=Location,ResultLabel=Result
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
+
+Suppose a semantic retrieval asks for the exact recorded location North, considering only the four stipulated records and no other assertions or inference. Only B matches. A's ordinary link does not establish location; D is missing information. C has a different stated value. The absence of a match in A, C or D does not establish the actual location of any of those objects.
+
+{{#mermaid:
+flowchart TD
+ L["Ordinary link"] --> N["Navigation"]
+ P["Named relation"] --> S["Stored claim"]
+ S --> Q["Query match"]
+}}
+'''Reading the diagram:''' Ordinary links can support navigation without representing the particular named relation. A stored claim can be selected through a semantic query, but the match does not establish the claim's truth.
+
+The table on this page is a Cargo representation of illustrative records. It does not create four museum pages or assert their semantic locations. The semantic relationships displayed separately below concern the software described by this article.
+
+== Other extensions and the knowledge layer ==
+[[Cargo (MediaWiki extension)|Cargo]] is a separate MediaWiki extension for storing and querying template-contained structured data, including tables and records.<ref name="cargo">MediaWiki contributors. [https://www.mediawiki.org/wiki/Extension:Cargo Extension:Cargo], extension description and “Storing data” / “Querying data” documentation overview.</ref> A row in a Cargo table is not automatically a semantic assertion in SMW. Information can be represented in both systems through deliberately defined mappings, but their storage and query roles are distinct.
+
+[[Scribunto]] supports Lua modules within MediaWiki. Semantic Scribunto is a separate integration documented as requiring both SMW and Scribunto; its documented library is named <code>mw.smw</code>.<ref name="semanticscribunto">MediaWiki contributors. [https://www.mediawiki.org/w/index.php?title=Extension:Semantic_Scribunto&oldid=8796445 Extension:Semantic Scribunto, revision 8796445, 21 December 2026], description and prerequisites; observed current manual revision, direct permalink unavailable.</ref><ref name="sscrepo">Semantic MediaWiki project. [https://github.com/SemanticMediaWiki/SemanticScribunto Semantic Scribunto repository README], introduction, prerequisites and Usage library name.</ref> Its documented presence as a distinct extension should not be confused with a guarantee that the library is present on a particular installation.
+
+In their 2007 author preprint, Krötzsch and colleagues described the historical SMW extension as a way to annotate wiki pages with machine-readable information and support browsing, searching and reuse.<ref name="historical">Markus Krötzsch, Denny Vrandečić, Max Völkel, Heiko Haller and Rudi Studer (2007). “Semantic Wikipedia.” [https://iccl.inf.tu-dresden.de/w/images/c/c8/KroetzschVrandecicVoelkelHaller_SemanticMediaWiki_2007.pdf#page=1 Author preprint, 31 August 2007], abstract and introductory discussion of SMW 1.0.</ref> That historic description concerns the extension's design, not evidence that every wiki has adopted it.
+
+In the [[BITwiki]] and [[BIThub]] project context, structured statements and their query results are distinct from the pages or discussion interfaces in which they are displayed. Such representations can be shared through supported integration surfaces; which integrations a particular live system exposes is a separate deployment question.
 
 == Structured relationships ==
+* [[Depends on::MediaWiki]]
+* [[Related to::Semantic Web]]
+* [[Related to::Resource Description Framework]]
+* [[Related to::Cargo (MediaWiki extension)]]
+* [[Related to::Knowledge graph]]
+* [[Related to::Scribunto]]
 
-* Depends on: [[Depends on::MediaWiki]]
+{{#knowledgegraph:nodes=Semantic MediaWiki|properties=Related to,Depends on|depth=1|width=100%|height=350px}}
 
-The relation identifies MediaWiki as SMW's host platform without implying that every MediaWiki installation uses SMW.
-
-== Core capabilities ==
-
-SMW provides property definitions, typed annotations, semantic queries, browsing/inspection surfaces, concepts as reusable query sets, and subobjects for structured facts that require identity below the page level.
-
-The existence of a semantic edge does not prove the claim represented by that edge. Meaning, provenance, evidence, direction, and inference rules remain modeling responsibilities.
-
-== Semantic MediaWiki in BITwiki ==
-
-BITwiki uses SMW as the durable semantic graph/property layer. Canonical knowledge remains authored in MediaWiki pages, while stable structured facts and relationships are asserted through documented properties.
-
-Scribunto/Lua is intended to operate above this state as a deterministic transformation and projection layer: normalize relationships, type-check contracts, derive safe display forms, generate contextual navigation, and expose diagnostics without replacing SMW as the state owner.
-
-Native structured Lua access to SMW is provided by the separate SemanticScribunto integration (`mw.smw`) and must be treated as a deployment capability rather than assumed from SMW+Scribunto alone.
-
-[[BIThub]] integrations can consume semantic views through explicit MediaWiki integration surfaces so the Discourse layer does not need to maintain an independent copy of BITwiki's knowledge graph.
+== Incoming semantic relationships ==
+This query displays recorded ''Related to'' relationships in the available scope. It does not list incoming ''Depends on'' statements or establish the complete set of relationships across an installation.
+{{#ask: [[Related to::Semantic MediaWiki]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-
-* [https://www.semantic-mediawiki.org/ Semantic MediaWiki]
-* [https://www.semantic-mediawiki.org/wiki/Help:Introduction_to_Semantic_MediaWiki Semantic MediaWiki introduction]
-* [[MediaWiki]]
-* [[Scribunto]]
-* [[BITwiki]]
+<references />
 
 [[Category:Computer science]]

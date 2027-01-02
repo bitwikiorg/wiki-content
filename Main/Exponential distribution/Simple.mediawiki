@@ -1,0 +1,22 @@
+{{Reading depth|base=Exponential distribution}}
+
+An '''exponential distribution''' is a way to model how long an unscheduled wait may last. Suppose a random signal follows this model and typically arrives after half an hour on average. If an hour goes by with no signal, the expected ''additional'' wait is still half an hour. The total time since the wait began is now at least an hour, so it is not the same as the additional time.<ref>NIST/SEMATECH, [https://www.itl.nist.gov/div898/handbook/apr/section1/apr161.htm Exponential], ''e-Handbook of Statistical Methods''.</ref>
+
+{{#mermaid:sequenceDiagram
+ participant A as Start waiting
+ participant B as One hour later
+ participant C as Model for remaining time
+ A->>B: No signal arrived
+ B->>C: Measure additional time from here
+ Note over B,C: Remaining wait has the original distribution
+}}
+
+'''Reading the diagram:''' this is a modeling assumption, not a rule for every wait. A scheduled event or a changing machine can make elapsed time informative.
+
+== When age matters ==
+Imagine two parts: one just switched on and one still working after an hour. In an exponential model they have the same chance of lasting another half hour. Now suppose the failure rate rises with age, as it does in some Weibull models. With one illustrative choice of parameters, about 78 out of 100 new parts would last the next half hour, but only about 29 out of 100 parts ''that have already lasted an hour'' would last the next half hour. Those numbers are model predictions, not measurements.<ref>NIST/SEMATECH, [https://www.itl.nist.gov/div898/handbook/apr/section1/apr162.htm Weibull], ''e-Handbook of Statistical Methods''.</ref>
+
+This distinction also matters in a [[Poisson process]]. At a constant arrival rate the gap to the next arrival is exponential. If the rate depends on the time of day, a wait starting during a busy period need not behave like one starting during a quiet period.
+
+== References ==
+<references />

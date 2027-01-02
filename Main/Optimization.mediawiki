@@ -3,13 +3,124 @@
  |entity_type=Method
  |domain=Mathematics, Engineering, Computer science
  |status=Established
- |provenance=Formal research synthesis grounded in Boyd and Vandenberghe, Stanford EE364A, and primary mathematical-optimization literature
+ |provenance=Boyd and Vandenberghe (2004); Stanford EE364A; mathematical optimization concepts and worked illustration
 }}
+{{Reading depth|base=Optimization}}
+
 = Optimization =
 
 {{:Optimization/Simple}}
 
 '''Read the complete [[Optimization/Simple|Simple]] or [[Optimization/Technical|Technical]] treatment.''' These are the only maintained explanatory localizations of this canonical subject.
+
+== The optimization problem and the optimization task ==
+
+A useful distinction is between specifying a mathematical problem and obtaining a solution to it. A problem specifies a set of alternatives, a criterion for comparing them and any conditions on their admissibility. A mathematical solution is a member of that set attaining the best criterion value. A computational method is a way to find a solution or establish an appropriate bound on its value. Changing the criterion, constraints or admissible decisions changes the problem; changing a numerical method need not do so.
+
+In a minimization problem, let ''F'' denote the feasible set, ''f(x)'' the objective for a decision ''x'' in that set, and ''x*'' a global minimizer if one exists. Then ''x*'' is feasible and ''f(x*)'' is no greater than ''f(x)'' for every feasible ''x''. This formulation does not require the decisions to be numbers: they can also represent discrete alternatives, such as different arrangements of resources. Maximization reverses the ordering, or can be expressed by minimizing the negative of the original objective. <ref name="boydproblem">Boyd, Stephen; Vandenberghe, Lieven (2004). [https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf ''Convex Optimization'']. Cambridge University Press, §§ 4.1–4.1.2, pp. 127–129.</ref>
+
+A formulation can make several logically different claims possible:
+
+{| class="wikitable"
+! Question
+! What would establish the answer?
+! What the answer does not establish
+|-
+| Feasibility || The decision satisfies all the modeled constraints. || That it is best according to the objective.
+|-
+| Attainment || Some feasible decision attains the best value. || That the decision is unique, or easily computable.
+|-
+| Optimality || The attained value is no worse than that of every alternative in the stated comparison set. || That the criterion is the right real-world criterion.
+|-
+| Computational result || A reported candidate or bound is supported by the method's actual conditions and evidence. || That a success flag alone proves exact optimality.
+|-
+| Model adequacy || Independent evidence supports the relevant assumptions and interpretation of the model. || That a formal proof about a mathematical model validates its application automatically.
+|}
+
+These distinctions are useful even when there is no uniquely preferable decision in practice. An infeasible candidate cannot be an optimizer of the stated constrained problem, even if its objective value is smaller than every feasible candidate's. An optimal value can be well-defined while several different choices attain it. A solution can also be exact relative to a model while the real-world consequences of implementing it remain uncertain.
+
+For an objective whose infimum is finite, attainment need not follow solely from existence of that infimum. For example, minimizing the identity function on the open interval between zero and one has infimum zero but no minimizer there. On the closed interval from zero to one it does attain zero. A finite, nonempty feasible set with a real value assigned to each alternative always has at least one minimizer. This elementary fact follows because the smallest number in a finite, nonempty list is attained by at least one listed entry; it makes no assertion about large or implicit feasible sets.
+
+== Worked example: local and global comparisons ==
+
+Suppose a fictional library is choosing a display arrangement from five alternatives labeled A through E. Its model assigns each an invented nonnegative discrepancy score, which it seeks to minimize. All scores use the same units and are directly stipulated. Arrangements A through D meet the requirements of the model; E does not. These figures are not empirical results or recommendations for an actual library.
+
+For this example, the comparison neighborhood consists only of immediately adjacent arrangements in the ordering A, B, C, D, E. A local comparison uses only feasible neighbors; the global comparison includes the entire feasible set. The order and neighborhood are assumptions of the illustration, not consequences of the scores.
+
+{{#mermaid:
+graph TD
+ A[Five choices] --> B[Feasible A-D]
+ A --> C[E excluded]
+ B --> D[B: local min]
+ B --> E[D: global min]
+}}
+
+'''Reading the diagram:''' the two branches first distinguish feasible arrangements from the excluded arrangement E. Within the feasible group, B satisfies the local comparison but D has the best score overall. These arrows represent classifications and comparisons in the example, not an algorithm trajectory or a causal chain.
+
+The rows below record all five alternatives, their stipulated scores, and their feasibility under the original constraints.
+
+{{Optimization arrangement case|order=1|arrangement=A|score=9|feasible=Yes}}
+{{Optimization arrangement case|order=2|arrangement=B|score=4|feasible=Yes}}
+{{Optimization arrangement case|order=3|arrangement=C|score=6|feasible=Yes}}
+{{Optimization arrangement case|order=4|arrangement=D|score=1|feasible=Yes}}
+{{Optimization arrangement case|order=5|arrangement=E|score=0|feasible=No}}
+
+{{#cargo_query:
+ |tables=OptimizationArrangementCases
+ |fields=ArrangementText=Arrangement,ScoreValue=Discrepancy score,FeasibilityText=Feasible
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative arrangements recorded.
+}}
+
+B is locally optimal because its immediate feasible neighbors A and C both have larger scores (9 and 6 compared with 4). D is globally optimal because its score of 1 is the smallest among the four feasible arrangements. E has a score of zero but is excluded by the constraints, so it cannot be used as an answer to the original problem. The improvement in the criterion from B to D is three score units; this is an objective difference, not a monetary saving or a measure of real attendance.
+
+If a changed requirement makes D unavailable while leaving the other conditions and scores fixed, B becomes the global minimizer of the revised model. The original optimum and the new optimum belong to different feasible sets, even though the score of each retained alternative is unchanged. If instead E becomes feasible, it becomes the global minimizer of that revised problem. Neither change implies that the original comparison was incorrect under its own assumptions.
+
+The example uses a deliberately finite set so that inspecting every score provides an exact comparison. The existence of a finite set does not imply that such inspection is practical for every finite problem; its size and structure matter. A local minimum is also a relative notion: choosing a different neighborhood can change which decisions satisfy the local comparison without changing the global best value.
+
+== Why convexity changes the interpretation of local results ==
+
+For a continuous decision space, a convex feasible set contains the entire straight-line segment joining any two of its points. A convex objective on that set has a value at a weighted average of two points no greater than the corresponding weighted average of their values. When the feasible set is convex and the objective is convex on it, a local minimizer is necessarily a global minimizer. <ref name="boydconvex">Boyd, Stephen; Vandenberghe, Lieven (2004). [https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf ''Convex Optimization'']. Cambridge University Press, §§ 4.2.1–4.2.2, pp. 137–139.</ref>
+
+The reason can be seen without selecting a numerical method. Suppose a feasible point were a local minimizer but another feasible point had a strictly smaller objective. Points on the segment from the first to the second remain feasible. Points sufficiently close to the first have objective no greater than the weighted average of the two values, which is strictly less than the first value. That contradicts local minimality. The proof depends on both convexity conditions; it does not apply to a finite ordered collection of arbitrary score values such as the library arrangement example.
+
+Strict convexity of the objective on a convex feasible set rules out two distinct global minimizers when a minimizer exists: their interior weighted average would have a smaller value. Ordinary convexity permits ties, while neither convexity nor strict convexity alone ensures attainment for an arbitrary domain. A different question is whether a representation of a particular optimization problem is convex; it is not enough to observe that some isolated expression in the model is convex.
+
+The feasible set is part of the conclusion. For instance, a convex objective restricted to a nonconvex or discrete feasible set does not meet both premises of the local-to-global argument above. Likewise, a formal optimum of a convex surrogate need not solve a different original problem. A simplified model may preserve the relevant ordering or provide a bound, but the connection has to be demonstrated rather than assumed.
+
+== Comparing solutions, estimates and guarantees ==
+
+The Stanford EE364a course description treats convex sets, convex functions, optimization problems, optimality conditions and duality as distinct topics; the distinction matters because a mathematical condition is not a promise of solver behavior.<ref name="stanfordscope">Stanford University. [https://web.stanford.edu/class/ee364a/ ''EE364a: Convex Optimization I'']. Course overview.</ref>
+
+An exact finite comparison, a mathematical optimality argument, and a numerical candidate report are different kinds of evidence. An exact comparison gives the best value in the enumerated feasible set; an argument may establish a guarantee without listing the alternatives individually; a numerical computation may supply a value to a specified tolerance or report a failure to find a feasible point. An inability to find a better point is not, on its own, proof that none exists.
+
+It is useful to distinguish a feasible candidate value from a bound on the best value. In minimization, the value at a known feasible candidate is an upper bound on the infimum. A justified lower bound brackets the infimum from the other side. The difference between the upper and lower bounds quantifies a remaining uncertainty about objective value under their shared model assumptions. For example, a feasible candidate with a score of 4 and a valid lower bound of 1 establish that the infimum is at least 1 and no greater than 4. If a candidate attaining 1 is also known, those bounds coincide and its optimal value is established. A tighter bound is not necessarily an observation of a more desirable actual outcome. This follows directly from the definition of the infimum for the stated feasible set.
+
+Constraint relaxation illustrates another direction of evidence. Enlarging a feasible set while keeping the objective unchanged cannot raise the infimum of a minimization problem, because all decisions from the original set remain available. The relaxed optimum therefore provides a lower bound on the original optimum's value, assuming both values are comparably defined. It can nevertheless be attained by a point that violates the original conditions. Conversely, restricting the set cannot lower the infimum and can exclude an original optimum. In the fictional table, admitting E would lower the best value from 1 to 0, but the zero score is not feasible under the original conditions.
+
+Such statements concern relationships among mathematical problems. They do not guarantee a solver's behavior, the validity of a surrogate, or the soundness of the underlying facts used to formulate the objective. Practical comparisons should retain the stated model, feasible set, units, assumptions, and meaning of numerical tolerances.
+
+== Several objectives and trade-offs ==
+
+Some decision problems cannot be adequately summarized by a single criterion. Multiobjective optimization instead compares decisions according to several criteria, using a stipulated direction of preference for each. For example, a fictional display might be compared by two measures of mismatch that should both be minimized. If one arrangement gives (2, 5) and another gives (3, 4), neither has smaller values on both measures. A third giving (4, 6) is dominated by each of the first two: each is no worse on either measure and strictly better on at least one.
+
+A feasible decision is Pareto efficient if there is no feasible decision that improves at least one objective while making none worse. This definition identifies a set of nondominated decisions, not necessarily a unique preferred decision. The relative importance of the criteria, preferences about trade-offs and omissions in the model still matter. <ref name="boydpareto">Boyd, Stephen; Vandenberghe, Lieven (2004). [https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf ''Convex Optimization'']. Cambridge University Press, §§ 4.7.4–4.7.5, pp. 178–183.</ref>
+
+A weighted combination of the criteria defines a new scalar objective; the chosen weights and the units of measurement become part of its meaning. A mathematically optimal weighted score does not establish that the weights are appropriate for those affected by a decision. Likewise, a criterion that captures only part of a purpose can rank alternatives differently from an assessment that takes the full purpose into account.
+
+== Model scope and interpretation ==
+
+Optimization represents a particular choice of objective and boundary. The feasible set may omit alternatives that actually exist; an objective may quantify an accessible proxy rather than the intended effect. The distinction between an optimizer and a [[Scientific model|scientific model]] is important here: finding a best point in a model does not independently validate the model's representation of reality.
+
+The concept of [[Opportunity cost|opportunity cost]] considers the best feasible alternative forgone by a choice. Together with optimization, it helps explain why comparing a decision with a single arbitrary baseline may miss a more valuable feasible alternative. In a specified numerical model, the optimal value and an alternative's value can be compared directly. That difference is distinct from the value of the best forgone alternative, and neither is automatically expressed in money.
+
+Optimization and [[Decision theory|decision theory]] overlap, but the broader study of decisions also addresses uncertainty, preferences, information and how consequences are evaluated. A decision with the best expected value according to one set of probability and valuation assumptions need not be best under other assumptions. No numerical example above is evidence that a particular criterion or probability distribution adequately represents an actual decision.
+
+The concept of [[Satisficing|satisficing]] highlights a different goal: accepting a decision that meets a specified threshold rather than establishing that no superior alternative exists. A threshold can be appropriate when a complete comparison is unnecessary or impractical, but an acceptable result should not be described as a proven optimum unless that stronger condition has been established.
+
+The number of feasible alternatives, the information required to describe them, and the available mathematical structure affect the difficulty of finding and verifying a solution. [[Computational complexity|Computational complexity]] concerns the resources required as problem inputs vary, while [[Scaling|scaling]] concerns changes in behavior as quantity or size varies. A modest example allowing direct comparison is not a benchmark for large instances or evidence that every problem admits efficient exact computation.
 
 == Semantic relationships ==
 
@@ -19,7 +130,11 @@
 * [[Related to::Scaling]]
 * [[Related to::Satisficing]]
 
+{{#knowledgegraph:nodes=Optimization|properties=Related to|depth=1|width=100%|height=350px}}
+
 == Incoming semantic relationships ==
+
+The table displays semantic links recorded toward this knowledge object. It is not an exhaustive list of mathematical optimization topics, methods or applications. These related-concept links do not imply causation or identity.
 
 {{#ask:
  [[Related to::Optimization]]
@@ -30,7 +145,6 @@
  |limit=30
  |default=''No incoming semantic links are yet recorded.''
 }}
-
 
 == References ==
 

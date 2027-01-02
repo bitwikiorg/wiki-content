@@ -11,93 +11,81 @@
 = Version control =
 
 == Overview ==
-'''Version control''' is the practice and tooling used to record, identify, compare, retrieve, branch, merge, and attribute revisions of files or other versioned artifacts over time.
+'''Version control''' is a way to maintain a history of successive states of a document or collection of files so that particular earlier states remain identifiable and recoverable when the relevant records are retained. The official ''Pro Git'' introduction describes version control as recording changes over time and notes that it applies to many types of digital documents, not only software source code.<ref name="ProGit">Scott Chacon and Ben Straub. [https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control ''Pro Git'', 2nd ed.], §1.1, About Version Control, opening definition.</ref> A history makes different states distinguishable; it need not record every transient edit or guarantee the permanent availability of every recorded version.
 
-It is widely used for [[Program (computing)|programs]] and [[Software|software]], but it can also track documentation, configuration, research artifacts, websites, structured data, and other digital material.
+== Historical development and representation ==
+Early documented systems include Marc Rochkind's Source Code Control System (SCCS), described in 1975 as a system for managing changes to source text and recording revision information.<ref name="Rochkind">Marc J. Rochkind (1975). [https://www.mrochkind.com/aup/talks/SCCS-Slideshow.pdf#page=1 ''The Source Code Control System'']. IEEE Transactions on Software Engineering SE-1(4), 364–370, abstract.</ref> Walter Tichy's 1985 paper describes the Revision Control System (RCS), which manages revisions of text documents including program code, documentation and test data, with differences between versions represented as deltas.<ref name="Tichy">Walter F. Tichy (1985). [https://onlinelibrary.wiley.com/doi/10.1002/spe.4380150703 ''RCS — a system for version control'']. Software: Practice and Experience 15(7), abstract.</ref>
 
-== Why version control exists ==
-Without version control, changing a file often destroys easy access to the previous state. Version control preserves a history so that people can ask:
+A delta is a representation of changes relative to another version; a snapshot represents a particular recorded state. ''Pro Git'' contrasts delta-oriented historical systems with Git's snapshot-oriented conceptual model, in which identical file content can be shared by multiple snapshots.<ref name="Snapshots">Scott Chacon and Ben Straub. [https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F ''Pro Git'', 2nd ed.], §1.3, Snapshots, Not Differences.</ref> This is a distinction about the conceptual representation of versions, not a claim that every system stores physical bytes in only one way.
 
-* What changed?
-* When did it change?
-* Who made the change?
-* Why was it changed?
-* What did the project look like at an earlier point?
-* Which line of development contains a particular change?
-* Can two lines of work be combined?
+== Repository organization and preservation ==
+Centralized version control places the shared history in a central repository, while distributed version control can retain history in multiple repositories. Earlier local systems retain a revision database locally. ''Pro Git'' describes these three organizational forms and the possibility of losing history when its only preserved copy is lost.<ref name="ProGit"/> The organization of repositories is a separate dimension from snapshot or delta representation. Version control is not identical to a complete backup: only retained records are recoverable, and a history may omit files or transient edits not recorded within its scope. Multiple repositories can preserve copies of history without proving that every relevant artifact is included.
 
-These questions support collaboration, debugging, auditing, reproducibility, and recovery.
+== Revision identity and historical relationships ==
+A repository represents recorded versions and their relationships. In Git, a commit records the identity of the corresponding directory tree, parent commit identifiers, author and committer metadata, and a message. Objects in that data model have content-derived identifiers and do not change after creation; their contents remain recoverable when the corresponding objects are retained.<ref name="GitData">Git project. [https://git-scm.com/docs/gitdatamodel.html ''gitdatamodel: Git's core data model''], Objects, commit fields, and References (branches and tags).</ref> Historical relationships are distinct from the text of a document: two revisions can be distinct historical records even when a referenced file has identical contents.
 
-== Core concepts ==
-'''Repository''' — storage for versioned history and associated metadata.
+== Branches and changing labels ==
+A branch in Git is a reference to a commit and its history is associated with that commit's ancestry. Such references can change over time, unlike the recorded object's identity.<ref name="GitData"/> Thus a familiar branch name alone does not identify a fixed version throughout the history of a project. The identity of a particular revision and the identity of a branch label are separate concepts. Git also distinguishes tags, generally stable references to recorded objects, from changing branch references. A merge commit has multiple parents in its recorded history.<ref name="GitData"/> That historical structure does not by itself mean all content differences were retained, reconciled correctly or independently approved.
 
-'''Revision / commit''' — an identified recorded state or change.
+== Configuration management and scope ==
+Software configuration management addresses the broader evolution and integrity of a product, including identifying the items under management, controlling change, and accounting for configuration information.<ref name="SWEBOKScope">IEEE Computer Society. [https://ieeecs-media.computer.org/media/education/swebok/swebok-v4.pdf#page=185 ''Guide to the Software Engineering Body of Knowledge'', v4], chapter 8, introduction.</ref> Version control is one capability within that wider discipline; the guide identifies source code, configuration files and related artifacts as material stored by version control.<ref name="SWEBOKTools">IEEE Computer Society. [https://ieeecs-media.computer.org/media/education/swebok/swebok-v4.pdf#page=198 ''Guide to the Software Engineering Body of Knowledge'', v4], chapter 8, software configuration management tools.</ref> Having a recorded revision is therefore distinct from establishing the configuration's approval, deployment status or conformance to requirements.
 
-'''Diff''' — a representation of differences between revisions.
+== Attribution and limits of evidence ==
+Git records author and committer as distinct metadata fields. The documentation also explains that the names recorded in these roles follow a convention rather than an enforced identity format.<ref name="GitAttribution">Git project. [https://git-scm.com/docs/git-commit ''git-commit Documentation''], Commit Information, conceptual statement about author and committer names.</ref> A recorded attribution is therefore not, on its own, proof of who performed a real action.
 
-'''Branch''' — a line of development that can diverge from another.
+The W3C PROV data model describes provenance information as evidence about the entities, activities and participants involved in producing a thing, which can inform assessments of its quality or reliability.<ref name="PROV">World Wide Web Consortium (2013). [https://www.w3.org/TR/prov-dm/ ''PROV-DM: The PROV Data Model''], abstract, opening sentence.</ref> A revision history can contribute to such information. Distinguishing versions does not by itself establish whether a document's contents are true, whether every historical event was recorded, or whether the recorded attribution is correct.
 
-'''Merge''' — combining changes from separate lines of development.
+== Worked example: fictional document catalogue ==
+Consider four invented catalogue cards for one fictional document, with an earlier revision, two distinct recorded descendants and a separate label. The letters are documentary labels, not real object identifiers.
 
-'''Tag''' — a human-meaningful label applied to a particular revision, often for releases.
+{{Version control catalogue illustration|order=1|entry=A|wording=Earlier revision|kind=Origin}}
+{{Version control catalogue illustration|order=2|entry=B|wording=Parent A|kind=Revision}}
+{{Version control catalogue illustration|order=3|entry=C|wording=Parent A|kind=Alternate}}
+{{Version control catalogue illustration|order=4|entry=D|wording=Refers to B|kind=Branch label}}
+{{#cargo_query:
+ |tables=VersionControlCatalogueIllustration
+ |fields=EntryLabel=Card,WordingLabel=Record,TypeLabel=Kind
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
-'''Conflict''' — a case where changes cannot be combined automatically under the tool's rules.
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ A["Revision A"] -->|ancestor| B["Revision B"]
+ A -->|ancestor| C["Revision C"]
+ D["Branch D"] -->|refers to| B
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' B and C are distinct descendants of A, while D is a label referring to B, not itself a document revision. The arrows show the stipulated historical and reference relationships.
 
-== Centralized and distributed systems ==
-In a '''centralized''' version-control system, the authoritative repository is normally hosted centrally and clients coordinate through it.
+The three revision records and one branch label are different kinds of record. B and C share a parent, but nothing here says which is more accurate or whether either was approved. D identifies B in this particular fictional catalogue; the label is not an additional revision. The example illustrates recorded structure without proving the origin or correctness of the document's claims.
 
-In a '''distributed''' system, each working repository can contain substantial or complete project history. Git is a prominent distributed version-control system.
+== Related concepts ==
+[[Provenance]] concerns the history and production of an entity. [[Evidence]] concerns what records establish. [[Identity]] distinguishes a revision from the label used to refer to it. [[State continuity]] concerns relationships between successive recorded states, and [[Information]] concerns the content represented in those states.
 
-Distribution changes synchronization and collaboration architecture; it does not remove the need for social conventions about which branches or repositories are treated as authoritative.
+== Semantic relationships ==
+* [[Related to::Provenance]]
+* [[Related to::Evidence]]
+* [[Related to::Identity]]
+* [[Related to::State continuity]]
+* [[Related to::Information]]
 
-== Snapshots and deltas ==
-Version-control systems can represent history using snapshots, deltas, content-addressed objects, or combinations of techniques.
+{{#knowledgegraph:nodes=Version control|properties=Related to|depth=1|width=100%|height=350px}}
 
-RCS is historically important for delta-based storage of text revisions. Git's internal model is organized around content-addressed objects and snapshots of trees, while compression/packfiles may internally store deltas for efficiency.
-
-The conceptual version history should therefore be distinguished from its storage representation.
-
-== Version control and configuration management ==
-Version control is part of broader '''configuration management''', which can also include identification of configuration items, release/baseline management, build configuration, dependency control, change control, and status accounting.
-
-Treating version control as the whole of configuration management can hide important operational state outside the repository.
-
-== Version control is not backup ==
-Version control can help recover earlier revisions, but it is not automatically a complete backup strategy. A repository can itself be deleted, corrupted, compromised, or misconfigured.
-
-Similarly, a clean version history does not guarantee that the content is correct, secure, reviewed, or reproducible.
-
-== Provenance ==
-Revision history is a form of [[Provenance|provenance]]: it records lineage and change.
-
-However, repository history usually records edits to versioned artifacts rather than the complete provenance of claims, datasets, dependencies, build environments, or external inputs. Provenance systems may therefore need to combine version-control records with additional metadata.
-
-== History ==
-Early source-control systems appeared in the 1970s. Marc Rochkind's Source Code Control System (SCCS) was described in the software-engineering literature in 1975.
-
-Walter Tichy's Revision Control System (RCS), published in 1985, formalized and popularized revision management for text documents and source programs. Later systems expanded networked collaboration and distributed histories, leading to modern systems such as Git.
-
-== Applications ==
-Version control supports:
-
-* software development;
-* documentation;
-* infrastructure/configuration;
-* research code;
-* data pipelines;
-* web content;
-* collaborative writing;
-* reproducible analysis;
-* knowledge-base source control, including BITwiki's repository workflow.
-
-== Epistemic notes ==
-Version-control systems provide excellent evidence about recorded revisions but not automatic evidence that a revision is true, correct, safe, or approved. Revision provenance and epistemic validation are separate dimensions.
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::Version control]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* Marc J. Rochkind, "The Source Code Control System", ''IEEE Transactions on Software Engineering'' SE-1(4), 364–370 (1975). DOI: 10.1109/TSE.1975.6312866.
-* Walter F. Tichy, "RCS—A System for Version Control", ''Software: Practice and Experience'' 15(7), 637–654 (1985). DOI: 10.1002/spe.4380150703.
-* [https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control Chacon & Straub, Pro Git — About Version Control]
-* [https://git-scm.com/docs/git Git documentation]
+<references />
 
 [[Category:Technology]]
 [[Category:Domain exemplars]]

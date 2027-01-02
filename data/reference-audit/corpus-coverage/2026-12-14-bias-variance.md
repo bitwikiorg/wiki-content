@@ -1,0 +1,5 @@
+# Bias–variance tradeoff: Technical
+
+The Technical article used a constant noise variance and unnamed assumptions. Wikipedia and AI Wiki describe the decomposition and its limits; DataFranca supplies the equivalent French terminology but not a worked treatment. The revision now states the conditional test-independence and moment assumptions, allows input-dependent noise, and separates fixed-input error from averaging over the target population. A worked shrinkage example shows where a tradeoff helps and where it hurts. The modern qualification is about test-error curves, not an exception to the identity.
+
+The reference inventory consolidates the Neal manuscript and submission, and shared works across Wikipedia and AI Wiki. Bibliography entries and DataFranca leads are recorded; unsupported candidates were not promoted into article citations. Scholarpedia access and additional comparative coverage remain open. This pass did not check or change the canonical and Simple pages; full review remains pending.

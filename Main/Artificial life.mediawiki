@@ -67,6 +67,8 @@ Cellular automata demonstrate how simple local update rules can generate complex
 
 [[Conway's Game of Life]] is a famous example. It supports moving and self-reproducing patterns in a two-dimensional grid despite having very simple local rules.
 
+On the standard unbounded board with no other live cells present, a glider has five occupied cells. After four updates, the same arrangement appears one grid step diagonally from its starting position. This is a shift across time, not two copies of the pattern present at once.<ref>Martin Gardner (1970), [https://doi.org/10.1038/scientificamerican1070-120 Mathematical Games: The fantastic combinations of John Conway’s new solitaire game “life”], ''Scientific American'' 223(4): 120–123. [https://www.ibiblio.org/lifepatterns/october1970.html Reader copy].</ref>
+
 Such patterns are valuable for studying emergence and computation, but a pattern in a cellular automaton should not be assumed biologically alive. It exists under externally specified rules and computational infrastructure.
 
 == Digital evolution ==
@@ -188,6 +190,8 @@ Evaluation may consider:
 
 Most artificial evolutionary systems eventually encounter limits imposed by fixed representations, reward functions, or environments.
 
+One kind of limit can be proved exactly. A closed board of eight binary cells has 256 possible full-board states. If the next state always depends on the current board through the same deterministic rule, the initial board and the next 256 boards together contain a repeat. Once a full state repeats, the sequence from that state repeats as a cycle. This is an upper bound, not the actual period of a run, and it does not settle open-ended evolution in systems outside those assumptions.<ref>Stephen Wolfram (1983), [https://files.wolframcdn.com/pub/www.stephenwolfram.com/pdf/statistical-mechanics-cellular-automata.pdf Statistical mechanics of cellular automata], ''Reviews of Modern Physics'' 55: 601–644, §IV, p. 626. DOI: 10.1103/RevModPhys.55.601.</ref>
+
 == Emergence ==
 
 [[Emergence]] describes macro-level patterns arising from interactions among components.
@@ -301,6 +305,19 @@ Useful practices include:
 * ablation experiments;
 * explicit uncertainty reporting.
 
+{{#mermaid:graph TD;
+ A[Pattern appears] --> B{Code verified?};
+ B -- No --> C[Check program];
+ B -- Yes --> D[Model result];
+ D --> E{About nature?};
+ E -- No --> F[Report scope];
+ E -- Yes --> G[More evidence];
+}}
+
+Suppose a colored band appears to move across a finite simulated grid. First check whether the program follows the intended color-change rule. A verified result shows that the rules can produce the band for that starting configuration and those grid boundaries. A similar pattern in nature does not, by resemblance alone, establish that the natural system uses those rules.
+
+What counts as success can also shape the result. Mitchell and colleagues did not reproduce the previously reported clustering of rules in a cellular-automaton task that asks which of two cell states is initially more common. They linked their observed distribution to the symmetry of the task and to biases in the search procedure. In this setting, successful rules tended to assign comparable shares of possible neighborhoods to each output state; that describes the rule tables, not the resulting boards. The study does not settle whether computational ability is generally linked to a transition between ordered and chaotic behavior.<ref>Melanie Mitchell, James P. Crutchfield and Peter T. Hraber, [https://arxiv.org/pdf/adap-org/9306003#page=9 Dynamics, Computation, and the “Edge of Chaos”: A Re-Examination], arXiv:adap-org/9306003, §§4–5 and fig. 1(b)–(c).</ref>
+
 == Relation to artificial intelligence ==
 
 AI and ALife overlap in evolutionary computation, autonomous agents, multi-agent systems, robotics, and adaptive behavior.
@@ -369,6 +386,8 @@ A result becomes more general when it persists across alternative implementation
 == Related concepts ==
 
 Artificial life connects [[Related to::Digital organism|digital organisms]], [[Related to::Autopoiesis|autopoiesis]], [[Related to::Conway's Game of Life|Conway's Game of Life]], [[Related to::Biological computation|biological computation]], and [[Related to::Emergence|emergence]]. It also overlaps with [[Self-organization]], evolution, [[Swarm intelligence]], and [[Artificial intelligence]] without being reducible to any one of them.
+
+{{#knowledgegraph:nodes=Artificial life|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
 

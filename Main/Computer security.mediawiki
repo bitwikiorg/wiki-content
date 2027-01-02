@@ -1,10 +1,9 @@
-{{Source status|status=Wave 6 compiled article|note=Computer-security concept grounded in NIST and security-engineering literature.}}
 {{Knowledge object
  |title=Computer security
  |entity_type=Concept
  |domain=Computer science, Technology
  |status=Established
- |provenance=V2 public corpus; Wave 6 compiled context
+ |provenance=NIST FIPS 199 and Cybersecurity Framework 2.0
 }}
 {{Reading depth|base=Computer security|current=Core}}
 
@@ -16,11 +15,10 @@
 Security is defined relative to assets, threats, assumptions, and desired properties.
 
 == Security objectives ==
-Common objectives include:
+Three widely used objectives are '''confidentiality''' (restricting access and disclosure to what is authorized), '''integrity''' (protecting information from improper change or destruction), and '''availability''' (ensuring timely and reliable access and use).<ref>NIST, [https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.199.pdf ''Standards for Security Categorization of Federal Information and Information Systems''], FIPS 199, §2.</ref>
 
-* confidentiality;
-* integrity;
-* availability;
+Related goals and functions may include:
+
 * authentication;
 * authorization;
 * accountability;
@@ -35,15 +33,33 @@ A threat model states what attackers can do, what assets matter, what trust assu
 A mechanism can be secure under one threat model and inadequate under another.
 
 == Authentication and authorization ==
-'''Authentication''' establishes or verifies an identity or credential.
+'''[[Authentication]]''' verifies a claimed identity, for example by checking a credential.
 
-'''Authorization''' determines what an authenticated or otherwise identified principal may do.
+'''[[Authorization]]''' determines what an authenticated or otherwise identified principal may do.
 
 Therefore:
 
 <pre>
 authentication ≠ authorization
 </pre>
+
+== Example: recovering an approved handbook ==
+A team keeps an approved handbook in a shared workspace. Staff may read it; only designated editors may replace it. Signing in verifies the account. The handbook's access policy determines whether that account may edit. These are different checks.<ref>NIST, [https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf ''The NIST Cybersecurity Framework (CSF) 2.0''], 2024, Appendix A, PR.AA-03 and PR.AA-05.</ref>
+
+If someone accidentally replaces the handbook, an authorized owner checks the last approved version and looks for an intact copy in backup or version history. If there is no verified copy, the owner pauses and asks the team responsible for the document rather than replacing it with an unverified one. After restoring a verified copy, the owner checks that the contents match the approved version and that staff can still open it. The first check concerns integrity; the second confirms availability for the intended readers. Neither permissions nor a backup alone demonstrates successful recovery.<ref>NIST, [https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf ''The NIST Cybersecurity Framework (CSF) 2.0''], 2024, Appendix A, PR.DS-11 and RC.RP-03 through RC.RP-05.</ref>
+
+{{#mermaid:%%{init: { "theme": "forest", "themeVariables": { "fontSize": "17px" } } }%%
+graph TD;
+    A["Wrong copy"];
+    B{"Verified copy?"};
+    C["Restore copy"];
+    D["Verify result"];
+    E["Pause and ask"];
+    A --> B;
+    B -->|Yes| C;
+    B -->|No| E;
+    C --> D;
+}}
 
 == Defense in depth ==
 Security typically uses multiple layers:
@@ -75,10 +91,18 @@ A system can reduce risk without being secure against every attacker or failure.
 == Related concepts ==
 [[Cryptography]], [[Verification]], and [[System boundary]] connect security mechanisms to assurance and explicit threat/system boundaries.
 
+== Knowledge graph ==
+[[Related to::Cryptography]]
+[[Related to::Verification]]
+[[Related to::System boundary]]
+
+{{#knowledgegraph:nodes=Computer security|properties=Related to|depth=1|width=100%|height=350px}}
+
 == References ==
-* NIST CSRC Glossary and NIST security publications.
+<references />
+
+== Further reading ==
 * Ross Anderson, ''Security Engineering''.
-* standard computer-security texts.
 
 [[Category:Computer science]]
 [[Category:Technology]]

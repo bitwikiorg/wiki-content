@@ -1,23 +1,158 @@
-'''Polynomial time''' describes a running-time bound for an [[Algorithm|algorithm]]: for inputs with length ''n'', the maximum number of computation steps grows no faster than a fixed power of ''n'', up to a constant factor, once ''n'' is large enough. The same exponent must work for every input length. Polynomial time is a central distinction in [[Computational complexity|computational complexity]]; it describes how work grows, not how many seconds a particular run takes.<ref name="cook">Stephen A. Cook, [https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf ''The P Versus NP Problem''], Clay Mathematics Institute, sections 1–2.</ref>
+{{Knowledge object
+ |title=Polynomial time
+ |entity_type=Concept
+ |domain=Computer science, Mathematics
+ |status=Established
+ |provenance=Published theoretical computer science and asymptotic analysis literature
+}}
 
-== Input size and the time bound ==
-Let ''T''(''n'') be the worst-case step count among inputs encoded in ''n'' symbols over a fixed finite alphabet. A polynomial bound means that there are constants ''C'' > 0, ''k'' ≥ 0 and ''n''₀ such that ''T''(''n'') ≤ ''Cn''<sup>''k''</sup> for ''n'' ≥ ''n''₀. The expression is also written ''T''(''n'') = O(''n''<sup>''k''</sup>). These constants can depend on the algorithm or the computation model, but not on the input.<ref name="cook" />
+= Polynomial time =
 
-The input encoding matters. An integer ''N'' has ⌊log₂ ''N''⌋ + 1 bits in binary when ''N'' ≥ 1. Counting from 1 to ''N'' makes ''N'' loop iterations; switching to binary input does not reduce that count. With ''N'' = 2<sup>''n''−1</sup>, the binary input has ''n'' bits and the loop has 2<sup>''n''−1</sup> iterations. A bound polynomial in a numeric value, rather than in its encoded length, is not enough to establish polynomial time. This distinction underlies the term '''pseudo-polynomial time'''.<ref>Michael R. Garey and David S. Johnson, [https://doi.org/10.1145/322077.322090 ''“Strong” NP-Completeness Results: Motivation, Examples, and Implications''], ''Journal of the ACM'' 25(3), 499–508 (1978).</ref>
+== Overview ==
 
-== Worked example: duplicate fixed-width records ==
-For a list of ''m'' records of a fixed width, consider the decision question: does the list contain two identical records? Compare each unordered pair, stopping with “yes” at the first match and returning “no” when all pairs differ. A complete scan performs ''m''(''m''−1)/2 record comparisons. For the list <code>[7, 3, 9, 3]</code>, the duplicate is at positions 2 and 4; at most six comparisons are needed. With a fixed number of bits per record, each comparison takes a bounded number of steps and the encoded input length is proportional to ''m''. The pairwise method therefore has a polynomial worst-case time bound, whether or not the scan stops early for a particular list.
+'''Polynomial time''' describes a type of mathematical upper bound on the number of computation steps an [[Algorithm|algorithm]] takes as the length of its input grows. A polynomial-time bound means that the worst-case running time grows no faster, for sufficiently large inputs, than a fixed power of the input length multiplied by a constant. Stephen A. Cook presents the polynomial bound in the definition of the class P in his official problem statement for the Clay Mathematics Institute.<ref name="poly_cook">Stephen A. Cook. [https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf “The P Versus NP Problem”], Clay Mathematics Institute, §1, “Statement of the Problem”, pp. 1–2, definitions of polynomial-time computation and the class P.</ref>
 
-== Relation to P and NP ==
-'''P''' is the class of decision problems for which a deterministic algorithm decides every input within polynomial time. A deterministic [[Turing machine]] is one standard model for the definition. '''NP''' is the class of decision problems for which every yes-instance has a certificate of polynomially bounded length, verifiable by a deterministic algorithm in polynomial time; a no-instance has no accepting certificate. P is contained in NP, since a verifier can ignore the certificate and solve the problem itself.<ref name="cook" />
+The word “time” refers here to an account of computational steps in a specified model, not directly to seconds on a particular computer. An upper bound makes a statement about how work grows with input size. It does not imply an exact running time, nor does it establish that the computation will be practical for a particular input.
 
-A polynomial bound alone does not guarantee a useful implementation. A large fixed exponent or constant can make a polynomial-time algorithm slow at practical input sizes. Similarly, showing that one algorithm takes exponential time does not prove that every algorithm for that problem must do so.<ref name="cook" />
+Polynomial time is important in [[Computational complexity|computational complexity]], which studies the resources required for computation. The relevant question is not simply how large an input's numeric value is, but how much information is used to encode the input and how the computation model accounts for its operations.
 
-== See also ==
-* [[Computational complexity/Technical|Technical treatment of computational complexity]]
-* [[Computability]]
+== Understanding the bound ==
+
+Let <math>T(n)</math> be the worst-case number of steps taken by an algorithm among inputs of encoded length <math>n</math>, measured in a specified computation model. A polynomial-time upper bound means that there exist a constant <math>C>0</math>, a fixed nonnegative integer <math>k</math> and a threshold <math>n_0</math> such that
+
+:<math>T(n)\leq Cn^k\qquad\text{for all }n\geq n_0.</math>
+
+This is often expressed as <math>T(n)=O(n^k)</math>. The NIST Dictionary of Algorithms and Data Structures defines polynomial time by the existence of such a fixed-exponent Big-O bound.<ref name="poly_nist">Paul E. Black (2004). [https://xlinux.nist.gov/dads/HTML/polynomialtm.html “Polynomial time”], NIST Dictionary of Algorithms and Data Structures, definition, modified 13 August 2004.</ref> The constants <math>C</math>, <math>k</math> and <math>n_0</math> can depend on the algorithm and the model, but must not depend on the particular input or its length. For a worst-case bound, the same bound applies across the relevant inputs at each size. Cook defines the worst-case step function and a fixed polynomial bound in his formal treatment of deterministic computation.<ref name="poly_cook" />
+
+The notation <math>O(n^k)</math> is an asymptotic upper bound, not a claim that the function equals <math>n^k</math> or that <math>k</math> is the smallest possible exponent. Cornell's exposition of asymptotic complexity explains the distinction between a Big-O bound and exact function values.<ref name="poly_cornell">Cornell University (2003). [https://www.cs.cornell.edu/courses/cs312/2003sp/lectures/lec12.html CS 312, Lecture 12], conceptual Big-O definitions and elementary function growth comparisons.</ref>
+
+For example, <math>n^2+3n+1</math> is bounded by <math>5n^2</math> for every integer <math>n\geq1</math>: the linear and constant terms are each bounded by corresponding multiples of <math>n^2</math>. Therefore <math>n^2+3n+1=O(n^2)</math>. The upper bound does not say that the two expressions give identical numerical values.
+
+{| class="wikitable"
+! Growth expression !! Type of asymptotic upper bound !! Meaning
+|-
+| <math>1</math> || Constant, <math>O(1)</math> || Bound does not increase with input length
+|-
+| <math>n</math> || Linear, <math>O(n)</math> || Bound grows at most in proportion to length
+|-
+| <math>n^2</math> || Quadratic, <math>O(n^2)</math> || Bound grows at most as the square of length
+|-
+| <math>n^3</math> || Cubic, <math>O(n^3)</math> || Another fixed polynomial upper bound
+|-
+| <math>2^n</math> as a growth function || Exponential || Eventually exceeds every fixed polynomial bound in <math>n</math>
+|}
+
+A function that grows exponentially is not polynomially bounded. However, a displayed exponential upper bound for an unknown work function does not by itself establish that the actual function is not polynomially bounded. It may simply be a loose bound. The elementary asymptotic growth comparison concerns the functions themselves.<ref name="poly_mit_growth">Massachusetts Institute of Technology (2012). [https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/8252888d494b64c7811a31c1b4bc0aa2_MIT18_330S12_Chapter1.pdf 18.330, ''Introduction to Numerical Analysis'', Chapter 1], §1.2, printed p. 7, Definition 4 and mathematical growth comparison.</ref>
+
+== A fictional archive-size example ==
+
+Consider a fictional archive containing <math>n</math> records, each of a fixed width of eight encoded symbols. For this illustration the representation consists only of those fixed-width record contents, so its encoded length is <math>m=8n</math>. Keeping record width fixed makes the number of records proportional to the total input length. The example does not concern an actual archival system or an implemented algorithm.
+
+Compare three hypothetical step-count expressions, <math>n</math>, <math>n^2</math> and <math>2^n</math>. They are abstract mathematical functions chosen to illustrate the growth of different bounds. The rows below are evaluations of these functions, not measurements of actual computation.
+
+{{Polynomial archive case|order=1|records=1|linear=1|square=1|exponential=2}}
+{{Polynomial archive case|order=2|records=2|linear=2|square=4|exponential=4}}
+{{Polynomial archive case|order=3|records=3|linear=3|square=9|exponential=8}}
+{{Polynomial archive case|order=4|records=4|linear=4|square=16|exponential=16}}
+{{Polynomial archive case|order=5|records=8|linear=8|square=64|exponential=256}}
+
+{{#cargo_query:
+ |tables=PolynomialArchiveCases
+ |fields=Records=Records,LinearCount=Linear,SquareCount=Quadratic,ExponentialCount=Exponential
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative growth records available.
+}}
+
+Doubling the number of records from 4 to 8 doubles the linear expression, multiplies the quadratic expression by four, and in this particular comparison multiplies the exponential expression by sixteen. The general doubling factor of <math>2^n</math> is not a constant independent of the starting length: <math>2^{2n}/2^n=2^n</math>.
+
+{{#mermaid:
+graph TD
+ A[4 to 8 records] --> B[Linear: 2x]
+ A --> C[Quadratic: 4x]
+ A --> D[Exponential: 16x]
+}}
+
+'''Reading the diagram:''' the arrows compare multiplicative changes in the three abstract growth expressions for the specific increase from four to eight records. They do not describe a sequence of computation steps. The factor of sixteen for the exponential expression applies to that particular increase in size.
+
+At four records, both the quadratic and exponential expressions have the value 16. At three records, the quadratic expression is even larger than the exponential expression. These finite numerical comparisons do not contradict the asymptotic distinction: exponential growth eventually outgrows the fixed polynomial. Nor does matching a few observed times or step counts prove that a particular algorithm has a given mathematical upper bound across all larger inputs.
+
+For the two polynomial expressions, changing from record count <math>n</math> to encoded input length <math>m=8n</math> merely introduces constant factors:
+
+:<math>n=m/8,\qquad n^2=m^2/64.</math>
+
+These expressions remain polynomial in encoded length <math>m</math>. The exponential expression becomes <math>2^{m/8}</math>, still exponential in <math>m</math> for the permitted lengths of this fictional encoding. The fixed-width assumption is essential to the simple equivalence of these size measures; it is not an assumption that every archive or input consists of equally sized records.
+
+== Input value is not input length ==
+
+For the formal notion of polynomial time, size is measured by the length of the input in its specified encoding over a fixed finite alphabet. A positive integer <math>N</math> represented in binary without leading zeroes has length
+
+:<math>n=\lfloor\log_2 N\rfloor+1.</math>
+
+Equivalently, an <math>n</math>-bit positive integer written with no leading zeroes satisfies <math>2^{n-1}\leq N<2^n</math>. The range of representable values follows from binary positional notation, as described in MIT's computation structures material.<ref name="poly_mit_encoding">Massachusetts Institute of Technology (2017). [https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c1/c1s1/ 6.004, ''Computation Structures'', §1.1], binary positional representation and the range of unsigned values.</ref>
+
+A symbolic step-count expression equal to the numeric value <math>N</math> would be linear as a function of that value. For the sequence of values <math>N=2^{n-1}</math>, however, the same expression equals <math>2^{n-1}</math> as a function of binary input length <math>n</math>. This is exponential, not linear, in the encoded length.
+
+These are two different mathematical size variables. A bound expressed as a polynomial in the numeric value does not by itself establish a polynomial bound in the length of its binary representation. The distinction is not resolved by simply changing the notation used to express the value.
+
+== Computation model and interpretation ==
+
+A polynomial-time statement uses a particular notion of an elementary step. A [[Turing machine]] is one standard mathematical model for the formal definition of the class P; other descriptions of computation can assign costs to operations in different ways. As with [[Scientific model|scientific models]] in other settings, these mathematical abstractions make particular assumptions explicit. Here the model specifies the meaning and unit of computational work. This separates a formal step bound from the measured elapsed time of an execution on particular hardware.
+
+Even within a fixed model, a polynomial bound need not be tight. For example, <math>n=O(n^2)</math>, since <math>n\leq n^2</math> for <math>n\geq1</math>. Saying that some running time is <math>O(n^2)</math> therefore cannot by itself exclude a better upper bound. To claim a precise asymptotic order, further information beyond an upper bound may be needed.
+
+The asymptotic threshold and multiplicative constant also matter. A function such as <math>10^6n</math> is polynomially bounded, but at a particular size its numerical value may exceed that of another function with a larger exponent. Thus the classification does not by itself rank actual executions by duration. Resource requirements other than the measured step count cannot be inferred solely from its polynomial upper bound.
+
+== Relation to the class P ==
+
+In computational complexity, '''P''' is the class of decision problems decidable by a deterministic computation within polynomial time. A decision problem has a yes-or-no answer for each admissible input; the formal definition of P treats it as a language decided by a deterministic machine with a polynomial worst-case step bound in the encoded input length. Cook states this definition explicitly.<ref name="poly_cook" />
+
+Membership in P is a claim about existence of such a deterministic polynomial-time decision procedure for the problem, not a claim about every procedure that addresses it. An individual algorithm may have a polynomial bound, and the existence of a correct polynomial-time decision algorithm establishes the corresponding decision problem's membership in P. A running-time result for another, slower procedure does not undo that existence result.
+
+[[Computability]] asks whether a computational problem can be solved in a specified formal sense. A polynomial-time classification addresses a further question about the resources required for a decision in that framework. The two questions should not be conflated. Being able to describe a computation or determine its eventual outcome in principle does not by itself establish a polynomial worst-case bound.
+
+== Assessing a polynomial-time claim ==
+
+A polynomial-time claim can be examined by specifying its scope. An exact count for one input may supply an observation about that execution, whereas a mathematical bound is a statement about all relevant input sizes above a threshold.
+
+Important distinctions include:
+
+* What is the input encoding and how is its length measured?
+* What operation or step measure is used?
+* Does the bound concern worst-case running time or some other quantity?
+* What constants and exponent are fixed independently of input size?
+* Does the available [[Evidence|evidence]] establish the bound across all relevant sizes, or merely describe a finite set of examples?
+* Is the claim about one algorithm's running time or about membership of a decision problem in P?
+
+These questions help prevent a mathematical resource bound from being mistaken for a timing benchmark or a finite table of work measurements. The fictional archive illustrates how different functions grow; it does not prove a bound for an actual algorithm.
+
+== Semantic relationships ==
+
+* [[Related to::Algorithm]]
+* [[Related to::Computability]]
+* [[Related to::Computational complexity]]
+* [[Related to::Scientific model]]
+* [[Related to::Turing machine]]
+
+{{#knowledgegraph:nodes=Polynomial time|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+The relationships shown below are authored semantic statements. They do not establish a computational complexity result.
+
+{{#ask:
+ [[Related to::Polynomial time]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
+
 <references />
 
 [[Category:Computer science]]

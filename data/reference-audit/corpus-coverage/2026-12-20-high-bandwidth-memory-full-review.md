@@ -1,0 +1,10 @@
+# High-bandwidth memory: article-by-article review
+
+## Scope and sources
+A classroom calculation compares fictional interface dimensions. Headline bandwidth is an ideal transfer rate, not a measurement of delivered throughput or request latency.
+
+## Comparison
+69 comparator rows (exact: 12; inaccessible: 9; narrower: 1; no confirmed match: 46; out of scope: 1). The register separates the subject from broader and narrower topics and different adjacent concepts. A title, translation or redirect alone was not evidence of equivalence. Ten prior locked rows were preserved byte-for-byte without new requests. A bounded non-match is not a finding of absence. Source disposition evidence: One original vendor topology note supports generic distinctions; two plain inherited bibliography links are attributed independently of native Cite. The classroom rate arithmetic is not a measured device result. There are 6 normalized works and 10 joined occurrences, including 7 comparative sightings. Discovery and orientation are distinct from support for article claims.
+
+## Post-reset acceptance: High-bandwidth memory
+Private revision 43, parent 42; frozen article SHA-256 6dab8b3d28255d58e07bac6b0054cdb67b3a047a41c3f98d310bac0e2b0499a2. Native Mermaid and plain prose illustrate theoretical rate without asserting actual throughput or latency. Native Cargo exposes scoped rows and excludes decoy ownership across two identical real rebuilds. Native Ask, RDF and separately interactive KnowledgeGraph agree on the typed destinations. Desktop, 390px mobile and no-JavaScript reader pathways, including 1 distinct notes and 1 citation jumps, were verified against the frozen article. Both protected depth pages were unchanged. Both protected reading depths, their actual sibling links, and browser Back to the exact canonical revision passed in the private fixture; no canonical backlink was claimed. Twelve protected Technical expressions rendered as native MathML. No production parity or deployment is claimed.

@@ -1,68 +1,104 @@
-{{Source status|status=Wave 9 compiled article|note=General network concept grounded in graph theory and network science.}}
+{{Reading depth|base=Network}}
+
 {{Knowledge object
  |title=Network
  |entity_type=Concept
  |domain=Systems science, Mathematics, Science
- |status=Established
- |provenance=V2 public corpus; Wave 9 compiled context
+ |provenance=Brandes et al. (2013); Newman (2018); Barabási (2016)
 }}
-{{Reading depth|base=Network|current=Core}}
 
 = Network =
 
 == Overview ==
-A '''network''' is a set of entities connected by relationships or interactions.
+A '''network''' is an arrangement of entities connected through selected relationships or interactions. A network description makes the connections part of the subject, rather than describing only the individual entities. Examples include links between documents, relationships among people and connections between objects in a physical system. A [[Computer network|computer network]] is one specific kind of network, not the definition of the general concept. Network science brings together the study of such relational data, mathematical structure, and the assumptions used to interpret them across many disciplines.<ref name="newman">Mark Newman (2018), [https://academic.oup.com/book/27884 ''Networks'', second edition], Oxford University Press, publisher abstract and contents; DOI 10.1093/oso/9780198805090.001.0001.</ref>
 
-Networks are used to represent and study relational structure in biological, social, technological, informational, and physical systems.
+There is a useful distinction between a system, the network of relationships one chooses to describe in it, and the data recording those relationships. In their 2013 editorial, Brandes and colleagues argued that this distinction is fundamental to interpreting network data: a model of a phenomenon selects entities and relationships before representing them as observations or data.<ref name="brandes">Ulrik Brandes, Garry Robins, Ann McCranie and Stanley Wasserman (2013), [https://www.hajim.rochester.edu/ece/sites/gmateos/ECE442/Readings/ns_editorial_brandes.pdf ''What is network science?''], ''Network Science'' 1(1), 1–15, section 2, pp. 3–5; section 3.4, p. 11; DOI 10.1017/nws.2013.2.</ref> A mathematical graph can represent a network, but the graph alone does not specify what its elements mean or how they were measured.
 
-== Nodes and links ==
-A network model commonly contains:
+== Nodes, links and graph models ==
+A basic graph model contains a set of vertices (nodes) and a collection of edges (links). The same abstract structure can represent different things: a node might be a document or a room, and an edge might record a reference or a doorway. Choosing these meanings is part of the model, not an automatic consequence of drawing the graph. Barabási's ''Network Science'' introduces these building blocks and the importance of choosing significant nodes and links for the question being studied.<ref name="barabasi">Albert-László Barabási (2016), ''Network Science'', Cambridge University Press, chapter 2, [https://www.networksciencebook.com/chapter/2/ Graph Theory (author's chapter)], sections 2.2–2.3, equations 2.1–2.5, and section 2.6.</ref>
 
-* nodes or vertices representing entities;
-* edges or links representing relations/interactions.
+Three common distinctions are worth making:
 
-Links can be directed or undirected, weighted or unweighted, signed or unsigned, static or time-varying.
+* An undirected link records a relation without an orientation, whereas a directed link distinguishes a source from a destination. A mutual relationship and a one-way reference are therefore not encoded in the same manner.
+* A weighted network associates values with links. A weight has the meaning assigned by the model (for example, the number of references between two documents), rather than a universal interpretation such as importance.
+* A simple undirected graph has neither repeated links between the same pair nor links from a node to itself. Other models may permit repeated links or distinguish several kinds of relation. Some networks also record changes over time rather than one fixed description.
 
-== Network and graph ==
-A graph is a mathematical node–edge structure.
+An observation of the same pair at two dates, two distinct kinds of relation between a pair, and two parallel edges in a mathematical model are different claims. A researcher must choose how to encode such information rather than silently treating them as interchangeable.
 
-A network is often represented by a graph, and the words are frequently used interchangeably.
+== Structural description ==
+The degree of a node in a simple undirected graph is its number of incident edges. If there are n nodes and m edges, then every edge is included in the degrees of exactly two endpoints. The sum of all degrees is therefore twice m, and for n greater than zero the mean degree is
 
-However, empirical networks can also include domain semantics, dynamics, uncertainty, multiple relation types, and measurement assumptions.
+: <math>\bar{k}=\frac{1}{n}\sum_{i=1}^{n} k_i=\frac{2m}{n}.</math>
 
-Thus a graph is a common formal representation of a network rather than necessarily the whole empirical system.
+Here kᵢ denotes the degree of node i. In a directed graph, incoming and outgoing degrees are distinguished; the ordinary undirected identity must not be applied to only one of them. These are elementary counting relationships, not empirical claims about a particular network.<ref name="barabasi" />
 
-== Network properties ==
-Network science studies properties such as:
+Other structural descriptions answer different questions. Connectivity concerns whether nodes belong to the same connected structure; clustering concerns local arrangements of links; communities concern possible groupings of nodes. The degree of one node or the mean degree of a network does not contain all of this information. Newman treats graph theory, measurement and structural measures as separate but related aspects of studying networks.<ref name="newman" />
 
-* degree;
-* path length;
-* clustering;
-* centrality;
-* communities;
-* connectivity;
-* motifs;
-* modularity;
-* robustness;
-* spreading dynamics.
+== Worked example: a fictional museum ==
+Suppose a classroom exercise describes five imaginary exhibition rooms and records one undirected link for each pair with a shared doorway: A with B, A with C, B with C, C with D, and D with E. This is a simplified relation graph, not a floor plan or a record of a real building.
 
-== Computer networks ==
-A [[Computer network]] is a technological network in which computing devices communicate.
+{{#mermaid:
+graph TD
+ A[Room A] --- B[Room B]
+ A --- C[Room C]
+ B --- C
+ C --- D[Room D]
+ D --- E[Room E]
+}}
 
-The general concept of network is much broader.
+'''Reading the diagram:''' Lines without arrowheads represent the undirected doorway relation. There are five rooms and five distinct links. A and B each have two links, C has three, D has two, and E has one. Room positions and line lengths in the diagram do not depict physical positions or distances.
 
-== Knowledge and semantic networks ==
-[[Knowledge graph|Knowledge graphs]] and [[Semantic network|semantic networks]] represent entities/concepts and their relations.
+The table records the neighbor sets and their sizes for precisely the same fictional graph.
 
-They are special types of informational network.
+{{Network room degree case|order=1|room=A|neighbors=B, C|degree=2}}
+{{Network room degree case|order=2|room=B|neighbors=A, C|degree=2}}
+{{Network room degree case|order=3|room=C|neighbors=A, B, D|degree=3}}
+{{Network room degree case|order=4|room=D|neighbors=C, E|degree=2}}
+{{Network room degree case|order=5|room=E|neighbors=D|degree=1}}
 
-== Related concepts ==
-[[Complex system]], [[Computer network]], [[Distributed system]], [[Knowledge graph]], [[Semantic network]], [[Robustness]], and [[System boundary]] provide the relational context.
+{{#cargo_query:
+ |tables=NetworkRoomDegreeCases
+ |fields=RoomLabel=Room,NeighborLabels=Neighbor rooms,DegreeCount=Degree
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No room cases recorded.
+}}
+
+The five degrees sum to ten. Dividing by the five rooms gives a mean degree of two; equivalently, twice the five links divided by five rooms gives two. A cycle of five rooms would also have five links and a mean degree of two, but each node would have exactly two incident links. Thus the average does not uniquely determine the distribution of links among the nodes, even for two graphs of the same size. This checks a property of the diagram and table; it does not establish that rooms in real museums are connected equally or that recorded relationships explain the movement of visitors.
+
+== Measurement and interpretation ==
+An empirical network needs explicit definitions of its node population, the meaning of a link, the observation period, and the information not recorded. A catalog of document references, for example, records a chosen relation among the documents it includes. An unrecorded link may reflect either the absence of the relation under that definition or missing information; the two possibilities must be distinguished. Two diagrams can have identical abstract structure while their underlying phenomena differ substantially.<ref name="brandes" />
+
+A [[Knowledge graph|knowledge graph]] uses explicitly identified entities and relationships to represent information. A plain diagram showing connections is not necessarily such a graph: the meaning and provenance of the relations also matter. Likewise, a [[Complex system|complex system]] may be studied using a network without assuming that the network captures all of its state or behavior. Network representation is a useful abstraction precisely because it omits some detail; conclusions about the represented system require evidence beyond the abstraction alone.
+
+== Related knowledge objects ==
+Complex systems may have a relational organization, and computer networks give one concrete class of such arrangements.
+
+* [[Related to::Complex system]]
+* [[Related to::Computer network]]
+
+{{#knowledgegraph:nodes=Network|properties=Related to|depth=1|width=100%|height=350px}}
+
+{{#ask:
+ [[Related to::Network]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relations recorded.''
+}}
+
+== See also ==
+* [[Complex system]]
+* [[Computer network]]
+* [[Knowledge graph]]
+* [[Semantic network]]
+* [[System boundary]]
 
 == References ==
-* M. E. J. Newman, ''Networks'', 2nd ed.
-* Albert-László Barabási, ''Network Science''.
-* Brandes et al., “What is Network Science?” (2013).
+<references />
 
 [[Category:Systems science]]
 [[Category:Mathematics]]

@@ -11,56 +11,80 @@
 = State machine =
 
 == Overview ==
-A '''state machine''' is a model of behavior in which a system occupies a state and changes state according to transitions triggered by inputs, events, conditions, or actions.
+A '''state machine''' is an abstract model of [[Computation|computation]] that distinguishes a collection of states, a set of possible initial states, input symbols and relationships specifying a subsequent state in a given state and input context. The NIST Dictionary of Algorithms and Data Structures allows the state collection to be potentially infinite in the general definition, while noting that the term often refers to the finite case.<ref name="general">Black, P. E. (12 December 2005), [https://xlinux.nist.gov/dads/HTML/statemachine.html “state machine,”] NIST ''Dictionary of Algorithms and Data Structures'', definition.</ref>
 
-State machines are used in software, hardware, protocols, control systems, user interfaces, formal verification, and theoretical computation.
+A state is an abstract description of a condition within the [[System boundary|system boundary]] of the model. A label identifies an input symbol or relation as specified in that model. A transition describes a relationship between modeled states; it is not necessarily a record of something that actually happened. The model is distinct from a physical machine or executable system.
 
-== State ==
-A state is an abstract representation of information relevant to future behavior.
+== State collections and relations ==
+A finite state machine is the narrower case with finitely many possible states. The finite model can distinguish an initial state, input alphabet and state transitions; some variants also associate outputs with transitions or states, or designate accepting states.<ref name="finite">Black, P. E. (3 April 2024), [https://xlinux.nist.gov/dads/HTML/finiteStateMachine.html “finite state machine,”] NIST ''Dictionary of Algorithms and Data Structures'', definition and conceptual variants.</ref> The finite-state restriction concerns the number of state identities in the model, not the number of records that describe them.
 
-It is not necessarily a physical location.
+A transition can connect different states or relate a state to itself. Distinct labels can describe relationships from the same state to other states. The state name, the label and the destination are distinct aspects of a transition description. A [[Relation|relation]] between them in a model should not be confused with an occurrence of that relation in an observed history.
 
-Two physical configurations can be treated as the same state when they have the same relevant future behavior.
+== Determinism, completeness and model conventions ==
+The NIST definition of a deterministic finite state machine specifies at most one transition for each state and symbol. Some formalisms require exactly one, incorporating the separate idea of completeness: a complete model specifies at least one transition for every state and symbol in its declared scope.<ref name="deterministic">Black, P. E. (12 December 2005), [https://xlinux.nist.gov/dads/HTML/determFinitStateMach.html “deterministic finite state machine,”] NIST ''Dictionary of Algorithms and Data Structures'', definition and note.</ref> Having a finite collection of labels and states alone does not establish either property.
 
-== Transitions ==
-A transition maps a current state and possibly an input or condition to a next state.
+A nondeterministic finite state machine instead allows a given state and input symbol to be associated with a set of possible next states, which can be empty. Some variants also permit transitions without an input symbol.<ref name="nondeterministic">Black, P. E. (17 December 2004), [https://xlinux.nist.gov/dads/HTML/nondetermFiniteStateMach.html “nondeterministic finite state machine,”] NIST ''Dictionary of Algorithms and Data Structures'', definition.</ref> The existence of more than one permitted possibility is not itself an assignment of probabilities to those possibilities.
 
-A deterministic model has at most one specified next state for each relevant condition.
+In the formal-language convention presented by Sipser, a deterministic finite automaton includes a finite set of states, a finite alphabet, a transition function, an initial state and a distinguished set of accepting states.<ref name="sipser">Sipser, M. (2020), [https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/b4d9bf1573dccea21bee82cfba4224d4_MIT18_404f20_lec1.pdf#page=7 ''Theory of Computation'', MIT OpenCourseWare 18.404J, Lecture 1,] slide 7, “Finite Automata – Formal Definition”, definition components and labelled relation.</ref> Under this complete deterministic recognizer convention, the transition function specifies one destination for each state and symbol. The accepting-state distinction belongs to this particular formalization rather than being a universal requirement of all state machines.
 
-Nondeterministic models can allow several.
+The named output conventions also differ: NIST describes Mealy and Moore variants through association of outputs with transitions and states respectively.<ref name="finite" /> Output association is a separate model feature from state identity, determinism or completeness.
 
-== Finite-state machines ==
-A finite-state machine has finitely many states.
+== Worked example: fictional museum label cards ==
+Four invented documentary cards describe abstract paper-label relations among three state names, Circle, Square and Triangle, with three relation labels, Blue, Amber and Green. Each card contains a source, label and destination, without representing an executed transition.
 
-Finite-state machines are important in hardware control, protocol design, parsers, regular-language recognition, and workflow modeling.
+{{State machine museum catalogue illustration|order=1|record=A|role=Circle|evidence=Blue|limit=Square}}
+{{State machine museum catalogue illustration|order=2|record=B|role=Circle|evidence=Blue|limit=Square}}
+{{State machine museum catalogue illustration|order=3|record=C|role=Square|evidence=Amber|limit=Square}}
+{{State machine museum catalogue illustration|order=4|record=D|role=Circle|evidence=Green|limit=Triangle}}
+{{#cargo_query:
+ |tables=StateMachineMuseumCatalogueIllustration
+ |fields=RecordLabel=Card,RoleLabel=Source,EvidenceLabel=Label,LimitLabel=Target
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder
+ |format=table
+}}
 
-But:
+{{#mermaid:
+%%{init: {"themeVariables": {"fontSize": "18px"} } }%%
+flowchart TB
+ C["Circle"] -->|Blue| S["Square"]
+ C -->|Green| T["Triangle"]
+ S -->|Amber| S
+|config.flowchart.useMaxWidth=false|config.flowchart.nodeSpacing=24|config.flowchart.rankSpacing=32}}
+'''Reading the diagram:''' Three distinct labelled relations are shown, including the same-state relation from Square to Square. Cards A and B describe one identical triple, so the diagram represents it by one edge, not two. There is no chronology implied by the arrangement of the nodes.
 
-<pre>
-state machine ≠ finite-state machine by definition
-</pre>
+There are four documentary cards and three distinct triples. The Circle source appears with two different labels, Blue and Green; neither label describes two different destinations in the stipulated list. Square with Amber describes one same-state relation.
 
-The state space can be infinite.
+There are three named states and three named labels, giving nine possible source/label pairs based on those names. The cards represent three distinct pairs, leaving six unrepresented. No evidence establishes whether those unrepresented pairs have destinations in a fuller model. The recorded pairs are consistent with at most one destination each, but this does not establish determinism or completeness of any unrecorded full model. Nor do the cards designate an initial state or accepting state.
 
-== Outputs ==
-Moore machines associate outputs with states.
+The cards describe fictional relations, not observed transition events.
 
-Mealy machines associate outputs with transitions.
+== Interpretation and limitations ==
+[[Knowledge representation|Knowledge representation]] distinguishes the elements of an abstract model, their labels and the relationships among them. [[Metadata]] can describe a record of a relation without constituting an actual occurrence. The distinction matters when documentary evidence refers to possible transitions rather than to an observed state sequence.
 
-Other state-machine formalisms add hierarchy, concurrency, timing, probabilities, or continuous dynamics.
+A [[Scientific model|scientific model]] represents particular aspects of a subject. Its defined states and relations can express an intended abstraction; [[Evidence|evidence]] of a real subject's behavior is a separate matter. A finite state machine is therefore a formal description, not an assertion of a physical machine's internal conditions or of the completeness of a particular record collection.
 
-== Relation to automata ==
-[[Automaton (computation)|Automata]] are formal state-transition machines studied for computational behavior and language recognition.
+== Semantic relationships ==
+* [[Related to::System boundary]]
+* [[Related to::Computation]]
+* [[Related to::Relation]]
+* [[Related to::Knowledge representation]]
+* [[Related to::Metadata]]
 
-“State machine” is often used more broadly in engineering and software modeling.
+{{#knowledgegraph:nodes=State machine|properties=Related to|depth=1|width=100%|height=350px}}
 
-== Related concepts ==
-[[Automaton (computation)]], [[System boundary]], and [[Distributed system]] provide neighboring modeling concepts without making every state machine an automaton or distributed system.
+== Incoming semantic relationships ==
+This query shows recorded relationships within the available scope:
+{{#ask: [[Related to::State machine]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* NIST Dictionary of Algorithms and Data Structures, “state machine”.
-* automata and software-modeling texts.
-* statecharts/state-transition literature.
+<references />
 
 [[Category:Computer science]]
-[[Category:Systems science]]

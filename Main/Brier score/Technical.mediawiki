@@ -1,0 +1,31 @@
+{{Reading depth|base=Brier score}}
+
+For binary <math>Y</math> with probability <math>q</math> and forecast <math>p</math>, the expected squared loss is <math>q(1-p)^2+(1-q)p^2=(p-q)^2+q(1-q)</math>. The minimum occurs uniquely at <math>p=q</math>, so this one-component binary score is strictly proper. The assertion concerns expected score under a distribution, not the observed loss on every single outcome.<ref name="gr">Tilmann Gneiting and Adrian E. Raftery, [https://doi.org/10.1198/016214506000001437 ''Strictly Proper Scoring Rules, Prediction, and Estimation''], ''Journal of the American Statistical Association'' 102, 359–378 (2007).</ref>
+
+== An example where ranking cannot see the difference ==
+Use the same eight cases as in [[Probability calibration/Technical|the calibration example]]. The forecast pair 0.25/0.75 leads to six losses of 0.25² and two of 0.75², averaging 0.1875. Relabeling the groups 0.10/0.90 keeps the same ranking but changes the average to <math>[6(0.10^2)+2(0.90^2)]/8=0.21</math>. A constant forecast of 0.50 scores 0.25 on these cases. The example compares probability accuracy for realized outcomes, not a proof that one model wins on a future dataset.
+
+{{#mermaid:graph TD;
+ A[Same outcomes and score ordering] --> B[Original probabilities];
+ A --> C[More extreme probabilities];
+ B --> D[Six small and two larger squared losses];
+ C --> E[Six smaller but two much larger losses];
+ D --> F[Average loss 0.1875];
+ E --> G[Average loss 0.21];
+}}
+
+'''Reading the diagram:''' making forecasts more extreme helps on some cases and hurts on others. The average tracks the balance but does not isolate calibration from discrimination.
+
+For a multiclass vector sum, state the normalization convention; the sum of both category losses in the two-class case is twice the binary one-component loss. The two cannot be compared numerically without a conversion.<ref>Brier, [https://journals.ametsoc.org/view/journals/mwre/78/1/1520-0493_1950_078_0001_vofeit_2_0_co_2.xml ''Verification of Forecasts Expressed in Terms of Probability''] (1950), vector probability score.</ref>
+
+== Exact score versus a binned diagnostic ==
+Group the observations by identical issued probabilities <math>p_k</math>. Let <math>n_k</math> be the size of each group, <math>o_k</math> its event fraction, <math>\bar o</math> the overall event fraction, and <math>N</math> the total count. In the one-component binary convention, the Murphy decomposition is
+
+:<math>\mathrm{BS}=\bar o(1-\bar o)+\sum_k\frac{n_k}{N}(p_k-o_k)^2-\sum_k\frac{n_k}{N}(o_k-\bar o)^2.</math>
+
+The second term penalizes miscalibration and the third credits resolution. Combining distinct forecasts into one bin and substituting the bin mean yields a decomposition of the coarsened forecasts, not necessarily of the original score.<ref name="murphy">Allan H. Murphy, [https://doi.org/10.1175/1520-0450%281973%29012%3C0595%3AANVPOT%3E2.0.CO%3B2 ''A New Vector Partition of the Probability Score''], ''Journal of Applied Meteorology'' 12, 595–600 (1973).</ref><ref name="stephenson">David B. Stephenson, Caio A. S. Coelho and Ian T. Jolliffe, [https://doi.org/10.1175/2007WAF2006116.1 ''Two Extra Components in the Brier Score Decomposition''], ''Weather and Forecasting'' 23, 752–757 (2008), §2.</ref>
+
+For example, issue 0.20 when the outcome is 0 and 0.80 when it is 1. The original average squared loss is 0.04. Put both in one bin and its mean forecast and event frequency are both 0.50. Scoring those two replacement forecasts gives 0.25. The binned point sits on the diagonal, but the grouping has hidden all resolution. These two outcomes illustrate the arithmetic; they do not estimate real-world calibration.
+
+== References ==
+<references />

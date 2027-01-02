@@ -1,32 +1,21 @@
-{{Source status|status=Technical depth derivative|note=Advanced selection-overfitting surface.}}
-{{Reading depth|base=Model selection bias|current=Technical}}
-= Model selection bias — Technical =
+{{Reading depth|base=Model selection bias}}
 
-== Extremal selection ==
-Let validation estimates be:
+Write a validation estimate for candidate <math>i</math> as <math>\hat L_i=L_i+\epsilon_i</math>. Even for individually unbiased estimates, evaluating the minimizer by its own selected score can be optimistic. The dependence among candidate score errors matters: a shared offset changes reported scores without changing their order, while differences in error can change the winner.<ref name="ct">Gavin C. Cawley and Nicola L. C. Talbot, [https://www.jmlr.org/papers/v11/cawley10a.html ''On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation''], ''Journal of Machine Learning Research'' 11 (2010), sections 4–5.</ref>
 
-<pre>
-C_i = μ_i + ε_i
-</pre>
+== Two equal candidates ==
+Suppose the true losses are 0.20, and validation errors for the two candidates are independently +0.10 or −0.10, each with probability 1/2. The minimum observed loss is 0.10 on three of four equally probable pairs and 0.30 otherwise. Its expectation is 0.15, while the true loss of the selected candidate remains 0.20. If the errors are instead identical in both candidates on every trial, the selected estimate is either 0.10 or 0.30 with equal probabilities and has expectation 0.20. Each individual score has the same marginal error distribution in both models. The difference is the dependence between their errors, not the number of tried candidates.
 
-for candidates i.
+{{#mermaid:graph LR;
+ A[Each score has the same marginal error] --> B[Errors vary independently];
+ A --> C[Both errors move together];
+ B --> D[Selection chooses favorable noise more often];
+ C --> E[Shared noise cannot break a tie];
+}}
 
-Selecting:
+'''Reading the diagram:''' choosing a minimum is sensitive to which comparisons can change. The equal-loss calculation demonstrates one mechanism, not a guarantee of the bias size for real, unequally performing candidates.
 
-<pre>
-i* = argmin_i C_i
-</pre>
-
-creates dependence between i* and the noise ε_i.
-
-Even if individual C_i are approximately unbiased for μ_i, the selected minimum can be optimistically biased.
-
-== Adaptive search ==
-Sequential hyperparameter tuning, architecture search, feature engineering, and leaderboard feedback create adaptive dependence that can exceed simple fixed-k multiple comparison.
-
-== Nested estimation ==
-Nested cross-validation uses an inner selection loop and outer evaluation loop to estimate the performance of the full model-selection procedure.
+== Evaluation after selection ==
+A [[Validation set/Technical|separate evaluation role]] must protect against all data-driven decisions, including changes made after seeing the scores. Nested evaluation can estimate performance of the full tuning procedure under its sampling and split assumptions. It does not repair dataset shift or a wrong target. Reporting the search scope and testing on independent data helps readers interpret the apparent winning score.<ref name="ct" />
 
 == References ==
-* Cawley & Talbot (2010).
-* adaptive data-analysis and model-selection literature.
+<references />

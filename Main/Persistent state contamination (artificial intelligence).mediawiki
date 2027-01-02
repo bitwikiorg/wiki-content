@@ -1,170 +1,154 @@
-{{Source status|status=Issue 35 synthesis article|note=BITwiki synthesis grounded in persistent-memory poisoning, data provenance, agent-memory governance, and sequential error propagation. The broader term includes accidental as well as adversarial contamination.}}
 {{Knowledge object
  |title=Persistent state contamination (artificial intelligence)
  |entity_type=Concept
- |domain=Computer science
- |status=Emerging
- |provenance=Lin et al. (2026 preprint); W3C PROV-O (2013)
+ |domain=Artificial intelligence
+ |status=Proposed
+ |provenance=Conceptual description of accidental stale or inaccurate records; established provenance and information-quality concepts
 }}
 {{Reading depth|base=Persistent state contamination (artificial intelligence)|current=Core}}
 
 = Persistent state contamination (artificial intelligence) =
 
 == Overview ==
-'''Persistent state contamination''' is a condition in which an erroneous, misleading, misattributed, stale, or malicious inference or action result is written into durable agent state and later reused as if it were trustworthy context.
 
-The defining transition is:
+'''Persistent state contamination''' is a descriptive term used here for problems that arise when retained information is accidentally stale, incorrect or unsuitable for the context in which it is subsequently interpreted. In artificial intelligence, the distinction concerns the information available to a system and its relationship to the subject and circumstances it is supposed to describe. Retaining an earlier statement does not make that statement currently accurate.
 
-<pre>
-transient error or hostile input
-→ durable write
-→ later retrieval
-→ renewed influence
-</pre>
+The term is used in this article as a conceptual description, not as a standardized research diagnosis, a recognized quantitative metric or a claim that one particular technical mechanism explains every example. Its interpretation draws on established concepts of provenance, information quality, temporal scope and knowledge representation. Those concepts have independent meanings and definitions.
 
-Persistence changes the failure from a single-run mistake into a state-management problem.
+The important distinction is between having a record and having evidence that the record accurately describes the relevant situation at the applicable time. A previously correct statement may become an inaccurate description of present circumstances without becoming false as a description of the past. A previously incorrect record can also remain present long after its error arose. These cases involve different evidential and temporal questions.
 
-== What counts as persistent state? ==
-Persistent state can include:
+== Simple explanation ==
 
-* long-term agent memory;
-* user or agent profiles;
-* knowledge graphs;
-* task histories;
-* summaries;
-* checkpoints;
-* plans and lessons learned;
-* preferences;
-* tool-derived records;
-* configuration generated or modified by the agent.
+Imagine a museum keeps a catalogue of its displays. Last month, a particular painting was listed in Gallery A. This month, the painting is in Gallery B. If someone asks where to find the painting today, the old record is not a correct answer to that question. If someone asks where it was last month, the same old record may be exactly the one they need.
 
-The medium is not important. The key property is survival beyond the local step or execution that produced the state.
+A record can be out of date for one purpose and valid for another. The problem is not simply that it is old. Some descriptions, such as a documented date of creation, may remain appropriate for a long time. Other descriptions, such as the current location of an exhibit, can change.
 
-== Contamination versus memory poisoning ==
-'''Memory poisoning''' is an increasingly studied adversarial attack in which an attacker causes malicious or fabricated content to be stored in an agent's long-term memory and later activated through retrieval.
+A separate situation arises when a catalogue entry incorrectly identifies the painting or was never supported by the available evidence. That is an accuracy or identification problem, not merely a matter of the date. In both situations, the fact that a description appears in a catalogue establishes that the record exists. It does not establish the truth of its contents.
 
-Persistent state contamination is broader.
+When an artificial intelligence system uses information retained from an earlier context, similar distinctions apply. An earlier statement can be relevant, irrelevant, uncertain, accurate for a past time or unsupported. The existence of a record does not settle which is the case.
 
-It includes memory poisoning, but can also arise accidentally through:
+== Technical explanation: facts, descriptions and their scope ==
 
-* hallucinated facts written as memory;
-* incorrect summaries;
-* stale records;
-* failed tool results stored as successes;
-* state written under the wrong identity or scope;
-* mistaken inference promoted into canonical configuration;
-* corrupted checkpoint restoration.
+A description can be considered as making a claim about an identified subject, with a specified relation, value and scope. For a location claim, the subject is an exhibit, the relation is its location, and the value identifies a place. A date or interval may restrict when the claim applies. The observation, document or other evidence supporting it is a separate object from the claim itself.
 
-Thus:
+A record about a particular museum exhibit may have been prepared on one date, may describe an arrangement applicable at a different date, and may have been revised on a third date. These are distinct kinds of temporal information. The date on which a description was recorded is not automatically the date on which the described event occurred.
 
-<pre>
-memory poisoning ⊂ adversarial persistent-state contamination
-persistent-state contamination also includes non-adversarial failures
-</pre>
+{| class="wikitable"
+! Aspect
+! Question
+! Catalogue illustration
+|-
+| Identity || What subject is the statement about? || One painting rather than another painting with the same name
+|-
+| Property || What is being asserted? || Current gallery location rather than date of creation
+|-
+| Temporal scope || When does the described condition apply? || A display arrangement in a specified month
+|-
+| Source || What evidence supports the assertion? || A dated exhibition record
+|-
+| Accuracy || Does the statement correspond to the relevant facts? || The recorded gallery is the one applicable at that time
+|}
 
-== Why persistence changes the risk ==
-A transient error can disappear when the context ends.
+An entity identifier helps distinguish which subject a statement concerns, but does not establish that all statements attached to that entity are accurate. Similarly, [[Metadata|metadata]] can describe the origin, date or relationship of a record without guaranteeing its substantive correctness. Information about the description and information about the described state must not be conflated.
 
-A durable error can:
+The scope of a statement matters independently from the persistence of the record. Suppose an exhibit location was correctly stated as Gallery A in a documented earlier interval. When it moves to Gallery B, the first statement may remain well supported as a historical description even though it is unsuitable as an answer about the present location. A claim about a fixed historical event has a different relationship to time from a claim about the present arrangement of a museum.
 
-* cross session boundaries;
-* be retrieved repeatedly;
-* appear more credible because it is "remembered";
-* influence future plans or tool calls;
-* be summarized into new records;
-* spread to shared or multi-agent memory;
-* survive model replacement or process restart.
+== Worked example: descriptions for different questions ==
 
-This gives persistent state a different failure geometry from ordinary prompt-level error.
+Consider a fictional catalogue containing records about two distinct paintings. Both paintings use the display name “Landscape,” but they are identified as objects L1 and L2. All records and dates below are invented to make the distinctions explicit. They are not observations from a real institution or data about an actual artificial intelligence system.
 
-== Write, store, retrieve, act ==
-A useful lifecycle is:
+For object L1, a confirmed exhibition record describes Gallery A during period 1 and another confirmed record describes Gallery B during period 2. For object L2, a confirmed record describes Gallery A during period 2. The two paintings have similar display names but are distinct subjects. Another note makes a claim about L1's later location without an associated confirmation. A date of creation for L1 is also recorded from a confirmed source and does not specify its current location.
 
-<pre>
-input/event
-→ proposed memory write
-→ storage
-→ retrieval
-→ interpretation
-→ action
-→ possible new write
-</pre>
+{{#mermaid:
+graph TD
+ A[Record] --> B[Subject]
+ A --> C[Time]
+ A --> D[Evidence]
+}}
 
-Contamination can enter at any write and then propagate through later phases.
+'''Reading the diagram:''' the branches identify three distinct questions about a catalogue statement: what it concerns, when it applies and what supports it. A record with a definite value does not by itself answer all three questions. The arrows represent aspects of a description, not a computational system or an operational workflow.
 
-Research on long-term memory security therefore increasingly treats memory governance as a lifecycle problem rather than only a retrieval filter.
+The following table distinguishes five fictional record statements and their specified scopes and evidential descriptions. “Documented” indicates that the example stipulates a corresponding confirmed source for the particular record. “Unconfirmed” indicates that the example does not stipulate such a source; it does not mean the claimed state has been disproved.
 
-== Provenance and authority ==
-[[Provenance]] can record:
+{{Persistent state catalogue record|order=1|object=L1|property=Location|value=Gallery A|scope=Period 1|evidence=Documented}}
+{{Persistent state catalogue record|order=2|object=L1|property=Location|value=Gallery B|scope=Period 2|evidence=Documented}}
+{{Persistent state catalogue record|order=3|object=L2|property=Location|value=Gallery A|scope=Period 2|evidence=Documented}}
+{{Persistent state catalogue record|order=4|object=L1|property=Location|value=Gallery C|scope=Period 3|evidence=Unconfirmed}}
+{{Persistent state catalogue record|order=5|object=L1|property=Creation date|value=Year 1900|scope=Historical event|evidence=Documented}}
 
-* source;
-* generating activity;
-* responsible agent;
-* derivation history;
-* time/version;
-* transformations.
+{{#cargo_query:
+ |tables=PersistentStateCatalogueRecords
+ |fields=ObjectText=Object,PropertyText=Property,ValueText=Value,ScopeText=Temporal scope,EvidenceText=Evidence
+ |where=_pageID={{PAGEID}}
+ |order by=CaseOrder ASC
+ |format=table
+ |default=No illustrative catalogue records recorded.
+}}
 
-Provenance does not make a claim true, but it allows later systems to avoid treating all stored state as equally authoritative.
+These five rows describe several different claims, not five independent observations of the same state. The first two concern different intervals for the same relation and subject; they are compatible with an exhibit relocation. The third concerns a different subject, despite the shared display name. The fourth lacks a confirmed source under the assumptions of the example. The fifth concerns a historical event and therefore does not answer the question of the painting's location in period 2.
 
-Recent memory-security research goes further by arguing for origin-bound authority, write-time controls, versioning, quarantine, and rollback because an agent's own summarization can otherwise launder untrusted content into apparently trusted memory.
+If the question concerns the documented location of L1 in period 2, the answer within the fictional example is Gallery B. If it concerns L1 in period 1, Gallery A is the corresponding documented description. The table does not establish where L1 was in period 3. “Unconfirmed” does not resolve whether Gallery C is correct or whether the location differs from the recorded assertion.
 
-== Relationship to state misbinding ==
-[[State misbinding (artificial intelligence)|State misbinding]] can contaminate persistent state even when the source record is correct.
+The contrast shows that disagreement between statements need not reflect an underlying contradiction, and that the recorded presence of a statement does not establish its validity for every question. These are semantic and evidential distinctions before they are questions about any particular implementation.
 
-For example:
+== Provenance and version distinctions ==
 
-<pre>
-Agent A's correct state
-→ written into Agent B's namespace
-→ later retrieved by B as self-state
-</pre>
+[[Provenance|Provenance]] concerns information about how an entity, activity or record came to exist or acquired its present description. The origin or derivation of a description can be relevant when interpreting the information it contains. The W3C PROV-O recommendation distinguishes entities, activities, agents, derivations and revisions in its descriptions of provenance.<ref name="pscprov">World Wide Web Consortium (30 April 2013). [https://www.w3.org/TR/2013/REC-prov-o-20130430/ ''PROV-O: The PROV Ontology''], W3C Recommendation, §§3.1–3.2 and §4.2, derivation and revision relationships.</ref> An earlier version and a later version of a catalogue record may be related by revision, without either version being a complete account of the subject at every time.
 
-The content was not originally false. The persistent store became contaminated through incorrect binding.
+A revised description can correct a factual error, extend the scope of an earlier statement or concern a new state of the world. These are not equivalent changes. If a recorded creation date is corrected because new evidence has resolved a mistake, the correction concerns the description of a historical event. If the location of the painting changes, the subject itself has a new state, and the two location descriptions may both be accurate within their respective intervals.
 
-== Relationship to error compounding ==
-Once contaminated state is retrieved, it changes future inputs.
+W3C's Data on the Web Best Practices distinguishes provenance, quality information, version indicators and version history as separate practices for web datasets. It also recognizes that a change in a dataset can reflect changing observations or correction, and that the boundary between a new dataset and a new version is not always agreed upon.<ref name="pscdwbp">World Wide Web Consortium (31 January 2017). [https://www.w3.org/TR/2017/REC-dwbp-20170131/ ''Data on the Web Best Practices''], W3C Recommendation, Best Practices 5–8, especially §8.6, data versioning.</ref> Those recommendations concern web datasets; they help articulate distinctions in the catalogue example without establishing a mechanism for artificial intelligence. [[Version control|Version control]] is relevant to distinguishing states of a description across revisions. Identifying a later revision establishes its relation to the recorded history, not that its contents are necessarily more accurate than an earlier revision. The relationship between records and the truth of a claim also remains distinct. A description with documented origin can be inaccurate; a correct description can lack adequate documentation. A source may be relevant for a particular proposition while being insufficient for another. Two descriptions derived from the same earlier catalogue entry are not two independently obtained observations of the described subject, even if the descriptions occur in separate records. The presence of a reference enables assessment of the source; it does not itself certify every possible interpretation.
 
-This creates a pathway to [[Error compounding in sequential systems|sequential error compounding]]:
+These distinctions are part of [[Knowledge representation|knowledge representation]]. A representation expresses selected properties and relationships of a subject. A record's applicability depends on what the representation actually asserts. Treating two descriptions as physically identical, temporally equivalent or equally well supported simply because they share a name or field value would add claims not warranted by that representation.
 
-<pre>
-bad durable state
-→ biased future decision
-→ bad result
-→ result stored as additional state
-→ stronger future bias
-</pre>
+== Information quality and the interpretation of retained information ==
 
-The loop can also be corrected if later evidence, validation, rollback, or negative feedback invalidates the bad state.
+Information quality is not adequately described by a single label that treats every retained description as equally usable or unusable. Accuracy concerns correspondence to the relevant subject and property. Timeliness concerns applicability at a particular time. Completeness concerns the extent to which relevant information is represented. Identifiability and provenance concern other aspects of the relationship between records, subjects and evidence. The W3C Data Quality Vocabulary Working Group Note presents illustrative quality dimensions including semantic accuracy, consistency and timeliness relative to a task. Its adapted table of quality dimensions is not a universal normative taxonomy.<ref name="pscdqv">World Wide Web Consortium (15 December 2016). [https://www.w3.org/TR/2016/NOTE-vocab-dqv-20161215/ ''Data on the Web Best Practices: Data Quality Vocabulary''], Working Group Note, §7.2 and §7.3, “Quality dimensions defined for Linked Data.”</ref>
 
-== Controls ==
-Useful controls include:
+Two records can have the same recorded value but refer to different subjects. Two records about the same subject can contain different values because the relevant state changed. Two records can also be inconsistent about the same property at the same time. In that case, a conflict exists between the descriptions, but the conflict alone does not identify which claim is correct.
 
-* write-time provenance;
-* source/authority labels;
-* explicit identity and scope binding;
-* validation before durable writes;
-* confidence and uncertainty retention;
-* contradiction detection;
-* quarantine/review states;
-* immutable history plus reversible derived views;
-* versioning and rollback;
-* memory expiration/forgetting;
-* retrieval-time policy;
-* periodic re-audit of durable state.
+The scope of this article is retained information that becomes accidentally unsuitable for interpretation. It is not intended to classify every possible failure in an artificial intelligence system. A discrepancy between a response and a recorded fact could also have causes unrelated to retained descriptions. Evidence about the particular discrepancy is needed before attributing it to this conceptual category.
 
-The correct combination depends on threat model and architecture.
+== Relationship to memory and continuity ==
 
-== Epistemic notes ==
-Persistent-memory poisoning is now directly studied in agent-security literature. "Persistent state contamination" is a broader BITwiki synthesis intended to include both adversarial poisoning and accidental durable-state corruption. It should not be cited as if it were already a standardized security taxonomy.
+In the broadest informational sense, [[Memory|memory]] allows information from earlier situations to remain available in later ones. The value of retaining information across situations depends in part on what the information describes and whether its context is still applicable. An earlier record may be valuable for reconstructing a history while being inadequate as a current factual claim.
 
-Several 2026 results are recent preprints. They provide direct evidence that writable cross-session memory can preserve and reactivate malicious state, but individual attack-success rates should not be generalized beyond the tested systems.
+The distinction between state and description is particularly important when discussing artificial intelligence. “State” can refer to several different abstractions depending on the system. This article uses the term only at the level of retained descriptions and their informational relationship to external subjects, not as an account of any specific technical architecture.
+
+Continuity of information is not continuity of truth: the persistence of a record establishes that the record remains available in some sense, not that every proposition it contains is accurate or current. The retained statement may concern a previous situation, an unresolved claim or a different subject. Its usefulness and validity are relative to the question under consideration.
+
+== Limits of the term ==
+
+The phrase persistent state contamination is used descriptively in this article. It should not be interpreted as a formal diagnosis with an established severity scale, nor as proof of a particular cause whenever retained information and an observed state differ. A conceptual classification alone does not establish that a system possesses a particular kind of memory or that its response was generated from any specific record.
+
+The neutral catalogue example isolates information-quality distinctions without modeling an artificial intelligence system's internal behavior. The relevant [[Evidence|evidence]] in an actual setting would depend on the claim under examination, its time scope, subject identity and the observations that bear on it. A record's provenance, its availability and its factual correctness remain separate aspects of that assessment.
+
+== Semantic relationships ==
+
+* [[Related to::Knowledge representation]]
+* [[Related to::Memory]]
+* [[Related to::Metadata]]
+* [[Related to::Provenance]]
+* [[Related to::Version control]]
+
+{{#knowledgegraph:nodes=Persistent state contamination (artificial intelligence)|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Incoming semantic relationships ==
+
+This table records relationships asserted elsewhere in the knowledge base. It does not establish causal effects or guarantee that all relevant relationships are represented.
+
+{{#ask:
+ [[Related to::Persistent state contamination (artificial intelligence)]]
+ |?Entity type
+ |?Domain
+ |format=table
+ |mainlabel=Related knowledge object
+ |limit=30
+ |default=''No incoming semantic relationships have been recorded.''
+}}
 
 == References ==
-* Zehao Lin et al., “A Survey on Long-Term Memory Security in LLM Agents: Attacks, Defenses, and Governance Across the Memory Lifecycle”, arXiv:2604.16548 (2026 preprint).
-* Sidharth Pulipaka et al., “Hidden in Memory: Sleeper Memory Poisoning in LLM Agents”, arXiv:2605.15338 (2026 preprint).
-* George Torres, Sharad Shrestha, and Satyajayant Misra, “When Agents Remember Too Much: Memory Poisoning Attacks on Large Language Model Agents”, arXiv:2607.06595 (2026 preprint).
-* Shuhuai Huang, Jingfeng Zhang, and Hong Jia, “When Malicious Instructions Persist: Persistent Memory Poisoning Attack on Harness-Based Agents”, arXiv:2609.13889 (2026 preprint).
-* Yedidel Louck, “Securing LLM-Agent Long-Term Memory Against Poisoning: Non-Malleable, Origin-Bound Authority with Machine-Checked Guarantees”, arXiv:2606.24322 (2026 preprint).
-* [https://www.w3.org/TR/prov-o/ W3C, ''PROV-O: The PROV Ontology'' (2013).]
 
-[[Category:Computer science]]
+<references />
+
+[[Category:Artificial intelligence]]

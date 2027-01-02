@@ -30,6 +30,27 @@ Cryptographic mechanisms can support:
 
 Different primitives provide different properties.
 
+== What does each check establish? ==
+
+Imagine a weather office preparing a bulletin. A private draft, a public bulletin, and an archived copy may need different protections. Decide what a reader needs to know before choosing which cryptographic result to rely on.
+
+{| class="wikitable" style="font-size:16px;"
+|+ Three protection goals for a bulletin
+! scope="col" | Goal
+! scope="col" | What a check can establish
+|-
+! scope="row" | Keep a draft private
+| Authenticated encryption can protect against reading and undetected change by parties without the key. It does not identify one particular sender among holders of a shared key.<ref>D. McGrew, [https://www.rfc-editor.org/rfc/rfc5116.html#section-1 RFC 5116, ''An Interface and Algorithms for Authenticated Encryption''], §1 (confidentiality and authentication).</ref>
+|-
+! scope="row" | Verify a public bulletin
+| A [[Digital signature|signature]] can authenticate the signed bytes under a verification key. Attributing them to the office requires knowing that the key belongs to it. The bulletin need not be secret, and verification does not establish that its forecast is true.<ref>NIST, [https://csrc.nist.gov/pubs/fips/186-5/final FIPS 186-5, ''Digital Signature Standard''], Abstract (integrity and signer authentication).</ref>
+|-
+! scope="row" | Check an archived copy
+| Compare its digest with a separately trusted reference digest. A mismatch shows that the two inputs differ, if the same hash and representation were used. A matching digest alone does not identify the sender.<ref>NIST, [https://csrc.nist.gov/pubs/fips/180-4/upd1/final FIPS 180-4, ''Secure Hash Standard''], Abstract (message digests and change detection).</ref>
+|}
+
+The private-draft case concerns who can read the bytes and whether a change is detected. The public case concerns who authorized those bytes, not whether they are accurate. The archive case checks against a reference, not a person's identity. [[Public-key cryptography]] lets others use a public key to check a signature without receiving the signing key.
+
 == Encryption ==
 Encryption transforms plaintext into ciphertext using a key.
 
@@ -61,6 +82,16 @@ Strong mathematics can be defeated by poor implementation.
 
 == Related concepts ==
 [[Computer security]] and [[Verification]] place cryptographic primitives inside broader security and assurance systems.
+
+== Semantic relationships ==
+
+* [[Related to::Digital signature]]
+* [[Related to::Public-key cryptography]]
+
+{{#knowledgegraph:nodes=Cryptography|properties=Related to|depth=1|width=100%|height=350px}}
+
+== Notes ==
+<references />
 
 == References ==
 * NIST CSRC Glossary, “cryptography”.

@@ -11,11 +11,37 @@
 = Hypertext Transfer Protocol =
 
 == Overview ==
-The '''Hypertext Transfer Protocol''' (HTTP) is a stateless application-layer protocol with extensible semantics for interacting with networked resources.
+The '''Hypertext Transfer Protocol''' (HTTP) is a stateless application-layer protocol with extensible semantics for interacting with networked resources. A client sends a request that identifies a target resource and specifies a method. A server replies with a status code and, when applicable, fields and content.<ref name="http-semantics">IETF, ''HTTP Semantics'', RFC 9110 (2022), [https://www.rfc-editor.org/rfc/rfc9110.html#section-1 §1, Introduction], [https://www.rfc-editor.org/rfc/rfc9110.html#section-3.1 §3.1, Resources], [https://www.rfc-editor.org/rfc/rfc9110.html#section-3.2 §3.2, Representations], and [https://www.rfc-editor.org/rfc/rfc9110.html#section-9.3.1 §9.3.1, GET].</ref>
 
 HTTP defines request methods, response status codes, fields, representation metadata, caching semantics, and related interaction rules. It is central to the Web but is also used by APIs and other network services.
 
 HTTP does not define HTML and is not identical to the Web. The same protocol can transfer many representation formats.
+
+== Worked example: reading a catalog response ==
+Imagine a public library catalog entry identified as “map-room-guide.” A reader asks to retrieve it. The identifier names the resource; the response might carry one representation of that resource, such as the catalog entry rendered as a page. Three separate hypothetical requests illustrate why the status code matters.
+
+{{HTTP catalog response case row|order=1|code=200|case=Catalog entry returned|body=Entry representation}}
+{{HTTP catalog response case row|order=2|code=304|case=Stored entry still current|body=No response content}}
+{{HTTP catalog response case row|order=3|code=404|case=Catalog entry not found|body=Optional explanation}}
+{{#cargo_query:tables=HTTP_Catalog_Response_Cases
+ |fields=StatusCode=Status,CaseLabel=Catalog case,BodyLabel=Response content
+ |where=_pageName='Hypertext Transfer Protocol'
+ |order by=CaseOrder ASC
+ |limit=3
+ |format=table
+}}
+
+{{#mermaid:graph TD;
+ A["Request the catalog entry"] --> B["200: Read the returned representation"];
+ A --> C["304: Reuse the applicable stored representation"];
+ A --> D["404: The requested entry was not found in this example"];
+}}
+
+'''Reading the diagram:''' A successful retrieval can return the entry. A 304 after validation can point back to the applicable stored representation without sending its content again. A 404 in this example means the server did not find the requested entry.
+
+A 200 response to GET carries a representation of the target resource in this example. A 304 is different: here the reader already has an applicable stored representation, and the server indicates that it need not send a new copy. The 304 response contains no content. A 404 does not establish that the entry is gone permanently, and any explanation it carries is not the requested catalog entry.<ref name="http-status">IETF, ''HTTP Semantics'', RFC 9110 (2022), [https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.1 §15.3.1, 200 OK], [https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4.5 §15.4.5, 304 Not Modified], and [https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.5 §15.5.5, 404 Not Found].</ref>
+
+A cache can update information associated with the applicable stored response using the validation response. Reusing content from that stored response is not the same as receiving it as content in the 304.<ref name="http-cache">IETF, ''HTTP Caching'', RFC 9111 (2022), [https://www.rfc-editor.org/rfc/rfc9111.html#section-4.3.4 §4.3.4, Freshening Stored Responses upon Validation].</ref>
 
 == Boundaries ==
 * HTTP ≠ HTML
@@ -23,11 +49,15 @@ HTTP does not define HTML and is not identical to the Web. The same protocol can
 * HTTP method ≠ application business operation necessarily
 
 == Related concepts ==
-[[World Wide Web]], [[Uniform Resource Identifier]], [[Client-server model]], [[Application programming interface]], [[Web server]] provide neighboring concepts.
+The [[Related to::Client-server model|client-server model]] distinguishes the participants' roles. A [[Related to::Uniform Resource Identifier|Uniform Resource Identifier]] identifies the target resource. The [[World Wide Web]], [[Application programming interface]], and [[Web server]] are related but distinct concepts.
+
+== Knowledge graph ==
+{{#knowledgegraph:nodes=Hypertext Transfer Protocol|properties=Related to|depth=1|width=100%|height=350px}}
 
 == References ==
-* IETF RFC 9110, ''HTTP Semantics'' (2022).
-* IETF RFC 9111, ''HTTP Caching'' (2022).
+<references />
+
+== Further reading ==
 * IETF RFC 9112, ''HTTP/1.1'' (2022).
 
 [[Category:Computer science]]

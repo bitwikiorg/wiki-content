@@ -11,9 +11,9 @@
 = Distributed system =
 
 == Overview ==
-A '''distributed system''' is a system in which multiple autonomous computational components communicate and coordinate over a network to provide a service or computation.
+A '''distributed system''' is a system in which multiple autonomous computational components communicate and coordinate over a network to provide a service or computation.<ref name="steen-tanenbaum">Maarten van Steen and Andrew S. Tanenbaum (2016), “A brief introduction to distributed systems,” ''Computing'' 98:967–1009, [https://link.springer.com/article/10.1007/s00607-016-0508-7#Sec2 §2: autonomous components and coherent behavior].</ref>
 
-The components do not share one perfectly synchronized memory or clock.
+Components can have separate local state and clocks. Any coherent shared view comes from how they coordinate, not simply from being connected.
 
 == Characteristic problems ==
 Distributed systems must deal with:
@@ -27,6 +27,31 @@ Distributed systems must deal with:
 * changing membership.
 
 These problems make distributed coordination different from ordinary single-process computation.
+
+== Worked example: what happened before what? ==
+
+Suppose two library computers update a shared display. Computer A sends an availability notice (A1). Computer B records its own shelf count (B1), then receives A’s notice (B2) and updates the display (B3). Assume this example contains the relevant events and no other communication. To extract the order without comparing wall-clock readings, link successive events on each computer and link each send to the receipt of that same message.<ref name="lamport1978">Leslie Lamport (1978), “Time, Clocks, and the Ordering of Events in a Distributed System,” ''Communications of the ACM'' 21(7):558–565, [https://lamport.org/pubs/time-clocks.pdf#page=2 p. 559, “The Partial Ordering”]. [https://doi.org/10.1145/359545.359563 DOI].</ref>
+
+{| class="wikitable" style="width:100%; max-width:36em; font-size:16px;"
+|+ Event order in the library example (not a shared timeline)
+! scope="col" | Earlier event
+! scope="col" | Later event
+! scope="col" | What connects them
+|-
+! scope="row" | A1: Send notice
+| B2: Receive notice
+| Same message crosses computers
+|-
+! scope="row" | B1: Record count
+| B2: Receive notice
+| Local order on B
+|-
+! scope="row" | B2: Receive notice
+| B3: Update display
+| Local order on B
+|}
+
+Follow the links from earlier to later: A1 and B1 each happen before B3 through B2. There is no directed path from A1 to B1 or from B1 to A1. They are therefore concurrent in this model: neither is ordered before the other by the recorded interactions. That does not mean they took place at the same physical instant. If communication is missing from a real log, the same reasoning can establish only what that log supports.
 
 == Network and distributed system ==
 A [[Computer network]] provides communication among devices.
@@ -64,10 +89,19 @@ Coordination costs latency and availability, especially under partitions or wide
 == Related concepts ==
 [[System boundary]], [[Computer network]], [[Consistency (logic)]], and [[Distributed cognition]] distinguish computational distribution from network substrate, logical consistency, and cognitive-system distribution.
 
+Related topics:
+
+* [[Related to::Computer network]]
+* [[Related to::Distributed cognition]]
+
+{{#knowledgegraph:nodes=Distributed system|properties=Related to|depth=1|width=100%|height=350px}}
+
 == References ==
-* Tanenbaum & van Steen, ''Distributed Systems''.
-* Coulouris et al., distributed-systems texts.
-* Lamport and distributed-computing literature.
+<references />
+
+=== Further reading ===
+* [https://www.distributed-systems.net/index.php/books/ds4/ Maarten van Steen and Andrew S. Tanenbaum, ''Distributed Systems'', 4th ed. (2023).]
+* [https://www.pearson.com/en-us/subject-catalog/p/distributed-systems-concepts-and-design/P200000003160/9780132143011 George Coulouris, Jean Dollimore, Tim Kindberg and Gordon Blair, ''Distributed Systems: Concepts and Design'', 5th ed.]
 
 [[Category:Computer science]]
 [[Category:Systems science]]

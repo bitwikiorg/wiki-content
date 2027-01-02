@@ -13,10 +13,40 @@
 '''Ecological rationality''' evaluates a decision strategy partly by how well its structure matches the environment in which it is used.
 
 == Core idea ==
-A strategy that ignores information or uses a simple heuristic can perform well when environmental regularities make the ignored information unnecessary or noisy. A procedure can therefore be effective without implementing unconstrained optimization.
+A strategy that ignores information or uses a simple heuristic can perform well when environmental regularities make the ignored information unnecessary or noisy. A procedure can therefore be effective without implementing unconstrained optimization.<ref name="brighton-fit">Gerd Gigerenzer and Henry Brighton (2009), [https://doi.org/10.1111/j.1756-8765.2008.01006.x “Homo Heuristicus: Why Biased Minds Make Better Inferences”], ''Topics in Cognitive Science'' 1(1), pp. 107–143, section 2, “Ecological rationality.”</ref>
 
 == Heuristics ==
 The fast-and-frugal heuristics program emphasizes the match between simple decision rules and environmental structure. This differs from treating every systematic departure from a normative benchmark as an error.
+
+== When recognition is informative ==
+Suppose the task is to decide which of two cities has the larger population. When someone recognizes exactly one name, a recognition rule can select that city if recognition is a useful positive cue for population in the comparison set. If both names are familiar, or neither is, recognition alone cannot distinguish them. The rule’s usefulness depends on how people encounter names. Coverage that favors larger cities can make recognition informative; exposure unrelated to population need not do so.<ref name="goldstein-recognition">Daniel G. Goldstein and Gerd Gigerenzer (2002), [https://doi.org/10.1037/0033-295X.109.1.75 “Models of Ecological Rationality: The Recognition Heuristic”], ''Psychological Review'' 109(1), pp. 75–90; [https://dangoldstein.com/papers/RecognitionPsychReview.pdf#page=2 author copy, pp. 76–78], and [https://dangoldstein.com/papers/RecognitionPsychReview.pdf#page=11 pp. 84–85, Table 1]; [https://dangoldstein.com/papers/RecognitionPsychReview.pdf#page=10 pp. 83–84 for sample and procedure].</ref>
+
+{{#mermaid:graph TD;
+  Q["Two cities: which is larger?"] --> D{"Exactly one name recognized?"};
+  D -->|Yes| V{"Recognition is a positive cue here?"};
+  D -->|No| F["Recognition alone cannot decide"];
+  V -->|Yes| P["Predict the recognized city is larger"];
+  V -->|No or unknown| F;
+}}
+''This diagram evaluates one candidate rule, not the steps a person must consciously take. The rule favors the recognized city only when just one name is familiar and recognition is a useful positive cue. Otherwise use another cue or withhold judgment.''
+
+=== A repeated city comparison ===
+Goldstein and Gigerenzer asked 16 Munich participants to judge the larger population in pairs of U.S. cities. For each participant, the authors drew 100 questions with replacement from first-session pairs with exactly one recognized name, then compared answers to the same questions across sessions 1 and 4. The draw could include the same pair more than once. Mean accuracy on this subset was 74.8% in session 1 and 71.3% in session 4. Participants selected the initially unrecognized city as larger in 9.6% and 17.2% of the applicable comparisons, respectively.<ref name="goldstein-recognition"/>
+
+{{Ecological rationality recognition comparison row|session=1|mean=74.8|median=76|initially_unrecognized=9.6|source=https://dangoldstein.com/papers/RecognitionPsychReview.pdf#page=11}}
+{{Ecological rationality recognition comparison row|session=4|mean=71.3|median=74|initially_unrecognized=17.2|source=https://dangoldstein.com/papers/RecognitionPsychReview.pdf#page=11}}
+{{#cargo_query:tables=Ecological_Recognition_Comparison
+|fields=SessionNumber=Session,MeanCorrectPct=Mean correct (%),MedianCorrectPct=Median correct (%),InitiallyUnrecognizedChoicePct=Initially unrecognized chosen (%)
+|where=_pageName='Ecological rationality'
+|order by=SessionNumber ASC
+|format=table
+|limit=2
+}}
+
+The last column records a choice, not whether the choice was right. Repeated exposure could make an initially unfamiliar name familiar. These are repeated responses from the same participants on a selected subset, not independent observations from two populations. The comparison illustrates why the source of familiarity matters; it does not show that learning generally makes people less accurate.<ref name="goldstein-recognition"/>
+
+=== Testing the fit before using a rule ===
+Specify the target, the setting and the cost of a wrong choice before comparing strategies. In a new set of pairs, record both how often recognition can decide and how often its answers are correct. Compare with a stated alternative on the same pairs; if the task requires an answer on every pair, specify a fallback for ties in recognition. Accuracy among the pairs the rule answers does not tell us its accuracy across all pairs. Nor does a correct forced choice establish probability calibration: that would require explicit probabilities and a test of how often events assigned those probabilities occur. A useful environmental match is evidence about a strategy under stated conditions, not a justification invented after a decision or a prescription for every setting.
 
 == Limits ==
 Ecological success does not make every heuristic rational. Claims require an explicit environment, objective, comparison class, and performance measure.
@@ -24,9 +54,14 @@ Ecological success does not make every heuristic rational. Claims require an exp
 == Artificial systems ==
 For artificial cognition, the concept suggests evaluating model tendencies against deployment environments rather than labeling every stable tendency a defect. This is an analogy at the computational level, not evidence that human and machine mechanisms are identical.
 
+== Related knowledge ==
+[[Related to::Bounded rationality|Bounded rationality]] concerns decisions under resource limits; ecological rationality asks how a procedure performs under particular conditions. [[Related to::Decision theory|Decision theory]] distinguishes accounts of how choices are made from criteria for evaluating or recommending them. A [[Related to::Cognitive bias|cognitive bias]] is assessed against a stated benchmark; evidence of a systematic departure and evidence of performance in a specific environment answer different questions.
+
+{{#knowledgegraph:nodes=Ecological rationality|properties=Related to|depth=1|width=100%|height=350px}}
+
 == References ==
+<references/>
 * Gerd Gigerenzer, Peter M. Todd, and the ABC Research Group, ''Simple Heuristics That Make Us Smart'' (1999).
-* Gerd Gigerenzer & Henry Brighton, “Homo Heuristicus”, ''Topics in Cognitive Science'' 1 (2009): 107–143.
 * “Bounded Rationality”, ''Stanford Encyclopedia of Philosophy''.
 
 [[Category:Cognitive science]]
